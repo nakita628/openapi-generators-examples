@@ -1,0 +1,412 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  BatchInputSimplePublicObjectBatchInputForCreateSchema,
+  BatchInputSimplePublicObjectBatchInputSchema,
+  BatchInputSimplePublicObjectBatchInputUpsertSchema,
+  BatchInputSimplePublicObjectIdSchema,
+  BatchResponsePublicDefaultAssociationSchema,
+  BatchResponseSimplePublicObjectSchema,
+  BatchResponseSimplePublicUpsertObjectSchema,
+  CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema,
+  CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema,
+  CollectionResponseWithTotalSimplePublicObjectSchema,
+  LabelsBetweenObjectPairSchema,
+  PublicGdprDeleteInputSchema,
+  PublicMergeInputSchema,
+  PublicObjectSearchRequestSchema,
+  SimplePublicObjectIdSchema,
+  SimplePublicObjectInputForCreateSchema,
+  SimplePublicObjectSchema,
+  SimplePublicObjectWithAssociationsSchema,
+} from './components'
+
+export const contract = {
+  getCrmObjects202609Calls: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/calls',
+      tags: ['Basic'],
+      summary: 'List',
+      description:
+        'Read a page of calls. Control what is returned via the `properties` query param.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        associations: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(10)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        propertiesWithHistory: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema),
+  postCrmObjects202609Calls: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Create a call with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard calls is provided.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(SimplePublicObjectInputForCreateSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609CallsBatchArchive: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/batch/archive',
+      tags: ['Batch'],
+      summary: 'Archive a batch of calls by ID',
+      description:
+        'Archive a batch of calls by ID. Deleted calls can be restored within 90 days of being deleted, but call recordings recording will be permanently deleted. Learn more about [restoring activity records](https://knowledge.hubspot.com/records/restore-deleted-activity-in-a-record).',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(BatchInputSimplePublicObjectIdSchema),
+  postCrmObjects202609CallsBatchCreate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/batch/create',
+      tags: ['Batch'],
+      summary: 'Create a batch of calls',
+      description:
+        'Create a batch of calls. The `inputs` array can contain a `properties` object to define property values for each record, along with an `associations` array to define [associations](https://developers.hubspot.com/docs/guides/api/crm/associations/associations-v4) with other CRM records.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputForCreateSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609CallsBatchRead: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/batch/read',
+      tags: ['Batch'],
+      summary: 'Read a batch of calls by internal ID, or unique property values',
+      description: 'Retrieve a batch of calls by ID.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        idProperty: z
+          .string()
+          .meta({
+            description:
+              'When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.',
+            examples: [null],
+          })
+          .exactOptional(),
+        inputs: z
+          .array(SimplePublicObjectIdSchema)
+          .meta({
+            description:
+              'An array of SimplePublicObjectId objects, each containing an ID of the object to be read. These IDs are used to specify which objects to retrieve.',
+            examples: [null],
+          }),
+        properties: z
+          .array(z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              'An array of strings representing the properties to be returned in the response. If any specified properties are not present on the requested objects, they will be ignored.',
+            examples: [null],
+          }),
+        propertiesWithHistory: z
+          .array(z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              'An array of strings representing the properties to be returned along with their history of previous values. If any specified properties are not present on the requested objects, they will be ignored.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609CallsBatchUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/batch/update',
+      tags: ['Batch'],
+      summary: 'Update a batch of calls by internal ID, or unique property values',
+      description: 'Update a batch of calls by ID.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609CallsBatchUpsert: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/batch/upsert',
+      tags: ['Batch'],
+      summary: 'Create or update a batch of calls by unique property values',
+      description:
+        'Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputUpsertSchema)
+    .output(BatchResponseSimplePublicUpsertObjectSchema),
+  postCrmObjects202609CallsGdprDelete: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/gdpr-delete',
+      tags: ['Advanced'],
+      summary: 'GDPR Delete',
+      description:
+        "Permanently delete a contact and all associated content to comply with GDPR regulations. This endpoint allows you to specify an optional 'idProperty' set to 'email' to identify the contact by email address. If the email address is not found, it will be added to a blocklist to prevent future use.",
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(PublicGdprDeleteInputSchema),
+  postCrmObjects202609CallsMerge: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/merge',
+      tags: ['Advanced'],
+      summary: 'Merge calls',
+      description:
+        'Merge two CRM objects of the same type. This operation combines the properties and associations of the specified objects into a single object. Use this endpoint when you need to consolidate duplicate records or unify data from two similar objects.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicMergeInputSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609CallsSearch: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/calls/search',
+      tags: ['Search'],
+      summary: 'Search for calls',
+      description:
+        'Search for calls by filtering on properties, searching through associations, and sorting results. Learn more about [CRM search](https://developers.hubspot.com/docs/guides/api/crm/search#make-a-search-request).',
+      successDescription: 'successful operation',
+    })
+    .input(PublicObjectSearchRequestSchema)
+    .output(CollectionResponseWithTotalSimplePublicObjectSchema),
+  getCrmObjects202609CallsCallId: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/calls/{callId}',
+      tags: ['Basic'],
+      summary: 'Read',
+      description:
+        'Read an Object identified by `{callId}`. `{callId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        callId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        associations: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        idProperty: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        propertiesWithHistory: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(SimplePublicObjectWithAssociationsSchema),
+  deleteCrmObjects202609CallsCallId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/calls/{callId}',
+      tags: ['Basic'],
+      summary: 'Archive',
+      description: 'Move an Object identified by `{callId}` to the recycling bin.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        callId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+      }),
+    ),
+  patchCrmObjects202609CallsCallId: oc
+    .route({
+      method: 'PATCH',
+      path: '/crm/objects/2026-09/calls/{callId}',
+      tags: ['Basic'],
+      summary: 'Update',
+      description:
+        'Perform a partial update of an Object identified by `{callId}`or optionally a unique property value as specified by the `idProperty` query param. `{callId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        callId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        idProperty: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .record(z.string(), z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              'An object containing key-value pairs where keys are property names and values are the new values to be set. Each property value is a string.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(SimplePublicObjectSchema),
+  getCrmObjects202609CallsCallIdAssociationsToObjectType: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/calls/{callId}/associations/{toObjectType}',
+      tags: ['Basic'],
+      summary: 'List associations',
+      description:
+        'List all associations of an object by object type. This endpoint allows you to retrieve associations for a specific object identified by its type and ID, and the type of objects it is associated with. The maximum number of results per call is limited to 500.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        callId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(500)
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema),
+  putCrmObjects202609FromObjectTypeFromObjectIdAssociationsDefaultToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}',
+      tags: ['Batch'],
+      summary: 'Create Association',
+      description:
+        'Create the default association type between two specified object types in the CRM. This endpoint establishes a generic link between the objects identified by their types and IDs, facilitating data relationships within your HubSpot account.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        fromObjectId: z.string().meta({ examples: [null] }),
+        fromObjectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    )
+    .output(BatchResponsePublicDefaultAssociationSchema),
+  putCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Set association labels between two records. This endpoint allows you to create associations between specified object types and IDs, enabling you to define relationships and interactions between different CRM objects.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        objectId: z.string().meta({ examples: [null] }),
+        objectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    )
+    .output(LabelsBetweenObjectPairSchema),
+  deleteCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Delete',
+      description:
+        'Delete all associations between two specified records in the CRM. This operation is useful for removing links between objects when they are no longer relevant or needed.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        objectId: z.string().meta({ examples: [null] }),
+        objectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    ),
+}

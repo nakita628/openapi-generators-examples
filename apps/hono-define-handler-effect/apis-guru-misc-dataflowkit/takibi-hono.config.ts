@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Dataflow Kit Web Scraper 1.3, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/dataflowkit.com/1.3/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

@@ -1,0 +1,52 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  CreateWorldGenerationJobResponseSchema,
+  FloorplanCountSchema,
+  InteriorCountPerFloorplanSchema,
+  TagValueSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const createWorldGenerationJobRouter = t.router({
+  postCreateWorldGenerationJob: t.procedure
+    .input(
+      type({
+        'clientRequestToken?': type('string')
+          .and(/[a-zA-Z0-9_\-=]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters'))
+          .describe(
+            'Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.',
+          ),
+        template: type('string')
+          .and(/arn:.*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 1224 || ctx.mustBe('at most 1224 characters'))
+          .describe(
+            'The Amazon Resource Name (arn) of the world template describing the worlds you want to create.',
+          ),
+        worldCount: type({
+          'floorplanCount?': type(FloorplanCountSchema).and(
+            type('unknown').describe('The number of unique floorplans.'),
+          ),
+          'interiorCountPerFloorplan?': type(InteriorCountPerFloorplanSchema).and(
+            type('unknown').describe('The number of unique interiors per floorplan.'),
+          ),
+        }).describe(
+          '<p>The number of worlds that will be created. You can configure the number of unique floorplans and the number of unique interiors for each floor plan. For example, if you want 1 world with 20 unique interiors, you set <code>floorplanCount = 1</code> and <code>interiorCountPerFloorplan = 20</code>. This will result in 20 worlds (<code>floorplanCount</code> * <code>interiorCountPerFloorplan)</code>. </p> <p>If you set <code>floorplanCount = 4</code> and <code>interiorCountPerFloorplan = 5</code>, there will be 20 worlds with 5 unique floor plans. </p>',
+        ),
+        'tags?': type({ '[string]': TagValueSchema }).describe(
+          'A map that contains tag keys and tag values that are attached to the world generator job.',
+        ),
+        'worldTags?': type({ '[string]': TagValueSchema }).describe(
+          'A map that contains tag keys and tag values that are attached to the generated worlds.',
+        ),
+      }),
+    )
+    .output(CreateWorldGenerationJobResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

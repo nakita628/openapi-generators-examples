@@ -1,0 +1,36 @@
+import { Effect, Schema, SchemaTransformation } from 'effect'
+
+export const LimitParamParamsSchema = Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+  .pipe(
+    Schema.decodeTo(
+      Schema.Finite,
+      SchemaTransformation.transform({
+        decode: (input) => Number(input),
+        encode: (output) => String(output),
+      }),
+    ),
+  )
+  .check(Schema.isInt(), Schema.isLessThanOrEqualTo(200))
+  .pipe(Schema.withDecodingDefaultType(Effect.succeed(10)))
+export const OffsetParamParamsSchema = Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+  .pipe(
+    Schema.decodeTo(
+      Schema.Finite,
+      SchemaTransformation.transform({
+        decode: (input) => Number(input),
+        encode: (output) => String(output),
+      }),
+    ),
+  )
+  .check(Schema.isInt())
+  .pipe(Schema.withDecodingDefaultType(Effect.succeed(0)))
+export const OrderByParamParamsSchema = Schema.Literal('DATE')
+export const OrderParamParamsSchema = Schema.Literals(['ASC', 'DESC'])
+
+export const BearerAuthSecurityScheme = {
+  bearerFormat: 'API Access Token',
+  scheme: 'bearer',
+  type: 'http',
+}
+
+export const UnauthorisedErrorResponse = { description: 'Access Token is Invalid or missing' }

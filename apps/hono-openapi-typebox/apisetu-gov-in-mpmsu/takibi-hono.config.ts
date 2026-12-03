@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Madhya Pradesh Medical Science University, Jabalpur M.P., Madhya Pradesh 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/mpmsu/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/mpmsu/3.0.0/openapi.yaml', schema: 'typebox', openapi: true })

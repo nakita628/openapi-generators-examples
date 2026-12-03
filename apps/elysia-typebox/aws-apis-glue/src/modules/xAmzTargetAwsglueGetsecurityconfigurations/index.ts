@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  CloudWatchEncryptionSchema,
+  CloudWatchEncryptionModeSchema,
+  EncryptionConfigurationSchema,
+  EntityNotFoundExceptionSchema,
+  GenericStringSchema,
+  GetSecurityConfigurationsRequestSchema,
+  GetSecurityConfigurationsResponseSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  JobBookmarksEncryptionSchema,
+  JobBookmarksEncryptionModeSchema,
+  KmsKeyArnSchema,
+  NameStringSchema,
+  OperationTimeoutExceptionSchema,
+  PageSizeSchema,
+  S3EncryptionSchema,
+  S3EncryptionListSchema,
+  S3EncryptionModeSchema,
+  SecurityConfigurationSchema,
+  SecurityConfigurationListSchema,
+  TimestampValueSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueGetsecurityconfigurationsModel } from './model'
+
+export const xAmzTargetAwsglueGetsecurityconfigurations = new Elysia()
+  .model({
+    CloudWatchEncryption: CloudWatchEncryptionSchema,
+    CloudWatchEncryptionMode: CloudWatchEncryptionModeSchema,
+    EncryptionConfiguration: EncryptionConfigurationSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    GenericString: GenericStringSchema,
+    GetSecurityConfigurationsRequest: GetSecurityConfigurationsRequestSchema,
+    GetSecurityConfigurationsResponse: GetSecurityConfigurationsResponseSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    JobBookmarksEncryption: JobBookmarksEncryptionSchema,
+    JobBookmarksEncryptionMode: JobBookmarksEncryptionModeSchema,
+    KmsKeyArn: KmsKeyArnSchema,
+    NameString: NameStringSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    PageSize: PageSizeSchema,
+    S3Encryption: S3EncryptionSchema,
+    S3EncryptionList: S3EncryptionListSchema,
+    S3EncryptionMode: S3EncryptionModeSchema,
+    SecurityConfiguration: SecurityConfigurationSchema,
+    SecurityConfigurationList: SecurityConfigurationListSchema,
+    TimestampValue: TimestampValueSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.GetSecurityConfigurations', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAwsglueGetsecurityconfigurationsModel.GetSecurityConfigurationsQuery,
+    headers: XAmzTargetAwsglueGetsecurityconfigurationsModel.GetSecurityConfigurationsHeaders,
+    body: 'GetSecurityConfigurationsRequest',
+    response: {
+      200: 'GetSecurityConfigurationsResponse',
+      480: 'EntityNotFoundException',
+      481: 'InvalidInputException',
+      482: 'InternalServiceException',
+      483: 'OperationTimeoutException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves a list of all security configurations.',
+      operationId: 'GetSecurityConfigurations',
+    },
+  })

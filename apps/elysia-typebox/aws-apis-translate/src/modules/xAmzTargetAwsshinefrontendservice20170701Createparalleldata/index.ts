@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import {
+  ClientTokenStringSchema,
+  ConcurrentModificationExceptionSchema,
+  ConflictExceptionSchema,
+  CreateParallelDataRequestSchema,
+  CreateParallelDataResponseSchema,
+  DescriptionSchema,
+  EncryptionKeySchema,
+  EncryptionKeyIDSchema,
+  EncryptionKeyTypeSchema,
+  InternalServerExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LimitExceededExceptionSchema,
+  ParallelDataConfigSchema,
+  ParallelDataFormatSchema,
+  ParallelDataStatusSchema,
+  ResourceNameSchema,
+  S3UriSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TooManyRequestsExceptionSchema,
+  TooManyTagsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsshinefrontendservice20170701CreateparalleldataModel } from './model'
+
+export const xAmzTargetAwsshinefrontendservice20170701Createparalleldata = new Elysia()
+  .model({
+    ClientTokenString: ClientTokenStringSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateParallelDataRequest: CreateParallelDataRequestSchema,
+    CreateParallelDataResponse: CreateParallelDataResponseSchema,
+    Description: DescriptionSchema,
+    EncryptionKey: EncryptionKeySchema,
+    EncryptionKeyID: EncryptionKeyIDSchema,
+    EncryptionKeyType: EncryptionKeyTypeSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ParallelDataConfig: ParallelDataConfigSchema,
+    ParallelDataFormat: ParallelDataFormatSchema,
+    ParallelDataStatus: ParallelDataStatusSchema,
+    ResourceName: ResourceNameSchema,
+    S3Uri: S3UriSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    TooManyTagsException: TooManyTagsExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSShineFrontendService_20170701.CreateParallelData',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwsshinefrontendservice20170701CreateparalleldataModel.CreateParallelDataHeaders,
+      body: 'CreateParallelDataRequest',
+      response: {
+        200: 'CreateParallelDataResponse',
+        480: 'InvalidParameterValueException',
+        481: 'InvalidRequestException',
+        482: 'LimitExceededException',
+        483: 'TooManyRequestsException',
+        484: 'TooManyTagsException',
+        485: 'ConflictException',
+        486: 'ConcurrentModificationException',
+        487: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Creates a parallel data resource in Amazon Translate by importing an input file from Amazon S3. Parallel data files contain examples that show how you want segments of text to be translated. By adding parallel data, you can influence the style, tone, and word choice in your translation output.',
+        operationId: 'CreateParallelData',
+      },
+    },
+  )

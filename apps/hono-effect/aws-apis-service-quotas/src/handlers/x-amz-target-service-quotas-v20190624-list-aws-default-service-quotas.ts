@@ -1,0 +1,34 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+import { ListAWSDefaultServiceQuotasRequestSchema } from '../components'
+
+export const xAmzTargetServiceQuotasV20190624ListAwsDefaultServiceQuotasHandler = new Hono().post(
+  '/#X-Amz-Target=ServiceQuotasV20190624.ListAWSDefaultServiceQuotas',
+  sValidator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        MaxResults: Schema.optionalKey(Schema.String),
+        NextToken: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  sValidator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('ServiceQuotasV20190624.ListAWSDefaultServiceQuotas'),
+      }),
+    ),
+  ),
+  sValidator('json', Schema.toStandardSchemaV1(ListAWSDefaultServiceQuotasRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

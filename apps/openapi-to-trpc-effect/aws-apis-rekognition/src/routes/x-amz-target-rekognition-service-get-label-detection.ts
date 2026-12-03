@@ -1,0 +1,129 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
+import {
+  GetLabelDetectionResponseSchema,
+  JobIdSchema,
+  LabelDetectionAggregateBySchema,
+  LabelDetectionSortBySchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetRekognitionServiceGetLabelDetectionRouter = t.router({
+  postXAmzTargetRekognitionServiceGetLabelDetection: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          MaxResults: Schema.optionalKey(Schema.String),
+          NextToken: Schema.optionalKey(Schema.String),
+          JobId: (() => {
+            const M0 = JobIdSchema
+            const M1 = Schema.Unknown.annotate({
+              description:
+                'Job identifier for the label detection operation for which you want results returned. You get the job identifer from an initial call to <code>StartlabelDetection</code>.',
+            })
+            const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+              Schema.is(M0)(input) && Schema.is(M1)(input)
+            return Schema.Unknown.pipe(
+              Schema.decodeTo(Schema.declare(isAll), {
+                decode: SchemaGetter.transformEffect((input) =>
+                  Effect.all([
+                    Schema.decodeUnknownEffect(M0)(input),
+                    Schema.decodeUnknownEffect(M1)(input),
+                  ]).pipe(
+                    Effect.mapError((error) => error.issue),
+                    Effect.flatMap((values) => {
+                      const merged = values.every(
+                        (value) =>
+                          typeof value === 'object' && value !== null && !Array.isArray(value),
+                      )
+                        ? Object.assign({}, ...values)
+                        : values[0]
+                      return isAll(merged)
+                        ? Effect.succeed(merged)
+                        : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                    }),
+                  ),
+                ),
+                encode: SchemaGetter.passthrough({ strict: false }),
+              }),
+            )
+          })(),
+          SortBy: Schema.optionalKey(
+            (() => {
+              const M0 = LabelDetectionSortBySchema
+              const M1 = Schema.Unknown.annotate({
+                description:
+                  'Sort to use for elements in the <code>Labels</code> array. Use <code>TIMESTAMP</code> to sort array elements by the time labels are detected. Use <code>NAME</code> to alphabetically group elements for a label together. Within each label group, the array element are sorted by detection confidence. The default sort is by <code>TIMESTAMP</code>.',
+              })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+          ),
+          AggregateBy: Schema.optionalKey(
+            (() => {
+              const M0 = LabelDetectionAggregateBySchema
+              const M1 = Schema.Unknown.annotate({
+                description:
+                  'Defines how to aggregate the returned results. Results can be aggregated by timestamps or segments.',
+              })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(GetLabelDetectionResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

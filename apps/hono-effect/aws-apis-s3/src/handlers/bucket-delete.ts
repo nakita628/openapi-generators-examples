@@ -1,0 +1,61 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const bucketDeleteHandler = new Hono().post(
+  '/:Bucket#delete',
+  sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ Bucket: Schema.String }))),
+  sValidator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        delete: Schema.String.check(
+          Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        )
+          .pipe(
+            Schema.decodeTo(
+              Schema.Boolean,
+              SchemaTransformation.transform({
+                decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                encode: (output) => (output ? 'true' : 'false'),
+              }),
+            ),
+          )
+          .pipe(Schema.decodeTo(Schema.Literal(true))),
+      }),
+    ),
+  ),
+  sValidator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-mfa': Schema.optionalKey(Schema.String),
+        'x-amz-request-payer': Schema.optionalKey(
+          Schema.Literal('requester').annotate({
+            description:
+              'Confirms that the requester knows that they will be charged for the request. Bucket owners need not specify this parameter in their requests. For information about downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays Buckets</a> in the <i>Amazon S3 User Guide</i>.',
+          }),
+        ),
+        'x-amz-bypass-governance-retention': Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          ).pipe(
+            Schema.decodeTo(
+              Schema.Boolean,
+              SchemaTransformation.transform({
+                decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                encode: (output) => (output ? 'true' : 'false'),
+              }),
+            ),
+          ),
+        ),
+        'x-amz-expected-bucket-owner': Schema.optionalKey(Schema.String),
+        'x-amz-sdk-checksum-algorithm': Schema.optionalKey(
+          Schema.Literals(['CRC32', 'CRC32C', 'SHA1', 'SHA256']),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

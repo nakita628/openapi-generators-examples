@@ -1,0 +1,17 @@
+import { Hono } from 'hono'
+
+export const anythingHandler = new Hono()
+  .get('/anything/apiKey', (c) => { throw new Error('Not implemented') })
+  .put('/anything/apiKey', (c) => { throw new Error('Not implemented') })
+  .post('/anything/apiKey', (c) => { throw new Error('Not implemented') })
+  .post('/anything/basic', (c) => { throw new Error('Not implemented') })
+  .put('/anything/bearer', (c) => { throw new Error('Not implemented') })
+  .post('/anything/bearer', (c) => { throw new Error('Not implemented') })
+  .post('/anything/mutualTLS', (c) => { throw new Error('Not implemented') })
+  .get('/anything/oauth2', (c) => { throw new Error('Not implemented') })
+  .put('/anything/oauth2', (c) => { throw new Error('Not implemented') })
+  .post('/anything/oauth2', (c) => { throw new Error('Not implemented') })
+  .delete('/anything/oauth2', (c) => { throw new Error('Not implemented') })
+  .patch('/anything/oauth2', (c) => { throw new Error('Not implemented') })
+  .post('/anything/openIdConnect', (c) => { throw new Error('Not implemented') })
+  .post('/anything/no-auth', (c) => { throw new Error('Not implemented') })

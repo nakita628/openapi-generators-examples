@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Twitch API Swagger UI (Unofficial) helix, official OpenAPI spec:
+// https://github.com/DmitryScaletta/twitch-api-swagger/blob/4cac094089365655285267464d88d8d6e8c0eb97/openapi.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/DmitryScaletta/twitch-api-swagger/main/openapi.json', output: '.', mode: 'server', schema: 'arktype' })

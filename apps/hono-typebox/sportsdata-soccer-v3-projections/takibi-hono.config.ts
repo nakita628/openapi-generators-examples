@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Soccer v3 Projections 1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-projections/1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/soccer-v3-projections/1.0/openapi.yaml', schema: 'typebox' })

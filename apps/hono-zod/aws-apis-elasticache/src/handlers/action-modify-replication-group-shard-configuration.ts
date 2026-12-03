@@ -1,0 +1,112 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { StringSchema, AllowedNodeGroupIdSchema } from '../components'
+
+export const actionModifyReplicationGroupShardConfigurationHandler = new Hono()
+  .get(
+    '/#Action=ModifyReplicationGroupShardConfiguration',
+    sValidator(
+      'query',
+      z.object({
+        ReplicationGroupId: z.string(),
+        NodeGroupCount: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        ApplyImmediately: z.stringbool(),
+        ReshardingConfiguration: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(
+              z.intersection(
+                z
+                  .object({
+                    NodeGroupId: z
+                      .intersection(
+                        AllowedNodeGroupIdSchema,
+                        z
+                          .any()
+                          .meta({
+                            description:
+                              'Either the ElastiCache for Redis supplied 4-digit id or a user supplied id for the node group these configuration values apply to.',
+                          }),
+                      )
+                      .exactOptional(),
+                    PreferredAvailabilityZones: z
+                      .intersection(
+                        z.preprocess(
+                          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                          z.array(z.intersection(StringSchema, z.any())),
+                        ),
+                        z
+                          .any()
+                          .meta({
+                            description:
+                              'A list of preferred availability zones for the nodes in this cluster.',
+                          }),
+                      )
+                      .exactOptional(),
+                  })
+                  .meta({
+                    description:
+                      'A list of <code>PreferredAvailabilityZones</code> objects that specifies the configuration of a node group in the resharded cluster.',
+                  }),
+                z.any(),
+              ),
+            ),
+          )
+          .exactOptional(),
+        NodeGroupsToRemove: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.intersection(AllowedNodeGroupIdSchema, z.any())),
+          )
+          .exactOptional(),
+        NodeGroupsToRetain: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.intersection(AllowedNodeGroupIdSchema, z.any())),
+          )
+          .exactOptional(),
+        Action: z.literal('ModifyReplicationGroupShardConfiguration'),
+        Version: z.literal('2015-02-02'),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=ModifyReplicationGroupShardConfiguration',
+    sValidator(
+      'query',
+      z.object({
+        Action: z.literal('ModifyReplicationGroupShardConfiguration'),
+        Version: z.literal('2015-02-02'),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,15 +1,5 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  CreateMutationOptions,
-  InjectQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
 import { client } from '../lib'
 
 export function getBookingsKey() {
@@ -66,12 +56,11 @@ export function injectStations<
     >
     options?: Parameters<typeof client.stations.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getStationsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getTripsQueryKey(options: Parameters<typeof client.trips.get>[0]) {
@@ -117,12 +106,11 @@ export function injectTrips<
     >
     options: Parameters<typeof client.trips.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getTripsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getBookingsQueryKey() {
@@ -167,12 +155,11 @@ export function injectBookings<
     >
     options?: Parameters<typeof client.bookings.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBookingsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostBookingsMutationKey() {
@@ -219,7 +206,6 @@ export function injectPostBookings<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -229,7 +215,7 @@ export function injectPostBookings<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBookingsBookingIdQueryKey(params: Parameters<typeof client.bookings>[0]) {
@@ -289,12 +275,11 @@ export function injectBookingsBookingId<
     >
     options?: Parameters<ReturnType<typeof client.bookings>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBookingsBookingIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteBookingsBookingIdMutationKey() {
@@ -354,7 +339,6 @@ export function injectDeleteBookingsBookingId<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -366,7 +350,7 @@ export function injectDeleteBookingsBookingId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostBookingsBookingIdPaymentMutationKey() {
@@ -426,7 +410,6 @@ export function injectPostBookingsBookingIdPayment<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -439,5 +422,5 @@ export function injectPostBookingsBookingIdPayment<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

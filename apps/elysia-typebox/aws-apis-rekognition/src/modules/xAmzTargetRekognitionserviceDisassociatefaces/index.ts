@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ClientRequestTokenSchema,
+  CollectionIdSchema,
+  ConflictExceptionSchema,
+  DisassociateFacesRequestSchema,
+  DisassociateFacesResponseSchema,
+  DisassociatedFaceSchema,
+  DisassociatedFacesListSchema,
+  FaceIdSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  InternalServerErrorSchema,
+  InvalidParameterExceptionSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ThrottlingExceptionSchema,
+  UnsuccessfulFaceDisassociationSchema,
+  UnsuccessfulFaceDisassociationListSchema,
+  UnsuccessfulFaceDisassociationReasonSchema,
+  UnsuccessfulFaceDisassociationReasonsSchema,
+  UserFaceIdListSchema,
+  UserIdSchema,
+  UserStatusSchema,
+} from '../../components/schemas'
+import { XAmzTargetRekognitionserviceDisassociatefacesModel } from './model'
+
+export const xAmzTargetRekognitionserviceDisassociatefaces = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    CollectionId: CollectionIdSchema,
+    ConflictException: ConflictExceptionSchema,
+    DisassociateFacesRequest: DisassociateFacesRequestSchema,
+    DisassociateFacesResponse: DisassociateFacesResponseSchema,
+    DisassociatedFace: DisassociatedFaceSchema,
+    DisassociatedFacesList: DisassociatedFacesListSchema,
+    FaceId: FaceIdSchema,
+    IdempotentParameterMismatchException: IdempotentParameterMismatchExceptionSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    ProvisionedThroughputExceededException: ProvisionedThroughputExceededExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UnsuccessfulFaceDisassociation: UnsuccessfulFaceDisassociationSchema,
+    UnsuccessfulFaceDisassociationList: UnsuccessfulFaceDisassociationListSchema,
+    UnsuccessfulFaceDisassociationReason: UnsuccessfulFaceDisassociationReasonSchema,
+    UnsuccessfulFaceDisassociationReasons: UnsuccessfulFaceDisassociationReasonsSchema,
+    UserFaceIdList: UserFaceIdListSchema,
+    UserId: UserIdSchema,
+    UserStatus: UserStatusSchema,
+  })
+  .post('/#X-Amz-Target=RekognitionService.DisassociateFaces', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRekognitionserviceDisassociatefacesModel.DisassociateFacesHeaders,
+    body: 'DisassociateFacesRequest',
+    response: {
+      200: 'DisassociateFacesResponse',
+      480: 'InvalidParameterException',
+      481: 'AccessDeniedException',
+      482: 'InternalServerError',
+      483: 'ThrottlingException',
+      484: 'ProvisionedThroughputExceededException',
+      485: 'IdempotentParameterMismatchException',
+      486: 'ResourceNotFoundException',
+      487: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Removes the association between a <code>Face</code> supplied in an array of <code>FaceIds</code> and the User. If the User is not present already, then a <code>ResourceNotFound</code> exception is thrown. If successful, an array of faces that are disassociated from the User is returned. If a given face is already disassociated from the given UserID, it will be ignored and not be returned in the response. If a given face is already associated with a different User or not found in the collection it will be returned as part of <code>UnsuccessfulDisassociations</code>. You can remove 1 - 100 face IDs from a user at one time.',
+      operationId: 'DisassociateFaces',
+    },
+  })

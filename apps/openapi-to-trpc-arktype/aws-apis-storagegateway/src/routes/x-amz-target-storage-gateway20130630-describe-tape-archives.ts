@@ -1,0 +1,24 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { DescribeTapeArchivesOutputSchema, TapeARNsSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetStorageGateway20130630DescribeTapeArchivesRouter = t.router({
+  postXAmzTargetStorageGateway20130630DescribeTapeArchives: t.procedure
+    .input(
+      type({
+        'Limit?': 'string',
+        'Marker?': 'string',
+        'TapeARNs?': type(TapeARNsSchema).and(
+          type('unknown').describe(
+            'Specifies one or more unique Amazon Resource Names (ARNs) that represent the virtual tapes you want to describe.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeTapeArchivesOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,123 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  CreateAppInstanceUserResponseSchema,
+  DescribeAppInstanceUserResponseSchema,
+  TagSchema,
+  UpdateAppInstanceUserResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const appInstanceUsersRouter = t.router({
+  postAppInstanceUsers: t.procedure
+    .input(
+      z.object({
+        AppInstanceArn: z
+          .string()
+          .regex(
+            /arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^\/].{0,1023}/,
+          )
+          .min(5)
+          .max(1600)
+          .meta({ description: 'The ARN of the <code>AppInstance</code> request.' }),
+        AppInstanceUserId: z
+          .string()
+          .regex(/[A-Za-z0-9]([A-Za-z0-9\:\-\_\.\@]{0,62}[A-Za-z0-9])?/)
+          .min(1)
+          .max(64)
+          .meta({ description: 'The user ID of the <code>AppInstance</code>.' }),
+        Name: z
+          .string()
+          .regex(/.*\S.*/)
+          .min(1)
+          .max(100)
+          .meta({ description: "The user's name." }),
+        Metadata: z
+          .string()
+          .regex(/.*/)
+          .min(0)
+          .max(1024)
+          .meta({ description: "The request's metadata. Limited to a 1KB string in UTF-8." })
+          .exactOptional(),
+        ClientRequestToken: z
+          .string()
+          .regex(/[-_a-zA-Z0-9]*/)
+          .min(2)
+          .max(64)
+          .meta({
+            description: 'The token assigned to the user requesting an <code>AppInstance</code>.',
+          }),
+        Tags: z
+          .array(TagSchema)
+          .min(1)
+          .max(50)
+          .meta({ description: 'Tags assigned to the <code>AppInstanceUser</code>.' })
+          .exactOptional(),
+      }),
+    )
+    .output(CreateAppInstanceUserResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getAppInstanceUsersAppInstanceUserArn: t.procedure
+    .input(
+      z.object({
+        appInstanceUserArn: z
+          .string()
+          .regex(
+            /arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^\/].{0,1023}/,
+          )
+          .min(5)
+          .max(1600),
+      }),
+    )
+    .output(DescribeAppInstanceUserResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putAppInstanceUsersAppInstanceUserArn: t.procedure
+    .input(
+      z.object({
+        appInstanceUserArn: z
+          .string()
+          .regex(
+            /arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^\/].{0,1023}/,
+          )
+          .min(5)
+          .max(1600),
+        Name: z
+          .string()
+          .regex(/.*\S.*/)
+          .min(1)
+          .max(100)
+          .meta({ description: 'The name of the <code>AppInstanceUser</code>.' }),
+        Metadata: z
+          .string()
+          .regex(/.*/)
+          .min(0)
+          .max(1024)
+          .meta({ description: 'The metadata of the <code>AppInstanceUser</code>.' })
+          .exactOptional(),
+      }),
+    )
+    .output(UpdateAppInstanceUserResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteAppInstanceUsersAppInstanceUserArn: t.procedure
+    .input(
+      z.object({
+        appInstanceUserArn: z
+          .string()
+          .regex(
+            /arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^\/].{0,1023}/,
+          )
+          .min(5)
+          .max(1600),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

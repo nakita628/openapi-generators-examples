@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  DataSourceSchema,
+  DescribeDatasetImportJobRequestSchema,
+  DescribeDatasetImportJobResponseSchema,
+  DoubleSchema,
+  FieldStatisticsSchema,
+  FormatSchema,
+  GeolocationFormatSchema,
+  ImportModeSchema,
+  IntegerSchema,
+  InvalidInputExceptionSchema,
+  KMSKeyArnSchema,
+  LongSchema,
+  MessageSchema,
+  NameSchema,
+  ResourceNotFoundExceptionSchema,
+  S3ConfigSchema,
+  S3PathSchema,
+  StatisticsSchema,
+  StatusSchema,
+  StringSchema,
+  TimeZoneSchema,
+  TimestampSchema,
+  TimestampFormatSchema,
+  UseGeolocationForTimeZoneSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonforecastDescribedatasetimportjobModel } from './model'
+
+export const xAmzTargetAmazonforecastDescribedatasetimportjob = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    DataSource: DataSourceSchema,
+    DescribeDatasetImportJobRequest: DescribeDatasetImportJobRequestSchema,
+    DescribeDatasetImportJobResponse: DescribeDatasetImportJobResponseSchema,
+    Double: DoubleSchema,
+    FieldStatistics: FieldStatisticsSchema,
+    Format: FormatSchema,
+    GeolocationFormat: GeolocationFormatSchema,
+    ImportMode: ImportModeSchema,
+    Integer: IntegerSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    KMSKeyArn: KMSKeyArnSchema,
+    Long: LongSchema,
+    Message: MessageSchema,
+    Name: NameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3Config: S3ConfigSchema,
+    S3Path: S3PathSchema,
+    Statistics: StatisticsSchema,
+    Status: StatusSchema,
+    String: StringSchema,
+    TimeZone: TimeZoneSchema,
+    Timestamp: TimestampSchema,
+    TimestampFormat: TimestampFormatSchema,
+    UseGeolocationForTimeZone: UseGeolocationForTimeZoneSchema,
+  })
+  .post('/#X-Amz-Target=AmazonForecast.DescribeDatasetImportJob', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAmazonforecastDescribedatasetimportjobModel.DescribeDatasetImportJobHeaders,
+    body: 'DescribeDatasetImportJobRequest',
+    response: {
+      200: 'DescribeDatasetImportJobResponse',
+      480: 'InvalidInputException',
+      481: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Describes a dataset import job created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a> operation.</p> <p>In addition to listing the parameters provided in the <code>CreateDatasetImportJob</code> request, this operation includes the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>DataSize</code> </p> </li> <li> <p> <code>FieldStatistics</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> </ul>',
+      operationId: 'DescribeDatasetImportJob',
+    },
+  })

@@ -1,0 +1,46 @@
+import {
+  BadRequestResponseSchema,
+  CreateCustomerSupportCustomerResponseSchema,
+  DeleteCustomerSupportCustomerResponseSchema,
+  GetCustomerSupportCustomerResponseSchema,
+  GetCustomerSupportCustomersResponseSchema,
+  NotFoundResponseSchema,
+  NotImplementedResponseSchema,
+  PaymentRequiredResponseSchema,
+  TooManyRequestsResponseSchema,
+  UnauthorizedResponseSchema,
+  UnexpectedErrorResponseSchema,
+  UnprocessableResponseSchema,
+  UpdateCustomerSupportCustomerResponseSchema,
+} from './schemas'
+
+export const BadRequestResponseResponseSchema = BadRequestResponseSchema
+
+export const CreateCustomerSupportCustomerResponseResponseSchema =
+  CreateCustomerSupportCustomerResponseSchema
+
+export const DeleteCustomerSupportCustomerResponseResponseSchema =
+  DeleteCustomerSupportCustomerResponseSchema
+
+export const GetCustomerSupportCustomerResponseResponseSchema =
+  GetCustomerSupportCustomerResponseSchema
+
+export const GetCustomerSupportCustomersResponseResponseSchema =
+  GetCustomerSupportCustomersResponseSchema
+
+export const NotFoundResponseResponseSchema = NotFoundResponseSchema
+
+export const NotImplementedResponseResponseSchema = NotImplementedResponseSchema
+
+export const PaymentRequiredResponseResponseSchema = PaymentRequiredResponseSchema
+
+export const TooManyRequestsResponseResponseSchema = TooManyRequestsResponseSchema
+
+export const UnauthorizedResponseResponseSchema = UnauthorizedResponseSchema
+
+export const UnexpectedErrorResponseResponseSchema = UnexpectedErrorResponseSchema
+
+export const UnprocessableResponseResponseSchema = UnprocessableResponseSchema
+
+export const UpdateCustomerSupportCustomerResponseResponseSchema =
+  UpdateCustomerSupportCustomerResponseSchema

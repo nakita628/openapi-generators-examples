@@ -1,0 +1,3000 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+
+export const meHandler = new Hono()
+  .get('/me', (c) => { throw new Error('Not implemented') })
+  .patch(
+    '/me',
+    tbValidator(
+      'json',
+      Type.Object({
+        bio: Type.Optional(
+          Type.String({
+            description: "The user's bio.",
+            examples: ['This is where you will find videos and news updates from the staff'],
+          }),
+        ),
+        content_filter: Type.Optional(
+          Type.Array(Type.String(), {
+            description:
+              "A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/reference/videos#get_content_ratings) endpoint. You must provide a comma-separated list if you're using a query string or an array if you're using JSON.",
+          }),
+        ),
+        link: Type.Optional(
+          Type.String({ description: "The user's custom Vimeo URL.", examples: ['staff'] }),
+        ),
+        location: Type.Optional(
+          Type.String({ description: "The user's location.", examples: ['New York City'] }),
+        ),
+        name: Type.Optional(
+          Type.String({ description: "The user's display name.", examples: ['Vimeo Staff'] }),
+        ),
+        password: Type.Optional(
+          Type.String({
+            description:
+              'The default password for all future videos that this user uploads. To use this field, the **videos.privacy.view** field must be `password`.',
+            examples: ['hunter1'],
+          }),
+        ),
+        videos: Type.Optional(
+          Type.Object({
+            privacy: Type.Optional(
+              Type.Object({
+                add: Type.Optional(
+                  Type.Boolean({
+                    description:
+                      'Whether a user can add the video to an album, channel, or group. This value becomes the default add setting for all future videos that this user uploads.',
+                    examples: [true],
+                  }),
+                ),
+                comments: Type.Optional(
+                  Type.Union(
+                    [Type.Literal('anybody'), Type.Literal('contacts'), Type.Literal('nobody')],
+                    {
+                      description:
+                        'Who can comment on the video. This value becomes the default comment setting for all future videos that this user uploads.',
+                    },
+                  ),
+                ),
+                download: Type.Optional(
+                  Type.Boolean({
+                    description:
+                      'Whether a user can download the video. This value becomes the default download setting for all future videos that this user uploads.',
+                    examples: [true],
+                  }),
+                ),
+                embed: Type.Optional(
+                  Type.Union(
+                    [Type.Literal('private'), Type.Literal('public'), Type.Literal('whitelist')],
+                    {
+                      description:
+                        'The privacy for embedded videos. The whitelist value enables you to define all valid embeddable domains. See our [Interacting with Videos](https://developer.vimeo.com/api/guides/videos/interact#set-off-site-privacy) guide for details on adding and removing domains.',
+                    },
+                  ),
+                ),
+                view: Type.Optional(
+                  Type.Union(
+                    [
+                      Type.Literal('anybody'),
+                      Type.Literal('contacts'),
+                      Type.Literal('disable'),
+                      Type.Literal('nobody'),
+                      Type.Literal('password'),
+                      Type.Literal('unlisted'),
+                      Type.Literal('users'),
+                    ],
+                    {
+                      description:
+                        'Who can view the video. This value becomes the default view setting for all future videos that this user uploads.',
+                    },
+                  ),
+                ),
+              }),
+            ),
+          }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('duration'),
+            Type.Literal('videos'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums',
+    tbValidator(
+      'json',
+      Type.Object({
+        brand_color: Type.Optional(
+          Type.String({
+            description: 'The hexadecimal code for the color of the player buttons.',
+            examples: ['ff66ee'],
+          }),
+        ),
+        description: Type.Optional(
+          Type.String({
+            description: 'The description of the album.',
+            examples: ['Vimeo holiday videos!'],
+          }),
+        ),
+        hide_nav: Type.Optional(
+          Type.Boolean({
+            description: 'Whether to hide Vimeo navigation when displaying the album.',
+            examples: [true],
+          }),
+        ),
+        layout: Type.Optional(
+          Type.Union([Type.Literal('grid'), Type.Literal('player')], {
+            description: 'The type of layout for presenting the album.',
+          }),
+        ),
+        name: Type.String({
+          description: 'The name of the album.',
+          examples: ['Vimeo Holiday Videos!'],
+        }),
+        password: Type.Optional(
+          Type.String({
+            description: "The album's password. Required only if **privacy** is `password`.",
+            examples: ['hunter1'],
+          }),
+        ),
+        privacy: Type.Optional(
+          Type.Union(
+            [Type.Literal('anybody'), Type.Literal('embed_only'), Type.Literal('password')],
+            { description: 'The privacy level of the album.' },
+          ),
+        ),
+        review_mode: Type.Optional(
+          Type.Boolean({
+            description: 'Whether album videos should use the review mode URL.',
+            examples: [true],
+          }),
+        ),
+        sort: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal('added_first'),
+              Type.Literal('added_last'),
+              Type.Literal('alphabetical'),
+              Type.Literal('arranged'),
+              Type.Literal('comments'),
+              Type.Literal('likes'),
+              Type.Literal('newest'),
+              Type.Literal('oldest'),
+              Type.Literal('plays'),
+            ],
+            { description: "The default sort order of the album's videos." },
+          ),
+        ),
+        theme: Type.Optional(
+          Type.Union([Type.Literal('dark'), Type.Literal('standard')], {
+            description: 'The color theme of the album.',
+          }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/albums/:album_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        brand_color: Type.Optional(
+          Type.String({
+            description: 'The hexadecimal code for the color of the player buttons.',
+            examples: ['ff66ee'],
+          }),
+        ),
+        description: Type.Optional(
+          Type.String({
+            description: 'The description of the album.',
+            examples: ['Vimeo holiday videos!'],
+          }),
+        ),
+        domain: Type.Optional(
+          Type.Union([
+            Type.String({
+              description: 'The custom domain a user has selected for their album.',
+              examples: ['mycustomdomain.com'],
+            }),
+            Type.Null(),
+          ]),
+        ),
+        hide_nav: Type.Optional(
+          Type.Boolean({
+            description: 'Whether to hide Vimeo navigation when displaying the album.',
+            examples: [true],
+          }),
+        ),
+        layout: Type.Optional(
+          Type.Union([Type.Literal('grid'), Type.Literal('player')], {
+            description: 'The type of layout for presenting the album.',
+          }),
+        ),
+        name: Type.Optional(
+          Type.String({
+            description: 'The name of the album.',
+            examples: ['Vimeo Holiday Videos!'],
+          }),
+        ),
+        password: Type.Optional(
+          Type.String({
+            description: "The album's password. Required only if **privacy** is `password`.",
+            examples: ['hunter1'],
+          }),
+        ),
+        privacy: Type.Optional(
+          Type.Union(
+            [Type.Literal('anybody'), Type.Literal('embed_only'), Type.Literal('password')],
+            { description: 'The privacy level of the album.' },
+          ),
+        ),
+        review_mode: Type.Optional(
+          Type.Boolean({
+            description: 'Whether album videos should use the review mode URL.',
+            examples: [true],
+          }),
+        ),
+        sort: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal('added_first'),
+              Type.Literal('added_last'),
+              Type.Literal('alphabetical'),
+              Type.Literal('arranged'),
+              Type.Literal('comments'),
+              Type.Literal('likes'),
+              Type.Literal('newest'),
+              Type.Literal('oldest'),
+              Type.Literal('plays'),
+            ],
+            { description: "The default sort order of the album's videos." },
+          ),
+        ),
+        theme: Type.Optional(
+          Type.Union([Type.Literal('dark'), Type.Literal('standard')], {
+            description: 'The color theme of the album.',
+          }),
+        ),
+        url: Type.Optional(
+          Type.Union([
+            Type.String({
+              description: 'The custom Vimeo URL a user has selected for their album.',
+              examples: ['my-custom-url'],
+            }),
+            Type.Null(),
+          ]),
+        ),
+        use_custom_domain: Type.Optional(
+          Type.Boolean({
+            description: 'Whether the user has opted in to use a custom domain for their album.',
+            examples: [true],
+          }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        containing_uri: Type.Optional(Type.String({ examples: ['/videos/258684937'] })),
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('embeddable')),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        password: Type.Optional(Type.String({ examples: ['hunter1'] })),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('default'),
+            Type.Literal('duration'),
+            Type.Literal('likes'),
+            Type.Literal('manual'),
+            Type.Literal('modified_time'),
+            Type.Literal('plays'),
+          ]),
+        ),
+        weak_search: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        videos: Type.String({
+          description: 'A comma-separated list of video URIs.',
+          examples: ['/videos/258684937,/videos/273576296'],
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({ password: Type.Optional(Type.String({ examples: ['hunter1'] })) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums/:album_id/videos/:video_id/set_album_thumbnail',
+    tbValidator(
+      'param',
+      Type.Object({
+        album_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        time_code: Type.Optional(
+          Type.Number({
+            description: 'The video frame time in seconds to use as the album thumbnail.',
+            examples: [300],
+          }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/appearances',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('embeddable')),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('duration'),
+            Type.Literal('likes'),
+            Type.Literal('plays'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([Type.Literal('alphabetical'), Type.Literal('date'), Type.Literal('name')]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories/:category',
+    tbValidator('param', Type.Object({ category: Type.String({ examples: ['animation'] }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/categories/:category',
+    tbValidator(
+      'param',
+      Type.Object({
+        category: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/categories/:category',
+    tbValidator('param', Type.Object({ category: Type.String({ examples: ['animation'] }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('moderated')),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('followers'),
+            Type.Literal('videos'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels/:channel_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        channel_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/channels/:channel_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        channel_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/channels/:channel_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        channel_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/me/customlogos', (c) => { throw new Error('Not implemented') })
+  .post('/me/customlogos', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/me/customlogos/:logo_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        logo_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/feed',
+    tbValidator(
+      'query',
+      Type.Object({
+        offset: Type.Optional(Type.String({ examples: ['280'] })),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        type: Type.Optional(
+          Type.Union([
+            Type.Literal('appears'),
+            Type.Literal('category_featured'),
+            Type.Literal('channel'),
+            Type.Literal('facebook_feed'),
+            Type.Literal('following'),
+            Type.Literal('group'),
+            Type.Literal('likes'),
+            Type.Literal('ondemand_publish'),
+            Type.Literal('share'),
+            Type.Literal('tagged_with'),
+            Type.Literal('twitter_timeline'),
+            Type.Literal('uploads'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/followers',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(Type.Union([Type.Literal('alphabetical'), Type.Literal('date')])),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('online')),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(Type.Union([Type.Literal('alphabetical'), Type.Literal('date')])),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/following',
+    tbValidator(
+      'json',
+      Type.Object({
+        users: Type.Array(Type.String(), {
+          description: 'An array of user IDs for the authenticated user to follow.',
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following/:follow_user_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        follow_user_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/following/:follow_user_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        follow_user_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/following/:follow_user_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        follow_user_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('moderated')),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('members'),
+            Type.Literal('videos'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups/:group_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        group_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/groups/:group_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        group_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/groups/:group_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        group_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes',
+    tbValidator(
+      'query',
+      Type.Object({
+        filter: Type.Optional(Type.Literal('embeddable')),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('duration'),
+            Type.Literal('likes'),
+            Type.Literal('plays'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/likes/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/likes/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/pages',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Union([Type.Literal('film'), Type.Literal('series')])),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('added'),
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('modified_time'),
+            Type.Literal('name'),
+            Type.Literal('publish.time'),
+            Type.Literal('rating'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/ondemand/pages',
+    tbValidator(
+      'json',
+      Type.Object({
+        accepted_currencies: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal('AUD'),
+              Type.Literal('CAD'),
+              Type.Literal('CHF'),
+              Type.Literal('DKK'),
+              Type.Literal('EUR'),
+              Type.Literal('GBP'),
+              Type.Literal('JPY'),
+              Type.Literal('KRW'),
+              Type.Literal('NOK'),
+              Type.Literal('PLN'),
+              Type.Literal('SEK'),
+              Type.Literal('USD'),
+            ],
+            {
+              description:
+                'An array of accepted currencies.\n\nOption descriptions:\n * `AUD` - Australian Dollar\n * `CAD` - Canadian Dollar\n * `CHF` - Swiss Franc\n * `DKK` - Danish Krone\n * `EUR` - Euro\n * `GBP` - British Pound\n * `JPY` - Japanese Yen\n * `KRW` - South Korean Won\n * `NOK` - Norwegian Krone\n * `PLN` - Polish Zloty\n * `SEK` - Swedish Krona\n * `USD` - US Dollar\n',
+            },
+          ),
+        ),
+        buy: Type.Optional(
+          Type.Object({
+            active: Type.Optional(
+              Type.Boolean({
+                description:
+                  'Whether the Buy action is active. *Required if `rent.active` is false.',
+                examples: [true],
+              }),
+            ),
+            download: Type.Optional(
+              Type.Boolean({
+                description:
+                  'Whether people who buy the video can download it. To use this field, `type` must be `film`.',
+                examples: [true],
+              }),
+            ),
+            price: Type.Optional(
+              Type.Object({
+                AUD: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in AUD.',
+                    examples: [2.99],
+                  }),
+                ),
+                CAD: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in CAD.',
+                    examples: [2.99],
+                  }),
+                ),
+                CHF: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in CHF.',
+                    examples: [2.99],
+                  }),
+                ),
+                DKK: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in DKK.',
+                    examples: [2.99],
+                  }),
+                ),
+                EUR: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in EUR.',
+                    examples: [2.99],
+                  }),
+                ),
+                GBP: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in GBP.',
+                    examples: [2.99],
+                  }),
+                ),
+                JPY: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in JPY.',
+                    examples: [2.99],
+                  }),
+                ),
+                KRW: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in KRW.',
+                    examples: [2.99],
+                  }),
+                ),
+                NOK: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in NOK.',
+                    examples: [2.99],
+                  }),
+                ),
+                PLN: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in PLN.',
+                    examples: [2.99],
+                  }),
+                ),
+                SEK: Type.Optional(
+                  Type.Number({
+                    description: 'The purchase price of this video in SEK.',
+                    examples: [2.99],
+                  }),
+                ),
+                USD: Type.Optional(
+                  Type.Number({
+                    description:
+                      'The purchase price of this video in USD when `type` is `film`, or the purchase price of the entire collection in USD when `type` is `series`.',
+                    examples: [2.99],
+                  }),
+                ),
+              }),
+            ),
+          }),
+        ),
+        content_rating: Type.Union(
+          [
+            Type.Literal('drugs'),
+            Type.Literal('language'),
+            Type.Literal('nudity'),
+            Type.Literal('safe'),
+            Type.Literal('unrated'),
+            Type.Literal('violence'),
+          ],
+          {
+            description:
+              'One or more ratings, either as a comma-separated list or as a JSON array depending on the request format.',
+          },
+        ),
+        description: Type.String({
+          description: 'The description of the On Demand page.',
+          examples: [
+            'DARBY FOREVER follows the fantasies of Darby, a shopgirl at "Bobbins & Notions".',
+          ],
+        }),
+        domain_link: Type.Optional(
+          Type.String({
+            description: 'The custom domain of the On Demand page.',
+            examples: ['https://example.com'],
+          }),
+        ),
+        episodes: Type.Optional(
+          Type.Object({
+            buy: Type.Optional(
+              Type.Object({
+                active: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether episodes can be bought.',
+                    examples: [true],
+                  }),
+                ),
+                download: Type.Optional(
+                  Type.Boolean({
+                    description:
+                      'Whether people who buy the episode can download it. To use this field, `type` must be `series`.',
+                    examples: [true],
+                  }),
+                ),
+                price: Type.Optional(
+                  Type.Object({
+                    USD: Type.Optional(
+                      Type.Number({
+                        description:
+                          'The purchase price per episode. *Required if `episodes.buy.active` is true.',
+                        examples: [1.99],
+                      }),
+                    ),
+                  }),
+                ),
+              }),
+            ),
+            rent: Type.Optional(
+              Type.Object({
+                active: Type.Optional(
+                  Type.Boolean({ description: 'Whether episodes can be rented', examples: [true] }),
+                ),
+                period: Type.Optional(
+                  Type.Union(
+                    [
+                      Type.Literal('1 week'),
+                      Type.Literal('1 year'),
+                      Type.Literal('24 hour'),
+                      Type.Literal('3 month'),
+                      Type.Literal('30 day'),
+                      Type.Literal('48 hour'),
+                      Type.Literal('6 month'),
+                      Type.Literal('72 hour'),
+                    ],
+                    { description: 'The period in which this episode can be rented for.' },
+                  ),
+                ),
+                price: Type.Optional(
+                  Type.Object({
+                    USD: Type.Optional(
+                      Type.Number({
+                        description:
+                          'The default price to rent an episode. This field is applicable only when `type` is `series`. *Required if `episodes.rent.active` is true.',
+                        examples: [0.99],
+                      }),
+                    ),
+                  }),
+                ),
+              }),
+            ),
+          }),
+        ),
+        link: Type.Optional(
+          Type.String({
+            description: "The custom string to use in this On Demand page's Vimeo URL.",
+            examples: ['darbyforever'],
+          }),
+        ),
+        name: Type.String({
+          description: 'The name of the On Demand page.',
+          examples: ['Darby Forever'],
+        }),
+        rent: Type.Optional(
+          Type.Object({
+            active: Type.Optional(
+              Type.Boolean({
+                description: 'Whether the video can be rented. *Required if `buy.active` is false.',
+                examples: [true],
+              }),
+            ),
+            period: Type.Optional(
+              Type.Union(
+                [
+                  Type.Literal('1 week'),
+                  Type.Literal('1 year'),
+                  Type.Literal('24 hour'),
+                  Type.Literal('3 month'),
+                  Type.Literal('30 day'),
+                  Type.Literal('48 hour'),
+                  Type.Literal('6 month'),
+                  Type.Literal('72 hour'),
+                ],
+                { description: 'The period in which this can be rented for.' },
+              ),
+            ),
+            price: Type.Optional(
+              Type.Object({
+                AUD: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in AUD.',
+                    examples: [0.99],
+                  }),
+                ),
+                CAD: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in CAD.',
+                    examples: [0.99],
+                  }),
+                ),
+                CHF: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in CHF.',
+                    examples: [0.99],
+                  }),
+                ),
+                DKK: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in DKK.',
+                    examples: [0.99],
+                  }),
+                ),
+                EUR: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in EUR.',
+                    examples: [0.99],
+                  }),
+                ),
+                GBP: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in GBP.',
+                    examples: [0.99],
+                  }),
+                ),
+                JPY: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in JPY.',
+                    examples: [0.99],
+                  }),
+                ),
+                KRW: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in KRW.',
+                    examples: [0.99],
+                  }),
+                ),
+                NOK: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in NOK.',
+                    examples: [0.99],
+                  }),
+                ),
+                PLN: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in PLN.',
+                    examples: [0.99],
+                  }),
+                ),
+                SEK: Type.Optional(
+                  Type.Number({
+                    description: 'The rental price of this video in SEK.',
+                    examples: [0.99],
+                  }),
+                ),
+                USD: Type.Optional(
+                  Type.Number({
+                    description:
+                      'The rental price of this video in USD when `type` is `film`, or the rental price of the entire collection in USD when `type` is `series`.',
+                    examples: [0.99],
+                  }),
+                ),
+              }),
+            ),
+          }),
+        ),
+        subscription: Type.Optional(
+          Type.Object({
+            monthly: Type.Optional(
+              Type.Object({
+                active: Type.Optional(
+                  Type.Boolean({
+                    description:
+                      'Whether monthly subscription is active. *Required if `rent.active` and `buy.active` are false.',
+                    examples: [true],
+                  }),
+                ),
+                price: Type.Optional(
+                  Type.Object({
+                    USD: Type.Optional(
+                      Type.Number({
+                        description:
+                          'The monthly subscription price in USD. *Required if `subscription.active` is true.',
+                        examples: [9.99],
+                      }),
+                    ),
+                  }),
+                ),
+              }),
+            ),
+          }),
+        ),
+        type: Type.Union([Type.Literal('film'), Type.Literal('series')], {
+          description: 'The type of On Demand page.',
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(
+          Type.Union([
+            Type.Literal('all'),
+            Type.Literal('expiring_soon'),
+            Type.Literal('film'),
+            Type.Literal('important'),
+            Type.Literal('purchased'),
+            Type.Literal('rented'),
+            Type.Literal('series'),
+            Type.Literal('subscription'),
+            Type.Literal('unwatched'),
+            Type.Literal('watched'),
+          ]),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('added'),
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('name'),
+            Type.Literal('purchase_time'),
+            Type.Literal('rating'),
+            Type.Literal('release_date'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases/:ondemand_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        ondemand_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/pictures',
+    tbValidator(
+      'query',
+      Type.Object({
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/me/pictures', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/me/pictures/:portraitset_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portraitset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/pictures/:portraitset_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portraitset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/pictures/:portraitset_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portraitset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        active: Type.Optional(
+          Type.Boolean({
+            description: "Whether the picture is the authenticated user's active portrait.",
+            examples: [true],
+          }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(Type.Union([Type.Literal('alphabetical'), Type.Literal('date')])),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portfolio_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        portfolio_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        containing_uri: Type.Optional(Type.String({ examples: ['/videos/258684937'] })),
+        filter: Type.Optional(Type.Literal('embeddable')),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('default'),
+            Type.Literal('likes'),
+            Type.Literal('manual'),
+            Type.Literal('plays'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portfolio_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portfolio_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        portfolio_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets',
+    tbValidator(
+      'query',
+      Type.Object({
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        preset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/presets/:preset_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        preset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        outro: Type.Optional(Type.Literal('nothing', { description: 'Disable the outro.' })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        preset_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('date'),
+            Type.Literal('default'),
+            Type.Literal('modified_time'),
+            Type.Literal('name'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/projects',
+    tbValidator(
+      'json',
+      Type.Object({
+        name: Type.String({ description: 'The name of the project.', examples: ['Rough cuts'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        should_delete_clips: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/projects/:project_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'json',
+      Type.Object({
+        name: Type.String({ description: 'The name of the project.', examples: ['Rough cuts'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('date'),
+            Type.Literal('default'),
+            Type.Literal('duration'),
+            Type.Literal('last_user_action_event_date'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({ uris: Type.String({ examples: ['/videos/258684937,/videos/273576296'] }) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        should_delete_clips: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        uris: Type.String({ examples: ['/videos/258684937,/videos/273576296'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        project_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos',
+    tbValidator(
+      'query',
+      Type.Object({
+        containing_uri: Type.Optional(Type.String({ examples: ['/videos/258684937'] })),
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(
+          Type.Union([
+            Type.Literal('app_only'),
+            Type.Literal('embeddable'),
+            Type.Literal('featured'),
+            Type.Literal('playable'),
+          ]),
+        ),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        filter_playable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('default'),
+            Type.Literal('duration'),
+            Type.Literal('last_user_action_event_date'),
+            Type.Literal('likes'),
+            Type.Literal('modified_time'),
+            Type.Literal('plays'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/videos',
+    tbValidator(
+      'json',
+      Type.Object({
+        content_rating: Type.Optional(
+          Type.Array(Type.String(), {
+            description:
+              'A list of values describing the content in this video. Find the full list in the [`/contentratings`](https://developer.vimeo.com/api/reference/videos#get_content_ratings) endpoint.',
+          }),
+        ),
+        description: Type.Optional(
+          Type.String({
+            description: 'The description of the video.',
+            examples: ['A celebration of 10 years of Staff Picks.'],
+          }),
+        ),
+        embed: Type.Optional(
+          Type.Object({
+            buttons: Type.Optional(
+              Type.Object({
+                embed: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the embed button on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+                fullscreen: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the fullscreen button on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+                hd: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the HD button on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+                like: Type.Optional(
+                  Type.Boolean({ description: 'Show or hide the Like button.', examples: [true] }),
+                ),
+                scaling: Type.Optional(
+                  Type.Boolean({
+                    description:
+                      'Whether to show the scaling button on the embeddable player in fullscreen mode.',
+                    examples: [true],
+                  }),
+                ),
+                share: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the share button on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+                watchlater: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the watch later button on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+              }),
+            ),
+            color: Type.Optional(
+              Type.String({
+                description: 'The main color of the embeddable player.',
+                examples: ['#1ab7ea'],
+              }),
+            ),
+            logos: Type.Optional(
+              Type.Object({
+                custom: Type.Optional(
+                  Type.Object({
+                    active: Type.Optional(
+                      Type.Boolean({
+                        description:
+                          'Whether to show the active custom logo on the embeddable player.',
+                        examples: [true],
+                      }),
+                    ),
+                    link: Type.Optional(
+                      Type.String({
+                        description: 'The URL that loads when the user clicks the custom logo.',
+                        examples: ['https://example.com'],
+                      }),
+                    ),
+                    sticky: Type.Optional(
+                      Type.Boolean({
+                        description:
+                          'Whether the custom logo is always visible on the embeddable player (`true`) or whether the logo appears and disappears with the rest of the UI (`false`).',
+                        examples: [true],
+                      }),
+                    ),
+                  }),
+                ),
+                vimeo: Type.Optional(
+                  Type.Boolean({
+                    description: 'Whether to show the Vimeo logo on the embeddable player.',
+                    examples: [true],
+                  }),
+                ),
+              }),
+            ),
+            playbar: Type.Optional(
+              Type.Boolean({
+                description: 'Whether to show the playbar on the embeddable player.',
+                examples: [true],
+              }),
+            ),
+            title: Type.Optional(
+              Type.Object({
+                name: Type.Optional(
+                  Type.Union([Type.Literal('hide'), Type.Literal('show'), Type.Literal('user')], {
+                    description:
+                      'How to handle the video title in the title bar of the embeddable player.\n\nOption descriptions:\n * `hide` - Hide the video title.\n * `show` - Show the video title.\n * `user` - Enable the user to decide.\n',
+                  }),
+                ),
+                owner: Type.Optional(
+                  Type.Union([Type.Literal('hide'), Type.Literal('show'), Type.Literal('user')], {
+                    description:
+                      'How to handle the owner information in the title bar of the embeddable player.\n\nOption descriptions:\n * `hide` - Hide the owner info.\n * `show` - Show the owner info.\n * `user` - Enable the user to decide.\n',
+                  }),
+                ),
+                portrait: Type.Optional(
+                  Type.Union([Type.Literal('hide'), Type.Literal('show'), Type.Literal('user')], {
+                    description:
+                      'How to handle the owner portrait in the title bar of the embeddable player.\n\nOption descriptions:\n * `hide` - Hide the portrait.\n * `show` - Show the portrait.\n * `user` - Enable the user to decide.\n',
+                  }),
+                ),
+              }),
+            ),
+            volume: Type.Optional(
+              Type.Boolean({
+                description: 'Whether to show the volume selector on the embeddable player.',
+                examples: [true],
+              }),
+            ),
+          }),
+        ),
+        license: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal('by'),
+              Type.Literal('by-nc'),
+              Type.Literal('by-nc-nd'),
+              Type.Literal('by-nc-sa'),
+              Type.Literal('by-nd'),
+              Type.Literal('by-sa'),
+              Type.Literal('cc0'),
+            ],
+            { description: 'The Creative Commons license under which the video is offered.' },
+          ),
+        ),
+        locale: Type.Optional(
+          Type.String({
+            description:
+              "The video's default language. For a full list of supported languages, use the [`/languages?filter=texttracks`](https://developer.vimeo.com/api/reference/videos#get_languages) endpoint.",
+            examples: ['en_US'],
+          }),
+        ),
+        name: Type.Optional(
+          Type.String({
+            description: 'The title of the video.',
+            examples: ['Celebrating 10 Years of Staff Picks'],
+          }),
+        ),
+        password: Type.Optional(
+          Type.String({
+            description:
+              'The password. When you set **privacy.view** to `password`, you must provide the password as an additional parameter.',
+            examples: ['hunter1'],
+          }),
+        ),
+        privacy: Type.Optional(
+          Type.Object({
+            add: Type.Optional(
+              Type.Boolean({
+                description: 'Whether a user can add the video to an album, channel, or group.',
+                examples: [true],
+              }),
+            ),
+            comments: Type.Optional(
+              Type.Union(
+                [Type.Literal('anybody'), Type.Literal('contacts'), Type.Literal('nobody')],
+                { description: 'The privacy level required to comment on the video.' },
+              ),
+            ),
+            download: Type.Optional(
+              Type.Boolean({
+                description:
+                  'Whether a user can download the video. Not available to Vimeo Basic members.',
+                examples: [true],
+              }),
+            ),
+            embed: Type.Optional(
+              Type.Union(
+                [Type.Literal('private'), Type.Literal('public'), Type.Literal('whitelist')],
+                {
+                  description:
+                    "The video's embed setting. Specify the `whitelist` value if you want to provide a list of all valid embed domains; see our [Interacting with Videos](https://developer.vimeo.com/api/guides/videos/interact#set-off-site-privacy) guide for more information.",
+                },
+              ),
+            ),
+            view: Type.Optional(
+              Type.Union(
+                [
+                  Type.Literal('anybody'),
+                  Type.Literal('contacts'),
+                  Type.Literal('disable'),
+                  Type.Literal('nobody'),
+                  Type.Literal('password'),
+                  Type.Literal('unlisted'),
+                  Type.Literal('users'),
+                ],
+                {
+                  description:
+                    "The video's privacy setting. When this value is `users`, `application/json` is the only valid content type. Also, Vimeo Basic members can't set this value to `disable` or `unlisted`.",
+                },
+              ),
+            ),
+          }),
+        ),
+        review_page: Type.Optional(
+          Type.Object({
+            active: Type.Optional(
+              Type.Boolean({ description: 'Whether to enable video review.', examples: [true] }),
+            ),
+          }),
+        ),
+        spatial: Type.Optional(
+          Type.Object({
+            director_timeline: Type.Optional(
+              Type.Array(
+                Type.Object({
+                  pitch: Type.Number({
+                    description:
+                      'The 360 director timeline pitch. This value must be between −90 and 90. Required only when **spatial.director_timeline** is defined.',
+                    examples: [70],
+                  }),
+                  roll: Type.Optional(
+                    Type.Number({ description: 'The 360 director timeline roll.' }),
+                  ),
+                  time_code: Type.Number({
+                    description:
+                      'The 360 director timeline time code. Required only when **spatial.director_timeline** is defined.',
+                    examples: [5],
+                  }),
+                  yaw: Type.Number({
+                    description:
+                      'The 360 director timeline yaw. This value must be between 0 and 360. Required only when **spatial.director_timeline** is defined.',
+                    examples: [125],
+                  }),
+                }),
+                { description: 'An array representing the 360 director timeline.' },
+              ),
+            ),
+            field_of_view: Type.Optional(
+              Type.Number({
+                description:
+                  'The 360 field of view. This value must be between 30 and 90. The default is 50.',
+                examples: [50],
+              }),
+            ),
+            projection: Type.Optional(
+              Type.Union(
+                [
+                  Type.Literal('cubical'),
+                  Type.Literal('cylindrical'),
+                  Type.Literal('dome'),
+                  Type.Literal('equirectangular'),
+                  Type.Literal('pyramid'),
+                ],
+                { description: 'The 360 spatial projection.' },
+              ),
+            ),
+            stereo_format: Type.Optional(
+              Type.Union(
+                [Type.Literal('left-right'), Type.Literal('mono'), Type.Literal('top-bottom')],
+                { description: 'The 360 spatial stereo format.' },
+              ),
+            ),
+          }),
+        ),
+        upload: Type.Object({
+          approach: Type.Union(
+            [
+              Type.Literal('post'),
+              Type.Literal('pull'),
+              Type.Literal('streaming'),
+              Type.Literal('tus'),
+            ],
+            { description: 'The upload approach.' },
+          ),
+          link: Type.Optional(
+            Type.String({
+              description:
+                'The public URL at which the video is hosted. The URL must be valid for at least 24 hours. Use this parameter when `approach` is `pull`.',
+              examples: ['https://example.com/video.mp4'],
+            }),
+          ),
+          redirect_url: Type.Optional(
+            Type.String({
+              description: "The app's redirect URL. Use this parameter when `approach` is `post`.",
+              examples: ['https://example.com'],
+            }),
+          ),
+          size: Type.Optional(
+            Type.String({
+              description: 'The size in bytes of the video to upload.',
+              examples: ['13623861'],
+            }),
+          ),
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watched/videos',
+    tbValidator(
+      'query',
+      Type.Object({
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete('/me/watched/videos', (c) => { throw new Error('Not implemented') })
+  .delete(
+    '/me/watched/videos/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater',
+    tbValidator(
+      'query',
+      Type.Object({
+        direction: Type.Optional(
+          Type.Union([Type.Literal('asc'), Type.Literal('desc')], { examples: ['asc'] }),
+        ),
+        filter: Type.Optional(Type.Literal('embeddable')),
+        filter_embeddable: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        per_page: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        query: Type.Optional(Type.String({ examples: ['Stop motion'] })),
+        sort: Type.Optional(
+          Type.Union([
+            Type.Literal('alphabetical'),
+            Type.Literal('comments'),
+            Type.Literal('date'),
+            Type.Literal('duration'),
+            Type.Literal('likes'),
+            Type.Literal('plays'),
+          ]),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/watchlater/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/watchlater/:video_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        video_id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+            (value) => Number.isFinite(Number(value)),
+            () => 'must be a finite number',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

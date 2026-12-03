@@ -1,0 +1,61 @@
+import { Elysia } from 'elysia'
+import {
+  AccountIDSchema,
+  ConflictExceptionSchema,
+  FloatSchema,
+  ISO8601DatetimeStringSchema,
+  ImportIDSchema,
+  ImportStatusSchema,
+  ImportTaskSchema,
+  ImportTaskSummarySchema,
+  ImportTaskSummaryApplicationsSchema,
+  ImportTaskSummaryServersSchema,
+  ImportTaskSummaryWavesSchema,
+  PositiveIntegerSchema,
+  ResourceNotFoundExceptionSchema,
+  S3BucketNameSchema,
+  S3BucketSourceSchema,
+  S3KeySchema,
+  ServiceQuotaExceededExceptionSchema,
+  StartImportResponseSchema,
+  UninitializedAccountExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { StartimportModel } from './model'
+
+export const startimport = new Elysia()
+  .model({
+    AccountID: AccountIDSchema,
+    ConflictException: ConflictExceptionSchema,
+    Float: FloatSchema,
+    ISO8601DatetimeString: ISO8601DatetimeStringSchema,
+    ImportID: ImportIDSchema,
+    ImportStatus: ImportStatusSchema,
+    ImportTask: ImportTaskSchema,
+    ImportTaskSummary: ImportTaskSummarySchema,
+    ImportTaskSummaryApplications: ImportTaskSummaryApplicationsSchema,
+    ImportTaskSummaryServers: ImportTaskSummaryServersSchema,
+    ImportTaskSummaryWaves: ImportTaskSummaryWavesSchema,
+    PositiveInteger: PositiveIntegerSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3BucketName: S3BucketNameSchema,
+    S3BucketSource: S3BucketSourceSchema,
+    S3Key: S3KeySchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    StartImportResponse: StartImportResponseSchema,
+    UninitializedAccountException: UninitializedAccountExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/StartImport', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: StartimportModel.StartImportHeaders,
+    body: StartimportModel.StartImportBody,
+    response: {
+      202: 'StartImportResponse',
+      480: 'UninitializedAccountException',
+      481: 'ResourceNotFoundException',
+      482: 'ValidationException',
+      483: 'ServiceQuotaExceededException',
+      484: 'ConflictException',
+    },
+    detail: { tags: [], description: 'Start import.', operationId: 'StartImport' },
+  })

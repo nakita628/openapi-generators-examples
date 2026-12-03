@@ -1,0 +1,138 @@
+import { initTRPC } from '@trpc/server'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101AddTagsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-add-tags'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CancelQueryRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-cancel-query'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateChannelRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-create-channel'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateEventDataStoreRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-create-event-data-store'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateTrailRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-create-trail'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteChannelRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-delete-channel'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteEventDataStoreRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-delete-event-data-store'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteResourcePolicyRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-delete-resource-policy'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteTrailRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-delete-trail'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeregisterOrganizationDelegatedAdminRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-deregister-organization-delegated-admin'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeQueryRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-describe-query'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeTrailsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-describe-trails'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetChannelRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-channel'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventDataStoreRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-event-data-store'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventSelectorsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-event-selectors'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetImportRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-import'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetInsightSelectorsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-insight-selectors'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetQueryResultsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-query-results'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetResourcePolicyRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-resource-policy'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrailRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-trail'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrailStatusRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-get-trail-status'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListChannelsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-channels'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListEventDataStoresRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-event-data-stores'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImportFailuresRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-import-failures'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImportsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-imports'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListPublicKeysRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-public-keys'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListQueriesRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-queries'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTagsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-tags'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTrailsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-list-trails'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101LookupEventsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-lookup-events'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutEventSelectorsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-put-event-selectors'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutInsightSelectorsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-put-insight-selectors'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutResourcePolicyRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-put-resource-policy'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RegisterOrganizationDelegatedAdminRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-register-organization-delegated-admin'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RemoveTagsRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-remove-tags'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RestoreEventDataStoreRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-restore-event-data-store'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartImportRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-start-import'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartLoggingRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-start-logging'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartQueryRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-start-query'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopImportRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-stop-import'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopLoggingRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-stop-logging'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateChannelRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-update-channel'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateEventDataStoreRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-update-event-data-store'
+import { XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateTrailRouter } from './x-amz-target-com-amazonaws-cloudtrail-v20131101-cloud-trail20131101-update-trail'
+
+const t = initTRPC.create()
+
+export const appRouter = t.router({
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101AddTags:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101AddTagsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CancelQuery:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CancelQueryRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateChannel:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateChannelRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateEventDataStore:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateEventDataStoreRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateTrail:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101CreateTrailRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteChannel:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteChannelRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteEventDataStore:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteEventDataStoreRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteResourcePolicy:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteResourcePolicyRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteTrail:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeleteTrailRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeregisterOrganizationDelegatedAdmin:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DeregisterOrganizationDelegatedAdminRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeQuery:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeQueryRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeTrails:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101DescribeTrailsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetChannel:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetChannelRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventDataStore:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventDataStoreRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventSelectors:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetEventSelectorsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetImport:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetImportRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetInsightSelectors:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetInsightSelectorsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetQueryResults:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetQueryResultsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetResourcePolicy:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetResourcePolicyRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrail:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrailRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrailStatus:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101GetTrailStatusRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListChannels:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListChannelsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListEventDataStores:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListEventDataStoresRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImportFailures:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImportFailuresRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImports:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListImportsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListPublicKeys:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListPublicKeysRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListQueries:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListQueriesRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTags:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTagsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTrails:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListTrailsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101LookupEvents:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101LookupEventsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutEventSelectors:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutEventSelectorsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutInsightSelectors:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutInsightSelectorsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutResourcePolicy:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101PutResourcePolicyRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RegisterOrganizationDelegatedAdmin:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RegisterOrganizationDelegatedAdminRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RemoveTags:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RemoveTagsRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RestoreEventDataStore:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101RestoreEventDataStoreRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartImport:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartImportRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartLogging:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartLoggingRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartQuery:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StartQueryRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopImport:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopImportRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopLogging:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101StopLoggingRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateChannel:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateChannelRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateEventDataStore:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateEventDataStoreRouter,
+  XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateTrail:
+    XAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101UpdateTrailRouter,
+})

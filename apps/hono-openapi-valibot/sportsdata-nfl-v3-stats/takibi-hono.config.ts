@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// NFL v3 Stats 1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/sportsdata.io/nfl-v3-stats/1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/nfl-v3-stats/1.0/openapi.yaml', schema: 'valibot', openapi: true })

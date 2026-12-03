@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Cloud Run Admin API v2, official OpenAPI spec:
+// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/googleapis.com/run/v2/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/googleapis.com/run/v2/openapi.yaml', schema: 'zod', openapi: true })

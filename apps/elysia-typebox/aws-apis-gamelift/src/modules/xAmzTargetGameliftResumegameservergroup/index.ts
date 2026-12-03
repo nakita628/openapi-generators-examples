@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AutoScalingGroupArnSchema,
+  BalancingStrategySchema,
+  GameServerGroupSchema,
+  GameServerGroupActionSchema,
+  GameServerGroupActionsSchema,
+  GameServerGroupArnSchema,
+  GameServerGroupInstanceTypeSchema,
+  GameServerGroupNameSchema,
+  GameServerGroupNameOrArnSchema,
+  GameServerGroupStatusSchema,
+  GameServerProtectionPolicySchema,
+  IamRoleArnSchema,
+  InstanceDefinitionSchema,
+  InstanceDefinitionsSchema,
+  InternalServiceExceptionSchema,
+  InvalidRequestExceptionSchema,
+  NonZeroAndMaxStringSchema,
+  NotFoundExceptionSchema,
+  ResumeGameServerGroupInputSchema,
+  ResumeGameServerGroupOutputSchema,
+  TimestampSchema,
+  UnauthorizedExceptionSchema,
+  WeightedCapacitySchema,
+} from '../../components/schemas'
+import { XAmzTargetGameliftResumegameservergroupModel } from './model'
+
+export const xAmzTargetGameliftResumegameservergroup = new Elysia()
+  .model({
+    AutoScalingGroupArn: AutoScalingGroupArnSchema,
+    BalancingStrategy: BalancingStrategySchema,
+    GameServerGroup: GameServerGroupSchema,
+    GameServerGroupAction: GameServerGroupActionSchema,
+    GameServerGroupActions: GameServerGroupActionsSchema,
+    GameServerGroupArn: GameServerGroupArnSchema,
+    GameServerGroupInstanceType: GameServerGroupInstanceTypeSchema,
+    GameServerGroupName: GameServerGroupNameSchema,
+    GameServerGroupNameOrArn: GameServerGroupNameOrArnSchema,
+    GameServerGroupStatus: GameServerGroupStatusSchema,
+    GameServerProtectionPolicy: GameServerProtectionPolicySchema,
+    IamRoleArn: IamRoleArnSchema,
+    InstanceDefinition: InstanceDefinitionSchema,
+    InstanceDefinitions: InstanceDefinitionsSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    NonZeroAndMaxString: NonZeroAndMaxStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    ResumeGameServerGroupInput: ResumeGameServerGroupInputSchema,
+    ResumeGameServerGroupOutput: ResumeGameServerGroupOutputSchema,
+    Timestamp: TimestampSchema,
+    UnauthorizedException: UnauthorizedExceptionSchema,
+    WeightedCapacity: WeightedCapacitySchema,
+  })
+  .post('/#X-Amz-Target=GameLift.ResumeGameServerGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetGameliftResumegameservergroupModel.ResumeGameServerGroupHeaders,
+    body: 'ResumeGameServerGroupInput',
+    response: {
+      200: 'ResumeGameServerGroupOutput',
+      480: 'InvalidRequestException',
+      481: 'NotFoundException',
+      482: 'UnauthorizedException',
+      483: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p> <b>This operation is used with the Amazon GameLift FleetIQ solution and game server groups.</b> </p> <p>Reinstates activity on a game server group after it has been suspended. A game server group might be suspended by the <a href="gamelift/latest/apireference/API_SuspendGameServerGroup.html">SuspendGameServerGroup</a> operation, or it might be suspended involuntarily due to a configuration problem. In the second case, you can manually resume activity on the group once the configuration problem has been resolved. Refer to the game server group status and status reason for more information on why group activity is suspended.</p> <p>To resume activity, specify a game server group ARN and the type of activity to be resumed. If successful, a <code>GameServerGroup</code> object is returned showing that the resumed activity is no longer listed in <code>SuspendedActions</code>. </p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/fleetiqguide/gsg-intro.html">Amazon GameLift FleetIQ Guide</a> </p>',
+      operationId: 'ResumeGameServerGroup',
+    },
+  })

@@ -1,0 +1,18 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { ProductionCompanySchema } from '../components'
+
+const t = initTRPC.create()
+
+export const studioRouter = t.router({
+  getStudioStudioId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ studioId: Schema.Number.annotate({ jsonSchemaExamples: [2] }) }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ProductionCompanySchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

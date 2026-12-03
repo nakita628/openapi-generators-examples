@@ -1,0 +1,51 @@
+import { t } from 'elysia'
+import {
+  APIModelsUserSchema,
+  AuthorizationCodesSharedModelsAuthorizationCodeDefinitionSchema,
+  AuthorizationCodesSharedModelsCategorySchema,
+  ContentSubmissionSharedBusinessEntitiesContentDefinitionAttributeSchema,
+  ContentSubmissionSharedBusinessEntitiesContentSubmissionAttributeSchema,
+  ContentSubmissionSharedBusinessEntitiesContentSubmissionTypeSchema,
+  GlobalResourcesSharedModelsLanguageSchema,
+  GlobalResourcesSharedModelsTranslationRequestSchema,
+  GlobalResourcesSharedModelsTranslationSetAttributeSchema,
+  OASSupportSharedModelsTranslationKeySchema,
+  UpdateSystemModelsUpdateGroupSubscriptionSchema,
+} from './schemas'
+
+export const APIModelsUserRequestBodySchema = APIModelsUserSchema
+
+export const AuthorizationCodesSharedModelsAuthorizationCodeDefinitionRequestBodySchema =
+  AuthorizationCodesSharedModelsAuthorizationCodeDefinitionSchema
+
+export const AuthorizationCodesSharedModelsCategoryRequestBodySchema =
+  AuthorizationCodesSharedModelsCategorySchema
+
+export const ContentSubmissionSharedBusinessEntitiesContentDefinitionAttributeArrayRequestBodySchema =
+  t.Array(ContentSubmissionSharedBusinessEntitiesContentDefinitionAttributeSchema)
+
+export const ContentSubmissionSharedBusinessEntitiesContentSubmissionAttributeArrayRequestBodySchema =
+  t.Array(ContentSubmissionSharedBusinessEntitiesContentSubmissionAttributeSchema)
+
+export const ContentSubmissionSharedBusinessEntitiesContentSubmissionTypeRequestBodySchema =
+  ContentSubmissionSharedBusinessEntitiesContentSubmissionTypeSchema
+
+export const GlobalResourcesSharedModelsLanguageRequestBodySchema =
+  GlobalResourcesSharedModelsLanguageSchema
+
+export const GlobalResourcesSharedModelsTranslationRequestRequestBodySchema =
+  GlobalResourcesSharedModelsTranslationRequestSchema
+
+export const GlobalResourcesSharedModelsTranslationSetAttributeRequestBodySchema =
+  GlobalResourcesSharedModelsTranslationSetAttributeSchema
+
+export const GlobalResourcesSharedModelsTranslationSetAttributeArrayRequestBodySchema = t.Array(
+  GlobalResourcesSharedModelsTranslationSetAttributeSchema,
+)
+
+export const OASSupportSharedModelsTranslationKeyRequestBodySchema =
+  OASSupportSharedModelsTranslationKeySchema
+
+export const UpdateSystemModelsUpdateGroupSubscriptionArrayRequestBodySchema = t.Array(
+  UpdateSystemModelsUpdateGroupSubscriptionSchema,
+)

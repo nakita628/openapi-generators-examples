@@ -1,0 +1,135 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
+import {
+  CreateWorldGenerationJobResponseSchema,
+  FloorplanCountSchema,
+  InteriorCountPerFloorplanSchema,
+  TagValueSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const createWorldGenerationJobRouter = t.router({
+  postCreateWorldGenerationJob: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          clientRequestToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/[a-zA-Z0-9_\-=]*/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ).annotate({
+              description:
+                'Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.',
+            }),
+          ),
+          template: Schema.String.check(
+            Schema.isPattern(/arn:.*/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 1224, {
+              expected: 'a string of at most 1224 characters',
+            }),
+          ).annotate({
+            description:
+              'The Amazon Resource Name (arn) of the world template describing the worlds you want to create.',
+          }),
+          worldCount: Schema.Struct({
+            floorplanCount: Schema.optionalKey(
+              (() => {
+                const M0 = FloorplanCountSchema
+                const M1 = Schema.Unknown.annotate({
+                  description: 'The number of unique floorplans.',
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+            interiorCountPerFloorplan: Schema.optionalKey(
+              (() => {
+                const M0 = InteriorCountPerFloorplanSchema
+                const M1 = Schema.Unknown.annotate({
+                  description: 'The number of unique interiors per floorplan.',
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+          }).annotate({
+            description:
+              '<p>The number of worlds that will be created. You can configure the number of unique floorplans and the number of unique interiors for each floor plan. For example, if you want 1 world with 20 unique interiors, you set <code>floorplanCount = 1</code> and <code>interiorCountPerFloorplan = 20</code>. This will result in 20 worlds (<code>floorplanCount</code> * <code>interiorCountPerFloorplan)</code>. </p> <p>If you set <code>floorplanCount = 4</code> and <code>interiorCountPerFloorplan = 5</code>, there will be 20 worlds with 5 unique floor plans. </p>',
+          }),
+          tags: Schema.optionalKey(
+            Schema.Record(Schema.String, TagValueSchema).annotate({
+              description:
+                'A map that contains tag keys and tag values that are attached to the world generator job.',
+            }),
+          ),
+          worldTags: Schema.optionalKey(
+            Schema.Record(Schema.String, TagValueSchema).annotate({
+              description:
+                'A map that contains tag keys and tag values that are attached to the generated worlds.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CreateWorldGenerationJobResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

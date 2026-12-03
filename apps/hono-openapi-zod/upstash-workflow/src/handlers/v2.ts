@@ -1,0 +1,1627 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  ErrorSchema,
+  FlowControlKeySchema,
+  SigningKeysSchema,
+  WorkflowDLQMessageSchema,
+  WaiterSchema,
+  NotifyResponseSchema,
+  WorkflowRunSchema,
+  BulkActionSchema,
+} from '../components'
+
+export const v2Handler = new Hono()
+  .post(
+    '/v2/trigger/:workflowUrl',
+    describeRoute({
+      tags: ['Runs'],
+      summary: 'Trigger Workflow Run',
+      description: 'Start a new workflow run.',
+      responses: {
+        '200': {
+          description: 'Workflow triggered successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRunId: z
+                    .string()
+                    .meta({ description: 'The ID of the triggered workflow run.' })
+                    .exactOptional(),
+                  workflowCreatedAt: z
+                    .number()
+                    .meta({ description: 'The timestamp when the workflow run was created.' })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ workflowUrl: z.string() })),
+    validator(
+      'header',
+      z.object({
+        'upstash-workflow-runid': z.string().exactOptional(),
+        'upstash-forward-*': z.string().exactOptional(),
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .default(3)
+          .exactOptional(),
+        'upstash-delay': z
+          .string()
+          .meta({ examples: ['50s', '1d10h30m', '10h', '1d'] })
+          .exactOptional(),
+        'upstash-not-before': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+        'upstash-failure-callback-forward-*': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+      }),
+    ),
+    validator('json', z.object({})),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/batch/trigger',
+    describeRoute({
+      tags: ['Runs'],
+      summary: 'Batch Trigger Workflow Runs',
+      description: 'Start multiple workflow runs in a single request.',
+      responses: {
+        '201': {
+          description: 'Workflow runs triggered successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.array(
+                  z.object({
+                    workflowRunId: z
+                      .string()
+                      .meta({ description: 'The ID of the triggered workflow run.' })
+                      .exactOptional(),
+                    workflowCreatedAt: z
+                      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                      .transform((val) => BigInt(val))
+                      .pipe(z.int64())
+                      .meta({
+                        description:
+                          'The unix timestamp in milliseconds when the workflow run was created.',
+                      })
+                      .exactOptional(),
+                    deduplicated: z
+                      .boolean()
+                      .meta({
+                        description:
+                          'Whether the workflow run was deduplicated (i.e. a run with the same ID already existed and a new one was not created).',
+                      })
+                      .exactOptional(),
+                  }),
+                ),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'json',
+      z.array(
+        z.object({
+          destination: z.string().meta({ description: 'The URL of the workflow to trigger.' }),
+          body: z
+            .string()
+            .meta({
+              description:
+                'The raw request payload passed to the workflow endpoint as is. You can access it via request payload parameter on the context object.',
+            })
+            .exactOptional(),
+          headers: z
+            .record(z.string(), z.string())
+            .meta({
+              description:
+                'HTTP headers to forward to the workflow. You can pass any headers supported in the single trigger API.',
+            })
+            .exactOptional(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/runs/:workflowRunId',
+    describeRoute({
+      tags: ['Runs'],
+      summary: 'Cancel Workflow Run',
+      description: 'Cancel an ongoing workflow run.',
+      responses: {
+        '200': { description: 'Workflow run cancelled successfully' },
+        '404': { description: 'A workflow run is not found with the given id.' },
+        '500': { description: 'An unexpected error occured.' },
+      },
+    }),
+    validator('param', z.object({ workflowRunId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/runs',
+    describeRoute({
+      summary: 'Bulk Cancel Workflow Runs',
+      description: 'Cancel all matching workflow runs.',
+      tags: ['Runs'],
+      responses: {
+        '200': {
+          description: 'Workflow runs cancelled, or the bulk action is created when `async=true`.',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  cancelled: z
+                    .int()
+                    .meta({
+                      description:
+                        'When cancelling by `workflowRunIds`, the number of workflow runs cancelled.\n\nFor filter-based cancels, the number of in-progress workflow runs that matched the filters when the request was accepted.\n',
+                    })
+                    .exactOptional(),
+                  actionId: z
+                    .string()
+                    .meta({
+                      description:
+                        'The ID of the bulk action. Only returned for filter-based cancels with `async=true`.',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '412': {
+          description:
+            'Too many bulk actions are in progress. Up to 1000 bulk actions can be in progress at the same time.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '429': {
+          description:
+            'The bulk action did not finish within one minute. It keeps running in the background and can be tracked via `GET /v2/workflows/bulkActions`.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        workflowRunIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowUrlExactMatch: z.stringbool().default(false).exactOptional(),
+        fromDate: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                ? Number(val)
+                : val,
+            z.number(),
+          )
+          .exactOptional(),
+        toDate: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                ? Number(val)
+                : val,
+            z.number(),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        host: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        path: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        async: z.stringbool().default(false).exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/messages/:messageId/retry',
+    describeRoute({
+      tags: ['Runs'],
+      summary: 'Retry a Step Now',
+      description: 'Execute a workflow step that is waiting for its next retry immediately',
+      responses: {
+        '200': { description: 'The step is scheduled for immediate execution.' },
+        '400': {
+          description: 'The message id is invalid.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'Step not found, or the step is not waiting for a retry.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ messageId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/workflows/bulkActions',
+    describeRoute({
+      summary: 'List Bulk Actions',
+      description: 'List the bulk actions created by filter-based workflow run cancels',
+      tags: ['Bulk Actions'],
+      responses: {
+        '200': {
+          description: 'List of bulk actions',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  bulkActions: z.array(BulkActionSchema).exactOptional(),
+                  cursor: z
+                    .string()
+                    .meta({
+                      description:
+                        'A cursor which you can use in subsequent requests to paginate through all bulk actions.\nIf no cursor is returned, you have reached the end of the bulk actions.\n',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Invalid `count`, `cursor` or `state`',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        cursor: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(1000),
+          )
+          .default(100)
+          .exactOptional(),
+        state: z.enum(['IN_PROGRESS', 'FINISHED']).exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/workflows/bulkActions/:actionId',
+    describeRoute({
+      summary: 'Get a Bulk Action',
+      description: 'Retrieve the details and progress of a bulk action',
+      tags: ['Bulk Actions'],
+      responses: {
+        '200': {
+          description: 'Bulk action details',
+          content: { 'application/json': { schema: resolver(BulkActionSchema) } },
+        },
+        '404': {
+          description: 'Bulk action not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ actionId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/workflows/logs',
+    describeRoute({
+      tags: ['Logs'],
+      summary: 'List Workflow Run Logs',
+      description:
+        'List and filter workflow runs with their state, completed and in-progress steps, and step details.',
+      responses: {
+        '200': {
+          description: 'Workflow logs retrieved successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  cursor: z
+                    .string()
+                    .meta({
+                      description: 'Pagination cursor for the next page. Empty if no more results.',
+                    })
+                    .exactOptional(),
+                  runs: z
+                    .array(WorkflowRunSchema)
+                    .meta({
+                      description: 'Array of complete workflow runs with all steps and metadata.',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description:
+            'Bad Request - Invalid parameters (e.g., invalid cursor, state, or groupBy value)',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '429': {
+          description: 'Too Many Requests - Rate limit exceeded',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        cursor: z.string().exactOptional(),
+        workflowUrl: z.string().exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowRuns: z.string().exactOptional(),
+        state: z.string().exactOptional(),
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().max(1000),
+          )
+          .default(1000)
+          .exactOptional(),
+        trimBody: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .default(-1)
+          .exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z.string().exactOptional(),
+        callerIp: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/workflows/dlq',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'List Failed Workflow Runs',
+      description:
+        'List and paginate through all failed workflow runs currently in the DLQ.\n\nFailed workflows end up in the DLQ after exhausting all retry attempts. You can filter,\npaginate, and inspect these failures to understand what went wrong and decide whether to\nresume, restart, or delete them.\n',
+      responses: {
+        '200': {
+          description: 'List of failed workflow runs',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  cursor: z
+                    .string()
+                    .meta({
+                      description: 'Pagination cursor for the next page. Empty if no more results.',
+                    })
+                    .exactOptional(),
+                  messages: z
+                    .array(WorkflowDLQMessageSchema)
+                    .meta({ description: 'Array of failed workflow messages.' })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        cursor: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().max(100),
+          )
+          .default(100)
+          .exactOptional(),
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Bulk Delete Failed Workflow Runs',
+      description:
+        'Delete multiple failed workflow runs from the DLQ.\n\nWhen a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.\n\nYou can either specify specific DLQ IDs to delete, or use filters to delete matching workflows.\nWhen using filters without DLQ IDs, the operation supports pagination via cursor.\n',
+      responses: {
+        '200': {
+          description: 'Workflows deleted successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  deleted: z
+                    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                    .transform((val) => BigInt(val))
+                    .pipe(z.int64())
+                    .meta({ description: 'The number of workflow runs that were deleted.' })
+                    .exactOptional(),
+                  cursor: z
+                    .string()
+                    .meta({
+                      description:
+                        'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        cursor: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/workflows/dlq/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Get Failed Workflow Run',
+      description: 'Get details of a specific failed workflow run from the DLQ.\n',
+      responses: {
+        '200': {
+          description: 'Failed workflow run details',
+          content: { 'application/json': { schema: resolver(WorkflowDLQMessageSchema) } },
+        },
+        '400': {
+          description: 'Bad Request - Invalid DLQ ID',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'DLQ message not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Delete Failed Workflow Run',
+      description:
+        'Delete a specific failed workflow run from the DLQ.\n\nUse this endpoint to remove a workflow from the DLQ after you have addressed the issue\nor determined that the workflow should not be retried.\n',
+      responses: {
+        '200': { description: 'Workflow deleted successfully' },
+        '400': {
+          description: 'Bad Request - Invalid DLQ ID',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': { description: 'DLQ message not found' },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Resume Workflow from DLQ',
+      description:
+        'Resume a failed workflow run from the DLQ at the step where it failed, without re-running completed steps.',
+      responses: {
+        '200': {
+          description: 'Workflow resumed successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRunId: z
+                    .string()
+                    .meta({
+                      description:
+                        'The ID of the resumed workflow run (a new ID is generated for the resumed run).',
+                    })
+                    .exactOptional(),
+                  workflowCreatedAt: z
+                    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                    .transform((val) => BigInt(val))
+                    .pipe(z.int64())
+                    .meta({
+                      description:
+                        'The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description:
+            "Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support resume",
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'DLQ message not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    validator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/resume',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Bulk Resume Workflows from DLQ',
+      description:
+        "When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. \n  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.\n\n  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.\n\n  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,\n  but the workflow maintains the state and results from previously completed steps.\n\n  <Note>\n    You can make changes to the workflow code as long as these changes come after the failed steps. \n    However, making changes before the failed step will break the code and is not allowed.\n\n    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.\n  </Note>\n",
+      responses: {
+        '200': {
+          description: 'Workflows resumed successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRuns: z
+                    .array(
+                      z.object({
+                        workflowRunId: z
+                          .string()
+                          .meta({
+                            description:
+                              'The ID of the resumed workflow run (a new ID is generated for each resumed run).',
+                          })
+                          .exactOptional(),
+                        workflowCreatedAt: z
+                          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                          .transform((val) => BigInt(val))
+                          .pipe(z.int64())
+                          .meta({
+                            description:
+                              'The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).',
+                          })
+                          .exactOptional(),
+                      }),
+                    )
+                    .meta({ description: 'Array of resumed workflow runs.' })
+                    .exactOptional(),
+                  cursor: z
+                    .string()
+                    .meta({
+                      description:
+                        'Pagination cursor to use in subsequent requests. If empty, all matching workflows have been processed.',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'Some DLQ messages were not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        cursor: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Restart Workflow from DLQ',
+      description:
+        'Restart a failed workflow run from the DLQ. The workflow will start from the beginning.\n\nUnlike resume, which continues from where the workflow failed, restart executes the entire workflow\nfrom the first step. A new workflow run ID is generated and all steps will be executed again.\n',
+      responses: {
+        '200': {
+          description: 'Workflow restarted successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRunId: z
+                    .string()
+                    .meta({
+                      description:
+                        'The ID of the restarted workflow run (a new ID is generated for the restarted run).',
+                    })
+                    .exactOptional(),
+                  workflowCreatedAt: z
+                    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                    .transform((val) => BigInt(val))
+                    .pipe(z.int64())
+                    .meta({
+                      description:
+                        'The timestamp when the restarted workflow run was created (Unix timestamp in milliseconds).',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description:
+            "Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support restart",
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'DLQ message not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    validator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/restart',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Bulk Restart Workflows from DLQ',
+      description:
+        'Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.\n\nUnlike resume, which continues from where workflows failed, restart executes the entire workflows\nfrom the first step. New workflow run IDs are generated and all steps will be executed again.\n\nA maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.\nEach restarted workflow run is assigned a new random Run ID.\n',
+      responses: {
+        '200': {
+          description: 'Workflows restarted successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRuns: z
+                    .array(
+                      z.object({
+                        workflowRunId: z
+                          .string()
+                          .meta({
+                            description:
+                              'The ID of the restarted workflow run (a new ID is generated for each restarted run).',
+                          })
+                          .exactOptional(),
+                        workflowCreatedAt: z
+                          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                          .transform((val) => BigInt(val))
+                          .pipe(z.int64())
+                          .meta({
+                            description:
+                              'The timestamp when the restarted workflow run was created (Unix timestamp in milliseconds).',
+                          })
+                          .exactOptional(),
+                      }),
+                    )
+                    .meta({ description: 'Array of restarted workflow runs.' })
+                    .exactOptional(),
+                  cursor: z
+                    .string()
+                    .meta({
+                      description:
+                        'Pagination cursor to use in subsequent requests. If empty, all matching workflows have been processed.',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'Some DLQ messages were not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        dlqIds: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        cursor: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        fromDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        toDate: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        workflowUrl: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        workflowRunId: z.string().exactOptional(),
+        workflowCreatedAt: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        label: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        failureFunctionState: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        callerIp: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        flowControlKey: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'upstash-retries': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        'upstash-delay': z.string().exactOptional(),
+        'upstash-retry-delay': z.string().exactOptional(),
+        'upstash-flow-control-key': z.string().exactOptional(),
+        'upstash-flow-control-value': z.string().exactOptional(),
+        'upstash-label': z.string().exactOptional(),
+        'upstash-failure-callback': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/workflows/dlq/callback/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Retry Failure Callback',
+      description:
+        'If the failure callback for a workflow run has failed, you can use this endpoint to manually trigger the failure callback again. \nThis is useful for ensuring that your system is notified of workflow failures even if the original callback attempt did not succeed.\n\nThe state of the failure callback for each workflow run is included in the DLQ message response as failureCallbackInfo.state. \nYou can filter for all workflow runs with a failed failure callback by using the failureCallbackState filter when listing workflow runs in the DLQ with the `/v2/workflows/dlq` endpoint.\n',
+      responses: {
+        '200': {
+          description: 'Failure callback retried successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  workflowRunId: z
+                    .string()
+                    .meta({ description: 'The ID of the workflow run.' })
+                    .exactOptional(),
+                  workflowCreatedAt: z
+                    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+                    .transform((val) => BigInt(val))
+                    .pipe(z.int64())
+                    .meta({
+                      description:
+                        'The timestamp when the workflow run was created (Unix timestamp in milliseconds).',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description:
+            "Bad Request. Workflow doesn't have a failed callback, callback is already in-progress, succeeded, or was canceled",
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'DLQ message not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v2/workflows/dlq/callback/:dlqId',
+    describeRoute({
+      tags: ['DLQ'],
+      summary: 'Cancel In-Progress Failure Callback',
+      description:
+        "Cancel an in-progress failure callback for a failed workflow.\n\nWhen you retry a failed failure callback using the POST endpoint, it enters an in-progress state.\nThis endpoint allows you to cancel that in-progress callback before it completes.\n\nThe callback must be in an in-progress state. If there's no in-progress callback,\nthe request will fail with a 400 error.\n",
+      responses: {
+        '302': { description: 'Failure callback canceled successfully' },
+        '400': {
+          description:
+            'Bad Request - No in-progress failure callback to cancel, or callback information is invalid',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'Failure callback not found or message not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ dlqId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/flowControl',
+    describeRoute({
+      summary: 'List Flow Control Keys',
+      description: 'List all Flow Control keys',
+      tags: ['Flow Control'],
+      responses: {
+        '200': {
+          description: 'Flow control keys retrieved successfully',
+          content: { 'application/json': { schema: resolver(z.array(FlowControlKeySchema)) } },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/flowControl/:flowControlKey',
+    describeRoute({
+      summary: 'Get Flow Control Key',
+      description: 'Get details of a specific Flow Control key',
+      tags: ['Flow Control'],
+      responses: {
+        '200': {
+          description: 'Flow control key details',
+          content: { 'application/json': { schema: resolver(FlowControlKeySchema) } },
+        },
+        '404': {
+          description: 'Flow Control key not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/flowControl/:flowControlKey/pause',
+    describeRoute({
+      summary: 'Pause Flow Control Key',
+      description: 'Pauses the delivery of messages associated with a specific flow-control key.',
+      tags: ['Flow Control'],
+      responses: {
+        '200': { description: 'The flow-control key has been paused.' },
+        '400': {
+          description: 'Bad request. Returned when the flow-control key is not provided.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/flowControl/:flowControlKey/resume',
+    describeRoute({
+      summary: 'Resume Flow Control Key',
+      description: 'Resumes the delivery of messages associated with a specific flow-control key.',
+      tags: ['Flow Control'],
+      responses: {
+        '200': { description: 'The flow-control key has been resumed.' },
+        '400': {
+          description: 'Bad request. Returned when the flow-control key is not provided.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/flowControl/:flowControlKey/pin',
+    describeRoute({
+      summary: 'Pin Configuration for Flow Control Key',
+      description: 'Pins a processing configuration for a specific flow-control key.',
+      tags: ['Flow Control'],
+      responses: {
+        '200': { description: 'The flow-control key configuration has been pinned.' },
+        '400': {
+          description:
+            'Bad request. Returned when the flow-control key is not provided, or when the parallelism, rate or period values are invalid.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    validator(
+      'query',
+      z.object({
+        parallelism: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        rate: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        period: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/flowControl/:flowControlKey/unpin',
+    describeRoute({
+      summary: 'Unpin Configuration for Flow Control Key',
+      description: 'Removes the pinned configuration for a specific flow-control key.',
+      tags: ['Flow Control'],
+      responses: {
+        '200': { description: 'The flow-control key configuration is pinned' },
+        '400': {
+          description: 'Bad request. Returned when the flow-control key is not provided.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    validator(
+      'query',
+      z.object({
+        parallelism: z.stringbool().default(false).exactOptional(),
+        rate: z.stringbool().default(false).exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/flowControl/:flowControlKey/resetRate',
+    describeRoute({
+      summary: 'Reset Rate for Flow Control Key',
+      description: 'Resets the rate configuration state for a specific flow-control key.',
+      tags: ['Flow Control'],
+      responses: {
+        '200': { description: 'The rate state for the flow-control key has been reset.' },
+        '400': {
+          description: 'Bad request. Returned when the flow-control key is not provided.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal server error. Returned when an unexpected error occurs.',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/globalParallelism',
+    describeRoute({
+      summary: 'Get Global Parallelism',
+      description: 'Returns the current global parallelism usage across all flow control keys',
+      tags: ['Flow Control'],
+      responses: {
+        '200': {
+          description: 'Global parallelism info retrieved successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  parallelismMax: z
+                    .int()
+                    .meta({ description: 'The configured maximum global parallelism' })
+                    .exactOptional(),
+                  parallelismCount: z
+                    .int()
+                    .meta({
+                      description: 'The current number of messages running globally in parallel',
+                    })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/keys',
+    describeRoute({
+      summary: 'Get Signing Keys',
+      description: 'Retrieve your current and next signing keys',
+      tags: ['Signing Keys'],
+      responses: {
+        '200': {
+          description: 'Signing keys retrieved successfully',
+          content: { 'application/json': { schema: resolver(SigningKeysSchema) } },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/keys/rotate',
+    describeRoute({
+      tags: ['Flow Control'],
+      summary: 'Get Flow Control Key',
+      description:
+        'Get details of a specific Flow Control key.\n\nFlow Control keys are used to manage concurrency and rate limiting for workflow steps.\nThis endpoint returns the current waitlist size for the specified flow control key,\nwhich indicates how many workflow steps are currently waiting due to flow control constraints.\n',
+      responses: {
+        '200': {
+          description: 'Flow control key details',
+          content: { 'application/json': { schema: resolver(FlowControlKeySchema) } },
+        },
+        '400': {
+          description: 'Bad Request',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '404': {
+          description: 'Flow Control key not found',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ flowControlKey: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/keys/rotate',
+    describeRoute({
+      summary: 'Rotate Signing Keys',
+      description: 'Rotate your signing keys',
+      tags: ['Signing Keys'],
+      responses: {
+        '200': {
+          description: 'Keys rotated successfully',
+          content: { 'application/json': { schema: resolver(SigningKeysSchema) } },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/notify/:eventId',
+    describeRoute({
+      tags: ['Notify'],
+      summary: 'Notify Event',
+      description:
+        'Notify an event to all waiters listening for that event ID.\n\nThis endpoint broadcasts an event to all active waiters that are waiting for the specified event.\nEach waiting workflow step receives the event data and continues execution.\n\n**Important:** This is an "unsafe notify" operation - if there are no active waiters when the\nnotification is sent, the event is lost and will not be delivered later. For guaranteed delivery\nwithin a specific workflow run, use the `/v2/notify/{workflowRunId}/{eventId}` endpoint instead.\n',
+      responses: {
+        '201': {
+          description: 'Event notification sent successfully',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z
+                  .array(NotifyResponseSchema)
+                  .meta({
+                    description: 'Array of notification results, one for each notified waiter.',
+                  }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request - Invalid event ID',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '429': {
+          description: 'Rate Limit Exceeded',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ eventId: z.string() })),
+    validator('json', z.object({})),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v2/notify/:workflowRunId/:eventId',
+    describeRoute({
+      tags: ['Notify'],
+      summary: 'Notify Workflow Run Event',
+      description:
+        'Notify an event to a specific workflow run\'s waiters.\n\nThis endpoint sends an event notification to waiters within a specific workflow run.\nUnlike the general notify endpoint, this uses a "safe notify" mechanism that guarantees\ndelivery even if no waiter is currently active.\n\n**Safe Notify Behavior:**\n- If a waiter is currently active, it receives the notification immediately\n- If no waiter is active, the notification is saved in the database\n- When a waiter becomes active later, it will consume the saved notification\n- This ensures events are never lost due to timing issues\n',
+      responses: {
+        '201': {
+          description: 'Event notification sent or saved successfully',
+          content: { 'application/json': { schema: resolver(NotifyResponseSchema) } },
+        },
+        '400': {
+          description: 'Bad Request - Invalid workflow run ID or event ID',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '429': {
+          description: 'Rate Limit Exceeded',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ workflowRunId: z.string(), eventId: z.string() })),
+    validator('json', z.object({})),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v2/waiters/:eventId',
+    describeRoute({
+      tags: ['Notify'],
+      summary: 'List Waiters',
+      description:
+        'List all active waiters for a specific event ID.\n\nReturns information about all workflow runs that are currently waiting for the specified event.\n',
+      responses: {
+        '200': {
+          description: 'List of active waiters',
+          content: {
+            'application/json': {
+              schema: resolver(
+                z
+                  .array(WaiterSchema)
+                  .meta({ description: 'Array of waiters currently listening for this event.' }),
+              ),
+            },
+          },
+        },
+        '400': {
+          description: 'Bad Request - Invalid event ID',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '401': {
+          description: 'Unauthorized',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+        '500': {
+          description: 'Internal Server Error',
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ eventId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

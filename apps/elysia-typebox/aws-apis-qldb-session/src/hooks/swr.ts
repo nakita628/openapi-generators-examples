@@ -1,0 +1,76 @@
+import type { Key } from 'swr'
+import useSWRMutation from 'swr/mutation'
+import type { SWRMutationConfiguration } from 'swr/mutation'
+import { client } from '../lib'
+
+export function getXAmzTargetQLDBSessionSendCommandKey() {
+  return ['#X-Amz-Target=QLDBSession.SendCommand'] as const
+}
+
+export function getPostXAmzTargetQLDBSessionSendCommandKey() {
+  return [
+    '#X-Amz-Target=QLDBSession.SendCommand',
+    '/#X-Amz-Target=QLDBSession.SendCommand',
+    'POST',
+  ] as const
+}
+
+export function usePostXAmzTargetQLDBSessionSendCommand<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>>['error'],
+    null
+  >,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Extract<
+      Awaited<ReturnType<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    Key,
+    {
+      body: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[0]
+      options: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[1]
+    }
+  > & { swrKey?: Key; throwOnError?: boolean }
+}) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostXAmzTargetQLDBSessionSendCommandKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[0]
+        options: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[0]
+            options: Parameters<(typeof client)['#X-Amz-Target=QLDBSession.SendCommand']['post']>[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client['#X-Amz-Target=QLDBSession.SendCommand'].post(
+          arg.body,
+          arg.options,
+        )
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}

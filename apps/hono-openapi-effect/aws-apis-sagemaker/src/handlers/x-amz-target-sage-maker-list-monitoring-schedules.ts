@@ -1,0 +1,51 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  ListMonitoringSchedulesResponseSchema,
+  ListMonitoringSchedulesRequestSchema,
+} from '../components'
+
+export const xAmzTargetSageMakerListMonitoringSchedulesHandler = new Hono().post(
+  '/#X-Amz-Target=SageMaker.ListMonitoringSchedules',
+  describeRoute({
+    operationId: 'ListMonitoringSchedules',
+    description: 'Returns list of all monitoring schedules.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ListMonitoringSchedulesResponseSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        MaxResults: Schema.optionalKey(Schema.String),
+        NextToken: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('SageMaker.ListMonitoringSchedules'),
+      }),
+    ),
+  ),
+  validator('json', Schema.toStandardSchemaV1(ListMonitoringSchedulesRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

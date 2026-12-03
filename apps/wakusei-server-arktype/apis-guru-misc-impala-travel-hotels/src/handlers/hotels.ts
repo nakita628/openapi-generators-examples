@@ -1,0 +1,218 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { HotelFullDetailSchema, PaginationSchema, RatePlanSchema } from '../components'
+
+export const getHotels = os
+  .route({
+    method: 'GET',
+    path: '/hotels',
+    tags: ['Hotels'],
+    summary: 'List all hotels',
+    description:
+      'Returns a list of all hotels worldwide that can be booked through Impala.\n\nYou can **filter** the results:\n\n* Adding `longitude`, `latitude` and a `radius` (in meters) query parameters will filter the results to hotels around this location.\n* Adding `start` and `end` dates (in ISO 8601 notation, e.g. `2021-12-31`) for the expected arrival and departure dates of your guests will limit the results to hotels that have at least one room bookable for this timeframe.\n* Adding `starRating`, `name` or `country` allows you to filter to hotels based on these values (e.g. `?starRating[gte]=4&name[like]=palace` for hotels with a rating of 4 or up with a name containing "palace")\n* Adding `hotelIds` allows you to limit the results to include only hotels with the ids listed. Its value should be a comma-separated list of hotel ids (e.g. `?hotelIds[]=hotelIdA,hotelIdB`)\n\n* Adding `contractable` allows you to filter to hotels that you can directly negotiate with through our [deals feature](https://docs.impala.travel/docs/booking-api/ZG9jOjcyNjgzMTA-contracting-with-hotels). (e.g `?contractable=true` or `?contractable=false`)\n\nYou can specify the **sorting order** in which hotels are returned:\n* This is done by using the `sortBy` query parameter.\n* Results can be sorted by `name` alphabetically, star `rating` and `distance_m` (in meters from the specified latitude/longitude location).\n* The parameter allows for a comma-separated list of arguments with optional `:asc` (ascending, the default if the modifier is omitted) and `:desc` (descending) modifiers.\n\nIf no hotels match your filter criteria, an empty array will be returned.',
+    successDescription: 'Returns a paginated list of hotels.',
+  })
+  .input(
+    type({
+      'name?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'starRating?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'country?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'start?': type('string'),
+      'end?': type('string'),
+      'latitude?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .to('number >= -90 & number <= 90'),
+      'longitude?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .to('number >= -180 & number <= 180'),
+      'radius?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 0'),
+      'hotelIds?': type('unknown').pipe(
+        (data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        },
+        type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      ),
+      'created?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'updated?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'size?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .to('number >= 1 & number <= 300'),
+      'offset?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      'sortBy?': type('string'),
+    }),
+  )
+  .output(type({ 'data?': type(HotelFullDetailSchema).array(), 'pagination?': PaginationSchema }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getHotelsHotelId = os
+  .route({
+    method: 'GET',
+    path: '/hotels/{hotelId}',
+    tags: ['Hotels'],
+    summary: 'Retrieve a hotel',
+    description:
+      'Returns the full content, room types and rates for the specified hotel.\n\nWhen querying the hotels API you can query with or without dates. Where querying with dates requires providing valid values for the `start` and `end` parameters. Requests without these values will be considered a query without dates.\n\n**Querying without dates:**\n\nWhen you query without dates, the search result will include all properties that match your request. Including all content that is associated with those properties. However you will find that the `rates` attribute for each room will always be empty.\n\n**Querying with dates:**\n\nWhen you query with dates, the search result will include all properties that match your request, including all content that is associated with those properties. Rooms which do not have available prices for the provided dates will appear with an empty `rates` array.\n\nFor rooms where there are available prices the `rates` array will include both the public rates of the hotel, along with prices that come from deals in which you are participating. This would include private deals which you have negotiated with a hotel, along with Impala deals which you have been verified for.\n\nUsing the `rateId` of any of those rates, you can use the [Create a booking](https://docs.impala.travel/docs/booking-api/spec/openapi.seller.yaml/paths/~1bookings/post) endpoint to make a booking.',
+    successDescription: 'Returns the requested hotel.',
+  })
+  .input(type({ hotelId: type('string.uuid'), 'start?': type('string'), 'end?': type('string') }))
+  .output(HotelFullDetailSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getHotelsHotelIdRatePlans = os
+  .route({
+    method: 'GET',
+    path: '/hotels/{hotelId}/rate-plans',
+    tags: ['Rate Calendar'],
+    summary: 'List all rate plans (rate calendar) for a hotel (Beta endpoint)',
+    description:
+      "Returns a list of all rate plans available for you for a hotel.\n\nRate plans are products the hotel is offering. They typically consist of a combination of restrictiveness in case of cancellations or changes, the time they're bookable, minimum or maximum length of stay restrictions (e.g. week-long bookings), included components like breakfast or dinner and/or the conditions under which the room can be sold (e.g. private rates that can only be offered and sold to a closed user group behind login).\n\nExamples of rate plans:\n\n* Non-refundable room rate that includes breakfast\n* Room-only rate with free cancellation up to 14 days before arrival\n\nFor each such rate plan this endpoint returns the room types it's available for, alongside prices for each date and occupancy that can be sold – or the information that the room isn't available (closed) for a certain date.\n\nFor the vast majority of our customers, availability searches using the [List all hotels](https://docs.impala.travel/docs/booking-api/spec/openapi.seller.yaml/paths/~1hotels/get) endpoint are the best choice. It accepts the dates your guest is looking for and provides the rates to display.\n\nThis endpoint can help augment this for two additional use cases:\n\nThis endpoint allows you to query rate prices for all future dates in one go, making it a great choice to feed availability information and prices into your own system or displaying a rate calender to guide your guests to gain an overview of future availability and prices.",
+  })
+  .input(
+    type({
+      hotelId: type('string.uuid'),
+      'updatedAt?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'size?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .to('number >= 1 & number <= 300'),
+      'offset?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      'start?': type('string'),
+      'end?': type('string'),
+      'roomId?': type('string.uuid'),
+    }),
+  )
+  .output(
+    type({
+      data: type(RatePlanSchema)
+        .array()
+        .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
+      pagination: PaginationSchema,
+    }).describe(''),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getHotelsHotelIdRatePlansRatePlanId = os
+  .route({
+    method: 'GET',
+    path: '/hotels/{hotelId}/rate-plans/{ratePlanId}',
+    tags: ['Rate Calendar'],
+    summary: 'List a rate plan (rate calendar) for a hotel (Beta endpoint).',
+    description:
+      "Returns a single rate plan available for you for a hotel.\n\nRate plans are products the hotel is offering. They typically consist of a combination of restrictiveness in case of cancellations or changes, the time they're bookable, minimum or maximum length of stay restrictions (e.g. week-long bookings), included components like breakfast or dinner and/or the conditions under which the room can be sold (e.g. private rates that can only be offered and sold to a closed user group behind login).\n\nExamples of rate plans:\n\n* Non-refundable room rate that includes breakfast\n* Room-only rate with free cancellation up to 14 days before arrival\n\nThis endpoint returns a singular available rate plan.",
+  })
+  .input(
+    type({
+      hotelId: type('string.uuid'),
+      ratePlanId: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'updatedAt?': type('unknown').pipe((data) => {
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) return data
+        const out = Object.entries(data).reduce<{ [k: string]: unknown }>((acc, [key, value]) => {
+          const name = /^[^[\]]+\[([^\]]+)\]$/u.exec(key)?.[1]
+          return name === undefined ? acc : { ...acc, [name]: value }
+        }, {})
+        return Object.keys(out).length > 0 ? out : data
+      }, type({})),
+      'size?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .to('number >= 1 & number <= 300'),
+      'offset?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      'start?': type('string'),
+      'end?': type('string'),
+      'roomTypeId?': type('string.uuid'),
+    }),
+  )
+  .output(RatePlanSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

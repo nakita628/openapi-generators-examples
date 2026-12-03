@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  AttributeSchema,
+  AttributeKeySchema,
+  AttributeListSchema,
+  AttributeValueSchema,
+  ExclusionPreviewSchema,
+  ExclusionPreviewListSchema,
+  GetExclusionsPreviewRequestSchema,
+  GetExclusionsPreviewResponseSchema,
+  InternalExceptionSchema,
+  InvalidInputExceptionSchema,
+  ListMaxResultsSchema,
+  LocaleSchema,
+  NoSuchEntityExceptionSchema,
+  PaginationTokenSchema,
+  PreviewStatusSchema,
+  ScopeSchema,
+  ScopeListSchema,
+  ScopeTypeSchema,
+  ScopeValueSchema,
+  TextSchema,
+  UUIDSchema,
+} from '../../components/schemas'
+import { XAmzTargetInspectorserviceGetexclusionspreviewModel } from './model'
+
+export const xAmzTargetInspectorserviceGetexclusionspreview = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    Attribute: AttributeSchema,
+    AttributeKey: AttributeKeySchema,
+    AttributeList: AttributeListSchema,
+    AttributeValue: AttributeValueSchema,
+    ExclusionPreview: ExclusionPreviewSchema,
+    ExclusionPreviewList: ExclusionPreviewListSchema,
+    GetExclusionsPreviewRequest: GetExclusionsPreviewRequestSchema,
+    GetExclusionsPreviewResponse: GetExclusionsPreviewResponseSchema,
+    InternalException: InternalExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ListMaxResults: ListMaxResultsSchema,
+    Locale: LocaleSchema,
+    NoSuchEntityException: NoSuchEntityExceptionSchema,
+    PaginationToken: PaginationTokenSchema,
+    PreviewStatus: PreviewStatusSchema,
+    Scope: ScopeSchema,
+    ScopeList: ScopeListSchema,
+    ScopeType: ScopeTypeSchema,
+    ScopeValue: ScopeValueSchema,
+    Text: TextSchema,
+    UUID: UUIDSchema,
+  })
+  .post('/#X-Amz-Target=InspectorService.GetExclusionsPreview', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetInspectorserviceGetexclusionspreviewModel.GetExclusionsPreviewQuery,
+    headers: XAmzTargetInspectorserviceGetexclusionspreviewModel.GetExclusionsPreviewHeaders,
+    body: 'GetExclusionsPreviewRequest',
+    response: {
+      200: 'GetExclusionsPreviewResponse',
+      480: 'InvalidInputException',
+      481: 'InternalException',
+      482: 'AccessDeniedException',
+      483: 'NoSuchEntityException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves the exclusions preview (a list of ExclusionPreview objects) specified by the preview token. You can obtain the preview token by running the CreateExclusionsPreview API.',
+      operationId: 'GetExclusionsPreview',
+    },
+  })

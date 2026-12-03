@@ -1,0 +1,1 @@
+export abstract class XAmzTargetMturkrequesterservicev20170117Createhitwithhittype {}

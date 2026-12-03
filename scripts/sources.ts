@@ -1,59 +1,76 @@
 /**
- * Where each document under openapi/ comes from, kept in openapi/sources.json, so that a document
- * that changes upstream is noticed and regenerated, and new ones are added the same way.
+ * Where each OpenAPI document comes from, kept in openapi/sources.json. The generators read the
+ * URL themselves (oas-truth and asphodelos bundle it, external $refs included), so the document
+ * is not vendored. A raw.githubusercontent.com or gitlab.com URL is pinned to the commit it was
+ * taken from (`git ls-remote`). `check` asks each recorded URL with its ETag (304: unchanged),
+ * else compares the bytes, and for JSON a canonical form too.
  *
- *   bun scripts/sources.ts next [<n>]           the next candidates (docs/candidates.md), `<name>\t<url>`
- *   bun scripts/sources.ts probe <url>          whether a document can be added (exit codes below)
- *   bun scripts/sources.ts add <name> <url>     vendor it as openapi/<name>.{json,yaml} and record it
- *   bun scripts/sources.ts check [<spec> ...]   the documents that changed upstream, `<spec>\t<reason>`
- *   bun scripts/sources.ts update <spec>        take the document again from its URL and record it
- *   bun scripts/sources.ts record <spec> <url>  record a document that is already under openapi/
+ *   bun scripts/sources.ts next [<n>]            the next candidates, `<name>\t<url>`
+ *   bun scripts/sources.ts probe <url>           whether a document can be added (exit codes below)
+ *   bun scripts/sources.ts add <name> <url>      record it in openapi/sources.json
+ *   bun scripts/sources.ts sync <readme.md>      add every document in that README table
+ *   bun scripts/sources.ts check [<spec> ...]    documents that changed upstream, `<spec>\t<reason>`
+ *   bun scripts/sources.ts update <spec>         take the document again and record it
  *
  * probe and add exit with 0 (usable), 3 (cannot be fetched or parsed), 4 (not OpenAPI 3.x:
- * Swagger 2.0 is not read by these generators), 5 (over 25 MB) or 6 (references other files:
- * the generators read one local file).
- *
- * A document on raw.githubusercontent.com is pinned to the commit it was taken from (resolved
- * with `git ls-remote`, as api.github.com is not reachable from the sandbox). `check` asks each
- * URL with the recorded ETag (304: unchanged), else compares the bytes, and for JSON a canonical
- * form too (key order, the order of arrays of plain values, ISO date-times ignored).
+ * Swagger 2.0 is not read by these generators), 5 (over 25 MB) or 7 (a private key or a
+ * token-like string that push protection may block).
  */
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { root, specs } from './apps.ts'
+import { root } from './apps.ts'
+
+export type Fingerprint = { etag?: string; sha256: string; canonical?: string }
 
 export type Source = {
-  /** The URL it is taken from. */
+  /** The URL the generators read. */
   url: string
-  /** The same file at the commit it was taken from, for a document on GitHub. */
+  /** The same file at the commit it was taken from, for a document on GitHub or GitLab. */
   pinned?: string
-  /** The file under openapi/. */
-  file: string
   title?: string
   version?: string
   openapi?: string
   operations?: number
+  /** Bytes of the root document, so a large one can be recognised without fetching it. */
+  bytes?: number
   /** The date it was added, and the date it was last taken again. */
   added: string
   updated?: string
-  /** The response the file is: its ETag, and the sha256 of its bytes and of a canonical form (JSON). */
+  /** The root document. */
   etag?: string
   sha256: string
   canonical?: string
+  /** Files the root document references, besides itself. */
+  refs?: Record<string, Fingerprint>
 }
 
 const sourcesPath = join(root, 'openapi', 'sources.json')
+const candidatesPath = join(root, 'docs', 'candidates.md')
 const LIMIT = 25 * 1024 * 1024
 const METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']
 
+let sourceCache: Record<string, Source> | undefined
+
 export function loadSources(): Record<string, Source> {
-  return existsSync(sourcesPath) ? JSON.parse(readFileSync(sourcesPath, 'utf8')) : {}
+  if (!sourceCache) sourceCache = existsSync(sourcesPath) ? JSON.parse(readFileSync(sourcesPath, 'utf8')) : {}
+  return sourceCache
 }
 
 function saveSources(sources: Record<string, Source>): void {
-  const sorted = Object.fromEntries(Object.keys(sources).sort().map((k) => [k, sources[k]] as const))
+  sourceCache = sources
+  const sorted = Object.fromEntries(
+    Object.keys(sources)
+      .sort()
+      .map((k) => {
+        const { file: _file, ...rest } = sources[k] as Source & { file?: string }
+        return [k, rest] as const
+      }),
+  )
+  sourceCache = sorted
   writeFileSync(sourcesPath, `${JSON.stringify(sorted, null, 2)}\n`)
 }
 
@@ -108,22 +125,119 @@ async function fetchRetry(url: string, init: RequestInit = {}): Promise<Response
 
 class Refused extends Error {
   constructor(
-    readonly code: 3 | 4 | 5 | 6,
+    readonly code: 3 | 4 | 5 | 7,
     message: string,
   ) {
     super(message)
   }
 }
 
-type Fetched = {
-  bytes: Uint8Array
-  etag?: string
-  ext: 'json' | 'yaml'
-  doc: Record<string, any>
+/** A private key or a token-like string GitHub push protection may block once it is generated. */
+function secretReason(text: string): string | undefined {
+  if (/-----BEGIN (?:RSA |OPENSSH |EC |DSA |PGP )?PRIVATE KEY-----/.test(text)) {
+    return 'examples contain a private key, which push protection may block'
+  }
+  const gh = text.match(/\b(ghp_|gho_|ghu_|ghs_|ghr_|github_pat_)/)
+  if (gh) return `examples contain a token-like string (${gh[1]}…) that push protection may block`
+  if (/\bglsa_[A-Za-z0-9]/.test(text)) return 'examples contain a Grafana token (glsa_) that push protection may block'
+  return undefined
 }
 
-/** Download and parse a document; throws Refused when it cannot be added. */
-async function fetchDocument(url: string): Promise<Fetched> {
+type Loaded = {
+  doc: Record<string, any>
+  root: Fingerprint & { bytes: number }
+  refs?: Record<string, Fingerprint>
+}
+
+let parser: { bundle: (url: string, options: unknown) => Promise<unknown> } | undefined
+function swagger() {
+  if (parser) return parser
+  const pkg = realpathSync(join(root, 'node_modules', 'asphodelos', 'package.json'))
+  const loaded = createRequire(pkg)('@apidevtools/swagger-parser')
+  parser = (loaded.default ?? loaded) as typeof parser
+  return parser!
+}
+
+function externalRefs(doc: unknown): string[] {
+  const found = new Set<string>()
+  const walk = (n: unknown): void => {
+    if (Array.isArray(n)) n.forEach(walk)
+    else if (n && typeof n === 'object') {
+      for (const [k, v] of Object.entries(n)) {
+        if (k === '$ref' && typeof v === 'string' && !v.startsWith('#')) found.add(v.split('#')[0])
+        else walk(v)
+      }
+    }
+  }
+  walk(doc)
+  return [...found]
+}
+
+function parseBytes(bytes: Uint8Array, url: string): Record<string, any> {
+  const text = new TextDecoder().decode(bytes)
+  const secret = secretReason(text)
+  if (secret) throw new Refused(7, secret)
+  const fromPath = new URL(url).pathname.match(/\.(json|ya?ml)$/i)?.[1].toLowerCase()
+  const asJson = fromPath === 'json' || (!fromPath && text.trimStart().startsWith('{'))
+  try {
+    const doc = asJson ? JSON.parse(text) : Bun.YAML.parse(text)
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Refused(3, 'not an object')
+    return doc as Record<string, any>
+  } catch (e) {
+    if (e instanceof Refused) throw e
+    // Bun's parser is stricter than PyYAML. A document only PyYAML reads is still a document;
+    // the generators' own parser is what generation will judge.
+    const doc = parseWithPyYAML(bytes)
+    if (!doc) throw new Refused(3, `cannot be parsed: ${String((e as Error).message).split('\n')[0]}`)
+    return doc
+  }
+}
+
+/** PyYAML's reading of the bytes, as JSON. Undefined when PyYAML rejects it too. */
+function parseWithPyYAML(bytes: Uint8Array): Record<string, any> | undefined {
+  const file = join(tmpdir(), `oas-probe-${sha256(bytes).slice(0, 16)}`)
+  writeFileSync(file, bytes)
+  const out = spawnSync(
+    'python3',
+    ['-I', '-c', 'import json,sys,yaml; json.dump(yaml.safe_load(open(sys.argv[1])), sys.stdout)', file],
+    { encoding: 'utf8', timeout: 120_000, maxBuffer: 256 * 1024 * 1024 },
+  )
+  rmSync(file, { force: true })
+  if (out.status !== 0) return undefined
+  try {
+    const doc = JSON.parse(out.stdout)
+    return doc && typeof doc === 'object' && !Array.isArray(doc) ? doc : undefined
+  } catch {
+    return undefined
+  }
+}
+
+function assertOpenAPI(doc: Record<string, any>): void {
+  if (doc.swagger) throw new Refused(4, `Swagger ${doc.swagger}: the generators read OpenAPI 3.x only (not a bug)`)
+  if (!String(doc.openapi ?? '').startsWith('3.')) throw new Refused(4, `openapi: ${doc.openapi ?? '(missing)'}`)
+}
+
+function describe(doc: Record<string, any>) {
+  const operations = Object.values<Record<string, unknown>>(doc.paths ?? {}).reduce(
+    (n, item) => n + METHODS.filter((m) => item && typeof item === 'object' && item[m]).length,
+    0,
+  )
+  return {
+    title: doc.info?.title === undefined ? undefined : String(doc.info.title).split('\n')[0],
+    version: doc.info?.version === undefined ? undefined : String(doc.info.version),
+    openapi: String(doc.openapi),
+    operations,
+  }
+}
+
+const fingerprintOf = (buf: Uint8Array, etag?: string | null): Fingerprint => ({
+  ...(etag ? { etag } : {}),
+  sha256: sha256(buf),
+  ...(canonicalSha256(buf) ? { canonical: canonicalSha256(buf)! } : {}),
+})
+
+/** Download a document, and the files it references when it has any. */
+async function loadDocument(url: string): Promise<Loaded> {
   let res: Response
   try {
     res = await fetchRetry(url)
@@ -133,206 +247,207 @@ async function fetchDocument(url: string): Promise<Fetched> {
   if (!res.ok) throw new Refused(3, `HTTP ${res.status}`)
   const bytes = new Uint8Array(await res.arrayBuffer())
   if (bytes.length > LIMIT) throw new Refused(5, `${(bytes.length / 2 ** 20).toFixed(1)} MB, over ${LIMIT / 2 ** 20} MB`)
-  const text = new TextDecoder().decode(bytes)
-  const fromPath = new URL(url).pathname.match(/\.(json|ya?ml)$/i)?.[1].toLowerCase()
-  const ext = fromPath ? (fromPath === 'json' ? 'json' : 'yaml') : text.trimStart().startsWith('{') ? 'json' : 'yaml'
-  let doc: unknown
+  const doc = parseBytes(bytes, url)
+  assertOpenAPI(doc)
+  const rootPrint = { ...fingerprintOf(bytes, res.headers.get('etag')), bytes: bytes.length }
+  const external = externalRefs(doc)
+  if (external.length === 0) return { doc, root: rootPrint }
+
+  const refs: Record<string, Fingerprint> = {}
+  const read = async (file: { url: string }) => {
+    const got = await fetchRetry(file.url)
+    if (!got.ok) throw new Error(`HTTP ${got.status} for ${file.url}`)
+    const buf = new Uint8Array(await got.arrayBuffer())
+    if (buf.length > LIMIT) throw new Refused(5, `${file.url} is ${(buf.length / 2 ** 20).toFixed(1)} MB, over ${LIMIT / 2 ** 20} MB`)
+    const secret = secretReason(new TextDecoder().decode(buf))
+    if (secret) throw new Refused(7, `${secret} (${file.url})`)
+    if (file.url !== url) refs[file.url] = fingerprintOf(buf, got.headers.get('etag'))
+    return Buffer.from(buf)
+  }
+  let bundled: Record<string, any>
   try {
-    doc = ext === 'json' ? JSON.parse(text) : Bun.YAML.parse(text)
+    bundled = (await swagger().bundle(url, {
+      resolve: { http: { order: 1, canRead: /^https?:\/\//i, read } },
+    })) as Record<string, any>
   } catch (e) {
-    throw new Refused(3, `cannot be parsed: ${String((e as Error).message).split('\n')[0]}`)
+    if (e instanceof Refused) throw e
+    const message = String((e as Error).message).split('\n')[0]
+    // The root document is OpenAPI 3.x (asserted above). A parser that refuses the version,
+    // or a referenced file it cannot read, is still a document the generators should be run on.
+    if (/unsupported openapi version/i.test(message)) return { doc, root: rootPrint, ...(Object.keys(refs).length ? { refs } : {}) }
+    throw new Refused(3, `cannot be parsed: ${message}`)
   }
-  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Refused(3, 'not an object')
-  const d = doc as Record<string, any>
-  if (d.swagger) throw new Refused(4, `Swagger ${d.swagger}: the generators read OpenAPI 3.x only (not a bug)`)
-  if (!String(d.openapi ?? '').startsWith('3.')) throw new Refused(4, `openapi: ${d.openapi ?? '(missing)'}`)
-  const external = new Set<string>()
-  const walk = (n: unknown): void => {
-    if (Array.isArray(n)) n.forEach(walk)
-    else if (n && typeof n === 'object') {
-      for (const [k, v] of Object.entries(n)) {
-        if (k === '$ref' && typeof v === 'string' && !v.startsWith('#')) external.add(v.split('#')[0])
-        else walk(v)
-      }
-    }
-  }
-  walk(d)
-  if (external.size > 0) {
-    const some = [...external].slice(0, 3).join(', ')
-    throw new Refused(6, `references ${external.size} other file(s) (${some}); the generators read one local file`)
-  }
-  return { bytes, etag: res.headers.get('etag') ?? undefined, ext, doc: d }
+  assertOpenAPI(bundled)
+  return { doc: bundled, root: rootPrint, ...(Object.keys(refs).length ? { refs } : {}) }
 }
 
-/** The commit a raw.githubusercontent.com URL points at, as a github.com blob URL. */
-function pin(url: string): string | undefined {
-  const m = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/(?:heads|tags)\/)?([^/]+)\/(.+)$/)
-  if (!m) return undefined
-  const [, owner, repo, ref, path] = m
-  if (/^[0-9a-f]{40}$/.test(ref)) return `https://github.com/${owner}/${repo}/blob/${ref}/${path}`
-  const out = spawnSync(
-    'git',
-    ['ls-remote', `https://github.com/${owner}/${repo}.git`, `refs/heads/${ref}`, `refs/tags/${ref}^{}`, `refs/tags/${ref}`],
-    { encoding: 'utf8', timeout: 60_000 },
-  )
+const refCache = new Map<string, string | undefined>()
+function resolveRef(remote: string, ref: string): string | undefined {
+  const key = `${remote} ${ref}`
+  if (refCache.has(key)) return refCache.get(key)
+  if (/^[0-9a-f]{40}$/.test(ref)) {
+    refCache.set(key, ref)
+    return ref
+  }
+  const out = spawnSync('git', ['ls-remote', remote, `refs/heads/${ref}`, `refs/tags/${ref}^{}`, `refs/tags/${ref}`], {
+    encoding: 'utf8',
+    timeout: 60_000,
+  })
   const sha = out.stdout?.split('\n')[0]?.split('\t')[0]
-  return sha && /^[0-9a-f]{40}$/.test(sha) ? `https://github.com/${owner}/${repo}/blob/${sha}/${path}` : undefined
+  const resolved = sha && /^[0-9a-f]{40}$/.test(sha) ? sha : undefined
+  refCache.set(key, resolved)
+  return resolved
 }
 
-function describe(doc: Record<string, any>) {
-  const operations = Object.values<Record<string, unknown>>(doc.paths ?? {}).reduce(
-    (n, item) => n + METHODS.filter((m) => item && typeof item === 'object' && item[m]).length,
-    0,
-  )
+/** The commit a GitHub or GitLab raw URL points at, as a blob URL. */
+export function pin(url: string): string | undefined {
+  const gh = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/(?:heads|tags)\/)?([^/]+)\/(.+)$/)
+  if (gh) {
+    const [, owner, repo, ref, path] = gh
+    const sha = resolveRef(`https://github.com/${owner}/${repo}.git`, ref)
+    return sha ? `https://github.com/${owner}/${repo}/blob/${sha}/${path}` : undefined
+  }
+  const gl = url.match(/^https:\/\/gitlab\.com\/(.+)\/-\/raw\/([^/]+)\/(.+)$/)
+  if (gl) {
+    const [, project, ref, path] = gl
+    const sha = resolveRef(`https://gitlab.com/${project}.git`, ref)
+    return sha ? `https://gitlab.com/${project}/-/blob/${sha}/${path}` : undefined
+  }
+  return undefined
+}
+
+function toSource(url: string, loaded: Loaded, added: string, updated?: string): Source {
+  const pinned = pin(url)
   return {
-    title: doc.info?.title === undefined ? undefined : String(doc.info.title),
-    version: doc.info?.version === undefined ? undefined : String(doc.info.version),
-    openapi: String(doc.openapi),
-    operations,
+    url,
+    ...(pinned ? { pinned } : {}),
+    ...describe(loaded.doc),
+    bytes: loaded.root.bytes,
+    added,
+    ...(updated ? { updated } : {}),
+    ...(({ bytes: _b, ...print }) => print)(loaded.root),
+    ...(loaded.refs ? { refs: loaded.refs } : {}),
   }
 }
-
-const fingerprint = (f: Fetched) => ({
-  ...(f.etag ? { etag: f.etag } : {}),
-  sha256: sha256(f.bytes),
-  ...(canonicalSha256(f.bytes) ? { canonical: canonicalSha256(f.bytes) } : {}),
-})
 
 async function probe(url: string): Promise<void> {
-  const f = await fetchDocument(url)
-  const d = describe(f.doc)
-  const mb = f.bytes.length / 2 ** 20
+  const loaded = await loadDocument(url)
+  const d = describe(loaded.doc)
+  const mb = loaded.root.bytes / 2 ** 20
+  const files = 1 + Object.keys(loaded.refs ?? {}).length
   console.log(`title     : ${JSON.stringify(d.title ?? '')} ${JSON.stringify(d.version ?? '')}`)
   console.log(`openapi   : ${d.openapi}`)
-  console.log(`size      : ${mb.toFixed(2)} MB, ${d.operations} operations, ${Object.keys(f.doc.components?.schemas ?? {}).length} schemas`)
-  if (mb > 2) console.log('WARN      : over 2 MB: a large document (docs/daily-routine.md limits these)')
+  console.log(`size      : ${mb.toFixed(2)} MB, ${d.operations} operations, ${files} file(s)`)
+  if (mb > 2) console.log('WARN      : over 2 MB: a large document')
   console.log('verdict   : usable')
 }
 
-async function add(name: string, url: string): Promise<void> {
+async function add(name: string, url: string, added = today()): Promise<void> {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`<name> must be kebab-case: ${name}`)
+  const loaded = await loadDocument(url)
+  // Reloaded after the fetch: several documents are added at once, and the record is shared.
   const sources = loadSources()
-  if (sources[name] || specs()[name]) throw new Error(`openapi/${name} already exists`)
+  if (sources[name]) throw new Error(`${name} is already recorded`)
   const taken = Object.entries(sources).find(([, s]) => s.url === url)
-  if (taken) throw new Error(`${url} is already openapi/${taken[1].file}`)
-  const f = await fetchDocument(url)
-  const file = `${name}.${f.ext}`
-  writeFileSync(join(root, 'openapi', file), f.bytes)
-  const pinned = pin(url)
-  sources[name] = { url, ...(pinned ? { pinned } : {}), file, ...describe(f.doc), added: today(), ...fingerprint(f) }
+  if (taken) throw new Error(`${url} is already ${taken[0]}`)
+  sources[name] = toSource(url, loaded, added)
   saveSources(sources)
-  console.log(`openapi/${file}: ${sources[name].title} ${sources[name].version} (OpenAPI ${sources[name].openapi}, ${sources[name].operations} operations)`)
-  if (pinned) console.log(`pinned: ${pinned}`)
+  const s = sources[name]
+  console.log(`${name}: ${s.title} ${s.version} (OpenAPI ${s.openapi}, ${s.operations} operations)`)
+  if (s.pinned) console.log(`pinned: ${s.pinned}`)
 }
 
 async function update(spec: string): Promise<void> {
   const sources = loadSources()
   const s = sources[spec]
   if (!s) throw new Error(`${spec} is not in openapi/sources.json`)
-  const f = await fetchDocument(s.url)
-  const file = `${spec}.${f.ext}`
-  if (file !== s.file) throw new Error(`${s.url} is now ${f.ext}, was openapi/${s.file}`)
-  writeFileSync(join(root, 'openapi', file), f.bytes)
+  const loaded = await loadDocument(s.url)
   const pinned = pin(s.url)
-  const { etag: _e, canonical: _c, pinned: _p, ...rest } = s
-  sources[spec] = { ...rest, ...(pinned ? { pinned } : {}), ...describe(f.doc), updated: today(), ...fingerprint(f) }
+  const { etag: _e, canonical: _c, pinned: _p, refs: _r, updated: _u, ...rest } = s
+  sources[spec] = {
+    ...rest,
+    ...(pinned ? { pinned } : {}),
+    ...describe(loaded.doc),
+    bytes: loaded.root.bytes,
+    updated: today(),
+    ...(({ bytes: _b, ...print }) => print)(loaded.root),
+    ...(loaded.refs ? { refs: loaded.refs } : {}),
+  }
   saveSources(sources)
-  console.log(`openapi/${file}: ${sources[spec].title} ${sources[spec].version}${pinned ? ` (${pinned})` : ''}`)
+  console.log(`${spec}: ${sources[spec].title} ${sources[spec].version}${pinned ? ` (${pinned})` : ''}`)
 }
 
-/** Record a document already under openapi/. Its ETag and commit are kept only if it is what the URL serves now. */
-async function record(spec: string, url: string, added: string): Promise<void> {
-  const file = specs()[spec]
-  if (!file) throw new Error(`no openapi/${spec}.{json,yaml}`)
-  const bytes = new Uint8Array(readFileSync(join(root, 'openapi', file)))
-  const text = new TextDecoder().decode(bytes)
-  const doc = (file.endsWith('.json') ? JSON.parse(text) : Bun.YAML.parse(text)) as Record<string, any>
-  const local = { sha256: sha256(bytes), ...(canonicalSha256(bytes) ? { canonical: canonicalSha256(bytes) } : {}) }
-  let current = false
-  let etag: string | undefined
-  try {
-    const res = await fetchRetry(url)
-    const upstream = new Uint8Array(await res.arrayBuffer())
-    current = res.ok && (sha256(upstream) === local.sha256 || canonicalSha256(upstream) === local.canonical)
-    etag = res.headers.get('etag') ?? undefined
-  } catch (e) {
-    console.error(`${spec}: ${(e as Error).message}`)
-  }
-  const pinned = current ? pin(url) : undefined
+/** Drop vendored copies. The URL in sources.json is what the generators read. */
+function unvendor(): number {
   const sources = loadSources()
-  sources[spec] = {
-    url,
-    ...(pinned ? { pinned } : {}),
-    file,
-    ...describe(doc),
-    added,
-    ...(current && etag ? { etag } : {}),
-    ...local,
+  let removed = 0
+  for (const s of Object.values(sources) as (Source & { file?: string })[]) {
+    if (!s.file) continue
+    const path = join(root, 'openapi', s.file)
+    if (existsSync(path)) {
+      rmSync(path)
+      removed++
+    }
   }
   saveSources(sources)
-  console.log(`${spec}: recorded${current ? '' : ' (differs from what the URL serves now: `check` reports it)'}`)
+  return removed
+}
+
+const sameBytes = (buf: Uint8Array, rec: Fingerprint) =>
+  sha256(buf) === rec.sha256 || (rec.canonical !== undefined && canonicalSha256(buf) === rec.canonical)
+
+async function changed(url: string, rec: Fingerprint): Promise<string | undefined> {
+  const res = await fetchRetry(url, rec.etag ? { headers: { 'If-None-Match': rec.etag } } : {})
+  if (res.status === 304) return undefined
+  if (!res.ok) {
+    console.error(`HTTP ${res.status}\t${url}`)
+    return undefined
+  }
+  const buf = new Uint8Array(await res.arrayBuffer())
+  if (sameBytes(buf, rec)) return undefined
+  for (let i = 0; i < 3; i++) {
+    const again = await fetchRetry(url)
+    if (again.ok && sameBytes(new Uint8Array(await again.arrayBuffer()), rec)) {
+      console.error(`varies between requests (the recorded content came back)\t${url}`)
+      return undefined
+    }
+  }
+  return `source changed: ${url}`
 }
 
 async function check(only: string[]): Promise<void> {
   const sources = loadSources()
   const reasons = new Map<string, string>()
-  await Promise.all(
-    Object.entries(sources)
-      .filter(([spec]) => only.length === 0 || only.includes(spec))
-      .map(async ([spec, s]) => {
-        const path = join(root, 'openapi', s.file)
-        if (!existsSync(path) || sha256(readFileSync(path)) !== s.sha256) {
-          reasons.set(spec, `openapi/${s.file} differs from the record`)
+  await pool(
+    Object.entries(sources).filter(([spec]) => only.length === 0 || only.includes(spec)),
+    8,
+    async ([spec, s]) => {
+      try {
+        const rootReason = await changed(s.url, s)
+        if (rootReason) {
+          reasons.set(spec, rootReason)
           return
         }
-        try {
-          const res = await fetchRetry(s.url, s.etag ? { headers: { 'If-None-Match': s.etag } } : {})
-          if (res.status === 304) return
-          if (!res.ok) {
-            console.error(`${spec}\tHTTP ${res.status}\t${s.url}`)
+        for (const [url, rec] of Object.entries(s.refs ?? {})) {
+          const reason = await changed(url, rec)
+          if (reason) {
+            reasons.set(spec, reason)
             return
           }
-          const same = (buf: Uint8Array) =>
-            sha256(buf) === s.sha256 || (s.canonical !== undefined && canonicalSha256(buf) === s.canonical)
-          if (same(new Uint8Array(await res.arrayBuffer()))) return
-          // Some hosts serve different builds in turn. Ask again before calling it a change.
-          for (let i = 0; i < 3; i++) {
-            const again = await fetchRetry(s.url)
-            if (again.ok && same(new Uint8Array(await again.arrayBuffer()))) {
-              console.error(`${spec}\tvaries between requests (the recorded content came back)\t${s.url}`)
-              return
-            }
-          }
-          reasons.set(spec, `source changed: ${s.url}`)
-        } catch (e) {
-          console.error(`${spec}\t${(e as Error).message}\t${s.url}`)
         }
-      }),
+      } catch (e) {
+        console.error(`${spec}\t${(e as Error).message}\t${s.url}`)
+      }
+    },
   )
-  for (const spec of Object.keys(sources)) if (reasons.has(spec)) console.log(`${spec}\t${reasons.get(spec)}`)
+  for (const spec of Object.keys(sources).sort()) if (reasons.has(spec)) console.log(`${spec}\t${reasons.get(spec)}`)
 }
 
 const HTE_README = 'https://raw.githubusercontent.com/nakita628/hono-takibi-examples/main/README.md'
 
-/** The next candidates: Pending in docs/candidates.md, then the README of hono-takibi-examples, in order. */
-async function next(n: number): Promise<void> {
-  const md = readFileSync(join(root, 'docs', 'candidates.md'), 'utf8')
-  const section = (title: string) => md.split(/^## /m).find((s) => s.startsWith(title)) ?? ''
-  const item = /^- ([a-z0-9-]+) \| (\S+)/
-  const pending = section('Pending')
-    .split('\n')
-    .map((l) => l.match(item))
-    .filter((m): m is RegExpMatchArray => m !== null && /^https?:\/\//.test(m[2]))
-    .map((m) => ({ name: m[1], url: m[2] }))
-  const rejected = new Set<string>()
-  for (const line of section('Rejected').split('\n')) {
-    const m = line.match(/^- ([a-z0-9-]+)/)
-    if (m) rejected.add(m[1])
-    for (const u of line.match(/https?:\/\/\S+?(?=[\s|)>]|$)/g) ?? []) rejected.add(u)
-  }
-  const res = await fetchRetry(HTE_README)
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${HTE_README}`)
-  const rows = (await res.text())
+/** `<name>\t<url>` rows of the hono-takibi-examples README table, in order. */
+export function readmeRows(markdown: string): { name: string; url: string }[] {
+  return markdown
     .split('\n')
     .map((l) => l.match(/^\| \[([^\]]+)\]\(\.\/apps\/[^)]+\)(?: · ([^|]+?))? \| \[[^\]]*\]\(([^)]+)\) \|/))
     .filter((m): m is RegExpMatchArray => m !== null)
@@ -345,13 +460,89 @@ async function next(n: number): Promise<void> {
         .replace(/^-|-$/g, ''),
       url: m[3],
     }))
+}
+
+function rejected(): Set<string> {
+  const md = existsSync(candidatesPath) ? readFileSync(candidatesPath, 'utf8') : ''
+  const section = md.split(/^## /m).find((s) => s.startsWith('Rejected')) ?? ''
+  const names = new Set<string>()
+  for (const line of section.split('\n')) {
+    const m = line.match(/^- ([a-z0-9-]+)/)
+    if (m) names.add(m[1])
+    for (const u of line.match(/https?:\/\/\S+?(?=[\s|)>]|$)/g) ?? []) names.add(u)
+  }
+  return names
+}
+
+function appendRejected(lines: string[]): void {
+  if (lines.length === 0) return
+  const md = readFileSync(candidatesPath, 'utf8')
+  const extra = lines.filter((l) => !md.includes(l.split(' | ')[1] ?? l))
+  if (extra.length === 0) return
+  writeFileSync(candidatesPath, `${md.replace(/\n*$/, '\n')}${extra.join('\n')}\n`)
+}
+
+/** Add every document from a hono-takibi-examples README that is not recorded or rejected. */
+async function sync(readmeFile: string | undefined): Promise<void> {
+  const removed = unvendor()
+  if (removed) console.log(`removed ${removed} vendored document(s)`)
+  const markdown = readmeFile ? readFileSync(readmeFile, 'utf8') : await (await fetchRetry(HTE_README)).text()
+  const rows = readmeRows(markdown)
   const sources = loadSources()
-  const taken = new Set([...Object.keys(sources), ...Object.values(sources).map((s) => s.url), ...Object.keys(specs())])
+  const taken = new Set([...Object.keys(sources), ...Object.values(sources).map((s) => s.url)])
+  const skip = rejected()
+  const todo = rows.filter((c) => !taken.has(c.name) && !taken.has(c.url) && !skip.has(c.name) && !skip.has(c.url))
+  console.log(`${rows.length} in the README, ${todo.length} to add`)
+  const refused: string[] = []
+  let added = 0
+  await pool(todo, 6, async (c) => {
+    try {
+      await add(c.name, c.url)
+      added++
+      if (added % 25 === 0) console.log(`… ${added} added`)
+    } catch (e) {
+      const reason = e instanceof Refused ? e.message : (e as Error).message
+      if (e instanceof Refused) {
+        refused.push(`- ${c.name} | ${c.url} | ${reason}`)
+        console.error(`rejected ${c.name}: ${reason}`)
+      } else {
+        console.error(`skip ${c.name}: ${reason}`)
+      }
+    }
+  })
+  appendRejected(refused)
+  console.log(`added ${added}, rejected ${refused.length}, of ${todo.length}`)
+}
+
+async function pool<T>(items: T[], n: number, fn: (item: T) => Promise<void>): Promise<void> {
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(n, items.length) }, async () => {
+      while (next < items.length) await fn(items[next++])
+    }),
+  )
+}
+
+async function next(n: number): Promise<void> {
+  const md = readFileSync(candidatesPath, 'utf8')
+  const section = (title: string) => md.split(/^## /m).find((s) => s.startsWith(title)) ?? ''
+  const item = /^- ([a-z0-9-]+) \| (\S+)/
+  const pending = section('Pending')
+    .split('\n')
+    .map((l) => l.match(item))
+    .filter((m): m is RegExpMatchArray => m !== null && /^https?:\/\//.test(m[2]))
+    .map((m) => ({ name: m[1], url: m[2] }))
+  const skip = rejected()
+  const res = await fetchRetry(HTE_README)
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${HTE_README}`)
+  const rows = readmeRows(await res.text())
+  const sources = loadSources()
+  const taken = new Set([...Object.keys(sources), ...Object.values(sources).map((s) => s.url)])
   const seen = new Set<string>()
   const out: string[] = []
   for (const c of [...pending, ...rows]) {
     if (out.length >= n) break
-    if (taken.has(c.name) || taken.has(c.url) || rejected.has(c.name) || rejected.has(c.url) || seen.has(c.url)) continue
+    if (taken.has(c.name) || taken.has(c.url) || skip.has(c.name) || skip.has(c.url) || seen.has(c.url)) continue
     seen.add(c.url)
     out.push(`${c.name}\t${c.url}`)
   }
@@ -364,12 +555,13 @@ if (import.meta.main) {
     if (command === 'next') await next(Number(rest[0] ?? 3))
     else if (command === 'probe' && rest.length === 1) await probe(rest[0])
     else if (command === 'add' && rest.length === 2) await add(rest[0], rest[1])
+    else if (command === 'sync') await sync(rest[0])
     else if (command === 'check') await check(rest)
     else if (command === 'update' && rest.length === 1) await update(rest[0])
-    else if (command === 'record' && (rest.length === 2 || rest.length === 3)) await record(rest[0], rest[1], rest[2] ?? today())
+    else if (command === 'unvendor') console.log(`removed ${unvendor()} vendored document(s)`)
     else {
       console.error(
-        'usage: bun scripts/sources.ts next [<n>] | probe <url> | add <name> <url> | check [<spec> ...] | update <spec> | record <spec> <url> [<added>]',
+        'usage: bun scripts/sources.ts next [<n>] | probe <url> | add <name> <url> | sync [<readme.md>] | check [<spec> ...] | update <spec> | unvendor',
       )
       process.exit(2)
     }

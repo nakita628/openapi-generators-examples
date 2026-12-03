@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Probely Developers 1.2.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/probely.com/1.2.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/probely.com/1.2.0/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })

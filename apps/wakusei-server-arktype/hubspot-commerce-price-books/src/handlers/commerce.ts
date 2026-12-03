@@ -1,0 +1,477 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  BatchResponsePriceBookItemResponseSchema,
+  CollectionResponsePriceBookItemResponseForwardPagingSchema,
+  CollectionResponsePriceBookResponseForwardPagingSchema,
+  PriceBookAddProductRequestSchema,
+  PriceBookCreateRequestSchema,
+  PriceBookItemBatchUpdateInputSchema,
+  PriceBookItemResponseSchema,
+  PriceBookResponseSchema,
+  PriceBookValidateResponseSchema,
+  PricingUpdateRequestSchema,
+  SimplePublicObjectIdSchema,
+} from '../components'
+
+export const getCommercePriceBooks202609PriceBooks = os
+  .route({
+    method: 'GET',
+    path: '/commerce/price-books/2026-09/price-books',
+    tags: ['Advanced'],
+    summary: 'Retrieve price books',
+    description:
+      'Retrieve a list of price books available in your HubSpot account. This endpoint supports pagination and can return archived price books if specified. It is useful for accessing and managing pricing information across different products and services.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      'after?': type('string'),
+      'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+    }),
+  )
+  .output(CollectionResponsePriceBookResponseForwardPagingSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooks = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books',
+    tags: ['Basic'],
+    summary: 'Create price book',
+    description:
+      'Create a new price book in your HubSpot account. This endpoint allows you to define custom properties, a name, and supported currencies for the price book. A successful request will return the URL of the newly created resource.',
+    successStatus: 201,
+    successDescription: 'successful operation',
+  })
+  .input(PriceBookCreateRequestSchema)
+  .output(PriceBookResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCommercePriceBooks202609PriceBooksPriceBookId = os
+  .route({
+    method: 'GET',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}',
+    tags: ['Basic'],
+    summary: 'Retrieve price book',
+    description:
+      'Retrieve a specific price book by its unique identifier in your HubSpot account. This endpoint allows you to access detailed information about a price book, including its status and supported currencies. It can be useful for managing and reviewing pricing strategies within your commerce system.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(PriceBookResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteCommercePriceBooks202609PriceBooksPriceBookId = os
+  .route({
+    method: 'DELETE',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}',
+    tags: ['Basic'],
+    summary: 'Delete price book',
+    description:
+      'Delete a specific price book from your HubSpot account using its unique identifier. This operation will permanently remove the price book and its associated data, making it unavailable for future use.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchCommercePriceBooks202609PriceBooksPriceBookId = os
+  .route({
+    method: 'PATCH',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}',
+    tags: ['Basic'],
+    summary: 'Update price book',
+    description:
+      'Update an existing price book in your HubSpot account. This operation allows you to modify details such as the name, description, supported currencies, and custom properties of a price book. It is useful for keeping your price book information up to date with the latest changes.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      customProperties: type({ '[string]': 'string' }).describe(
+        'An object containing custom properties for the price book, where each key is a property name and the value is a string.',
+      ),
+      description: type({}).describe(
+        'An object representing the description of the price book to be updated.',
+      ),
+      name: type({}).describe('An object representing the name of the price book to be updated.'),
+      'supportedCurrencies?': type('string[]').describe(
+        'An array of strings representing the currencies supported by the price book.',
+      ),
+    }),
+  )
+  .output(PriceBookResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdActivate = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/activate',
+    tags: ['Basic'],
+    summary: 'Activate price book',
+    description:
+      'Activate a specific price book in your HubSpot account. This operation changes the status of the price book to active, allowing it to be used in transactions and other operations. Ensure that the price book ID is correct before activation.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .output(PriceBookResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdDeactivate = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/deactivate',
+    tags: ['Basic'],
+    summary: 'Deactivate price book',
+    description:
+      'Deactivate a specific price book in your HubSpot account. This action changes the status of the price book to inactive, making it unavailable for use in transactions. Use this endpoint when you need to temporarily or permanently disable a price book without deleting it.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .output(PriceBookResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCommercePriceBooks202609PriceBooksPriceBookIdItems = os
+  .route({
+    method: 'GET',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items',
+    tags: ['Items'],
+    summary: 'List price book items',
+    description:
+      'Retrieve a list of items associated with a specific price book in your HubSpot account. This endpoint allows you to paginate through the items and specify which properties to include in the response. It is useful for managing and viewing the details of products linked to a particular price book.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'after?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      'properties?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    }),
+  )
+  .output(CollectionResponsePriceBookItemResponseForwardPagingSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdItems = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items',
+    tags: ['Items'],
+    summary: 'Add price book items',
+    description:
+      'Add new items to a specified price book in your HubSpot account. This endpoint allows you to associate products with a price book by providing the necessary product details. It is useful for managing and updating the contents of your price books efficiently.',
+    successStatus: 201,
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      productId: type('string').describe(
+        'The unique identifier of the product to be added to the price book. It is a string and is required.',
+      ),
+    }),
+  )
+  .output(PriceBookItemResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchArchive = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/batch/archive',
+    tags: ['Batch'],
+    summary: 'Batch archive price book items',
+    description:
+      'Archive multiple items within a specified price book in a single batch operation. This endpoint is useful for managing large sets of price book items that need to be archived simultaneously, streamlining the process and reducing the number of individual requests.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      inputs: type(SimplePublicObjectIdSchema)
+        .array()
+        .describe(
+          'An array of SimplePublicObjectId objects, each representing a unique identifier for a public object. This property is required and is used to specify the objects involved in the batch operation.',
+        ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchCreate = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/batch/create',
+    tags: ['Batch'],
+    summary: 'Batch create price book items',
+    description:
+      'Create multiple items in a specified price book in a single batch operation. This endpoint is useful for efficiently adding a large number of items to a price book, reducing the need for multiple individual requests. The operation returns a batch response indicating the success or failure of each item creation.',
+    successStatus: 201,
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      inputs: type(PriceBookAddProductRequestSchema)
+        .array()
+        .describe(
+          'An array of PriceBookAddProductRequest objects, each representing a product to be added to the price book. This property is required.',
+        ),
+    }),
+  )
+  .output(BatchResponsePriceBookItemResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdItemsBatchUpdate = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/batch/update',
+    tags: ['Batch'],
+    summary: 'Batch update price book items',
+    description:
+      'Update multiple items in a specified price book in a single batch operation. This endpoint allows for efficient updates of price book items, making it useful for managing large sets of data within a price book. The operation returns a batch response indicating the success or failure of each item update.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      inputs: type(PriceBookItemBatchUpdateInputSchema)
+        .array()
+        .describe(
+          'An array of objects, each representing a price book item to be updated. Each object must conform to the PriceBookItemBatchUpdateInput schema.',
+        ),
+    }),
+  )
+  .output(BatchResponsePriceBookItemResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemId = os
+  .route({
+    method: 'GET',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/{priceBookItemId}',
+    tags: ['Items'],
+    summary: 'Retrieve price book item',
+    description:
+      'Retrieve a specific item from a price book using its unique identifiers. This endpoint allows you to access detailed information about a particular item within a specified price book, including its properties and archived status if applicable.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      priceBookItemId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'properties?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    }),
+  )
+  .output(PriceBookItemResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemId = os
+  .route({
+    method: 'DELETE',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/{priceBookItemId}',
+    tags: ['Items'],
+    summary: 'Delete price book item',
+    description:
+      'Remove a specific item from a price book in your HubSpot account. This operation is irreversible and will permanently delete the item identified by the given priceBookItemId from the price book specified by priceBookId.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      priceBookItemId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchCommercePriceBooks202609PriceBooksPriceBookIdItemsPriceBookItemId = os
+  .route({
+    method: 'PATCH',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/items/{priceBookItemId}',
+    tags: ['Items'],
+    summary: 'Update price book item',
+    description:
+      'Update a specific item within a price book in your HubSpot account. This operation allows you to modify details such as pricing, billing frequency, and custom properties for the specified item. Ensure that the item is identified correctly by its unique priceBookId and priceBookItemId.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      priceBookItemId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      billingFrequency: type({}).describe(
+        'An object specifying the frequency at which billing occurs for the price book item.',
+      ),
+      billingPeriod: type({}).describe(
+        'An object specifying the period over which billing occurs for the price book item.',
+      ),
+      customProperties: type({ '[string]': 'string' }).describe(
+        'A map of custom property names to their values, allowing for additional customization of the price book item.',
+      ),
+      'pricing?': PricingUpdateRequestSchema,
+      status: type({}).describe('An object indicating the current status of the price book item.'),
+    }),
+  )
+  .output(PriceBookItemResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommercePriceBooks202609PriceBooksPriceBookIdValidate = os
+  .route({
+    method: 'POST',
+    path: '/commerce/price-books/2026-09/price-books/{priceBookId}/validate',
+    tags: ['Basic'],
+    summary: 'Validate price book',
+    description:
+      'Validate a specific price book in your HubSpot account. This endpoint checks the integrity and correctness of the price book identified by the given priceBookId. Use this to ensure that the price book meets all necessary criteria before proceeding with further operations.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      priceBookId: type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .output(PriceBookValidateResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

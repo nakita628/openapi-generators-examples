@@ -1,0 +1,1969 @@
+import * as v from 'valibot'
+
+export const AddressSchema = v.pipe(
+  v.object({
+    city: v.pipe(v.string(), v.metadata({ examples: ['Impalaland'] })),
+    country: v.pipe(
+      v.string(),
+      v.description('Three-character country code in ISO alpha-3 format.'),
+      v.metadata({ examples: ['GBR'] }),
+    ),
+    countryName: v.pipe(
+      v.string(),
+      v.description('English name of the country.'),
+      v.metadata({ examples: ['United Kingdom'] }),
+    ),
+    line1: v.pipe(
+      v.string(),
+      v.description('First line of the address.'),
+      v.metadata({ examples: ['12 Sample Avenue'] }),
+    ),
+    line2: v.optional(v.pipe(v.nullable(v.string()), v.description('Second line of the address.'))),
+    postalCode: v.pipe(v.string(), v.metadata({ examples: ['12345'] })),
+    region: v.optional(v.nullable(v.string())),
+  }),
+  v.description('Physical address'),
+)
+
+export type AddressSchema = v.InferOutput<typeof AddressSchema>
+
+export const AdjustmentConditionLengthOfStayRuleSchema = v.object({
+  rules: v.object({
+    bookableDateRange: v.pipe(
+      v.object({
+        end: v.pipe(v.string(), v.metadata({ examples: ['2021-08-23'] })),
+        start: v.pipe(v.string(), v.metadata({ examples: ['2021-05-15'] })),
+      }),
+      v.description('The date range the adjustment applies to, inclusive.'),
+    ),
+    nightsRange: v.pipe(
+      v.object({
+        max: v.pipe(v.number(), v.metadata({ examples: [5] })),
+        min: v.pipe(v.pipe(v.number(), v.minValue(1)), v.metadata({ examples: [3] })),
+      }),
+      v.description('The number of nights the adjustment applies to, inclusive.'),
+    ),
+  }),
+  type: v.pipe(
+    v.literal('LENGTH_OF_STAY'),
+    v.description(
+      'The type of the condition. Currently we only support conditions based on length of stay.',
+    ),
+  ),
+})
+
+export type AdjustmentConditionLengthOfStayRuleSchema = v.InferOutput<
+  typeof AdjustmentConditionLengthOfStayRuleSchema
+>
+
+export const AdjustmentConditionsSchema = AdjustmentConditionLengthOfStayRuleSchema
+
+export type AdjustmentConditionsSchema = v.InferOutput<typeof AdjustmentConditionsSchema>
+
+export const AmenitySchema = v.pipe(
+  v.object({
+    code: v.pipe(
+      v.number(),
+      v.description(
+        'Unique identifier of this amenity according to the Open Travel Alliance HAC (Hotel Amenity Code) standard for hotels and RAC (Room Amenity Code) standard for rooms.',
+      ),
+      v.metadata({ examples: [1234] }),
+    ),
+    formatted: v.pipe(
+      v.string(),
+      v.description('A human-readable English description of the amenity.'),
+      v.metadata({ examples: ['WiFi'] }),
+    ),
+  }),
+  v.description(
+    '<!--\ntype: tab\ntitle: Description\n-->\nFeature or facility available in the hotel or room type. For the full list of property and room amenity codes, you can click on the "Room Amenities" and "Property Amenities" tab.\n\n<!--\ntype: tab\ntitle: Room Amenities\n-->\nBelow you will find a list of all room amenities in JSON format.\n```json\n{\n  "2": "Air conditioning",\n  "3": "Alarm clock",\n  "5": "AM/FM radio",\n  "8": "Barbeque grills",\n  "9": "Bath tub with spray jets",\n  "10": "Bathrobe",\n  "11": "Bathroom amenities (free toiletries)",\n  "13": "Bathtub",\n  "14": "Bathtub only",\n  "15": "Bath or Shower",\n  "16": "Bidet",\n  "18": "Cable television",\n  "19": "Coffee/Tea maker",\n  "20": "Color television",\n  "21": "Computer",\n  "22": "Connecting rooms",\n  "25": "Cordless phone",\n  "28": "Desk",\n  "29": "Desk with lamp",\n  "32": "Dishwasher",\n  "38": "Fax machine",\n  "41": "Fireplace",\n  "46": "Free movies/video",\n  "47": "Full kitchen",\n  "49": "Grecian tub",\n  "50": "Hairdryer",\n  "54": "Internet access",\n  "55": "Iron (ironing facilities)",\n  "56": "Ironing board",\n  "57": "Whirpool",\n  "59": "Kitchen",\n  "60": "Kitchen supplies",\n  "61": "Kitchenette",\n  "63": "Laptop",\n  "64": "Large desk",\n  "68": "Microwave",\n  "69": "Minibar",\n  "72": "Multi-line phone",\n  "77": "Oven",\n  "78": "Pay per view movies on TV",\n  "80": "Phone in bathroom",\n  "81": "Plates and bowls",\n  "85": "Private bathroom",\n  "88": "Refrigerator",\n  "89": "Refrigerator with ice maker",\n  "92": "Safe",\n  "94": "Separate closet",\n  "97": "Shower only",\n  "98": "Silverware/utensils",\n  "99": "Sitting area",\n  "103": "Speaker phone",\n  "105": "Stove",\n  "108": "Telephone for hearing impaired",\n  "115": "VCR movies",\n  "117": "Video games",\n  "119": "Wake-up calls",\n  "123": "Wireless internet connection",\n  "126": "Air conditioning individually controlled in room",\n  "127": "Bathtub & whirlpool separate",\n  "129": "CD  player",\n  "133": "Desk with electrical outlet",\n  "138": "Marble bathroom",\n  "139": "List of movie channels available",\n  "141": "Oversized bathtub",\n  "142": "Shower",\n  "144": "Soundproofed room",\n  "146": "Tables and chairs",\n  "147": "Two-line phone",\n  "149": "Washer/dryer",\n  "155": "Separate tub and shower",\n  "157": "Ceiling fan",\n  "158": "CNN available",\n  "162": "Closets in room",\n  "163": "DVD player",\n  "164": "Mini-refrigerator",\n  "166": "Self-controlled heating/cooling system",\n  "167": "Toaster",\n  "193": "Shared bathroom",\n  "194": "Telephone TDD/Textphone",\n  "210": "Satellite television",\n  "214": "iPod docking station",\n  "217": "Satellite radio",\n  "218": "Video on demand",\n  "220": "Gulf view",\n  "223": "Mountain view",\n  "224": "Ocean view",\n  "228": "Slippers",\n  "230": "Chair provided with desk",\n  "234": "Luxury linen type",\n  "245": "Private pool",\n  "246": "High Definition (HD) Flat Panel Television  - 32 inches or greater",\n  "251": "TV",\n  "254": "Video game player:",\n  "256": "Dining room seats",\n  "258": "Mobile/cellular phones",\n  "259": "Movies",\n  "260": "Multiple closets",\n  "262": "Safe large enough to accommodate a laptop",\n  "265": "Bluray player",\n  "268": "Non-allergenic room",\n  "270": "Seating area with sofa/chair",\n  "271": "Separate toilet area",\n  "273": "Widescreen TV",\n  "276": "Separate tub or shower",\n  "249": "Double (Bed)",\n  "200": "Futon Mat",\n  "58": "Extra large Double",\n  "86": "Large Double",\n  "102": "Sofa Bed",\n  "113": "Twin (bed)",\n  "203": "Single (bed)",\n  "4001": "Bunk bed",\n  "5001": "Coffee/Tea maker",\n  "5002": "Internet facilities",\n  "5003": "Mini-bar",\n  "5004": "Shower",\n  "5005": "Bath",\n  "5006": "Safe Deposit Box",\n  "5007": "Pay-per-view Channels",\n  "5008": "TV",\n  "5009": "Telephone",\n  "5010": "Fax",\n  "5011": "Airconditioning",\n  "5012": "Hair Dryer",\n  "5013": "Wake Up Service/Alarm-clock",\n  "5014": "Hot Tub",\n  "5015": "Clothing Iron",\n  "5016": "Kitchenette",\n  "5017": "Balcony",\n  "5018": "Trouser Press",\n  "5019": "Bath-robe",\n  "5020": "Spa Bath",\n  "5021": "Radio",\n  "5022": "Refrigerator",\n  "5023": "Desk",\n  "5024": "Shared Bathroom",\n  "5025": "Ironing facilities",\n  "5026": "Seating area",\n  "5027": "Free Toiletries",\n  "5028": "DVD-Player",\n  "5029": "CD-Player",\n  "5030": "Fan",\n  "5031": "Toilet",\n  "5032": "Microwave",\n  "5033": "Dishwasher",\n  "5034": "Washing machine",\n  "5035": "Video",\n  "5036": "Video Games",\n  "5037": "Patio",\n  "5038": "Bathroom",\n  "5039": "Extra long beds (> 2 meter)",\n  "5040": "Heating",\n  "5041": "Dressing room",\n  "5042": "Guest toilet",\n  "5043": "Slippers",\n  "5044": "Satellite Channels",\n  "5045": "Kitchen",\n  "5046": "Wireless internet",\n  "5068": "Cable channels",\n  "5069": "Bath or Shower",\n  "5070": "Carpeted Floor",\n  "5071": "Fireplace",\n  "5072": "Additional Toilet",\n  "5073": "Interconnecting Room(s) available",\n  "5074": "Laptop Safe Box",\n  "5075": "Flat-screen TV",\n  "5076": "Private Entrance",\n  "5077": "Sofa",\n  "5079": "Soundproofing",\n  "5080": "Tiled / Marble floor",\n  "5081": "View",\n  "5082": "Wooden / Parquet floor",\n  "5083": "Wake Up Service",\n  "5084": "Alarm Clock",\n  "5085": "Dining Area",\n  "5086": "Electric Kettle",\n  "5087": "Executive Lounge Access",\n  "5088": "iPod Docking Station",\n  "5089": "Kitchenware",\n  "5090": "Mosquito Net",\n  "5091": "Towels/Linens at surcharge",\n  "5092": "Sauna",\n  "5093": "Private Pool",\n  "5094": "Tumble dryer (machine)",\n  "5095": "Wardrobe/Closet",\n  "5096": "Oven",\n  "5097": "Stove",\n  "5098": "Toaster",\n  "5099": "Barbecue",\n  "5100": "Bidet",\n  "5101": "Computer",\n  "5102": "iPad",\n  "5103": "Game Console",\n  "5104": "Game Console - Xbox 360",\n  "5105": "Game Console - PS2",\n  "5106": "Game Console - PS3",\n  "5107": "Game Console - Nintendo Wii",\n  "5108": "Sea View",\n  "5109": "Lake View",\n  "5110": "Garden View",\n  "5111": "Pool View",\n  "5112": "Mountain View",\n  "5113": "Landmark View",\n  "5114": "Laptop",\n  "5115": "Allergy-Free",\n  "5116": "Cleaning products",\n  "5117": "Electric blankets",\n  "5118": "Additional Bathroom",\n  "5119": "Blu-ray player",\n  "5120": "Coffee Machine",\n  "5121": "City View",\n  "5122": "River View",\n  "5123": "Terrace",\n  "5124": "Towels",\n  "5125": "Linen",\n  "5126": "Dining table",\n  "5127": "Children highchair",\n  "5129": "Outdoor furniture",\n  "5130": "Outdoor dining area",\n  "5131": "Entire property on ground floor",\n  "5132": "Upper floor reachable by lift",\n  "5133": "Upper floor reachable by stairs only",\n  "5134": "Entire unit wheelchair accessible",\n  "5135": "Detached",\n  "5136": "Semi-detached",\n  "5137": "Private flat in block of flats",\n  "5138": "Clothes Rack",\n  "5139": "Rollaway bed",\n  "5140": "Clothes drying rack",\n  "5141": "Toilet paper",\n  "5142": "Child safety socket covers",\n  "5143": "Board games/puzzles",\n  "5144": "Book/DVD/Music library for children",\n  "5145": "Baby safety gates",\n  "5146": "Sofa bed",\n  "5147": "toilet with grab rails",\n  "5148": "adapted bath",\n  "5149": "roll in shower",\n  "5150": "walk in shower",\n  "5151": "higher level toilet",\n  "5152": "low bathroom sink",\n  "5153": "bathroom emergency pull cord",\n  "5154": "shower chair",\n  "5157": "rooftop pool",\n  "5158": "infinity pool",\n  "5159": "pool with view",\n  "5160": "heated pool",\n  "5161": "salt-water pool",\n  "5162": "plunge pool",\n  "5163": "pool towels",\n  "5164": "shallow end",\n  "5165": "pool cover",\n  "5166": "wine/champagne",\n  "5167": "bottle of water",\n  "5168": "fruits",\n  "5169": "chocolate/cookies",\n  "5170": "Trash cans",\n  "5171": "Wine glasses",\n  "5172": "Game console - Xbox One",\n  "5173": "Game console - Wii U",\n  "5174": "Game console - PS4",\n  "5175": "Children crib/cots",\n  "5176": "toothbrush",\n  "5177": "shampoo",\n  "5178": "conditioner",\n  "5179": "body soap",\n  "5180": "shower cap",\n  "5181": "pajamas",\n  "5182": "yukata",\n  "5184": "socket near the bed",\n  "5185": "adapter",\n  "5186": "feather pillow",\n  "5187": "non-feather pillow",\n  "5188": "hypoallergenic pillow",\n  "5189": "Accessible by Lift",\n  "5190": "Inner courtyard view",\n  "5191": "Quiet street view",\n  "5196": "Portable Wifi",\n  "5198": "Smartphone",\n  "5199": "Streaming service (such as Netflix)",\n  "5200": "Lockers",\n  "5201": "Fire alarms or smoke detectors",\n  "5202": "Fire extinguishers",\n  "5203": "Metal keys access",\n  "5204": "Electronic key card access",\n  "5205": "Reading light",\n  "5206": "Earplugs",\n  "5207": "Private curtain",\n  "5211": "Carbon monoxide detector",\n  "5212": "Carbon monoxide source"\n}\n\n```\n\n\n<!--\ntype: tab\ntitle: Property Amenities\n-->\nBelow you will find a list of all property amenities in JSON format.\n```JSON\n{\n  "1": "24-hour front desk",\n  "5": "Air conditioning",\n  "7": "ATM on site",\n  "8": "Baby sitting",\n  "9": "BBQ/Picnic area",\n  "14": "Library",\n  "15": "Car rental",\n  "16": "Casino",\n  "22": "Concierge desk",\n  "26": "Currency exchange",\n  "33": "Elevators",\n  "35": "Fitness Center",\n  "36": "Express Check-in/Check-out",\n  "41": "Airport shuttle (free)",\n  "44": "Game room",\n  "45": "Souvenir/Gift Shop",\n  "49": "Heated pool",\n  "50": "Housekeeping - daily",\n  "53": "Indoor parking",\n  "54": "Indoor pool",\n  "55": "Jacuzzi (Hot Tub)",\n  "60": "Evening Entertainment",\n  "61": "Massage",\n  "62": "Nightclub/DJ",\n  "66": "Outdoor pool",\n  "76": "Restaurant",\n  "77": "Room service",\n  "78": "Safe",\n  "79": "Sauna",\n  "81": "Shoeshine",\n  "83": "Solarium",\n  "86": "Turkish/ Steam Bath",\n  "91": "Tour Desk",\n  "96": "Dry cleaning",\n  "97": "Valet parking",\n  "98": "Vending Machine(snacks)",\n  "116": "Accessible parking",\n  "122": "Shops (on site)",\n  "149": "Grocery shopping service available",\n  "165": "Bar",\n  "168": "Laundry",\n  "173": "Breakfast",\n  "186": "Street parking",\n  "193": "Playground",\n  "197": "Lockers",\n  "198": "Non-smoking rooms",\n  "202": "Bicycle rentals",\n  "228": "Business center",\n  "230": "Secured parking",\n  "233": "Tennis court",\n  "234": "Water Sport Facilities (on site)",\n  "236": "Golf Course (within 2 miles)",\n  "237": "Horseback riding",\n  "239": "Beachfront",\n  "242": "Heating",\n  "262": "Shared Kitchen",\n  "269": "Meeting/Banquet Facilities",\n  "272": "Skiing",\n  "282": "Airport shuttle service (surcharge)",\n  "283": "Baggage Storage",\n  "292": "Newspaper",\n  "310": "Hypoallergenic room available",\n  "312": "All Spaces Non-Smoking (public and private)",\n  "316": "Electric vehicle charging station",\n  "327": "Events ticket service",\n  "342": "Snack bar",\n  "5154": "Swimming pool",\n  "5044": "Spa and wellness centre",\n  "5041": "Family Rooms",\n  "5123": "Airport shuttle with surcharge",\n  "5086": "Fitness centre",\n  "5006": "Terrace",\n  "5005": "Garden",\n  "5056": "Water park",\n  "5054": "Kids\' club",\n  "5000": "Breakfast in the room",\n  "5001": "Public transport tickets",\n  "5002": "Bikes available (free)",\n  "5003": "Outdoor furniture",\n  "5004": "Outdoor fireplace",\n  "5007": "Sun terrace",\n  "5008": "Chapel/shrine",\n  "5009": "Shared lounge/TV area",\n  "5010": "Ironing service",\n  "5011": "Trouser press",\n  "5012": "Designated smoking area",\n  "5013": "Pet basket",\n  "5014": "Pet bowls",\n  "5015": "Beach",\n  "5016": "Bowling",\n  "5017": "Darts",\n  "5018": "Fishing",\n  "5020": "Hiking",\n  "5021": "Minigolf",\n  "5022": "Snorkeling",\n  "5023": "Squash",\n  "5024": "Windsurfing",\n  "5025": "Billiard",\n  "5026": "Table tennis",\n  "5027": "Canoeing",\n  "5028": "Ski-to-door access",\n  "5029": "Diving",\n  "5030": "Tennis equipment",\n  "5031": "Badminton equipment",\n  "5032": "Cycling",\n  "5033": "Ski storage",\n  "5034": "Ski school",\n  "5035": "Ski equipment hire (on site)",\n  "5036": "Ski pass vendor",\n  "5037": "Private beach area",\n  "5039": "Rooms/Facilities for Disabled",\n  "5040": "Hair dresser-beautician",\n  "5042": "Viproom facilities",\n  "5043": "Bridal Suite",\n  "5045": "Karaoke",\n  "5046": "Soundproof-rooms",\n  "5047": "Packed Lunches",\n  "5048": "Ticket service",\n  "5049": "Entertainment Staff",\n  "5050": "Private Check-in/Check-out",\n  "5051": "Special Diet Menus (on request)",\n  "5052": "Vending Machine (drinks)",\n  "5053": "Hot Spring Bath",\n  "5055": "Minimarket on site",\n  "5057": "Adult only",\n  "5058": "Open-air bath",\n  "5059": "Public bath",\n  "5060": "Water slide",\n  "5061": "Board games/puzzles",\n  "5062": "Book/DVD/Music library for children",\n  "5063": "Indoor play area",\n  "5064": "Kids\' outdoor play equipment",\n  "5065": "Baby safety gates",\n  "5066": "Children television networks",\n  "5067": "Kid meals",\n  "5068": "Kid-friendly buffet",\n  "5069": "Pool towels",\n  "5070": "Wine/Champagne",\n  "5071": "Bottle of water",\n  "5072": "Fruits",\n  "5073": "Chocolate/Cookies",\n  "5074": "Strollers",\n  "5075": "On-site coffee house",\n  "5076": "Sun loungers or beach chairs",\n  "5077": "Sun umbrellas",\n  "5078": "Picnic area",\n  "5079": "Beauty Services",\n  "5080": "Spa Facilities",\n  "5081": "Steam room",\n  "5082": "Spa lounge/relaxation area",\n  "5083": "Foot bath",\n  "5084": "Spa/wellness packages",\n  "5085": "Massage chair",\n  "5087": "Yoga classes",\n  "5088": "Fitness classes",\n  "5089": "Personal trainer",\n  "5090": "Fitness/spa locker rooms",\n  "5091": "Kids pool",\n  "5092": "Shuttle Service",\n  "5093": "Temporary art galleries",\n  "5094": "Pub crawls",\n  "5095": "Stand-up comedy",\n  "5096": "Movie nights",\n  "5097": "Walking tours",\n  "5098": "Bike tours",\n  "5099": "Themed dinner nights",\n  "5100": "Happy hour",\n  "5101": "Tour or class about local culture",\n  "5102": "Cooking class",\n  "5103": "Live music/performance",\n  "5104": "Live sports events (broadcast)",\n  "5105": "Archery",\n  "5106": "Aerobics",\n  "5107": "Bingo",\n  "5108": "Ski Shuttle",\n  "5109": "Outdoor Swimming Pool (all year)",\n  "5110": "Outdoor Swimming Pool (seasonal)",\n  "5111": "Indoor Swimming Pool (all year)",\n  "5112": "Indoor Swimming Pool (seasonal)",\n  "5113": "Swimming pool toys",\n  "5114": "Rooftop pool",\n  "5115": "Infinity pool",\n  "5116": "Pool with view",\n  "5117": "Salt-water pool",\n  "5118": "Plunge pool",\n  "5119": "Pool bar",\n  "5120": "Shallow end pool",\n  "5121": "Pool cover",\n  "5122": "Fence around pool",\n  "5124": "Property is wheel chair accessible",\n  "5125": "Toilet with grab rails",\n  "5126": "Higher level toilet",\n  "5127": "Low bathroom sink",\n  "5128": "Bathroom emergency pull cord",\n  "5129": "Visual aids: Braille",\n  "5130": "Visual aids: Tactile Signs",\n  "5131": "Auditory Guidance",\n  "5132": "Back massage",\n  "5133": "Neck massage",\n  "5134": "Foot massage",\n  "5135": "Couples massage",\n  "5136": "Head massage",\n  "5137": "Hand massage",\n  "5138": "Full body massage",\n  "5139": "Facial treatments",\n  "5140": "Waxing services",\n  "5141": "Make up services",\n  "5142": "Hair treatments",\n  "5143": "Manicure",\n  "5144": "Pedicure",\n  "5145": "Hair cut",\n  "5146": "Hair colouring",\n  "5147": "Hair styling",\n  "5148": "Body Treatments",\n  "5149": "Body scrub",\n  "5150": "Body wrap",\n  "5151": "Light therapy",\n  "5152": "Shuttle Service (free)",\n  "5153": "Shuttle Service (surcharge)",\n  "5156": "No Single-Use Toiletries",\n  "5157": "Towels Changed Upon Request",\n  "5158": "24-hour security",\n  "5159": "Security alarm",\n  "5160": "Smoke alarms",\n  "5161": "CCTV in common areas",\n  "5162": "CCTV outside property",\n  "5163": "Fire extinguishers",\n  "5164": "Key access",\n  "5165": "Key card access",\n  "5166": "Carbon monoxide detector",\n  "5167": "Carbon monoxide source",\n  "5168": "No plastic stirrers",\n  "5169": "No plastic straws",\n  "5170": "No plastic cups",\n  "5171": "No plastic bottles for water",\n  "5172": "No plastic bottles for non-water",\n  "5173": "No plastic cutlery",\n  "5174": "Keycard for room electricity",\n  "5175": "Opt-out from daily room cleaning",\n  "5176": "Refillable water stations",\n  "5177": "Bike rental",\n  "5178": "Bike parking",\n  "6000": "Lunch",\n  "6001": "Dinner"\n}\n```\n\n<!-- type: tab-end -->',
+  ),
+)
+
+export type AmenitySchema = v.InferOutput<typeof AmenitySchema>
+
+export const MoneySchema = v.pipe(
+  v.object({
+    amount: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Amount in the smallest unit of the currency. E.g. 234.56 € is expressed as 23456 (in Euro cents to avoid rounding errors in calculations).',
+      ),
+      v.metadata({ examples: [9500] }),
+    ),
+    currency: v.pipe(
+      v.object({
+        code: v.pipe(
+          v.string(),
+          v.description('Three-character currency code in ISO 4217 notation.'),
+          v.metadata({ examples: ['EUR'] }),
+        ),
+      }),
+      v.description('Details of the currency.'),
+    ),
+  }),
+  v.description(
+    'An amount of money in the specified currency (used in the context of prices, fees, refunds etc.)',
+  ),
+)
+
+export type MoneySchema = v.InferOutput<typeof MoneySchema>
+
+export const CancellationFeeSchema = v.pipe(
+  v.object({
+    count: v.optional(
+      v.pipe(
+        v.number(),
+        v.description(
+          'The value that is used in calculation of the cost. This could be 50 in case of a 50% fee being charged for a type "PERCENTAGE" or 2 in case of the initial two nights of the stay being charged in full as a fee if the type is "NIGHTS".',
+        ),
+        v.metadata({ examples: [100] }),
+      ),
+    ),
+    price: MoneySchema,
+    type: v.pipe(
+      v.picklist(['NON_REFUNDABLE', 'PERCENTAGE', 'NONE', 'NIGHTS', 'FLAT']),
+      v.description(
+        'The way in which the cancellation fee is calculated. This can be "NONE" in case a full refund is paid out, "NON_REFUNDABLE" if no refund is paid out and the full amount is due, "PERCENTAGE" if a percentage of the total price for the stay is charged as cancellation fee, "NIGHTS" if a defined number of initial nights of the stay are charged in full as cancellation fee or "FLAT" in case a flat cancellation fee is charged.',
+      ),
+      v.metadata({ examples: ['PERCENTAGE'] }),
+    ),
+  }),
+  v.description('Describes the costs associated with a cancellation and how it is calculated.'),
+)
+
+export type CancellationFeeSchema = v.InferOutput<typeof CancellationFeeSchema>
+
+export const CancellationPolicySchema = v.pipe(
+  v.object({
+    end: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          "The time (in the hotel's local timezone) at which the policy takes effect, in ISO 8601 format. If omitted, the policy applies open-ended until the guests' stay.",
+        ),
+        v.metadata({ examples: ['2020-12-17 23:59:59.999'] }),
+      ),
+    ),
+    fee: CancellationFeeSchema,
+    formatted: v.pipe(
+      v.string(),
+      v.description(
+        'Human-readable plain English cancellation policy information, ready to be shown to your guests.',
+      ),
+      v.metadata({ examples: ['Non-refundable after October 19, 2021 00:00'] }),
+    ),
+    start: v.pipe(
+      v.string(),
+      v.description(
+        "The time (in the hotel's local timezone) at which the policy takes effect, in ISO 8601 format. If omitted, the policy is already in effect.",
+      ),
+      v.metadata({ examples: ['2020-12-15 23:59:59.999'] }),
+    ),
+  }),
+  v.description('A rule that applies if the booking is cancelled.'),
+)
+
+export type CancellationPolicySchema = v.InferOutput<typeof CancellationPolicySchema>
+
+export const RateComponentSchema = v.pipe(
+  v.object({
+    formatted: v.pipe(
+      v.string(),
+      v.description(
+        'Human-readable plain English version of the component included in the rate, ready to be shown to your guests.',
+      ),
+      v.metadata({ examples: ['breakfast'] }),
+    ),
+    includedInRate: v.optional(v.boolean()),
+    type: v.pipe(
+      v.picklist(['BREAKFAST', 'LUNCH', 'DINNER', 'WELCOME_BEVERAGE', 'ALL_INCLUSIVE']),
+      v.description(
+        'The type of product or service included in the price. We currently support rates including "BREAKFAST", "LUNCH", "DINNER" and "ALL_INCLUSIVE".',
+      ),
+      v.metadata({ examples: ['BREAKFAST'] }),
+    ),
+  }),
+  v.description(
+    'Product or service offered as part of a rate in addition to accommodation in the room.',
+  ),
+)
+
+export type RateComponentSchema = v.InferOutput<typeof RateComponentSchema>
+
+export const HotelAgreementStubSchema = v.pipe(
+  v.nullable(
+    v.object({
+      conditions: v.optional(
+        v.pipe(
+          v.array(v.pipe(v.string(), v.metadata({ examples: ['PRIVATE_RATE'] }))),
+          v.description(
+            'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+          ),
+        ),
+      ),
+      dealId: v.pipe(
+        v.string(),
+        v.description('The unique identifier for this deal request.'),
+        v.metadata({ examples: ['D1234'] }),
+      ),
+      dealsSellable: v.optional(
+        v.pipe(
+          v.partial(
+            v.object({
+              remaining: v.pipe(
+                v.number(),
+                v.description('The amount of deals remaining that can sold.'),
+                v.metadata({ examples: [5] }),
+              ),
+            }),
+          ),
+          v.description('There is a limit to the number of deals that can be sold. '),
+        ),
+      ),
+      discount: v.optional(
+        v.pipe(
+          v.partial(
+            v.object({
+              count: v.pipe(
+                v.number(),
+                v.description('This is the amount of discount received.'),
+                v.metadata({ examples: [10] }),
+              ),
+              type: v.pipe(
+                v.string(),
+                v.description('This is the type of discount which can be: PERCENTAGE or FLAT_FEE.'),
+                v.metadata({ examples: ['FLATFEE'] }),
+              ),
+            }),
+          ),
+          v.description(
+            "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+          ),
+          v.metadata({ examples: [{ count: 10, type: 'PERCENTAGE' }] }),
+        ),
+      ),
+      hotelAgreementId: v.pipe(
+        v.string(),
+        v.description('Unique identifier for the hotel agreement.'),
+        v.metadata({ examples: ['A82983'] }),
+      ),
+      href: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('URI that allows access to the full deal information.'),
+          v.metadata({ examples: ['v1/deal-requests/D1234/agreements/A76543'] }),
+        ),
+      ),
+      specialInstructions: v.pipe(
+        v.nullable(v.string()),
+        v.description(
+          'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy.',
+        ),
+        v.metadata({
+          examples: ['This deal can only be sold via desktop (not allowed for mobile apps)'],
+        }),
+      ),
+    }),
+  ),
+  v.description('Essential information on an agreement with a hotel.'),
+)
+
+export type HotelAgreementStubSchema = v.InferOutput<typeof HotelAgreementStubSchema>
+
+export const TaxOrFeeSchema = v.pipe(
+  v.partial(
+    v.object({
+      category: v.pipe(
+        v.picklist(['VAT', 'CITY_TAX', 'OTHER']),
+        v.description('Structured information on what type the type of tax or fee.'),
+      ),
+      charges: MoneySchema,
+      formatted: v.pipe(
+        v.pipe(v.string(), v.minCodePoints(1)),
+        v.description(
+          'Formatted English description of this tax or fee, ready to be shown to your guests.',
+        ),
+        v.metadata({ examples: ['10% VAT'] }),
+      ),
+    }),
+  ),
+  v.description('Details of a tax or fee (included or excluded in a rate).'),
+)
+
+export type TaxOrFeeSchema = v.InferOutput<typeof TaxOrFeeSchema>
+
+export const BookedRateSchema = v.pipe(
+  v.object({
+    cancellationPolicies: v.pipe(
+      v.array(CancellationPolicySchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    components: v.pipe(
+      v.array(RateComponentSchema),
+      v.minLength(0),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    end: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        v.minCodePoints(1),
+      ),
+      v.metadata({ examples: ['2021-11-23'] }),
+    ),
+    hotelAgreement: HotelAgreementStubSchema,
+    maxOccupancy: v.optional(v.number()),
+    retailRate: v.pipe(
+      v.object({
+        taxesAndFees: v.pipe(
+          v.partial(
+            v.object({
+              includedInRate: v.pipe(
+                v.pipe(v.array(TaxOrFeeSchema), v.minLength(0)),
+                v.description(
+                  'Taxes and fees that are included in the `retailRate.total` price paid at the time of booking.',
+                ),
+              ),
+              payAtHotel: v.pipe(
+                v.pipe(v.array(TaxOrFeeSchema), v.minLength(0)),
+                v.description(
+                  'Taxes and fees that need to be payed at the hotel (often upon arrival or departure). This frequently happens for fees that only need to be collected based on certain conditions (e.g. a guest coming from abroad or being older than a certain age).',
+                ),
+              ),
+            }),
+          ),
+          v.description(
+            'Breakdown of taxes (e.g. VAT, city tax) and fees (e.g. cleaning or resort fees).',
+          ),
+        ),
+        total: MoneySchema,
+      }),
+      v.description(
+        "The public retail rate you should quote and charge your guest. You're not allowed to quote or charge an amount lower than this if your website or app is publicly accessible.",
+      ),
+    ),
+    sellerCommissionPercentage: v.pipe(
+      v.pipe(v.number(), v.minValue(-3.4028234663852886e38), v.maxValue(3.4028234663852886e38)),
+      v.description(
+        'The commission percentage you as a seller will earn from this booking, based on `retailRate.total`.',
+      ),
+      v.metadata({ examples: [9.5] }),
+    ),
+    start: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        v.minCodePoints(1),
+      ),
+      v.metadata({ examples: ['2021-11-20'] }),
+    ),
+  }),
+  v.description(
+    'Information on the price of the booked room, other components of the room (such as breakfast, lunch or a welcome drink) and the cancellation policies that apply.',
+  ),
+)
+
+export type BookedRateSchema = v.InferOutput<typeof BookedRateSchema>
+
+export const NotesBookedRoomSchema = v.pipe(
+  v.object({
+    fromGuest: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Notes your guest has entered as part of the booking for this booked room. These allow them to communicate anything noteworthy about this booked room to the hotel, e.g. special instructions around room setup, that the minibar should not contain any alcoholic beverages or a wheelchair-accessible room is required.',
+      ),
+    ),
+    fromSeller: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Notes from you as a seller allow you to communicate any instructions for this booked room. These are communicated to the hotel as coming from you. You can use this field to provide the hotel with pointers about e.g. room setup, connecting doors that need to be opened, extrabeds to be placed in the rooms or any other instructions.',
+      ),
+    ),
+  }),
+  v.description(
+    "Notes about this booked room. These might be requests for room setup (e.g. extra beds or requests to remove alcoholic beverages from the minibar) or other requests related to this particular booked room.\nThese fields allow for **Markdown formatting** that's displayed to hotels in its rendered format in most circumstances but might fall back to text-only in scenarios where that's not possible.",
+  ),
+)
+
+export type NotesBookedRoomSchema = v.InferOutput<typeof NotesBookedRoomSchema>
+
+export const BookedRoomSchema = v.pipe(
+  v.object({
+    adults: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.minValue(1)),
+        v.description('Number of adult guests booked for this room type.'),
+      ),
+    ),
+    notes: NotesBookedRoomSchema,
+    rate: BookedRateSchema,
+    roomType: v.pipe(
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description("The hotel's name for this room type."),
+          v.metadata({ examples: ['Penthouse Suite'] }),
+        ),
+        roomTypeId: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+          v.description('Unique identifier of this room type within the Impala platform.'),
+          v.metadata({ examples: ['d5b192ce-c45f-46da-abf5-3880b429b7cc'] }),
+        ),
+      }),
+      v.description('Booked room'),
+    ),
+    sellerToImpalaPayment: v.optional(MoneySchema),
+  }),
+  v.description(''),
+)
+
+export type BookedRoomSchema = v.InferOutput<typeof BookedRoomSchema>
+
+export const PersonInfoSchema = v.pipe(
+  v.object({
+    email: v.pipe(
+      v.string(),
+      v.description('Email address.'),
+      v.metadata({ examples: ['jocelin.carreon.crespo@example.com'] }),
+    ),
+    firstName: v.pipe(
+      v.string(),
+      v.description('First name.'),
+      v.metadata({ examples: ['Jocelín'] }),
+    ),
+    lastName: v.pipe(
+      v.string(),
+      v.description('Family name or surname.'),
+      v.metadata({ examples: ['Carreón Sample'] }),
+    ),
+  }),
+  v.description('Information on a person and their contact details.'),
+)
+
+export type PersonInfoSchema = v.InferOutput<typeof PersonInfoSchema>
+
+export const TimeRangeSchema = v.pipe(
+  v.partial(
+    v.object({
+      from: v.pipe(
+        v.string(),
+        v.description('Time in ISO 8601 time format.'),
+        v.metadata({ examples: ['13:00'] }),
+      ),
+      to: v.pipe(
+        v.string(),
+        v.description('Time in ISO 8601 time format.'),
+        v.metadata({ examples: ['21:00'] }),
+      ),
+    }),
+  ),
+  v.description(
+    'A time range. Open-ended time ranges are indicated by omitting either `start` or `end` in the object.',
+  ),
+  v.metadata({ examples: [{ from: '12:00', to: '21:00' }] }),
+)
+
+export type TimeRangeSchema = v.InferOutput<typeof TimeRangeSchema>
+
+export const ImageSchema = v.object({
+  altText: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('Alternative text for the image (to be used e.g. to cater to screenreaders).'),
+      v.metadata({ examples: ['A photo of an object'] }),
+    ),
+  ),
+  height: v.pipe(v.number(), v.description('Height in pixels.'), v.metadata({ examples: [4000] })),
+  url: v.pipe(
+    v.pipe(v.string(), v.url()),
+    v.description(
+      'The url of this image. The url of an image might change over time, and we therefore advise not to store or cache image URLs within your app beyond a few minutes.',
+    ),
+    v.metadata({ examples: ['https://cdn.impala.travel/ckhlsuxbb000b3b666rr9ussq.jpg'] }),
+  ),
+  width: v.pipe(v.number(), v.description('Width in pixels.'), v.metadata({ examples: [4000] })),
+})
+
+export type ImageSchema = v.InferOutput<typeof ImageSchema>
+
+export const LocationSchema = v.pipe(
+  v.object({
+    latitude: v.pipe(
+      v.number(),
+      v.description('WGS 84 latitude.'),
+      v.metadata({ examples: [58.386186] }),
+    ),
+    longitude: v.pipe(
+      v.number(),
+      v.description('WGS 84 longitude.'),
+      v.metadata({ examples: [-9.952549] }),
+    ),
+  }),
+  v.description('Precise location on a map (using WGS 84 longitude and latitude notation)'),
+)
+
+export type LocationSchema = v.InferOutput<typeof LocationSchema>
+
+export const HotelStubSchema = v.pipe(
+  v.object({
+    address: AddressSchema,
+    checkIn: v.optional(TimeRangeSchema),
+    checkOut: v.optional(TimeRangeSchema),
+    emails: v.optional(v.array(v.string())),
+    hotelId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+      v.description('Unique identifier for this hotel within the Impala platform.'),
+      v.metadata({ examples: ['60a06628-2c71-44bf-9685-efbd2df4179e'] }),
+    ),
+    href: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('URI that allows access to the full hotel information.'),
+        v.metadata({ examples: ['/v1/hotels/60a06628-2c71-44bf-9685-efbd2df4179e'] }),
+      ),
+    ),
+    images: v.pipe(
+      v.array(ImageSchema),
+      v.description(
+        'Photos of the hotel, sorted in the recommended display order (e.g. for photo galleries) starting with the recommended hero image.',
+      ),
+    ),
+    location: LocationSchema,
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the hotel.'),
+      v.metadata({ examples: ['Impala Minimalist Palace'] }),
+    ),
+    phoneNumbers: v.optional(
+      v.pipe(v.array(v.string()), v.description("The hotel's phone number(s)")),
+    ),
+    starRating: v.pipe(
+      v.nullable(v.number()),
+      v.description('The star rating (or star-equivalent rating)'),
+      v.metadata({ examples: [2.5] }),
+    ),
+    timezone: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The timezone the hotel is in - e.g AST'),
+        v.metadata({ examples: ['AST'] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Essential information on a hotel returned as part of other resources, linking to the full resource within its `href` field.',
+  ),
+)
+
+export type HotelStubSchema = v.InferOutput<typeof HotelStubSchema>
+
+export const BookingSchema = v.pipe(
+  v.object({
+    bookedRooms: v.pipe(v.array(BookedRoomSchema), v.description('List of rooms booked')),
+    bookingId: v.pipe(
+      v.string(),
+      v.description('Unique identifier for this booking within the Impala platform.'),
+      v.metadata({ examples: ['IM-0199-00000103'] }),
+    ),
+    cancellation: v.optional(
+      v.pipe(
+        v.nullable(v.object({ fee: CancellationFeeSchema })),
+        v.description(
+          'Returned in case the booking (or parts of it) has been cancelled. Contains information on the cancellation.',
+        ),
+      ),
+    ),
+    contact: v.pipe(
+      v.intersect([
+        PersonInfoSchema,
+        v.object({
+          contactId: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+              ),
+            ),
+            v.description('Unique identifier of this guest within the Impala platform.'),
+            v.metadata({ examples: ['3c8aa2ff-5e5e-4f23-bcfc-9036ba818a84'] }),
+          ),
+        }),
+      ]),
+      v.description('Guest details for this booking.'),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time (in UTC and ISO 8601 format) when the booking was created.'),
+      v.metadata({ examples: ['2020-10-20T12:38:22Z'] }),
+    ),
+    end: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('The departure date of the booking.'),
+      v.metadata({ examples: ['2020-10-24'] }),
+    ),
+    hotel: HotelStubSchema,
+    hotelConfirmationCode: v.optional(
+      v.pipe(
+        v.nullable(v.string()),
+        v.description("The hotel's confirmation identifier for this booking."),
+        v.metadata({ examples: ['04M3995'] }),
+      ),
+    ),
+    notes: v.pipe(
+      v.object({
+        fromGuest: v.pipe(
+          v.nullable(v.string()),
+          v.description(
+            "Notes your guest has entered as part of the booking. These allow them to communicate anything to the hotel (e.g. that they're travelling for a special occassion or have a particular room assignment preference).",
+          ),
+        ),
+        fromSeller: v.pipe(
+          v.nullable(v.string()),
+          v.description(
+            'Notes you as a seller want to communicated to the hotel. These might be around operational processes to watch out for. Impala communicates these as coming from you.',
+          ),
+        ),
+      }),
+      v.description(
+        "The notes that were transmitted to the hotel as part of this booking.\n\nThese fields allow for **Markdown formatting** that's displayed to hotels in its rendered format in most circumstances but might fall back to text-only in scenarios where that's not possible.",
+      ),
+    ),
+    paymentBearerToken: v.optional(
+      v.pipe(
+        v.nullable(v.string()),
+        v.description(
+          'If status is PAYMENT_REQUIRED, then this should be used as the Authorisation header for the POST to the /payments endpoint.',
+        ),
+      ),
+    ),
+    paymentClientSecret: v.optional(
+      v.pipe(
+        v.nullable(v.string()),
+        v.description(
+          'If status is PAYMENT_REQUIRED, then this should be used as the client secret when rendering Impala Payment Elements in the UI.',
+        ),
+      ),
+    ),
+    start: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('The arrival date of the booking.'),
+      v.metadata({ examples: ['2020-10-21'] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELLED', 'PENDING', 'ACCEPTED', 'PAYMENT_REQUIRED', 'PAYMENT_ABANDONED']),
+      v.description(
+        "Status of this booking within the Impala platform. When you make a booking, it'll first appear as `PENDING` until we receive the hotel's confirmation details. At this point your booking will move to `ACCEPTED`.",
+      ),
+      v.metadata({ examples: ['ACCEPTED'] }),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        'Date and time (in UTC and ISO 8601 format) when the booking was last updated.',
+      ),
+      v.metadata({ examples: ['2020-10-22T20:12:33Z'] }),
+    ),
+  }),
+  v.description('Details of an existing booking.'),
+)
+
+export type BookingSchema = v.InferOutput<typeof BookingSchema>
+
+export const NotesBookingSchema = v.pipe(
+  v.partial(
+    v.object({
+      fromGuest: v.pipe(
+        v.string(),
+        v.description(
+          'Notes a guest has entered as they made the book can be added here. This allows you to display a free text field to your guests where they can enter any information they want to communicate to the hotel (e.g. that their booking is for a special occassion or that they have a particular room preference).',
+        ),
+      ),
+      fromSeller: v.pipe(
+        v.string(),
+        v.description(
+          'Notes you as a seller want to communicate to the hotel. You might use this field to communicate operational processes to watch out for (e.g. providing the hotel with context around where the booking was made or what to watch out for) or information about the guest.',
+        ),
+      ),
+    }),
+  ),
+  v.description(
+    'Notes allow sellers to their guests to communicate relevant information to the hotel.',
+  ),
+)
+
+export type NotesBookingSchema = v.InferOutput<typeof NotesBookingSchema>
+
+export const BookingRequestSchema = v.object({
+  bookingContact: v.pipe(
+    PersonInfoSchema,
+    v.description('Details of your guest (will be provided to the hotel in case of questions).'),
+  ),
+  end: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ),
+    v.description('The last day of the desired stay range in ISO 8601 format YYYY-MM-DD.'),
+  ),
+  notes: v.optional(NotesBookingSchema),
+  paymentType: v.optional(
+    v.pipe(v.literal('API'), v.description('How will the guest make payment for this booking?')),
+  ),
+  rooms: v.pipe(
+    v.array(
+      v.object({
+        adults: v.pipe(
+          v.number(),
+          v.description('The number of adult guests staying in the room.'),
+          v.metadata({ examples: [2] }),
+        ),
+        notes: v.optional(NotesBookedRoomSchema),
+        rateId: v.pipe(
+          v.string(),
+          v.description(
+            'The unique identifier of this rate within Impala. Every rate returned in the `roomTypes[].rates[]` array when retrieving hotel availability includes this id.',
+          ),
+          v.metadata({
+            examples: [
+              '3rX3IaqkpJaPlttxoFoM3uDcHJEZCAuByqfBSLUPMvkBGyu7IAlhbxl3rZ7cVmVj6TbXL4EfiHlTA',
+            ],
+          }),
+        ),
+      }),
+    ),
+    v.description('List of room type identifiers to be booked.'),
+  ),
+  start: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ),
+    v.description('The first day of the desired stay range in ISO 8601 format YYYY-MM-DD.'),
+  ),
+})
+
+export type BookingRequestSchema = v.InferOutput<typeof BookingRequestSchema>
+
+export const RatePlanRoomSchema = v.object({
+  adults: v.pipe(v.number(), v.description('number of adult guests')),
+  notes: v.optional(NotesBookedRoomSchema),
+  price: v.intersect([
+    MoneySchema,
+    v.pipe(
+      v.any(),
+      v.description('Sum of rates taken from rate-plans endpoint between start and end dates'),
+    ),
+  ]),
+  ratePlanId: v.number(),
+  roomTypeId: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type RatePlanRoomSchema = v.InferOutput<typeof RatePlanRoomSchema>
+
+export const BookingRequestWithRatePlansSchema = v.pipe(
+  v.object({
+    bookingContact: v.pipe(
+      v.object({
+        email: v.optional(
+          v.pipe(v.string(), v.description('The email address of the guest for the booking.')),
+        ),
+        firstName: v.pipe(
+          v.string(),
+          v.description('The first name of the guest for the booking.'),
+        ),
+        lastName: v.pipe(v.string(), v.description('The first name of the guest for the booking.')),
+      }),
+      v.description('Contact data to the guest that booked the accomodation'),
+    ),
+    dealId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'The id of the deal that contains agreement made between the hotel and company',
+        ),
+      ),
+    ),
+    end: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('The last day of the desired stay range in ISO 8601 format YYYY-MM-DD.'),
+    ),
+    notes: v.optional(NotesBookingSchema),
+    paymentType: v.optional(
+      v.pipe(v.literal('API'), v.description('How will the guest make payment for this booking?')),
+    ),
+    rooms: v.pipe(
+      v.array(RatePlanRoomSchema),
+      v.description('Array of rooms booked within this booking'),
+    ),
+    start: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('The first day of the desired stay range in ISO 8601 format YYYY-MM-DD.'),
+    ),
+  }),
+  v.description('Request body with the explicit rate taken from the rate calendar endpoint'),
+)
+
+export type BookingRequestWithRatePlansSchema = v.InferOutput<
+  typeof BookingRequestWithRatePlansSchema
+>
+
+export const ConditionsSchema = v.pipe(
+  v.object({
+    cancellationDeadline: v.nullable(v.number()),
+    cancellationPolicy: v.pipe(
+      v.nullable(
+        v.picklist([
+          'FREE_CANCELLATION',
+          'FREE_CANCELLATION_24',
+          'FREE_CANCELLATION_48',
+          'FREE_CANCELLATION_WEEK',
+          'NON_REFUNDABLE',
+        ]),
+      ),
+      v.description('Type of cancellation policy applicable to the rate'),
+    ),
+  }),
+  v.description('Conditions described by the rate plan.'),
+)
+
+export type ConditionsSchema = v.InferOutput<typeof ConditionsSchema>
+
+export const DealRequestSchema = v.pipe(
+  v.object({
+    bookingWindowRestriction: v.pipe(
+      v.nullable(
+        v.partial(
+          v.object({
+            maxDaysBeforeCheckIn: v.pipe(
+              v.nullable(v.number()),
+              v.description(
+                'Maximum number of days (inclusive) before check-in that this deal can be booked with',
+              ),
+            ),
+            minDaysBeforeCheckIn: v.pipe(
+              v.nullable(v.number()),
+              v.description(
+                'Minimum number of days (inclusive) before check-in that this deal can be booked with',
+              ),
+            ),
+          }),
+        ),
+      ),
+      v.description('Only show and apply this deal for bookings made min/max days before check-in'),
+    ),
+    cancellationPolicy: v.pipe(
+      v.nullable(
+        v.object({
+          count: v.pipe(
+            v.number(),
+            v.description('This is the cancellation policy applicable to the deal.'),
+            v.metadata({ examples: [2] }),
+          ),
+          type: v.pipe(
+            v.picklist(['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT', 'DAYS_BEFORE_ARRIVAL_AT_CHECK_IN_TIME']),
+            v.description('Cancellation may exist in minutes, hours or days prior to a stay.'),
+            v.metadata({ examples: ['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT'] }),
+          ),
+        }),
+      ),
+      v.description(
+        "Public rates hotels offer come with cancellation policies the hotel defines (e.g. free to cancel until 14 days before arrival). If you agree on cancellation policies here, this means they override the hotel's own policies for any booking made with this deal (e.g. free to cancel until two days before arrival).",
+      ),
+    ),
+    commission: v.pipe(
+      v.nullable(
+        v.object({
+          count: v.pipe(
+            v.number(),
+            v.description('This is the amount of commission you will receive.'),
+            v.metadata({ examples: [14] }),
+          ),
+          type: v.pipe(
+            v.literal('PERCENTAGE'),
+            v.description('This is the type of commission which can be: PERCENTAGE or FLAT_FEE.'),
+            v.metadata({ examples: ['PERCENTAGE'] }),
+          ),
+        }),
+      ),
+      v.description(
+        'Rather than the commission Impala has pre-negotiated with the hotel, bookings made with this deal will generate the commission defined here for you.',
+      ),
+    ),
+    conditions: v.pipe(
+      v.array(
+        v.pipe(
+          v.picklist(['PACKAGED', 'PRIVATE_RATE']),
+          v.description(
+            "The conditions under which you commit to selling this deal. If no value is returned, you're able to sell this deal publicly on a website or app where it's discoverable by search engines and meta search engines. If `PRIVATE_RATE` is returned, this deal can only be shown behind a login and can't be advertised publicly to visitors of your app, website or service. If `PACKAGED` is returned, you've committed to selling this deal with opaque pricing as part of a package with other services like flights, tours.",
+          ),
+          v.metadata({ examples: ['PRIVATE_RATE'] }),
+        ),
+      ),
+      v.description(
+        'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+      ),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        "Date and time (in UTC and ISO 8601 format) when the deal's static content was created.",
+      ),
+      v.metadata({ examples: ['2020-01-01T10:36:25.267Z'] }),
+    ),
+    dealRequestId: v.pipe(
+      v.string(),
+      v.description('The unique identifier for this deal request'),
+      v.metadata({ examples: ['D4578932323'] }),
+    ),
+    dealRequestStatus: v.pipe(
+      v.picklist(['PENDING', 'ACCEPTED', 'REJECTED']),
+      v.description('The status of the deal request.'),
+      v.metadata({ examples: ['ACCEPTED'] }),
+    ),
+    dealType: v.pipe(
+      v.picklist(['SENT_ON_IMPALA', 'EXTERNAL', 'IMPALA_SHARED']),
+      v.description('The type of the deal request.'),
+      v.metadata({ examples: ['IMPALA_SHARED'] }),
+    ),
+    discount: v.pipe(
+      v.object({
+        count: v.pipe(
+          v.number(),
+          v.description('The amount of discount received.'),
+          v.metadata({ examples: [5] }),
+        ),
+        type: v.pipe(
+          v.picklist(['PERCENTAGE', 'FLAT_FEE']),
+          v.description('The type of discount, either PERCENTAGE or FLAT_FEE.'),
+          v.metadata({ examples: ['PERCENTAGE'] }),
+        ),
+      }),
+      v.description(
+        "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+      ),
+    ),
+    lengthOfStay: v.pipe(
+      v.object({
+        max: v.pipe(
+          v.nullable(v.pipe(v.number(), v.integer())),
+          v.description(
+            'The maximum number of nights (inclusive) a guest can stay to be able to book this deal.',
+          ),
+          v.metadata({ examples: [14] }),
+        ),
+        min: v.pipe(
+          v.pipe(v.number(), v.integer()),
+          v.description(
+            'The minimum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      }),
+      v.description(
+        "You're agreeing with the hotel that any booking made will have a minimum and/or maximum amount of nights.",
+      ),
+    ),
+    sellableInDateRanges: v.pipe(
+      v.nullable(
+        v.pipe(
+          v.array(
+            v.object({
+              end: v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                  v.minCodePoints(1),
+                ),
+                v.description('The last date on which you can sell rates using this deal.'),
+                v.metadata({ examples: ['2021-12-31'] }),
+              ),
+              start: v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                  v.minCodePoints(1),
+                ),
+                v.description('The earliest date on which you can sell rates using this deal.'),
+                v.metadata({ examples: ['2021-01-01'] }),
+              ),
+            }),
+          ),
+          v.minLength(1),
+          v.check((input) => new Set(input).size === input.length),
+        ),
+      ),
+      v.description('The date ranges within which you can sell rates using this deal.'),
+    ),
+    specialInstructions: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy. ',
+      ),
+      v.metadata({
+        examples: ['This deal can only be sold via desktop (not allowed for mobile apps)'],
+      }),
+    ),
+    stayDateRanges: v.pipe(
+      v.pipe(
+        v.array(
+          v.object({
+            end: v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+                v.minCodePoints(1),
+              ),
+              v.description(
+                'The last departure date guests can book for the conditions you agreed.',
+              ),
+              v.metadata({ examples: ['2021-12-31'] }),
+            ),
+            start: v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+                v.minCodePoints(1),
+              ),
+              v.description(
+                'The earliest arrival date guests can book for the conditions you agreed.',
+              ),
+              v.metadata({ examples: ['2021-01-01'] }),
+            ),
+          }),
+        ),
+        v.minLength(1),
+        v.check((input) => new Set(input).size === input.length),
+      ),
+      v.description(
+        'The date ranges within which guests you sell can stay at the hotel with the conditions you agree, given the hotel has rooms available.',
+      ),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        "Date and time (in UTC and ISO 8601 format) when the deal's static content was last updated.",
+      ),
+      v.metadata({ examples: ['2020-11-27T10:46:35.569Z'] }),
+    ),
+  }),
+  v.description(
+    "A deal request you've sent to hotels on Impala. [Read more about how deal requests work.](deal-requests-and-hotel-agreements.md)",
+  ),
+)
+
+export type DealRequestSchema = v.InferOutput<typeof DealRequestSchema>
+
+export const ExternalUrlSchema = v.partial(
+  v.object({
+    name: v.pipe(
+      v.picklist(['BOOKING.COM', 'HOTELS.COM']),
+      v.description('Destination of the external url'),
+    ),
+    url: v.pipe(v.string(), v.description('Value of the external url')),
+  }),
+)
+
+export type ExternalUrlSchema = v.InferOutput<typeof ExternalUrlSchema>
+
+export const GenericErrorSchema = v.object({
+  code: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('Error code for you to use programatically, for error logging and debugging.'),
+      v.metadata({ examples: ['ERROR_CODE'] }),
+    ),
+  ),
+  message: v.pipe(
+    v.string(),
+    v.description(
+      'Error message intended to aid developers in debugging issues. We strongly advise against displaying this information publicly to your guests as it **might contain sensitive implementation details**.',
+    ),
+    v.metadata({ examples: ['Resource not found'] }),
+  ),
+})
+
+export type GenericErrorSchema = v.InferOutput<typeof GenericErrorSchema>
+
+export const GuestPaymentErrorStubSchema = v.pipe(
+  v.object({
+    code: v.pipe(v.string(), v.metadata({ examples: ['PAYMENT_FAILED'] })),
+    message: v.pipe(
+      v.string(),
+      v.description(
+        'Information about why we could not successfully charge the guest for the booking',
+      ),
+      v.metadata({ examples: ['Incorrect cvc number'] }),
+    ),
+  }),
+  v.description(''),
+)
+
+export type GuestPaymentErrorStubSchema = v.InferOutput<typeof GuestPaymentErrorStubSchema>
+
+export const GuestPaymentStubSchema = v.object({
+  authorisationRedirectUrl: v.optional(
+    v.pipe(v.string(), v.metadata({ examples: ['https://www.starling.3ds.co.uk'] })),
+  ),
+  createdAt: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  paymentId: v.string(),
+  status: v.picklist(['COMPLETED', 'PROCESSING', 'AUTHORISATION_REQUIRED']),
+})
+
+export type GuestPaymentStubSchema = v.InferOutput<typeof GuestPaymentStubSchema>
+
+export const HotelAgreementSchema = v.pipe(
+  v.object({
+    cancellationPolicy: v.pipe(
+      v.nullable(
+        v.object({
+          count: v.pipe(v.number(), v.metadata({ examples: [2] })),
+          type: v.pipe(
+            v.picklist(['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT', 'DAYS_BEFORE_ARRIVAL_AT_CHECK_IN_TIME']),
+            v.metadata({ examples: ['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT'] }),
+          ),
+        }),
+      ),
+      v.description(
+        "Public rates hotels offer come with cancellation policies the hotel defines (e.g. free to cancel until 14 days before arrival). If you agree on cancellation policies here, this means they override the hotel's own policies for any booking made with this deal (e.g. free to cancel until two days before arrival).",
+      ),
+    ),
+    commission: v.pipe(
+      v.nullable(
+        v.object({
+          count: v.pipe(v.number(), v.metadata({ examples: [14] })),
+          type: v.pipe(v.literal('PERCENTAGE'), v.metadata({ examples: ['PERCENTAGE'] })),
+        }),
+      ),
+      v.description(
+        'Rather than the commission Impala has pre-negotiated with the hotel, bookings made with this deal will generate the commission defined here for you.',
+      ),
+    ),
+    conditions: v.pipe(
+      v.array(
+        v.pipe(
+          v.picklist(['PACKAGED', 'PRIVATE_RATE']),
+          v.description(
+            "The conditions under which you commit to selling this deal. If no value is returned, you're able to sell this deal publicly on a website or app where it's discoverable by search engines and meta search engines. If `PRIVATE_RATE` is returned, this deal can only be shown behind a login and can't be advertised publicly to visitors of your app, website or service. If `PACKAGED` is returned, you've committed to selling this deal with opaque pricing as part of a package with other services like flights, tours.",
+          ),
+          v.metadata({ examples: ['PRIVATE_RATE'] }),
+        ),
+      ),
+      v.description(
+        'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+      ),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates) was created.",
+      ),
+      v.metadata({ examples: ['2020-01-01T10:36:25.267Z'] }),
+    ),
+    dealsSellable: v.nullable(v.object({ max: v.number() })),
+    discount: v.pipe(
+      v.object({
+        count: v.pipe(v.number(), v.metadata({ examples: [5] })),
+        type: v.pipe(v.literal('PERCENTAGE'), v.metadata({ examples: ['PERCENTAGE'] })),
+      }),
+      v.description(
+        "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+      ),
+    ),
+    hotelAgreementId: v.pipe(
+      v.string(),
+      v.description('The unique identifier for this hotel agreement'),
+      v.metadata({ examples: ['A82983'] }),
+    ),
+    hotelAgreementStatus: v.picklist(['ACCEPTED', 'REJECTED', 'PENDING']),
+    hotelId: v.pipe(
+      v.string(),
+      v.description('The unique identifier for this deal request'),
+      v.metadata({ examples: ['D4578932323'] }),
+    ),
+    lengthOfStay: v.pipe(
+      v.object({
+        max: v.pipe(
+          v.nullable(v.pipe(v.number(), v.integer())),
+          v.description(
+            'The maximum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+          ),
+          v.metadata({ examples: [14] }),
+        ),
+        min: v.pipe(
+          v.pipe(v.number(), v.integer()),
+          v.description(
+            'The minimum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      }),
+      v.description(
+        "You're agreeing with the hotel that any booking made will have a minimum and/or maximum amount of nights.",
+      ),
+    ),
+    sellableInDateRanges: v.pipe(
+      v.nullable(
+        v.pipe(
+          v.array(
+            v.object({
+              end: v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                  v.minCodePoints(1),
+                ),
+                v.description('The last date on which you can sell rates using this deal.'),
+                v.metadata({ examples: ['2021-12-31'] }),
+              ),
+              start: v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                  ),
+                  v.minCodePoints(1),
+                ),
+                v.description('The date on which you can sell rates using this deal.'),
+                v.metadata({ examples: ['2021-01-01'] }),
+              ),
+            }),
+          ),
+          v.minLength(1),
+          v.check((input) => new Set(input).size === input.length),
+        ),
+      ),
+      v.description('The date ranges within which you can sell rates using this deal.'),
+    ),
+    specialInstructions: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy.',
+      ),
+      v.metadata({
+        examples: ['This deal can only be sold via desktop (not allowed for mobile apps)'],
+      }),
+    ),
+    stayDateRanges: v.pipe(
+      v.pipe(
+        v.array(
+          v.object({
+            end: v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+                v.minCodePoints(1),
+              ),
+              v.description(
+                'The last departure date guests can book for the conditions you agreed.',
+              ),
+              v.metadata({ examples: ['2021-12-31'] }),
+            ),
+            start: v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+                v.minCodePoints(1),
+              ),
+              v.description(
+                'The earliest arrival date guests can book for the conditions you agreed.',
+              ),
+              v.metadata({ examples: ['2021-01-01'] }),
+            ),
+          }),
+        ),
+        v.minLength(1),
+        v.check((input) => new Set(input).size === input.length),
+      ),
+      v.description(
+        'The date ranges within which guests you sell can stay at the hotel with the conditions you agree, given the hotel has rooms available.',
+      ),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates)  was last updated.",
+      ),
+      v.metadata({ examples: ['2020-11-27T10:46:35.569Z'] }),
+    ),
+  }),
+  v.description(
+    'Hotel agreements detail which hotels have accepted/rejected the conditions of your deal request. ',
+  ),
+)
+
+export type HotelAgreementSchema = v.InferOutput<typeof HotelAgreementSchema>
+
+export const RateSchema = v.pipe(
+  v.object({
+    cancellationPolicies: v.pipe(
+      v.array(CancellationPolicySchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    components: v.pipe(
+      v.array(RateComponentSchema),
+      v.minLength(0),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    end: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        v.minCodePoints(1),
+      ),
+      v.metadata({ examples: ['2021-11-23'] }),
+    ),
+    hotelAgreement: HotelAgreementStubSchema,
+    maxOccupancy: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Maximum number of adults included in the rate.'),
+      v.metadata({ examples: [2] }),
+    ),
+    rateId: v.pipe(
+      v.pipe(v.string(), v.minCodePoints(1)),
+      v.metadata({
+        examples: ['3rX3IaqkpJaPlttxoFoM3uDcHJEZCAuByqfBSLUPMvkBGyu7IAlhbxl3rZ7cVmVj6TbXL4EfiHlTA'],
+      }),
+    ),
+    ratePlanId: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.integer()),
+        v.description(
+          'The rate plan ID that is attached to this rate. Each rate plan ID can specify a unique combination of a cancellation policy and a meal plan.',
+        ),
+        v.metadata({ examples: [1] }),
+      ),
+    ),
+    retailRate: v.pipe(
+      v.object({
+        taxesAndFees: v.pipe(
+          v.partial(
+            v.object({
+              includedInRate: v.pipe(
+                v.pipe(v.array(TaxOrFeeSchema), v.minLength(0)),
+                v.description(
+                  'Taxes and fees that are included in the `retailRate.total` price paid at the time of booking.',
+                ),
+              ),
+              payAtHotel: v.pipe(
+                v.pipe(v.array(TaxOrFeeSchema), v.minLength(0)),
+                v.description(
+                  'Taxes and fees that need to be payed at the hotel (often upon arrival or departure). This frequently happens for fees that only need to be collected based on certain conditions (e.g. a guest coming from abroad or being older than a certain age).',
+                ),
+              ),
+            }),
+          ),
+          v.description(
+            'Breakdown of taxes (e.g. VAT, city tax) and fees (e.g. cleaning or resort fees).',
+          ),
+        ),
+        total: MoneySchema,
+      }),
+      v.description(
+        "The public retail rate you should quote and charge your guest. You're not allowed to quote or charge an amount lower than this if your website or app is publicly accessible.",
+      ),
+    ),
+    roomsSellable: v.optional(
+      v.pipe(
+        v.number(),
+        v.description(
+          'Amount of rooms which can be sold for this occupancy level and room type at this rate price.',
+        ),
+      ),
+    ),
+    sellerCommissionPercentage: v.pipe(
+      v.pipe(v.number(), v.minValue(-3.4028234663852886e38), v.maxValue(3.4028234663852886e38)),
+      v.description(
+        'The commission percentage you as a seller will earn from this booking, based on `retailRate.total`.',
+      ),
+      v.metadata({ examples: [9.5] }),
+    ),
+    sellerToImpalaPayment: v.optional(
+      v.pipe(
+        MoneySchema,
+        v.description(
+          "This is the amount payable to the hotel, which Impala will collect from you on the hotel's behalf. The Impala fee will be requested in addition to this, and also documented in a VAT invoice.",
+        ),
+      ),
+    ),
+    start: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        v.minCodePoints(1),
+      ),
+      v.metadata({ examples: ['2021-11-20'] }),
+    ),
+  }),
+  v.description(
+    'Information on the price of the room, other components of the room (such as breakfast, lunch or a welcome drink) and the cancellation policies that apply.',
+  ),
+)
+
+export type RateSchema = v.InferOutput<typeof RateSchema>
+
+export const RoomTypeSchema = v.pipe(
+  v.object({
+    amenities: v.array(AmenitySchema),
+    description: v.pipe(
+      v.string(),
+      v.description('Description'),
+      v.metadata({ examples: ['Modern room with plenty of natural light and modern furniture.'] }),
+    ),
+    images: v.pipe(v.array(ImageSchema), v.description('Lists photos of this room type')),
+    maxOccupancy: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Maximum number of adults that can occupy the room.'),
+      v.metadata({ examples: [4] }),
+    ),
+    name: v.pipe(v.string(), v.description('Name'), v.metadata({ examples: ['Standard Room'] })),
+    rates: v.optional(
+      v.pipe(
+        v.array(RateSchema),
+        v.description(
+          'Bookable rates for this room type and the start and end dates of your availability search.',
+        ),
+      ),
+    ),
+    roomTypeId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+      v.description('Unique identifier of the room type within the Impala platform.'),
+      v.metadata({ examples: ['d5b192ce-c45f-46da-abf5-3880b429b7cc'] }),
+    ),
+  }),
+  v.description('Bookable category of bookable rooms within a hotel'),
+)
+
+export type RoomTypeSchema = v.InferOutput<typeof RoomTypeSchema>
+
+export const HotelFullDetailSchema = v.pipe(
+  v.object({
+    address: AddressSchema,
+    amenities: v.array(AmenitySchema),
+    checkIn: TimeRangeSchema,
+    checkOut: TimeRangeSchema,
+    contractable: v.pipe(
+      v.boolean(),
+      v.description('This determines if you can negotiate directly with the hotel. '),
+      v.metadata({ examples: [true] }),
+    ),
+    createdAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description(
+          "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates) was created.",
+        ),
+        v.metadata({ examples: ['2020-01-01T10:36:25.267Z'] }),
+      ),
+    ),
+    currency: v.pipe(
+      v.string(),
+      v.description('The standard currency code used by the hotel.'),
+      v.metadata({ examples: ['USD'] }),
+    ),
+    description: v.optional(
+      v.partial(
+        v.object({
+          short: v.pipe(
+            v.string(),
+            v.description(
+              "A short description that helps highlight what's special about this hotel.",
+            ),
+            v.metadata({
+              examples: [
+                "Don't expect anything fancy. This fictional example hotel has the bare minimum content, rate availability and features you can expect from any hotel on the Impala platform (https://impala.travel). It contains minimum photography at the minimum resolution, only the fields that you can expect to see on every hotel on the platform, and only one room type and rate. Testing with this hotel means your app works well in the rare cases where a hotel has only minimum content available.",
+              ],
+            }),
+          ),
+        }),
+      ),
+    ),
+    emails: v.array(v.string()),
+    externalUrls: v.array(ExternalUrlSchema),
+    hotelId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+      v.description('Unique identifier for this hotel within the Impala platform.'),
+      v.metadata({ examples: ['60a06628-2c71-44bf-9685-efbd2df4179e'] }),
+    ),
+    images: v.pipe(
+      v.array(ImageSchema),
+      v.description(
+        'Photos of the hotel, sorted in the recommended display order (e.g. for photo galleries) starting with the recommended hero image.',
+      ),
+    ),
+    location: LocationSchema,
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the hotel.'),
+      v.metadata({ examples: ['Impala Minimalist Palace'] }),
+    ),
+    phoneNumbers: v.pipe(v.array(v.string()), v.description("The hotel's phone number(s)")),
+    roomCount: v.pipe(
+      v.number(),
+      v.description('The number of rooms at the hotel.'),
+      v.metadata({ examples: [30] }),
+    ),
+    roomTypes: v.pipe(
+      v.array(RoomTypeSchema),
+      v.description('List of room types available at this hotel.'),
+    ),
+    starRating: v.pipe(
+      v.nullable(v.number()),
+      v.description('The star rating (or star-equivalent rating)'),
+      v.metadata({ examples: [2.5] }),
+    ),
+    termsAndConditions: v.pipe(
+      v.string(),
+      v.description(
+        'Rules and terms that apply to this hotel and have to be shown to your guest before the make their booking.',
+      ),
+      v.metadata({
+        examples: ['Please note that passport details will be collected at check-in.'],
+      }),
+    ),
+    timezone: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The timezone the hotel is in - e.g AST'),
+        v.metadata({ examples: ['ATC'] }),
+      ),
+    ),
+    updatedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description(
+          "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates)  was last updated.",
+        ),
+        v.metadata({ examples: ['2020-11-27T10:46:35.569Z'] }),
+      ),
+    ),
+    websiteUrl: v.pipe(v.nullable(v.string()), v.description("The URL to the hotel's website.")),
+  }),
+  v.description('Full details on a hotel, including its room types and available rates'),
+)
+
+export type HotelFullDetailSchema = v.InferOutput<typeof HotelFullDetailSchema>
+
+export const PaginationSchema = v.pipe(
+  v.object({
+    count: v.pipe(
+      v.number(),
+      v.description('The number of items returned on this page.'),
+      v.metadata({ examples: [10] }),
+    ),
+    next: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'The absolute URL pointing to the next page. Will be null if there are no next pages.',
+      ),
+      v.metadata({ examples: ['/v1/sample?size=20&offset=120'] }),
+    ),
+    prev: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'The absolute URL pointing to the previous page. Will be null if there are no previous pages.',
+      ),
+      v.metadata({ examples: ['/v1/sample?size=20&offset=80'] }),
+    ),
+    total: v.pipe(
+      v.number(),
+      v.description('The total number of items that exist for your query across all pages.'),
+      v.metadata({ examples: [1500] }),
+    ),
+  }),
+  v.description('Information that helps paginate through lists of resources.'),
+)
+
+export type PaginationSchema = v.InferOutput<typeof PaginationSchema>
+
+export const RateAdjustmentSchema = v.object({
+  adjustmentId: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+      v.description('Unique identifier of this rate adjustment.'),
+    ),
+  ),
+  amount: v.pipe(
+    v.pipe(v.number(), v.minValue(0), v.maxValue(100)),
+    v.description('The percentage discount between 0 and 100.'),
+    v.metadata({ examples: [5] }),
+  ),
+  conditions: v.pipe(
+    v.pipe(
+      v.array(AdjustmentConditionLengthOfStayRuleSchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    v.description('A list of conditions for the adjustment to apply.'),
+  ),
+  type: v.pipe(v.literal('PERCENTAGE'), v.description('The adjustment type.')),
+})
+
+export type RateAdjustmentSchema = v.InferOutput<typeof RateAdjustmentSchema>
+
+export const RatePlanRestrictionsSchema = v.pipe(
+  v.object({
+    lengthOfStay: v.pipe(
+      v.object({
+        max: v.optional(
+          v.pipe(
+            v.number(),
+            v.description(
+              'The maximum number of nights (inclusive) a guest can stay to be eligible for this rate plan.',
+            ),
+          ),
+        ),
+        min: v.pipe(
+          v.number(),
+          v.description(
+            'The minimum number of nights (inclusive) a guest has to stay to be eligible for this rate plan.',
+          ),
+        ),
+      }),
+      v.description(
+        'Determines the length of stay in nights for which this rate plan can be booked.',
+      ),
+    ),
+  }),
+  v.description('Restrictions that apply to this rate plan.'),
+)
+
+export type RatePlanRestrictionsSchema = v.InferOutput<typeof RatePlanRestrictionsSchema>
+
+export const RatePlanRateSchema = v.object({
+  adults: v.pipe(
+    v.pipe(v.number(), v.minValue(1)),
+    v.description('The number of adults in the room for which this price applies.'),
+  ),
+  retailRate: MoneySchema,
+  roomsSellable: v.pipe(
+    v.number(),
+    v.description(
+      'Amount of room which can be sold for this occupancy level and room type at this rate price.',
+    ),
+  ),
+})
+
+export type RatePlanRateSchema = v.InferOutput<typeof RatePlanRateSchema>
+
+export const RatesPerDateSchema = v.object({
+  closed: v.pipe(
+    v.boolean(),
+    v.description('Determines whether the rate is available for a stay including this date.'),
+  ),
+  closedToArrival: v.optional(
+    v.pipe(
+      v.boolean(),
+      v.description('Determines whether the rate is available if the arrival falls on this date.'),
+    ),
+  ),
+  closedToDeparture: v.optional(
+    v.pipe(
+      v.boolean(),
+      v.description(
+        'Determines whether the rate is available if the departure falls on this date.',
+      ),
+    ),
+  ),
+  date: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.description('')),
+  rates: v.pipe(
+    v.pipe(
+      v.array(RatePlanRateSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    v.description('Rate prices for each occupancy the room can accommodate.'),
+  ),
+  staythrough: v.optional(
+    v.pipe(
+      v.object({ min: v.pipe(v.number(), v.description('Expressed in minimum value.')) }),
+      v.description(
+        'The minimum number of nights (inclusive) that the guest has to book which include the date to be eligible for this rate.',
+      ),
+    ),
+  ),
+})
+
+export type RatesPerDateSchema = v.InferOutput<typeof RatesPerDateSchema>
+
+export const RatePlanRoomTypeSchema = v.object({
+  dates: v.pipe(
+    v.pipe(
+      v.array(RatesPerDateSchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    v.description('A list of future dates and their rate prices for this rate plan and room type.'),
+  ),
+  maxOccupancy: v.pipe(
+    v.pipe(v.number(), v.minValue(1)),
+    v.description('Number of adults that the room can accommodate.'),
+  ),
+  name: v.pipe(
+    v.pipe(v.string(), v.minCodePoints(1)),
+    v.description('Formatted room type name.'),
+    v.metadata({ examples: ['Junior Suite'] }),
+  ),
+  roomTypeId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+      v.minCodePoints(1),
+    ),
+    v.description('Unique identifier of this room type.'),
+  ),
+})
+
+export type RatePlanRoomTypeSchema = v.InferOutput<typeof RatePlanRoomTypeSchema>
+
+export const RatePlanSchema = v.pipe(
+  v.object({
+    adjustments: v.optional(
+      v.pipe(
+        v.pipe(
+          v.array(RateAdjustmentSchema),
+          v.check((input) => new Set(input).size === input.length),
+        ),
+        v.description('A list of adjustments that could apply to this rate.'),
+      ),
+    ),
+    components: v.optional(v.array(RateComponentSchema)),
+    conditions: ConditionsSchema,
+    description: v.pipe(
+      v.pipe(v.string(), v.minCodePoints(1)),
+      v.description('Human-readable summary describing this rate plan.'),
+      v.metadata({ examples: ['NON_REFUNDABLE,DINNER'] }),
+    ),
+    hotelId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+        v.minCodePoints(1),
+      ),
+      v.description('The unique identifier of the hotel this rate plan is available for.'),
+    ),
+    ratePlanId: v.pipe(v.number(), v.description('The integer identifier of this rate plan.')),
+    restrictions: RatePlanRestrictionsSchema,
+    roomTypes: v.pipe(
+      v.pipe(
+        v.array(RatePlanRoomTypeSchema),
+        v.minLength(1),
+        v.check((input) => new Set(input).size === input.length),
+      ),
+      v.description('A list of room types this rate plan is bookable for.'),
+    ),
+  }),
+  v.description(
+    'Rate plan encapsulates rates given a set of internal conditions like cancellation policy or meal plan.',
+  ),
+)
+
+export type RatePlanSchema = v.InferOutput<typeof RatePlanSchema>
+
+export const UpdateBookingVersionAtTimestampSchema = v.pipe(
+  v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  v.description('The timestamp of when the booking was last updated'),
+  v.metadata({ examples: ['2020-12-20T11:01:30.745Z'], writeOnly: true }),
+)
+
+export type UpdateBookingVersionAtTimestampSchema = v.InferOutput<
+  typeof UpdateBookingVersionAtTimestampSchema
+>
+
+export const UpdateBookingContactRequestSchema = v.pipe(
+  v.object({
+    bookingContact: PersonInfoSchema,
+    updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema,
+  }),
+  v.description('Request body for update contact booking'),
+)
+
+export type UpdateBookingContactRequestSchema = v.InferOutput<
+  typeof UpdateBookingContactRequestSchema
+>
+
+export const UpdateBookingRequestSchema = v.pipe(
+  v.intersect([
+    BookingRequestSchema,
+    v.object({ updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema }),
+  ]),
+  v.description(''),
+)
+
+export type UpdateBookingRequestSchema = v.InferOutput<typeof UpdateBookingRequestSchema>
+
+export const UpdateBookingRequestWithRatePlansSchema = v.intersect([
+  BookingRequestWithRatePlansSchema,
+  v.object({ updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema }),
+])
+
+export type UpdateBookingRequestWithRatePlansSchema = v.InferOutput<
+  typeof UpdateBookingRequestWithRatePlansSchema
+>
+
+export const ValidationResultSchema = v.pipe(
+  v.object({
+    code: v.pipe(
+      v.string(),
+      v.description('Error code intended for logging and debugging.'),
+      v.metadata({ examples: ['ANY_REQUIRED'] }),
+    ),
+    field: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'Name of the field that has failed to validate. Intended to aid developers in finding and fixing implementation mistakes.',
+        ),
+        v.metadata({ examples: ['start'] }),
+      ),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description(
+        'Error message in English intended to aid developers in finding and solving implementation mistakes. Do not display to your guests as it **might contain sensitive implementation information**.',
+      ),
+      v.metadata({ examples: ['"start" is required'] }),
+    ),
+  }),
+  v.description('Describes the validation that failed.'),
+)
+
+export type ValidationResultSchema = v.InferOutput<typeof ValidationResultSchema>
+
+export const ValidationErrorSchema = v.intersect([
+  GenericErrorSchema,
+  v.partial(v.object({ validations: v.array(ValidationResultSchema) })),
+])
+
+export type ValidationErrorSchema = v.InferOutput<typeof ValidationErrorSchema>

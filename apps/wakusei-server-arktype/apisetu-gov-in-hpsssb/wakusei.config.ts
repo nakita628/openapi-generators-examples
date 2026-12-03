@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// HP Staff Selection Commission - HPSSC - Himachal Pradesh, Himachal Pradesh 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/hpsssb/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/hpsssb/3.0.0/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })

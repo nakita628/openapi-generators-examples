@@ -1,0 +1,26 @@
+import { Elysia, t } from 'elysia'
+import { ActionDescribeorderableclusteroptionsModel } from './model'
+
+export const actionDescribeorderableclusteroptions = new Elysia()
+  .get('/#Action=DescribeOrderableClusterOptions', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionDescribeorderableclusteroptionsModel.GET_DescribeOrderableClusterOptionsQuery,
+    headers: ActionDescribeorderableclusteroptionsModel.GET_DescribeOrderableClusterOptionsHeaders,
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        'Returns a list of orderable cluster options. Before you create a new cluster you can use this operation to find what options are available, such as the EC2 Availability Zones (AZ) in the specific Amazon Web Services Region that you can specify, and the node types you can request. The node types differ by available storage, memory, CPU and price. With the cost involved you might want to obtain a list of cluster options in the specific region and specify values when creating a cluster. For more information about managing clusters, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Amazon Redshift Clusters</a> in the <i>Amazon Redshift Cluster Management Guide</i>.',
+      operationId: 'GET_DescribeOrderableClusterOptions',
+    },
+  })
+  .post('/#Action=DescribeOrderableClusterOptions', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionDescribeorderableclusteroptionsModel.POST_DescribeOrderableClusterOptionsQuery,
+    headers: ActionDescribeorderableclusteroptionsModel.POST_DescribeOrderableClusterOptionsHeaders,
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        'Returns a list of orderable cluster options. Before you create a new cluster you can use this operation to find what options are available, such as the EC2 Availability Zones (AZ) in the specific Amazon Web Services Region that you can specify, and the node types you can request. The node types differ by available storage, memory, CPU and price. With the cost involved you might want to obtain a list of cluster options in the specific region and specify values when creating a cluster. For more information about managing clusters, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Amazon Redshift Clusters</a> in the <i>Amazon Redshift Cluster Management Guide</i>.',
+      operationId: 'POST_DescribeOrderableClusterOptions',
+    },
+  })

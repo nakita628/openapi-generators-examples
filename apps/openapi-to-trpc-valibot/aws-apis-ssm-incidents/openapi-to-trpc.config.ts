@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// AWS Systems Manager Incident Manager 2018-05-10, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/ssm-incidents/2018-05-10/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/ssm-incidents/2018-05-10/openapi.yaml', schema: 'valibot' })

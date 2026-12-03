@@ -1,0 +1,62 @@
+import { Elysia } from 'elysia'
+import {
+  ClientErrorSchema,
+  CollaborationPermissionsSchema,
+  CustomSessionDurationGroupItemSchema,
+  EnterpriseConfigurationSchema,
+  EnterpriseConfigurationContentAndSharingSchema,
+  EnterpriseConfigurationItemSchema,
+  EnterpriseConfigurationItemBooleanSchema,
+  EnterpriseConfigurationItemIntegerSchema,
+  EnterpriseConfigurationItemStringSchema,
+  EnterpriseConfigurationSecuritySchema,
+  EnterpriseConfigurationShieldSchema,
+  EnterpriseConfigurationUserSettingsSchema,
+  EnterpriseFeatureSettingSchema,
+  EnterpriseFeatureSettingsItemSchema,
+  ExternalCollabSecuritySettingsSchema,
+  KeysafeSettingsSchema,
+  ListUserSchema,
+  SharedLinkPermissionsSchema,
+  ShieldRuleItemSchema,
+  UserOrGroupReferenceSchema,
+  UserTrackingCodeSchema,
+} from '../../components/schemas'
+import { EnterpriseConfigurationsModel } from './model'
+
+export const enterpriseConfigurations = new Elysia()
+  .model({
+    ClientError: ClientErrorSchema,
+    CollaborationPermissions: CollaborationPermissionsSchema,
+    CustomSessionDurationGroupItem: CustomSessionDurationGroupItemSchema,
+    EnterpriseConfiguration: EnterpriseConfigurationSchema,
+    EnterpriseConfigurationContentAndSharing: EnterpriseConfigurationContentAndSharingSchema,
+    EnterpriseConfigurationItem: EnterpriseConfigurationItemSchema,
+    EnterpriseConfigurationItemBoolean: EnterpriseConfigurationItemBooleanSchema,
+    EnterpriseConfigurationItemInteger: EnterpriseConfigurationItemIntegerSchema,
+    EnterpriseConfigurationItemString: EnterpriseConfigurationItemStringSchema,
+    EnterpriseConfigurationSecurity: EnterpriseConfigurationSecuritySchema,
+    EnterpriseConfigurationShield: EnterpriseConfigurationShieldSchema,
+    EnterpriseConfigurationUserSettings: EnterpriseConfigurationUserSettingsSchema,
+    EnterpriseFeatureSetting: EnterpriseFeatureSettingSchema,
+    EnterpriseFeatureSettingsItem: EnterpriseFeatureSettingsItemSchema,
+    ExternalCollabSecuritySettings: ExternalCollabSecuritySettingsSchema,
+    KeysafeSettings: KeysafeSettingsSchema,
+    ListUser: ListUserSchema,
+    SharedLinkPermissions: SharedLinkPermissionsSchema,
+    ShieldRuleItem: ShieldRuleItemSchema,
+    UserOrGroupReference: UserOrGroupReferenceSchema,
+    UserTrackingCode: UserTrackingCodeSchema,
+  })
+  .get('/enterprise_configurations/:enterprise_id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: EnterpriseConfigurationsModel.getEnterpriseConfigurationsIdV20250Params,
+    query: EnterpriseConfigurationsModel.getEnterpriseConfigurationsIdV20250Query,
+    headers: EnterpriseConfigurationsModel.getEnterpriseConfigurationsIdV20250Headers,
+    response: { 200: 'EnterpriseConfiguration', default: 'ClientError' },
+    detail: {
+      tags: ['Enterprise Configurations'],
+      summary: 'Get enterprise configuration',
+      description: 'Retrieves the configuration for an enterprise.',
+      operationId: 'get_enterprise_configurations_id_v2025.0',
+    },
+  })

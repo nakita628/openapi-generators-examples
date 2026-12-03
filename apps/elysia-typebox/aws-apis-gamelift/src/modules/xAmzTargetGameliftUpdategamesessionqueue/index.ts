@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  ArnStringModelSchema,
+  FilterConfigurationSchema,
+  GameSessionQueueSchema,
+  GameSessionQueueArnSchema,
+  GameSessionQueueDestinationSchema,
+  GameSessionQueueDestinationListSchema,
+  GameSessionQueueNameSchema,
+  GameSessionQueueNameOrArnSchema,
+  InternalServiceExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LocationListSchema,
+  LocationStringModelSchema,
+  NotFoundExceptionSchema,
+  PlayerLatencyPolicySchema,
+  PlayerLatencyPolicyListSchema,
+  PriorityConfigurationSchema,
+  PriorityTypeSchema,
+  PriorityTypeListSchema,
+  QueueCustomEventDataSchema,
+  QueueSnsArnStringModelSchema,
+  UnauthorizedExceptionSchema,
+  UpdateGameSessionQueueInputSchema,
+  UpdateGameSessionQueueOutputSchema,
+  WholeNumberSchema,
+} from '../../components/schemas'
+import { XAmzTargetGameliftUpdategamesessionqueueModel } from './model'
+
+export const xAmzTargetGameliftUpdategamesessionqueue = new Elysia()
+  .model({
+    ArnStringModel: ArnStringModelSchema,
+    FilterConfiguration: FilterConfigurationSchema,
+    GameSessionQueue: GameSessionQueueSchema,
+    GameSessionQueueArn: GameSessionQueueArnSchema,
+    GameSessionQueueDestination: GameSessionQueueDestinationSchema,
+    GameSessionQueueDestinationList: GameSessionQueueDestinationListSchema,
+    GameSessionQueueName: GameSessionQueueNameSchema,
+    GameSessionQueueNameOrArn: GameSessionQueueNameOrArnSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LocationList: LocationListSchema,
+    LocationStringModel: LocationStringModelSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    PlayerLatencyPolicy: PlayerLatencyPolicySchema,
+    PlayerLatencyPolicyList: PlayerLatencyPolicyListSchema,
+    PriorityConfiguration: PriorityConfigurationSchema,
+    PriorityType: PriorityTypeSchema,
+    PriorityTypeList: PriorityTypeListSchema,
+    QueueCustomEventData: QueueCustomEventDataSchema,
+    QueueSnsArnStringModel: QueueSnsArnStringModelSchema,
+    UnauthorizedException: UnauthorizedExceptionSchema,
+    UpdateGameSessionQueueInput: UpdateGameSessionQueueInputSchema,
+    UpdateGameSessionQueueOutput: UpdateGameSessionQueueOutputSchema,
+    WholeNumber: WholeNumberSchema,
+  })
+  .post('/#X-Amz-Target=GameLift.UpdateGameSessionQueue', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetGameliftUpdategamesessionqueueModel.UpdateGameSessionQueueHeaders,
+    body: 'UpdateGameSessionQueueInput',
+    response: {
+      200: 'UpdateGameSessionQueueOutput',
+      480: 'InternalServiceException',
+      481: 'InvalidRequestException',
+      482: 'NotFoundException',
+      483: 'UnauthorizedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Updates the configuration of a game session queue, which determines how the queue processes new game session requests. To update settings, specify the queue name to be updated and provide the new settings. When updating destinations, provide a complete list of destinations. </p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/queues-intro.html"> Using Multi-Region Queues</a> </p>',
+      operationId: 'UpdateGameSessionQueue',
+    },
+  })

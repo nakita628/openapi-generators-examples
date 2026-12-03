@@ -1,0 +1,97 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const V2Model = {
+  CalendarParams: t.Object({
+    market: t.UnionEnum(
+      [
+        'BMO',
+        'BNYM',
+        'BOATS',
+        'CEUX',
+        'CHIX',
+        'HKEX',
+        'IEX',
+        'IEXG',
+        'ISE',
+        'LSE',
+        'MTA',
+        'MTAA',
+        'NASDAQ',
+        'NYSE',
+        'OCEA',
+        'OPRA',
+        'OTC',
+        'OTCM',
+        'SIFMA',
+        'TADAWUL',
+        'XAMS',
+        'XBRU',
+        'XDUB',
+        'XETR',
+        'XETRA',
+        'XHKG',
+        'XLIS',
+        'XLON',
+        'XNAS',
+        'XNYS',
+        'XPAR',
+        'XSAU',
+      ],
+      { description: 'The market identifier (MIC, BIC, or acronym).', default: undefined },
+    ),
+  }),
+  CalendarQuery: t.Object({
+    start: t.Optional(t.Date()),
+    end: t.Optional(t.Date()),
+    timezone: t.Optional(t.Literal('UTC')),
+  }),
+  ClockQuery: t.Object({ markets: t.Optional(t.String()), time: t.Optional(t.Date()) }),
+  subscribeToAdminActionSSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToFundingStatusSSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToIPOEventsSSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToJournalStatusV2SSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    id: t.Optional(t.String()),
+  }),
+  subscribeToRebalancerEventsSSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToRebalancerEventsSSEHeaders: t.Object({
+    'last-event-id': t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToSystemEventV2SSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+  subscribeToTradeV2SSEQuery: t.Object({
+    since: t.Optional(t.Date()),
+    until: t.Optional(t.Date()),
+    since_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+    until_id: t.Optional(t.String({ pattern: '^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$' })),
+  }),
+} as const
+
+export type V2Model = { [k in keyof typeof V2Model]: UnwrapSchema<(typeof V2Model)[k]> }

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Knock API 1.0, official OpenAPI spec:
+// https://github.com/knocklabs/docs/blob/9fe5a87aa6a801a1a6604596891b4a5bce5738a0/data/specs/api/openapi.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/knocklabs/docs/main/data/specs/api/openapi.yml', schema: 'arktype', openapi: true })

@@ -1,0 +1,59 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  ListTagsForResourceResponseSchema,
+  TagKeySchema,
+  TagResourceResponseSchema,
+  TagValueSchema,
+  UntagResourceResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const tagsRouter = t.router({
+  getTagsResourceArn: t.procedure
+    .input(
+      z.object({
+        resourceArn: z
+          .string()
+          .regex(/^arn:[a-z0-9]{1,10}:profile/)
+          .max(256),
+      }),
+    )
+    .output(ListTagsForResourceResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postTagsResourceArn: t.procedure
+    .input(
+      z.object({
+        resourceArn: z
+          .string()
+          .regex(/^arn:[a-z0-9]{1,10}:profile/)
+          .max(256),
+        tags: z
+          .record(z.string(), TagValueSchema)
+          .meta({
+            description: 'The tags used to organize, track, or control access for this resource.',
+          }),
+      }),
+    )
+    .output(TagResourceResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteTagsResourceArnTagKeys: t.procedure
+    .input(
+      z.object({
+        resourceArn: z
+          .string()
+          .regex(/^arn:[a-z0-9]{1,10}:profile/)
+          .max(256),
+        tagKeys: z.array(TagKeySchema).min(1).max(50),
+      }),
+    )
+    .output(UntagResourceResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

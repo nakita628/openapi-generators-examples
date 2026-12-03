@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedFaultSchema,
+  ExcludeTestListSchema,
+  IncludeTestListSchema,
+  IntegerSchema,
+  InvalidResourceStateFaultSchema,
+  KMSAccessDeniedFaultSchema,
+  KMSDisabledFaultSchema,
+  KMSFaultSchema,
+  KMSInvalidStateFaultSchema,
+  KMSKeyNotAccessibleFaultSchema,
+  KMSNotFoundFaultSchema,
+  ReplicationTaskAssessmentRunSchema,
+  ReplicationTaskAssessmentRunProgressSchema,
+  ResourceAlreadyExistsFaultSchema,
+  ResourceNotFoundFaultSchema,
+  S3AccessDeniedFaultSchema,
+  S3ResourceNotFoundFaultSchema,
+  StartReplicationTaskAssessmentRunMessageSchema,
+  StartReplicationTaskAssessmentRunResponseSchema,
+  StringSchema,
+  TStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazondmsv20160101StartreplicationtaskassessmentrunModel } from './model'
+
+export const xAmzTargetAmazondmsv20160101Startreplicationtaskassessmentrun = new Elysia()
+  .model({
+    AccessDeniedFault: AccessDeniedFaultSchema,
+    ExcludeTestList: ExcludeTestListSchema,
+    IncludeTestList: IncludeTestListSchema,
+    Integer: IntegerSchema,
+    InvalidResourceStateFault: InvalidResourceStateFaultSchema,
+    KMSAccessDeniedFault: KMSAccessDeniedFaultSchema,
+    KMSDisabledFault: KMSDisabledFaultSchema,
+    KMSFault: KMSFaultSchema,
+    KMSInvalidStateFault: KMSInvalidStateFaultSchema,
+    KMSKeyNotAccessibleFault: KMSKeyNotAccessibleFaultSchema,
+    KMSNotFoundFault: KMSNotFoundFaultSchema,
+    ReplicationTaskAssessmentRun: ReplicationTaskAssessmentRunSchema,
+    ReplicationTaskAssessmentRunProgress: ReplicationTaskAssessmentRunProgressSchema,
+    ResourceAlreadyExistsFault: ResourceAlreadyExistsFaultSchema,
+    ResourceNotFoundFault: ResourceNotFoundFaultSchema,
+    S3AccessDeniedFault: S3AccessDeniedFaultSchema,
+    S3ResourceNotFoundFault: S3ResourceNotFoundFaultSchema,
+    StartReplicationTaskAssessmentRunMessage: StartReplicationTaskAssessmentRunMessageSchema,
+    StartReplicationTaskAssessmentRunResponse: StartReplicationTaskAssessmentRunResponseSchema,
+    String: StringSchema,
+    TStamp: TStampSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AmazonDMSv20160101.StartReplicationTaskAssessmentRun',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAmazondmsv20160101StartreplicationtaskassessmentrunModel.StartReplicationTaskAssessmentRunHeaders,
+      body: 'StartReplicationTaskAssessmentRunMessage',
+      response: {
+        200: 'StartReplicationTaskAssessmentRunResponse',
+        480: 'AccessDeniedFault',
+        481: 'ResourceNotFoundFault',
+        482: 'InvalidResourceStateFault',
+        483: 'KMSAccessDeniedFault',
+        484: 'KMSDisabledFault',
+        485: 'KMSFault',
+        486: 'KMSInvalidStateFault',
+        487: 'KMSNotFoundFault',
+        488: 'KMSKeyNotAccessibleFault',
+        489: 'S3AccessDeniedFault',
+        490: 'S3ResourceNotFoundFault',
+        491: 'ResourceAlreadyExistsFault',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Starts a new premigration assessment run for one or more individual assessments of a migration task.</p> <p>The assessments that you can specify depend on the source and target database engine and the migration type defined for the given task. To run this operation, your migration task must already be created. After you run this operation, you can review the status of each individual assessment. You can also run the migration task manually after the assessment run and its individual assessments complete.</p>',
+        operationId: 'StartReplicationTaskAssessmentRun',
+      },
+    },
+  )

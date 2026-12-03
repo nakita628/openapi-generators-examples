@@ -1,0 +1,135 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+import { TagSchema, TagKeySchema } from '../components'
+
+export const tagsHandler = new Hono()
+  .get(
+    '/tags/:resourceArn',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          resourceArn: Schema.String.check(
+            Schema.isPattern(/[\s\S]*/),
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 1500, {
+              expected: 'a string of at most 1500 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/tags/:resourceArn',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          resourceArn: Schema.String.check(
+            Schema.isPattern(/[\s\S]*/),
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 1500, {
+              expected: 'a string of at most 1500 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          Tags: Schema.Array(TagSchema).annotate({
+            description: 'The tags to apply to the specified resource.',
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/tags/:resourceArn#tagKeys',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          resourceArn: Schema.String.check(
+            Schema.isPattern(/[\s\S]*/),
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 1500, {
+              expected: 'a string of at most 1500 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          tagKeys: Schema.Unknown.pipe(
+            Schema.decodeTo(
+              Schema.Unknown,
+              SchemaTransformation.transform<unknown, unknown>({
+                decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+                encode: (output) => output,
+              }),
+            ),
+            Schema.decodeTo(Schema.Array(TagKeySchema)),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

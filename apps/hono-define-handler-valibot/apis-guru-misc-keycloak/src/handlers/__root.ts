@@ -1,0 +1,12 @@
+import { Hono } from 'hono'
+import { getHandler, postHandler } from '../routes'
+
+export const rootHandler = new Hono()
+  .get(
+    '/',
+    getHandler(async (c) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/',
+    postHandler(async (c, { json }) => { throw new Error('Not implemented') }),
+  )

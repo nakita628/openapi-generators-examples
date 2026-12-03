@@ -1,0 +1,71 @@
+import { Elysia, t } from 'elysia'
+import {
+  BranchNameSchema,
+  BranchNameExistsExceptionSchema,
+  BranchNameRequiredExceptionSchema,
+  CommitDoesNotExistExceptionSchema,
+  CommitIdSchema,
+  CommitIdRequiredExceptionSchema,
+  CreateBranchInputSchema,
+  EncryptionIntegrityChecksFailedExceptionSchema,
+  EncryptionKeyAccessDeniedExceptionSchema,
+  EncryptionKeyDisabledExceptionSchema,
+  EncryptionKeyNotFoundExceptionSchema,
+  EncryptionKeyUnavailableExceptionSchema,
+  InvalidBranchNameExceptionSchema,
+  InvalidCommitIdExceptionSchema,
+  InvalidRepositoryNameExceptionSchema,
+  RepositoryDoesNotExistExceptionSchema,
+  RepositoryNameSchema,
+  RepositoryNameRequiredExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodecommit20150413CreatebranchModel } from './model'
+
+export const xAmzTargetCodecommit20150413Createbranch = new Elysia()
+  .model({
+    BranchName: BranchNameSchema,
+    BranchNameExistsException: BranchNameExistsExceptionSchema,
+    BranchNameRequiredException: BranchNameRequiredExceptionSchema,
+    CommitDoesNotExistException: CommitDoesNotExistExceptionSchema,
+    CommitId: CommitIdSchema,
+    CommitIdRequiredException: CommitIdRequiredExceptionSchema,
+    CreateBranchInput: CreateBranchInputSchema,
+    EncryptionIntegrityChecksFailedException: EncryptionIntegrityChecksFailedExceptionSchema,
+    EncryptionKeyAccessDeniedException: EncryptionKeyAccessDeniedExceptionSchema,
+    EncryptionKeyDisabledException: EncryptionKeyDisabledExceptionSchema,
+    EncryptionKeyNotFoundException: EncryptionKeyNotFoundExceptionSchema,
+    EncryptionKeyUnavailableException: EncryptionKeyUnavailableExceptionSchema,
+    InvalidBranchNameException: InvalidBranchNameExceptionSchema,
+    InvalidCommitIdException: InvalidCommitIdExceptionSchema,
+    InvalidRepositoryNameException: InvalidRepositoryNameExceptionSchema,
+    RepositoryDoesNotExistException: RepositoryDoesNotExistExceptionSchema,
+    RepositoryName: RepositoryNameSchema,
+    RepositoryNameRequiredException: RepositoryNameRequiredExceptionSchema,
+  })
+  .post('/#X-Amz-Target=CodeCommit_20150413.CreateBranch', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodecommit20150413CreatebranchModel.CreateBranchHeaders,
+    body: 'CreateBranchInput',
+    response: {
+      200: t.Void(),
+      480: 'RepositoryNameRequiredException',
+      481: 'InvalidRepositoryNameException',
+      482: 'RepositoryDoesNotExistException',
+      483: 'BranchNameRequiredException',
+      484: 'BranchNameExistsException',
+      485: 'InvalidBranchNameException',
+      486: 'CommitIdRequiredException',
+      487: 'CommitDoesNotExistException',
+      488: 'InvalidCommitIdException',
+      489: 'EncryptionIntegrityChecksFailedException',
+      490: 'EncryptionKeyAccessDeniedException',
+      491: 'EncryptionKeyDisabledException',
+      492: 'EncryptionKeyNotFoundException',
+      493: 'EncryptionKeyUnavailableException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Creates a branch in a repository and points the branch to a commit.</p> <note> <p>Calling the create branch operation does not set a repository's default branch. To do this, call the update default branch operation.</p> </note>",
+      operationId: 'CreateBranch',
+    },
+  })

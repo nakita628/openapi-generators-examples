@@ -1,0 +1,833 @@
+import * as v from 'valibot'
+
+export const CategoryDTOSchema = v.object({
+  name: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(100)),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type CategoryDTOSchema = v.InferOutput<typeof CategoryDTOSchema>
+
+export const SourceDTOSchema = v.partial(v.object({ external: v.boolean(), name: v.string() }))
+
+export type SourceDTOSchema = v.InferOutput<typeof SourceDTOSchema>
+
+export const MetadataDTOSchema = v.object({
+  inPos: v.boolean(),
+  source: v.optional(SourceDTOSchema),
+})
+
+export type MetadataDTOSchema = v.InferOutput<typeof MetadataDTOSchema>
+
+export const PresentationSchema = v.partial(
+  v.object({
+    additionalImageUrls: v.pipe(
+      v.array(v.pipe(v.string(), v.url())),
+      v.minLength(0),
+      v.maxLength(25),
+    ),
+    displayImageUrl: v.pipe(v.string(), v.url()),
+    mediaUrls: v.pipe(v.array(v.pipe(v.string(), v.url())), v.minLength(0), v.maxLength(8)),
+  }),
+)
+
+export type PresentationSchema = v.InferOutput<typeof PresentationSchema>
+
+export const SearchEngineOptimizationSchema = v.partial(
+  v.object({
+    metaDescription: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(320)),
+    slug: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+    title: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(256)),
+  }),
+)
+
+export type SearchEngineOptimizationSchema = v.InferOutput<typeof SearchEngineOptimizationSchema>
+
+export const WeightSchema = v.object({
+  unit: v.picklist(['kg', 'g', 'oz', 'lb']),
+  weight: v.pipe(v.number(), v.minValue(0)),
+})
+
+export type WeightSchema = v.InferOutput<typeof WeightSchema>
+
+export const ShippingSchema = v.partial(
+  v.object({
+    shippingPricingModel: v.picklist(['FREE', 'STANDARD']),
+    weight: WeightSchema,
+    weightInGrams: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+      v.minValue(0n),
+      v.maxValue(2147483647n),
+    ),
+  }),
+)
+
+export type ShippingSchema = v.InferOutput<typeof ShippingSchema>
+
+export const OnlinePropertiesSchema = v.object({
+  description: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(3500))),
+  presentation: v.optional(PresentationSchema),
+  seo: v.optional(SearchEngineOptimizationSchema),
+  shipping: v.optional(ShippingSchema),
+  status: v.picklist(['ACTIVE', 'HIDDEN']),
+  title: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(256))),
+})
+
+export type OnlinePropertiesSchema = v.InferOutput<typeof OnlinePropertiesSchema>
+
+export const PresentationDTOSchema = v.partial(
+  v.object({ backgroundColor: v.string(), imageUrl: v.string(), textColor: v.string() }),
+)
+
+export type PresentationDTOSchema = v.InferOutput<typeof PresentationDTOSchema>
+
+export const VariantOptionPropertiesSchema = v.object({
+  imageUrl: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+  value: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+})
+
+export type VariantOptionPropertiesSchema = v.InferOutput<typeof VariantOptionPropertiesSchema>
+
+export const VariantOptionDefinitionSchema = v.object({
+  name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(30)),
+  properties: v.pipe(v.array(VariantOptionPropertiesSchema), v.minLength(1), v.maxLength(99)),
+})
+
+export type VariantOptionDefinitionSchema = v.InferOutput<typeof VariantOptionDefinitionSchema>
+
+export const VariantOptionDefinitionsSchema = v.object({
+  definitions: v.pipe(v.array(VariantOptionDefinitionSchema), v.minLength(1), v.maxLength(3)),
+})
+
+export type VariantOptionDefinitionsSchema = v.InferOutput<typeof VariantOptionDefinitionsSchema>
+
+export const PriceSchema = v.object({
+  amount: v.pipe(
+    v.union([v.bigint(), v.pipe(v.number(), v.integer()), v.pipe(v.string(), v.regex(/^-?\d+$/))]),
+    v.transform((input) => BigInt(input)),
+    v.minValue(-9223372036854775808n),
+    v.maxValue(9223372036854775807n),
+    v.minValue(0n),
+  ),
+  currencyId: v.picklist([
+    'AED',
+    'AFA',
+    'AFN',
+    'ALL',
+    'AMD',
+    'ANG',
+    'AOA',
+    'ARS',
+    'AUD',
+    'AWG',
+    'AZM',
+    'AZN',
+    'BAM',
+    'BBD',
+    'BDT',
+    'BGN',
+    'BHD',
+    'BIF',
+    'BMD',
+    'BND',
+    'BOB',
+    'BRL',
+    'BSD',
+    'BTN',
+    'BWP',
+    'BYR',
+    'BZD',
+    'CAD',
+    'CDF',
+    'CHF',
+    'CLP',
+    'CNY',
+    'COP',
+    'CRC',
+    'CSD',
+    'CUC',
+    'CUP',
+    'CVE',
+    'CYP',
+    'CZK',
+    'DJF',
+    'DKK',
+    'DOP',
+    'DZD',
+    'EEK',
+    'EGP',
+    'ERN',
+    'ETB',
+    'EUR',
+    'FJD',
+    'FKP',
+    'GBP',
+    'GEL',
+    'GGP',
+    'GHC',
+    'GHS',
+    'GIP',
+    'GMD',
+    'GNF',
+    'GTQ',
+    'GYD',
+    'HKD',
+    'HNL',
+    'HRK',
+    'HTG',
+    'HUF',
+    'IDR',
+    'ILS',
+    'IMP',
+    'INR',
+    'IQD',
+    'IRR',
+    'ISK',
+    'JEP',
+    'JMD',
+    'JOD',
+    'JPY',
+    'KES',
+    'KGS',
+    'KHR',
+    'KMF',
+    'KPW',
+    'KRW',
+    'KWD',
+    'KYD',
+    'KZT',
+    'LAK',
+    'LBP',
+    'LKR',
+    'LRD',
+    'LSL',
+    'LTL',
+    'LVL',
+    'LYD',
+    'MAD',
+    'MDL',
+    'MGA',
+    'MKD',
+    'MMK',
+    'MNT',
+    'MOP',
+    'MRO',
+    'MTL',
+    'MUR',
+    'MVR',
+    'MWK',
+    'MXN',
+    'MYR',
+    'MZM',
+    'MZN',
+    'NAD',
+    'NGN',
+    'NIO',
+    'NOK',
+    'NPR',
+    'NZD',
+    'OMR',
+    'PAB',
+    'PEN',
+    'PGK',
+    'PHP',
+    'PKR',
+    'PLN',
+    'PYG',
+    'QAR',
+    'RON',
+    'RSD',
+    'RUB',
+    'RWF',
+    'SAR',
+    'SBD',
+    'SCR',
+    'SDD',
+    'SDG',
+    'SEK',
+    'SGD',
+    'SHP',
+    'SIT',
+    'SKK',
+    'SLL',
+    'SOS',
+    'SPL',
+    'SRD',
+    'SSP',
+    'STD',
+    'SVC',
+    'SYP',
+    'SZL',
+    'THB',
+    'TJS',
+    'TMM',
+    'TMT',
+    'TND',
+    'TOP',
+    'TRL',
+    'TRY',
+    'TTD',
+    'TVD',
+    'TWD',
+    'TZS',
+    'UAH',
+    'UGX',
+    'USD',
+    'UYU',
+    'UZS',
+    'VEB',
+    'VEF',
+    'VND',
+    'VUV',
+    'WST',
+    'XAF',
+    'XAG',
+    'XAU',
+    'XCD',
+    'XDR',
+    'XOF',
+    'XPD',
+    'XPF',
+    'XPT',
+    'YER',
+    'ZAR',
+    'ZMK',
+    'ZMW',
+    'ZWD',
+    'ZWL',
+  ]),
+})
+
+export type PriceSchema = v.InferOutput<typeof PriceSchema>
+
+export const VariantOptionSchema = v.object({
+  name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(30)),
+  value: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+})
+
+export type VariantOptionSchema = v.InferOutput<typeof VariantOptionSchema>
+
+export const VariantDTOSchema = v.object({
+  barcode: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(128))),
+  costPrice: v.optional(PriceSchema),
+  description: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1024))),
+  name: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(256))),
+  options: v.optional(v.pipe(v.array(VariantOptionSchema), v.minLength(1), v.maxLength(99))),
+  presentation: v.optional(PresentationDTOSchema),
+  price: v.optional(PriceSchema),
+  sku: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(64))),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+  vatPercentage: v.optional(
+    v.pipe(v.pipe(v.number(), v.minValue(0), v.maxValue(100)), v.metadata({ deprecated: true })),
+  ),
+})
+
+export type VariantDTOSchema = v.InferOutput<typeof VariantDTOSchema>
+
+export const FullProductUpdateRequestSchema = v.object({
+  categories: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.minLength(0),
+      v.maxLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  category: v.optional(CategoryDTOSchema),
+  description: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1024))),
+  externalReference: v.optional(v.string()),
+  imageLookupKeys: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  metadata: v.optional(MetadataDTOSchema),
+  name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+  online: v.optional(OnlinePropertiesSchema),
+  presentation: v.optional(PresentationDTOSchema),
+  taxCode: v.optional(v.string()),
+  taxExempt: v.optional(v.boolean()),
+  taxRates: v.optional(
+    v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      ),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  unitName: v.optional(v.string()),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+  variantOptionDefinitions: v.optional(VariantOptionDefinitionsSchema),
+  variants: v.optional(v.array(VariantDTOSchema)),
+  vatPercentage: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(100))),
+})
+
+export type FullProductUpdateRequestSchema = v.InferOutput<typeof FullProductUpdateRequestSchema>
+
+export const BulkImportRequestSchema = v.object({
+  products: v.array(FullProductUpdateRequestSchema),
+})
+
+export type BulkImportRequestSchema = v.InferOutput<typeof BulkImportRequestSchema>
+
+export const CategoryResponseSchema = v.object({ categories: v.array(CategoryDTOSchema) })
+
+export type CategoryResponseSchema = v.InferOutput<typeof CategoryResponseSchema>
+
+export const ConstraintViolationSchema = v.partial(
+  v.object({
+    constraintType: v.picklist([
+      'MUST_BE_FALSE',
+      'MUST_BE_TRUE',
+      'MUST_BE_LESS_THAN',
+      'MUST_BE_GREATER_THAN',
+      'DIGIT_OUT_OF_BOUNDS',
+      'DATE_MUST_BE_IN_THE_FUTURE',
+      'MUST_BE_LESS_OR_EQUAL_THAN',
+      'MUST_BE_GREATER_OR_EQUAL_TO',
+      'MUST_NOT_BE_NULL',
+      'MUST_BE_NULL',
+      'DATE_MUST_BE_IN_THE_PAST',
+      'MUST_MATCH_PATTERN',
+      'INVALID_SIZE',
+      'INVALID_EMAIL',
+      'MUST_NOT_BE_EMPTY',
+      'INVALID_RANGE',
+      'UNKNOWN',
+    ]),
+    developerMessage: v.string(),
+    expected: v.string(),
+    propertyName: v.string(),
+    value: v.string(),
+  }),
+)
+
+export type ConstraintViolationSchema = v.InferOutput<typeof ConstraintViolationSchema>
+
+export const CreateCategoriesRequestSchema = v.object({ categories: v.array(CategoryDTOSchema) })
+
+export type CreateCategoriesRequestSchema = v.InferOutput<typeof CreateCategoriesRequestSchema>
+
+export const CreateSlugRequestSchema = v.object({
+  productName: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+})
+
+export type CreateSlugRequestSchema = v.InferOutput<typeof CreateSlugRequestSchema>
+
+export const DiscountRequestSchema = v.object({
+  amount: v.optional(PriceSchema),
+  description: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(128))),
+  externalReference: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(128))),
+  imageLookupKeys: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  name: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(64))),
+  percentage: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(100))),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type DiscountRequestSchema = v.InferOutput<typeof DiscountRequestSchema>
+
+export const DiscountResponseSchema = v.object({
+  amount: v.optional(PriceSchema),
+  created: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  description: v.optional(v.string()),
+  etag: v.string(),
+  externalReference: v.optional(v.string()),
+  imageLookupKeys: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  name: v.string(),
+  percentage: v.optional(v.number()),
+  updated: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  updatedBy: v.optional(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+  ),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type DiscountResponseSchema = v.InferOutput<typeof DiscountResponseSchema>
+
+export const ErrorResponseSchema = v.partial(
+  v.object({
+    developerMessage: v.string(),
+    errorType: v.string(),
+    violations: v.pipe(
+      v.array(ConstraintViolationSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  }),
+)
+
+export type ErrorResponseSchema = v.InferOutput<typeof ErrorResponseSchema>
+
+export const ImportResponseSchema = v.partial(
+  v.object({
+    created: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+    errorMessage: v.string(),
+    finished: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+    items: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    state: v.picklist(['IMPORTING', 'FINISHED_SUCCESS', 'FINISHED_FAILED']),
+    uuid: v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+  }),
+)
+
+export type ImportResponseSchema = v.InferOutput<typeof ImportResponseSchema>
+
+export const LibraryImagesResponseSchema = v.partial(v.object({ imageUrls: v.array(v.string()) }))
+
+export type LibraryImagesResponseSchema = v.InferOutput<typeof LibraryImagesResponseSchema>
+
+export const ProductResponseSchema = v.object({
+  categories: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.minLength(0),
+      v.maxLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  category: v.optional(CategoryDTOSchema),
+  created: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  description: v.optional(v.string()),
+  etag: v.string(),
+  externalReference: v.optional(v.string()),
+  imageLookupKeys: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  metadata: v.optional(MetadataDTOSchema),
+  name: v.string(),
+  online: v.optional(OnlinePropertiesSchema),
+  presentation: v.optional(PresentationDTOSchema),
+  taxCode: v.optional(v.string()),
+  taxExempt: v.optional(v.boolean()),
+  taxRates: v.optional(
+    v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      ),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  unitName: v.optional(v.string()),
+  updated: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  updatedBy: v.optional(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+  ),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+  variantOptionDefinitions: v.optional(VariantOptionDefinitionsSchema),
+  variants: v.pipe(v.array(VariantDTOSchema), v.minLength(1), v.maxLength(99)),
+  vatPercentage: v.optional(v.number()),
+})
+
+export type ProductResponseSchema = v.InferOutput<typeof ProductResponseSchema>
+
+export const LibraryResponseSchema = v.partial(
+  v.object({
+    deletedDiscounts: v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      ),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    deletedProducts: v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      ),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    discounts: v.pipe(
+      v.array(DiscountResponseSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    fromEventLogUuid: v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    products: v.pipe(
+      v.array(ProductResponseSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    untilEventLogUuid: v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+  }),
+)
+
+export type LibraryResponseSchema = v.InferOutput<typeof LibraryResponseSchema>
+
+export const OptionSchema = v.partial(v.object({ name: v.string(), values: v.array(v.string()) }))
+
+export type OptionSchema = v.InferOutput<typeof OptionSchema>
+
+export const ProductCountResponseSchema = v.object({
+  productCount: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+})
+
+export type ProductCountResponseSchema = v.InferOutput<typeof ProductCountResponseSchema>
+
+export const ProductCreateRequestSchema = v.object({
+  categories: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  category: v.optional(CategoryDTOSchema),
+  createWithDefaultTax: v.optional(v.boolean()),
+  description: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1024))),
+  externalReference: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(128))),
+  imageLookupKeys: v.optional(
+    v.pipe(
+      v.array(v.string()),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  metadata: v.optional(MetadataDTOSchema),
+  name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+  online: v.optional(OnlinePropertiesSchema),
+  presentation: v.optional(PresentationDTOSchema),
+  taxCode: v.optional(v.string()),
+  taxExempt: v.optional(v.boolean()),
+  taxRates: v.optional(
+    v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      ),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  unitName: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(32))),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+  variantOptionDefinitions: v.optional(VariantOptionDefinitionsSchema),
+  variants: v.optional(v.array(VariantDTOSchema)),
+  vatPercentage: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(100))),
+})
+
+export type ProductCreateRequestSchema = v.InferOutput<typeof ProductCreateRequestSchema>
+
+export const RenameCategoryRequestSchema = v.object({
+  name: v.pipe(v.string(), v.regex(/\S|\S.*\S/), v.minCodePoints(1), v.maxCodePoints(100)),
+})
+
+export type RenameCategoryRequestSchema = v.InferOutput<typeof RenameCategoryRequestSchema>
+
+export const SlugResponseSchema = v.partial(v.object({ productName: v.string(), slug: v.string() }))
+
+export type SlugResponseSchema = v.InferOutput<typeof SlugResponseSchema>
+
+export const TaxRateSchema = v.object({
+  default: v.optional(v.boolean()),
+  label: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+  percentage: v.optional(v.pipe(v.number(), v.maxValue(100))),
+  uuid: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type TaxRateSchema = v.InferOutput<typeof TaxRateSchema>
+
+export const TaxRateProductCountSchema = v.partial(
+  v.object({
+    count: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    taxRateUuid: v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+  }),
+)
+
+export type TaxRateProductCountSchema = v.InferOutput<typeof TaxRateProductCountSchema>
+
+export const TaxRateProductCountResponseSchema = v.partial(
+  v.object({ counts: v.array(TaxRateProductCountSchema) }),
+)
+
+export type TaxRateProductCountResponseSchema = v.InferOutput<
+  typeof TaxRateProductCountResponseSchema
+>
+
+export const TaxRateUpdateRequestSchema = v.partial(
+  v.object({
+    default: v.boolean(),
+    label: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+    percentage: v.pipe(v.number(), v.maxValue(100)),
+  }),
+)
+
+export type TaxRateUpdateRequestSchema = v.InferOutput<typeof TaxRateUpdateRequestSchema>
+
+export const TaxRatesCreateRequestSchema = v.object({
+  taxRates: v.pipe(v.array(TaxRateSchema), v.minLength(0), v.maxLength(15)),
+})
+
+export type TaxRatesCreateRequestSchema = v.InferOutput<typeof TaxRatesCreateRequestSchema>
+
+export const TaxRatesResponseSchema = v.partial(v.object({ taxRates: v.array(TaxRateSchema) }))
+
+export type TaxRatesResponseSchema = v.InferOutput<typeof TaxRatesResponseSchema>
+
+export const TaxSettingsResponseSchema = v.partial(
+  v.object({
+    organizationUuid: v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    taxationMode: v.picklist(['EXCLUSIVE', 'INCLUSIVE']),
+    taxationType: v.picklist(['NONE', 'SALES_TAX', 'VAT']),
+  }),
+)
+
+export type TaxSettingsResponseSchema = v.InferOutput<typeof TaxSettingsResponseSchema>
+
+export const TaxSettingsUpdateRequestSchema = v.object({
+  taxationMode: v.picklist(['EXCLUSIVE', 'INCLUSIVE']),
+})
+
+export type TaxSettingsUpdateRequestSchema = v.InferOutput<typeof TaxSettingsUpdateRequestSchema>
+
+export const VariantOptionsResponseSchema = v.partial(v.object({ options: v.array(OptionSchema) }))
+
+export type VariantOptionsResponseSchema = v.InferOutput<typeof VariantOptionsResponseSchema>

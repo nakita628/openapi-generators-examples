@@ -1,0 +1,62 @@
+import { Elysia } from 'elysia'
+import {
+  ClientIdSchema,
+  CognitoMemberDefinitionSchema,
+  CognitoUserGroupSchema,
+  CognitoUserPoolSchema,
+  GroupSchema,
+  GroupsSchema,
+  MemberDefinitionSchema,
+  MemberDefinitionsSchema,
+  NotificationConfigurationSchema,
+  NotificationTopicArnSchema,
+  OidcMemberDefinitionSchema,
+  ProductListingsSchema,
+  ResourceLimitExceededSchema,
+  StringSchema,
+  String200Schema,
+  TimestampSchema,
+  UpdateWorkteamRequestSchema,
+  UpdateWorkteamResponseSchema,
+  WorkforceArnSchema,
+  WorkteamSchema,
+  WorkteamArnSchema,
+  WorkteamNameSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerUpdateworkteamModel } from './model'
+
+export const xAmzTargetSagemakerUpdateworkteam = new Elysia()
+  .model({
+    ClientId: ClientIdSchema,
+    CognitoMemberDefinition: CognitoMemberDefinitionSchema,
+    CognitoUserGroup: CognitoUserGroupSchema,
+    CognitoUserPool: CognitoUserPoolSchema,
+    Group: GroupSchema,
+    Groups: GroupsSchema,
+    MemberDefinition: MemberDefinitionSchema,
+    MemberDefinitions: MemberDefinitionsSchema,
+    NotificationConfiguration: NotificationConfigurationSchema,
+    NotificationTopicArn: NotificationTopicArnSchema,
+    OidcMemberDefinition: OidcMemberDefinitionSchema,
+    ProductListings: ProductListingsSchema,
+    ResourceLimitExceeded: ResourceLimitExceededSchema,
+    String: StringSchema,
+    String200: String200Schema,
+    Timestamp: TimestampSchema,
+    UpdateWorkteamRequest: UpdateWorkteamRequestSchema,
+    UpdateWorkteamResponse: UpdateWorkteamResponseSchema,
+    WorkforceArn: WorkforceArnSchema,
+    Workteam: WorkteamSchema,
+    WorkteamArn: WorkteamArnSchema,
+    WorkteamName: WorkteamNameSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.UpdateWorkteam', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerUpdateworkteamModel.UpdateWorkteamHeaders,
+    body: 'UpdateWorkteamRequest',
+    response: { 200: 'UpdateWorkteamResponse', 480: 'ResourceLimitExceeded' },
+    detail: {
+      tags: [],
+      description: 'Updates an existing work team with new member definitions or description.',
+      operationId: 'UpdateWorkteam',
+    },
+  })

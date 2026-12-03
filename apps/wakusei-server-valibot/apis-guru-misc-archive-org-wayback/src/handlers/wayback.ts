@@ -1,0 +1,203 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { AvailabilityResultsSchema } from '../components'
+
+export const getWaybackV1Available = os
+  .route({
+    method: 'GET',
+    path: '/wayback/v1/available',
+    successDescription: 'Nominal Availability results',
+  })
+  .input(
+    v.object({
+      url: v.string(),
+      timestamp: v.optional(v.string()),
+      callback: v.optional(v.string()),
+      timeout: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            '5',
+          ),
+          v.metadata({ default: 5 }),
+        ),
+      ),
+      closest: v.optional(v.optional(v.picklist(['either', 'before', 'after']), 'either')),
+      status_code: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [
+              200, 201, 202, 203, 204, 205, 206, 300, 301, 302, 303, 304, 305, 306, 307, 308, 400,
+              401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417,
+              418, 421, 426, 428, 429, 431, 500, 501, 502, 503, 504, 505, 506, 507, 511,
+            ],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(200),
+            v.literal(201),
+            v.literal(202),
+            v.literal(203),
+            v.literal(204),
+            v.literal(205),
+            v.literal(206),
+            v.literal(300),
+            v.literal(301),
+            v.literal(302),
+            v.literal(303),
+            v.literal(304),
+            v.literal(305),
+            v.literal(306),
+            v.literal(307),
+            v.literal(308),
+            v.literal(400),
+            v.literal(401),
+            v.literal(402),
+            v.literal(403),
+            v.literal(404),
+            v.literal(405),
+            v.literal(406),
+            v.literal(407),
+            v.literal(408),
+            v.literal(409),
+            v.literal(410),
+            v.literal(411),
+            v.literal(412),
+            v.literal(413),
+            v.literal(414),
+            v.literal(415),
+            v.literal(416),
+            v.literal(417),
+            v.literal(418),
+            v.literal(421),
+            v.literal(426),
+            v.literal(428),
+            v.literal(429),
+            v.literal(431),
+            v.literal(500),
+            v.literal(501),
+            v.literal(502),
+            v.literal(503),
+            v.literal(504),
+            v.literal(505),
+            v.literal(506),
+            v.literal(507),
+            v.literal(511),
+          ]),
+        ),
+      ),
+      tag: v.optional(v.string()),
+    }),
+  )
+  .output(AvailabilityResultsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postWaybackV1Available = os
+  .route({
+    method: 'POST',
+    path: '/wayback/v1/available',
+    successDescription: 'Nominal Availability results',
+  })
+  .input(
+    v.object({
+      url: v.string(),
+      timestamp: v.optional(v.string()),
+      callback: v.optional(v.string()),
+      timeout: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            '5',
+          ),
+          v.metadata({ default: 5 }),
+        ),
+      ),
+      closest: v.optional(v.optional(v.picklist(['either', 'before', 'after']), 'either')),
+      status_code: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [
+              200, 201, 202, 203, 204, 205, 206, 300, 301, 302, 303, 304, 305, 306, 307, 308, 400,
+              401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417,
+              418, 421, 426, 428, 429, 431, 500, 501, 502, 503, 504, 505, 506, 507, 511,
+            ],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(200),
+            v.literal(201),
+            v.literal(202),
+            v.literal(203),
+            v.literal(204),
+            v.literal(205),
+            v.literal(206),
+            v.literal(300),
+            v.literal(301),
+            v.literal(302),
+            v.literal(303),
+            v.literal(304),
+            v.literal(305),
+            v.literal(306),
+            v.literal(307),
+            v.literal(308),
+            v.literal(400),
+            v.literal(401),
+            v.literal(402),
+            v.literal(403),
+            v.literal(404),
+            v.literal(405),
+            v.literal(406),
+            v.literal(407),
+            v.literal(408),
+            v.literal(409),
+            v.literal(410),
+            v.literal(411),
+            v.literal(412),
+            v.literal(413),
+            v.literal(414),
+            v.literal(415),
+            v.literal(416),
+            v.literal(417),
+            v.literal(418),
+            v.literal(421),
+            v.literal(426),
+            v.literal(428),
+            v.literal(429),
+            v.literal(431),
+            v.literal(500),
+            v.literal(501),
+            v.literal(502),
+            v.literal(503),
+            v.literal(504),
+            v.literal(505),
+            v.literal(506),
+            v.literal(507),
+            v.literal(511),
+          ]),
+        ),
+      ),
+      tag: v.optional(v.string()),
+    }),
+  )
+  .output(AvailabilityResultsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

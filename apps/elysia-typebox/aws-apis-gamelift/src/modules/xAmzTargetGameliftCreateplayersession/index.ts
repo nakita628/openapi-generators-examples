@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  ArnStringModelSchema,
+  CreatePlayerSessionInputSchema,
+  CreatePlayerSessionOutputSchema,
+  DnsNameSchema,
+  FleetArnSchema,
+  FleetIdSchema,
+  GameSessionFullExceptionSchema,
+  InternalServiceExceptionSchema,
+  InvalidGameSessionStatusExceptionSchema,
+  InvalidRequestExceptionSchema,
+  IpAddressSchema,
+  NonZeroAndMaxStringSchema,
+  NotFoundExceptionSchema,
+  PlayerDataSchema,
+  PlayerSessionSchema,
+  PlayerSessionIdSchema,
+  PlayerSessionStatusSchema,
+  PortNumberSchema,
+  TerminalRoutingStrategyExceptionSchema,
+  TimestampSchema,
+  UnauthorizedExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetGameliftCreateplayersessionModel } from './model'
+
+export const xAmzTargetGameliftCreateplayersession = new Elysia()
+  .model({
+    ArnStringModel: ArnStringModelSchema,
+    CreatePlayerSessionInput: CreatePlayerSessionInputSchema,
+    CreatePlayerSessionOutput: CreatePlayerSessionOutputSchema,
+    DnsName: DnsNameSchema,
+    FleetArn: FleetArnSchema,
+    FleetId: FleetIdSchema,
+    GameSessionFullException: GameSessionFullExceptionSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidGameSessionStatusException: InvalidGameSessionStatusExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    IpAddress: IpAddressSchema,
+    NonZeroAndMaxString: NonZeroAndMaxStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    PlayerData: PlayerDataSchema,
+    PlayerSession: PlayerSessionSchema,
+    PlayerSessionId: PlayerSessionIdSchema,
+    PlayerSessionStatus: PlayerSessionStatusSchema,
+    PortNumber: PortNumberSchema,
+    TerminalRoutingStrategyException: TerminalRoutingStrategyExceptionSchema,
+    Timestamp: TimestampSchema,
+    UnauthorizedException: UnauthorizedExceptionSchema,
+  })
+  .post('/#X-Amz-Target=GameLift.CreatePlayerSession', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetGameliftCreateplayersessionModel.CreatePlayerSessionHeaders,
+    body: 'CreatePlayerSessionInput',
+    response: {
+      200: 'CreatePlayerSessionOutput',
+      480: 'InternalServiceException',
+      481: 'UnauthorizedException',
+      482: 'InvalidGameSessionStatusException',
+      483: 'GameSessionFullException',
+      484: 'TerminalRoutingStrategyException',
+      485: 'InvalidRequestException',
+      486: 'NotFoundException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Reserves an open player slot in a game session for a player. New player sessions can be created in any game session with an open slot that is in <code>ACTIVE</code> status and has a player creation policy of <code>ACCEPT_ALL</code>. You can add a group of players to a game session with <a href="https://docs.aws.amazon.com/gamelift/latest/apireference/API_CreatePlayerSessions.html">CreatePlayerSessions</a> . </p> <p>To create a player session, specify a game session ID, player ID, and optionally a set of player data. </p> <p>If successful, a slot is reserved in the game session for the player and a new <code>PlayerSessions</code> object is returned with a player session ID. The player references the player session ID when sending a connection request to the game session, and the game server can use it to validate the player reservation with the Amazon GameLift service. Player sessions cannot be updated. </p> <p>The maximum number of players per game session is 200. It is not adjustable. </p> <p> <b>Related actions</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-awssdk.html#reference-awssdk-resources-fleets">All APIs by task</a> </p>',
+      operationId: 'CreatePlayerSession',
+    },
+  })

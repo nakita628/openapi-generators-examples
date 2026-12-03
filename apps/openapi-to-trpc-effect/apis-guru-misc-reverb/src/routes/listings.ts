@@ -1,0 +1,703 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema } from 'effect'
+
+const t = initTRPC.create()
+
+export const listingsRouter = t.router({
+  getListings: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          query: Schema.optionalKey(Schema.String),
+          auction_price_max: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          category: Schema.optionalKey(Schema.String),
+          product_type: Schema.optionalKey(Schema.String),
+          conditions: Schema.optionalKey(Schema.Array(Schema.String)),
+          decade: Schema.optionalKey(Schema.String),
+          finish: Schema.optionalKey(Schema.String),
+          handmade: Schema.optionalKey(Schema.Boolean),
+          item_city: Schema.optionalKey(Schema.String),
+          item_country: Schema.optionalKey(Schema.String),
+          item_region: Schema.optionalKey(Schema.String),
+          item_state: Schema.optionalKey(Schema.String),
+          make: Schema.optionalKey(Schema.Array(Schema.String)),
+          model: Schema.optionalKey(Schema.String),
+          must_not: Schema.optionalKey(Schema.String),
+          price_max: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          price_min: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          currency: Schema.optionalKey(Schema.String),
+          year_max: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          year_min: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          accepts_gift_cards: Schema.optionalKey(Schema.Boolean),
+          preferred_seller: Schema.optionalKey(Schema.Boolean),
+          shop: Schema.optionalKey(Schema.String),
+          shop_id: Schema.optionalKey(Schema.String),
+          listing_type: Schema.optionalKey(Schema.String),
+          ships_to: Schema.optionalKey(Schema.String),
+          exclude_auctions: Schema.optionalKey(Schema.Boolean),
+          accepts_payment_plans: Schema.optionalKey(Schema.Boolean),
+          watchers_count_min: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          not_ids: Schema.optionalKey(Schema.Array(Schema.String)),
+          local_pickup: Schema.optionalKey(Schema.Boolean),
+          page: Schema.Number.check(Schema.isInt()).pipe(
+            Schema.withDecodingDefault(Effect.succeed(1)),
+          ),
+          per_page: Schema.Number.check(Schema.isInt()).pipe(
+            Schema.withDecodingDefault(Effect.succeed(24)),
+          ),
+          offset: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListings: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({
+                uuid: Schema.optionalKey(
+                  Schema.String.annotate({ description: 'UUID of the category for this listing.' }),
+                ),
+              }),
+            ),
+          ),
+          condition: Schema.optionalKey(
+            Schema.Struct({
+              uuid: Schema.Literals([
+                'fbf35668-96a0-4baa-bcde-ab18d6b1b329',
+                '6a9dfcad-600b-46c8-9e08-ce6e5057921e',
+                '98777886-76d0-44c8-865e-bb40e669e934',
+                'f7a3f48c-972a-44c6-b01a-0cd27488d3f6',
+                'ae4d9114-1bd7-4ec5-a4ba-6653af5ac84d',
+                'df268ad1-c462-4ba6-b6db-e007e23922ea',
+                'ac5b9c1e-dc78-466d-b0b3-7cf712967a48',
+                '6db7df88-293b-4017-a1c1-cdb5e599fa1a',
+                '9225283f-60c2-4413-ad18-1f5eba7a856f',
+                '7c3f45de-2ae0-4c81-8400-fdb6b1d74890',
+              ]).annotate({ description: 'Condition UUID' }),
+            }).annotate({ description: 'Condition' }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Product description. Please keep formatting to a minimum.',
+            }),
+          ),
+          exclusive_channel: Schema.optionalKey(
+            Schema.Literals(['seller_site', 'reverb', 'none']).annotate({
+              description:
+                "Currently for users of seller sites only, this allows you to have a listing available only to your seller site by setting this to 'seller_site'",
+            }),
+          ),
+          finish: Schema.optionalKey(
+            Schema.String.annotate({ description: "Finish, e.g. 'Sunburst'" }),
+          ),
+          has_inventory: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Set true if selling more than one' }),
+          ),
+          inventory: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({
+              description:
+                'Number of items available for sale. Reverb will increment and decrement automatically.',
+            }),
+          ),
+          location: Schema.optionalKey(
+            Schema.Struct({
+              country_code: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: US' })),
+              locality: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: Chicago' })),
+              region: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: IL' })),
+            }),
+          ),
+          make: Schema.optionalKey(Schema.String.annotate({ description: 'ex: Fender, Gibson' })),
+          model: Schema.optionalKey(
+            Schema.String.annotate({ description: 'ex: Stratocaster, SG' }),
+          ),
+          multi_item: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Specifies if the listing is a bundle of multiple individual items',
+            }),
+          ),
+          offers_enabled: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether the listing accepts negotiated offers (default: true)',
+            }),
+          ),
+          origin_country_code: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Country of origin/manufacture, ISO code (e.g: US)',
+            }),
+          ),
+          photos: Schema.optionalKey(
+            Schema.Array(Schema.String).annotate({
+              description: "An array of image URLs. Ex: ['http://my.site.com/image.jpg']",
+            }),
+          ),
+          preorder_info: Schema.optionalKey(
+            Schema.Struct({
+              lead_time: Schema.optionalKey(
+                Schema.Number.check(Schema.isInt()).annotate({
+                  description:
+                    'The amount of time before the item will be ready to ship. When lead_time is submitted it is converted into days and added to the current date to produce `estimated_ship_date` in the response body of the request.',
+                }),
+              ),
+              lead_time_unit: Schema.Literals(['days', 'weeks']).annotate({
+                description: 'The unit of time which lead_time is measured in',
+              }),
+              ship_date: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    'The date the item will be available to ship. In the response body of the request, `estimated_ship_date`, will be the same as ship_date. Date must be ISO8601 format - e.g: 2015-04-09T10:52:23-00:00.',
+                }),
+              ),
+            }).annotate({
+              description:
+                'Create or update a preorder listing. Requires opt-in. Please contact sales@reverb.com if you would like to activate this feature.',
+            }),
+          ),
+          price: Schema.optionalKey(
+            Schema.Struct({
+              amount: Schema.String.annotate({
+                description:
+                  'The amount of money being expressed, as a POSIX-compliant decimal number',
+              }),
+              currency: Schema.Literals([
+                'USD',
+                'CAD',
+                'EUR',
+                'GBP',
+                'AUD',
+                'JPY',
+                'NZD',
+                'MXN',
+              ]).annotate({ description: 'The currency the money will be expressed in' }),
+            }),
+          ),
+          prop_65_warning: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "If your listing contains chemicals that are required to be reported under California Prop 65, please provide your warning statement. We will add the required 'Warning' label and link to California's information page, so you only need to provide the body of the warning. For more information, see https://www.p65warnings.ca.gov/new-proposition-65-warnings",
+            }),
+          ),
+          publish: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Publish your listing if draft' }),
+          ),
+          seller: Schema.optionalKey(
+            Schema.Struct({ paypal_email: Schema.optionalKey(Schema.String) }),
+          ),
+          seller_cost: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'Cost of goods in your currency as a POSIX-compliant decimal number (internal use only, not shown to buyers)',
+            }),
+          ),
+          shipping: Schema.optionalKey(
+            Schema.Struct({
+              local: Schema.optionalKey(
+                Schema.Boolean.annotate({ description: 'True if you offer local pickup' }),
+              ),
+              rates: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Struct({
+                    rate: Schema.optionalKey(
+                      Schema.Struct({
+                        amount: Schema.String.annotate({
+                          description:
+                            'The amount of money being expressed, as a POSIX-compliant decimal number',
+                        }),
+                        currency: Schema.Literals([
+                          'USD',
+                          'CAD',
+                          'EUR',
+                          'GBP',
+                          'AUD',
+                          'JPY',
+                          'NZD',
+                          'MXN',
+                        ]).annotate({ description: 'The currency the money will be expressed in' }),
+                      }),
+                    ),
+                    region_code: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          'Country code or subregion/superregion code. Full list of codes at /api/shipping/regions',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'List of shipping rates. Set to null to clear rates.' }),
+              ),
+            }),
+          ),
+          shipping_profile_id: Schema.optionalKey(
+            Schema.String.annotate({ description: "id of a shop's shipping profile" }),
+          ),
+          shipping_profile_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'DEPRECATED, please use shipping_profile_id. Name of a shipping profile',
+            }),
+          ),
+          sku: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Unique identifier for product' }),
+          ),
+          sold_as_is: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'This item is sold As-Is and cannot be returned',
+            }),
+          ),
+          storage_location: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'Internal note used by sellers to back reference their catalog system when entering a listing',
+            }),
+          ),
+          tax_exempt: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Listing is exempt from taxes / VAT' }),
+          ),
+          title: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Title of your listing' }),
+          ),
+          upc: Schema.optionalKey(Schema.String.annotate({ description: 'Valid UPC code' })),
+          upc_does_not_apply: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'True if a brand new product has no UPC code, ie for a handmade or custom item',
+            }),
+          ),
+          videos: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({ link: Schema.String.annotate({ description: 'Valid YouTube url' }) }),
+            ).annotate({ description: 'List of YouTube video urls. Note: ONLY ONE ALLOWED' }),
+          ),
+          year: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Supports many formats. Ex: 1979, mid-70s, late 90s',
+            }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsAll: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          query: Schema.optionalKey(Schema.String),
+          auction_price_max: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          category: Schema.optionalKey(Schema.String),
+          product_type: Schema.optionalKey(Schema.String),
+          conditions: Schema.optionalKey(Schema.Array(Schema.String)),
+          decade: Schema.optionalKey(Schema.String),
+          finish: Schema.optionalKey(Schema.String),
+          handmade: Schema.optionalKey(Schema.Boolean),
+          item_city: Schema.optionalKey(Schema.String),
+          item_country: Schema.optionalKey(Schema.String),
+          item_region: Schema.optionalKey(Schema.String),
+          item_state: Schema.optionalKey(Schema.String),
+          make: Schema.optionalKey(Schema.Array(Schema.String)),
+          model: Schema.optionalKey(Schema.String),
+          must_not: Schema.optionalKey(Schema.String),
+          price_max: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          price_min: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isBetween({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+            ),
+          ),
+          currency: Schema.optionalKey(Schema.String),
+          year_max: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          year_min: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          accepts_gift_cards: Schema.optionalKey(Schema.Boolean),
+          preferred_seller: Schema.optionalKey(Schema.Boolean),
+          shop: Schema.optionalKey(Schema.String),
+          shop_id: Schema.optionalKey(Schema.String),
+          listing_type: Schema.optionalKey(Schema.String),
+          ships_to: Schema.optionalKey(Schema.String),
+          exclude_auctions: Schema.optionalKey(Schema.Boolean),
+          accepts_payment_plans: Schema.optionalKey(Schema.Boolean),
+          watchers_count_min: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          not_ids: Schema.optionalKey(Schema.Array(Schema.String)),
+          local_pickup: Schema.optionalKey(Schema.Boolean),
+          page: Schema.Number.check(Schema.isInt()).pipe(
+            Schema.withDecodingDefault(Effect.succeed(1)),
+          ),
+          per_page: Schema.Number.check(Schema.isInt()).pipe(
+            Schema.withDecodingDefault(Effect.succeed(24)),
+          ),
+          offset: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsFacetsSellerLocation: t.procedure.query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getListingsIdNegotiation: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListingsIdOffer: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.String,
+          message: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Message to include with counter offer' }),
+          ),
+          price: Schema.String.annotate({ description: 'Offer price' }),
+          shipping_price: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Shipping price (sellers only)' }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsListingIdBump: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ listing_id: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListingsListingIdBumpBudgetType: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ listing_id: Schema.String, budget_type: Schema.String }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListingsListingIdConversations: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(Schema.Struct({ listing_id: Schema.String, body: Schema.String })),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsListingIdImages: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ listing_id: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteListingsListingIdImagesImageId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ listing_id: Schema.String, image_id: Schema.String }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsListingIdSales: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ listing_id: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsSlug: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putListingsSlug: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          slug: Schema.String,
+          categories: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({
+                uuid: Schema.optionalKey(
+                  Schema.String.annotate({ description: 'UUID of the category for this listing.' }),
+                ),
+              }),
+            ),
+          ),
+          condition: Schema.optionalKey(
+            Schema.Struct({
+              uuid: Schema.Literals([
+                'fbf35668-96a0-4baa-bcde-ab18d6b1b329',
+                '6a9dfcad-600b-46c8-9e08-ce6e5057921e',
+                '98777886-76d0-44c8-865e-bb40e669e934',
+                'f7a3f48c-972a-44c6-b01a-0cd27488d3f6',
+                'ae4d9114-1bd7-4ec5-a4ba-6653af5ac84d',
+                'df268ad1-c462-4ba6-b6db-e007e23922ea',
+                'ac5b9c1e-dc78-466d-b0b3-7cf712967a48',
+                '6db7df88-293b-4017-a1c1-cdb5e599fa1a',
+                '9225283f-60c2-4413-ad18-1f5eba7a856f',
+                '7c3f45de-2ae0-4c81-8400-fdb6b1d74890',
+              ]).annotate({ description: 'Condition UUID' }),
+            }).annotate({ description: 'Condition' }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Product description. Please keep formatting to a minimum.',
+            }),
+          ),
+          exclusive_channel: Schema.optionalKey(
+            Schema.Literals(['seller_site', 'reverb', 'none']).annotate({
+              description:
+                "Currently for users of seller sites only, this allows you to have a listing available only to your seller site by setting this to 'seller_site'",
+            }),
+          ),
+          finish: Schema.optionalKey(
+            Schema.String.annotate({ description: "Finish, e.g. 'Sunburst'" }),
+          ),
+          has_inventory: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Set true if selling more than one' }),
+          ),
+          inventory: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({
+              description:
+                'Number of items available for sale. Reverb will increment and decrement automatically.',
+            }),
+          ),
+          location: Schema.optionalKey(
+            Schema.Struct({
+              country_code: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: US' })),
+              locality: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: Chicago' })),
+              region: Schema.optionalKey(Schema.String.annotate({ description: 'Ex: IL' })),
+            }),
+          ),
+          make: Schema.optionalKey(Schema.String.annotate({ description: 'ex: Fender, Gibson' })),
+          model: Schema.optionalKey(
+            Schema.String.annotate({ description: 'ex: Stratocaster, SG' }),
+          ),
+          multi_item: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Specifies if the listing is a bundle of multiple individual items',
+            }),
+          ),
+          offers_enabled: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether the listing accepts negotiated offers (default: true)',
+            }),
+          ),
+          origin_country_code: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Country of origin/manufacture, ISO code (e.g: US)',
+            }),
+          ),
+          photos: Schema.optionalKey(
+            Schema.Array(Schema.String).annotate({
+              description: "An array of image URLs. Ex: ['http://my.site.com/image.jpg']",
+            }),
+          ),
+          preorder_info: Schema.optionalKey(
+            Schema.Struct({
+              lead_time: Schema.optionalKey(
+                Schema.Number.check(Schema.isInt()).annotate({
+                  description:
+                    'The amount of time before the item will be ready to ship. When lead_time is submitted it is converted into days and added to the current date to produce `estimated_ship_date` in the response body of the request.',
+                }),
+              ),
+              lead_time_unit: Schema.Literals(['days', 'weeks']).annotate({
+                description: 'The unit of time which lead_time is measured in',
+              }),
+              ship_date: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    'The date the item will be available to ship. In the response body of the request, `estimated_ship_date`, will be the same as ship_date. Date must be ISO8601 format - e.g: 2015-04-09T10:52:23-00:00.',
+                }),
+              ),
+            }).annotate({
+              description:
+                'Create or update a preorder listing. Requires opt-in. Please contact sales@reverb.com if you would like to activate this feature.',
+            }),
+          ),
+          price: Schema.optionalKey(
+            Schema.Struct({
+              amount: Schema.String.annotate({
+                description:
+                  'The amount of money being expressed, as a POSIX-compliant decimal number',
+              }),
+              currency: Schema.Literals([
+                'USD',
+                'CAD',
+                'EUR',
+                'GBP',
+                'AUD',
+                'JPY',
+                'NZD',
+                'MXN',
+              ]).annotate({ description: 'The currency the money will be expressed in' }),
+            }),
+          ),
+          prop_65_warning: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "If your listing contains chemicals that are required to be reported under California Prop 65, please provide your warning statement. We will add the required 'Warning' label and link to California's information page, so you only need to provide the body of the warning. For more information, see https://www.p65warnings.ca.gov/new-proposition-65-warnings",
+            }),
+          ),
+          publish: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Publish your listing if draft' }),
+          ),
+          seller: Schema.optionalKey(
+            Schema.Struct({ paypal_email: Schema.optionalKey(Schema.String) }),
+          ),
+          seller_cost: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'Cost of goods in your currency as a POSIX-compliant decimal number (internal use only, not shown to buyers)',
+            }),
+          ),
+          shipping: Schema.optionalKey(
+            Schema.Struct({
+              local: Schema.optionalKey(
+                Schema.Boolean.annotate({ description: 'True if you offer local pickup' }),
+              ),
+              rates: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Struct({
+                    rate: Schema.optionalKey(
+                      Schema.Struct({
+                        amount: Schema.String.annotate({
+                          description:
+                            'The amount of money being expressed, as a POSIX-compliant decimal number',
+                        }),
+                        currency: Schema.Literals([
+                          'USD',
+                          'CAD',
+                          'EUR',
+                          'GBP',
+                          'AUD',
+                          'JPY',
+                          'NZD',
+                          'MXN',
+                        ]).annotate({ description: 'The currency the money will be expressed in' }),
+                      }),
+                    ),
+                    region_code: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          'Country code or subregion/superregion code. Full list of codes at /api/shipping/regions',
+                      }),
+                    ),
+                  }),
+                ).annotate({ description: 'List of shipping rates. Set to null to clear rates.' }),
+              ),
+            }),
+          ),
+          shipping_profile_id: Schema.optionalKey(
+            Schema.String.annotate({ description: "id of a shop's shipping profile" }),
+          ),
+          shipping_profile_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'DEPRECATED, please use shipping_profile_id. Name of a shipping profile',
+            }),
+          ),
+          sku: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Unique identifier for product' }),
+          ),
+          sold_as_is: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'This item is sold As-Is and cannot be returned',
+            }),
+          ),
+          storage_location: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'Internal note used by sellers to back reference their catalog system when entering a listing',
+            }),
+          ),
+          tax_exempt: Schema.optionalKey(
+            Schema.Boolean.annotate({ description: 'Listing is exempt from taxes / VAT' }),
+          ),
+          title: Schema.optionalKey(
+            Schema.String.annotate({ description: 'Title of your listing' }),
+          ),
+          upc: Schema.optionalKey(Schema.String.annotate({ description: 'Valid UPC code' })),
+          upc_does_not_apply: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'True if a brand new product has no UPC code, ie for a handmade or custom item',
+            }),
+          ),
+          videos: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({ link: Schema.String.annotate({ description: 'Valid YouTube url' }) }),
+            ).annotate({ description: 'List of YouTube video urls. Note: ONLY ONE ALLOWED' }),
+          ),
+          year: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'Supports many formats. Ex: 1979, mid-70s, late 90s',
+            }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteListingsSlug: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsSlugEdit: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListingsSlugFlag: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          slug: Schema.String,
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'User input description specifying what is flag-worthy about this listing',
+            }),
+          ),
+          reason: Schema.String.annotate({
+            description:
+              "Valid reasons: 'Sexuality/nudity', 'Hateful or inappropriate speech', 'Item not as described or potential fraud', 'Trademark infringement', 'Other'",
+          }),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsSlugReviews: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postListingsSlugReviews: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getListingsSlugSimilarListings: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ slug: Schema.String })))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

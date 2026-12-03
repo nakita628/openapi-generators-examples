@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeListTypeSchema,
+  AttributeNameTypeSchema,
+  AttributeTypeSchema,
+  AttributeValueTypeSchema,
+  DateTypeSchema,
+  DeviceKeyTypeSchema,
+  DeviceTypeSchema,
+  ForbiddenExceptionSchema,
+  GetDeviceRequestSchema,
+  GetDeviceResponseSchema,
+  InternalErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidUserPoolConfigurationExceptionSchema,
+  NotAuthorizedExceptionSchema,
+  PasswordResetRequiredExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  TokenModelTypeSchema,
+  TooManyRequestsExceptionSchema,
+  UserNotConfirmedExceptionSchema,
+  UserNotFoundExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwscognitoidentityproviderserviceGetdeviceModel } from './model'
+
+export const xAmzTargetAwscognitoidentityproviderserviceGetdevice = new Elysia()
+  .model({
+    AttributeListType: AttributeListTypeSchema,
+    AttributeNameType: AttributeNameTypeSchema,
+    AttributeType: AttributeTypeSchema,
+    AttributeValueType: AttributeValueTypeSchema,
+    DateType: DateTypeSchema,
+    DeviceKeyType: DeviceKeyTypeSchema,
+    DeviceType: DeviceTypeSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    GetDeviceRequest: GetDeviceRequestSchema,
+    GetDeviceResponse: GetDeviceResponseSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidUserPoolConfigurationException: InvalidUserPoolConfigurationExceptionSchema,
+    NotAuthorizedException: NotAuthorizedExceptionSchema,
+    PasswordResetRequiredException: PasswordResetRequiredExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    TokenModelType: TokenModelTypeSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UserNotConfirmedException: UserNotConfirmedExceptionSchema,
+    UserNotFoundException: UserNotFoundExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSCognitoIdentityProviderService.GetDevice', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwscognitoidentityproviderserviceGetdeviceModel.GetDeviceHeaders,
+    body: 'GetDeviceRequest',
+    response: {
+      200: 'GetDeviceResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidParameterException',
+      482: 'InvalidUserPoolConfigurationException',
+      483: 'NotAuthorizedException',
+      484: 'TooManyRequestsException',
+      485: 'PasswordResetRequiredException',
+      486: 'UserNotFoundException',
+      487: 'UserNotConfirmedException',
+      488: 'InternalErrorException',
+      489: 'ForbiddenException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Gets the device.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito native and OIDC APIs</a>.</p> </note>",
+      operationId: 'GetDevice',
+    },
+  })

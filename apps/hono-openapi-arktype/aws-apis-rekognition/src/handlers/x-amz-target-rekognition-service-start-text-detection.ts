@@ -1,0 +1,86 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidParameterExceptionSchema,
+  AccessDeniedExceptionSchema,
+  InternalServerErrorSchema,
+  ThrottlingExceptionSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  InvalidS3ObjectExceptionSchema,
+  LimitExceededExceptionSchema,
+  VideoTooLargeExceptionSchema,
+  StartTextDetectionResponseSchema,
+  StartTextDetectionRequestSchema,
+} from '../components'
+
+export const xAmzTargetRekognitionServiceStartTextDetectionHandler = new Hono().post(
+  '/#X-Amz-Target=RekognitionService.StartTextDetection',
+  describeRoute({
+    operationId: 'StartTextDetection',
+    description:
+      '<p>Starts asynchronous detection of text in a stored video.</p> <p>Amazon Rekognition Video can detect text in a video stored in an Amazon S3 bucket. Use <a>Video</a> to specify the bucket name and the filename of the video. <code>StartTextDetection</code> returns a job identifier (<code>JobId</code>) which you use to get the results of the operation. When text detection is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in <code>NotificationChannel</code>.</p> <p>To get the results of the text detection operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. if so, call <a>GetTextDetection</a> and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartTextDetection</code>. </p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(StartTextDetectionResponseSchema) } },
+      },
+      '480': {
+        description: 'AccessDeniedException',
+        content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+      },
+      '481': {
+        description: 'IdempotentParameterMismatchException',
+        content: {
+          'application/json': { schema: resolver(IdempotentParameterMismatchExceptionSchema) },
+        },
+      },
+      '482': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '483': {
+        description: 'InvalidS3ObjectException',
+        content: { 'application/json': { schema: resolver(InvalidS3ObjectExceptionSchema) } },
+      },
+      '484': {
+        description: 'InternalServerError',
+        content: { 'application/json': { schema: resolver(InternalServerErrorSchema) } },
+      },
+      '485': {
+        description: 'VideoTooLargeException',
+        content: { 'application/json': { schema: resolver(VideoTooLargeExceptionSchema) } },
+      },
+      '486': {
+        description: 'ProvisionedThroughputExceededException',
+        content: {
+          'application/json': { schema: resolver(ProvisionedThroughputExceededExceptionSchema) },
+        },
+      },
+      '487': {
+        description: 'LimitExceededException',
+        content: { 'application/json': { schema: resolver(LimitExceededExceptionSchema) } },
+      },
+      '488': {
+        description: 'ThrottlingException',
+        content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'RekognitionService.StartTextDetection'",
+    }),
+  ),
+  validator('json', StartTextDetectionRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

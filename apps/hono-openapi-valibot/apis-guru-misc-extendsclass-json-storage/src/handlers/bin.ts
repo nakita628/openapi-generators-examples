@@ -1,0 +1,140 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  CreateStatusSchema,
+  DeleteStatusSchema,
+  ErrorSchema,
+  UpdateStatusSchema,
+} from '../components'
+
+export const binHandler = new Hono()
+  .post(
+    '/bin',
+    describeRoute({
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CreateStatusSchema) } },
+          description: 'Bin information (id and URL)',
+        },
+        '413': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "'JSON data too large' or 'Security key is too large'",
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Security key is required for private bin',
+        },
+      },
+      summary: 'Create a json bin',
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/bin/:id',
+    describeRoute({
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.object({})) } },
+          description: 'Bin data',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Bin not found',
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Id must be specified',
+        },
+      },
+      summary: 'Return a json bin',
+    }),
+    validator('param', v.object({ id: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/bin/:id',
+    describeRoute({
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(UpdateStatusSchema) } },
+          description: 'Bin data updated',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Wrong security key',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Bin not found',
+        },
+        '413': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'JSON data too large',
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Id must be specified',
+        },
+      },
+      summary: 'Update a json bin',
+    }),
+    validator('param', v.object({ id: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/bin/:id',
+    describeRoute({
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(DeleteStatusSchema) } },
+          description: 'Status of the deletion',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Wrong security key',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Bin not found',
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Id must be specified',
+        },
+      },
+      summary: 'Delete a json bin',
+    }),
+    validator('param', v.object({ id: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/bin/:id',
+    describeRoute({
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(UpdateStatusSchema) } },
+          description: 'Bin data updated',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Wrong security key',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Bin not found',
+        },
+        '413': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'JSON data too large',
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Id must be specified',
+        },
+      },
+      summary: 'Partially update a json bin with JSON Merge Patch',
+    }),
+    validator('param', v.object({ id: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

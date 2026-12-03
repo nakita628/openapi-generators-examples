@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ActionTypeSchema,
+  ConcurrentModificationExceptionSchema,
+  DescribeHandshakeRequestSchema,
+  DescribeHandshakeResponseSchema,
+  HandshakeSchema,
+  HandshakeArnSchema,
+  HandshakeIdSchema,
+  HandshakeNotFoundExceptionSchema,
+  HandshakePartiesSchema,
+  HandshakePartySchema,
+  HandshakePartyIdSchema,
+  HandshakePartyTypeSchema,
+  HandshakeResourceSchema,
+  HandshakeResourceTypeSchema,
+  HandshakeResourceValueSchema,
+  HandshakeResourcesSchema,
+  HandshakeStateSchema,
+  InvalidInputExceptionSchema,
+  ServiceExceptionSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsorganizationsv20161128DescribehandshakeModel } from './model'
+
+export const xAmzTargetAwsorganizationsv20161128Describehandshake = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ActionType: ActionTypeSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    DescribeHandshakeRequest: DescribeHandshakeRequestSchema,
+    DescribeHandshakeResponse: DescribeHandshakeResponseSchema,
+    Handshake: HandshakeSchema,
+    HandshakeArn: HandshakeArnSchema,
+    HandshakeId: HandshakeIdSchema,
+    HandshakeNotFoundException: HandshakeNotFoundExceptionSchema,
+    HandshakeParties: HandshakePartiesSchema,
+    HandshakeParty: HandshakePartySchema,
+    HandshakePartyId: HandshakePartyIdSchema,
+    HandshakePartyType: HandshakePartyTypeSchema,
+    HandshakeResource: HandshakeResourceSchema,
+    HandshakeResourceType: HandshakeResourceTypeSchema,
+    HandshakeResourceValue: HandshakeResourceValueSchema,
+    HandshakeResources: HandshakeResourcesSchema,
+    HandshakeState: HandshakeStateSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ServiceException: ServiceExceptionSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSOrganizationsV20161128.DescribeHandshake', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsorganizationsv20161128DescribehandshakeModel.DescribeHandshakeHeaders,
+    body: 'DescribeHandshakeRequest',
+    response: {
+      200: 'DescribeHandshakeResponse',
+      480: 'AccessDeniedException',
+      481: 'ConcurrentModificationException',
+      482: 'HandshakeNotFoundException',
+      483: 'InvalidInputException',
+      484: 'ServiceException',
+      485: 'TooManyRequestsException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Retrieves information about a previously requested handshake. The handshake ID comes from the response to the original <a>InviteAccountToOrganization</a> operation that generated the handshake.</p> <p>You can access handshakes that are <code>ACCEPTED</code>, <code>DECLINED</code>, or <code>CANCELED</code> for only 30 days after they change to that state. They're then deleted and no longer accessible.</p> <p>This operation can be called from any account in the organization.</p>",
+      operationId: 'DescribeHandshake',
+    },
+  })

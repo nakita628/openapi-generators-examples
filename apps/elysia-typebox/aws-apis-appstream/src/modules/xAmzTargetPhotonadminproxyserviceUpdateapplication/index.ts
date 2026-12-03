@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  ApplicationSchema,
+  ApplicationAttributeSchema,
+  ApplicationAttributesSchema,
+  ArnSchema,
+  BooleanSchema,
+  ConcurrentModificationExceptionSchema,
+  DescriptionSchema,
+  DisplayNameSchema,
+  MetadataSchema,
+  NameSchema,
+  OperationNotPermittedExceptionSchema,
+  PlatformTypeSchema,
+  PlatformsSchema,
+  ResourceNotFoundExceptionSchema,
+  S3BucketSchema,
+  S3KeySchema,
+  S3LocationSchema,
+  StringSchema,
+  StringListSchema,
+  TimestampSchema,
+  UpdateApplicationRequestSchema,
+  UpdateApplicationResultSchema,
+} from '../../components/schemas'
+import { XAmzTargetPhotonadminproxyserviceUpdateapplicationModel } from './model'
+
+export const xAmzTargetPhotonadminproxyserviceUpdateapplication = new Elysia()
+  .model({
+    Application: ApplicationSchema,
+    ApplicationAttribute: ApplicationAttributeSchema,
+    ApplicationAttributes: ApplicationAttributesSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    Description: DescriptionSchema,
+    DisplayName: DisplayNameSchema,
+    Metadata: MetadataSchema,
+    Name: NameSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    PlatformType: PlatformTypeSchema,
+    Platforms: PlatformsSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3Bucket: S3BucketSchema,
+    S3Key: S3KeySchema,
+    S3Location: S3LocationSchema,
+    String: StringSchema,
+    StringList: StringListSchema,
+    Timestamp: TimestampSchema,
+    UpdateApplicationRequest: UpdateApplicationRequestSchema,
+    UpdateApplicationResult: UpdateApplicationResultSchema,
+  })
+  .post('/#X-Amz-Target=PhotonAdminProxyService.UpdateApplication', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetPhotonadminproxyserviceUpdateapplicationModel.UpdateApplicationHeaders,
+    body: 'UpdateApplicationRequest',
+    response: {
+      200: 'UpdateApplicationResult',
+      480: 'OperationNotPermittedException',
+      481: 'ConcurrentModificationException',
+      482: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the specified application.',
+      operationId: 'UpdateApplication',
+    },
+  })

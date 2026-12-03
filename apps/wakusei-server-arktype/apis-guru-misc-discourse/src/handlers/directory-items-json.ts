@@ -1,0 +1,57 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+
+export const getDirectoryItemsJson = os
+  .route({
+    method: 'GET',
+    path: '/directory_items.json',
+    tags: ['Users'],
+    summary: 'Get a public list of users',
+    successDescription: 'directory items response',
+  })
+  .input(
+    type({
+      period: type("'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'all'"),
+      order: type(
+        "'likes_received' | 'likes_given' | 'topic_count' | 'post_count' | 'topics_entered' | 'posts_read' | 'days_visited'",
+      ),
+      'asc?': type("'true'"),
+      'page?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
+  .output(
+    type({
+      directory_items: type(
+        type({
+          days_visited: 'number.integer',
+          id: 'number.integer',
+          likes_given: 'number.integer',
+          likes_received: 'number.integer',
+          post_count: 'number.integer',
+          posts_read: 'number.integer',
+          topic_count: 'number.integer',
+          topics_entered: 'number.integer',
+          user: type({
+            avatar_template: 'string',
+            id: 'number.integer',
+            name: 'string | null',
+            title: 'string | null',
+            username: 'string',
+            '+': 'reject',
+          }),
+          '+': 'reject',
+        }),
+      ).array(),
+      meta: type({
+        last_updated_at: 'string | null',
+        load_more_directory_items: 'string',
+        total_rows_directory_items: 'number.integer',
+        '+': 'reject',
+      }),
+      '+': 'reject',
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

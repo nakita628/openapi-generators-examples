@@ -1,0 +1,67 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const AccounttaxModel = {
+  contentAccounttaxCustombatchQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    dryRun: t.Optional(t.Boolean()),
+  }),
+  contentAccounttaxListParams: t.Object({ merchantId: t.String() }),
+  contentAccounttaxListQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    maxResults: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    pageToken: t.Optional(t.String()),
+  }),
+  contentAccounttaxGetParams: t.Object({ merchantId: t.String(), accountId: t.String() }),
+  contentAccounttaxGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentAccounttaxUpdateParams: t.Object({ merchantId: t.String(), accountId: t.String() }),
+  contentAccounttaxUpdateQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    dryRun: t.Optional(t.Boolean()),
+  }),
+} as const
+
+export type AccounttaxModel = {
+  [k in keyof typeof AccounttaxModel]: UnwrapSchema<(typeof AccounttaxModel)[k]>
+}

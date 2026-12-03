@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  CallerReactionsSchema,
+  ClientRequestTokenSchema,
+  ClientRequestTokenRequiredExceptionSchema,
+  CommentSchema,
+  CommentContentRequiredExceptionSchema,
+  CommentContentSizeLimitExceededExceptionSchema,
+  CommentDoesNotExistExceptionSchema,
+  CommentIdSchema,
+  CommentIdRequiredExceptionSchema,
+  ContentSchema,
+  CountSchema,
+  CreationDateSchema,
+  IdempotencyParameterMismatchExceptionSchema,
+  InvalidClientRequestTokenExceptionSchema,
+  InvalidCommentIdExceptionSchema,
+  IsCommentDeletedSchema,
+  LastModifiedDateSchema,
+  PostCommentReplyInputSchema,
+  PostCommentReplyOutputSchema,
+  ReactionCountsMapSchema,
+  ReactionValueSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodecommit20150413PostcommentreplyModel } from './model'
+
+export const xAmzTargetCodecommit20150413Postcommentreply = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    CallerReactions: CallerReactionsSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    ClientRequestTokenRequiredException: ClientRequestTokenRequiredExceptionSchema,
+    Comment: CommentSchema,
+    CommentContentRequiredException: CommentContentRequiredExceptionSchema,
+    CommentContentSizeLimitExceededException: CommentContentSizeLimitExceededExceptionSchema,
+    CommentDoesNotExistException: CommentDoesNotExistExceptionSchema,
+    CommentId: CommentIdSchema,
+    CommentIdRequiredException: CommentIdRequiredExceptionSchema,
+    Content: ContentSchema,
+    Count: CountSchema,
+    CreationDate: CreationDateSchema,
+    IdempotencyParameterMismatchException: IdempotencyParameterMismatchExceptionSchema,
+    InvalidClientRequestTokenException: InvalidClientRequestTokenExceptionSchema,
+    InvalidCommentIdException: InvalidCommentIdExceptionSchema,
+    IsCommentDeleted: IsCommentDeletedSchema,
+    LastModifiedDate: LastModifiedDateSchema,
+    PostCommentReplyInput: PostCommentReplyInputSchema,
+    PostCommentReplyOutput: PostCommentReplyOutputSchema,
+    ReactionCountsMap: ReactionCountsMapSchema,
+    ReactionValue: ReactionValueSchema,
+  })
+  .post('/#X-Amz-Target=CodeCommit_20150413.PostCommentReply', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodecommit20150413PostcommentreplyModel.PostCommentReplyHeaders,
+    body: 'PostCommentReplyInput',
+    response: {
+      200: 'PostCommentReplyOutput',
+      480: 'ClientRequestTokenRequiredException',
+      481: 'InvalidClientRequestTokenException',
+      482: 'IdempotencyParameterMismatchException',
+      483: 'CommentContentRequiredException',
+      484: 'CommentContentSizeLimitExceededException',
+      485: 'CommentDoesNotExistException',
+      486: 'CommentIdRequiredException',
+      487: 'InvalidCommentIdException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Posts a comment in reply to an existing comment on a comparison between commits or a pull request.',
+      operationId: 'PostCommentReply',
+    },
+  })

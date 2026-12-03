@@ -1,0 +1,426 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const associationsHandler = new Hono()
+  .put(
+    '/associations/v3/devices/batchUpdate',
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    sValidator(
+      'json',
+      z
+        .strictObject({
+          newRules: z
+            .strictObject({
+              geofenceIds: z
+                .array(z.uuid().meta({ description: 'Geofence ID' }))
+                .max(15)
+                .meta({ description: 'Array of geofence IDs' }),
+              ruleIds: z
+                .array(z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }))
+                .max(15)
+                .meta({ description: 'Array of rule IDs' }),
+            })
+            .meta({ description: 'Rules to be associated to the devices' }),
+          oldRules: z
+            .strictObject({
+              geofenceIds: z
+                .array(z.uuid().meta({ description: 'Geofence ID' }))
+                .max(15)
+                .meta({ description: 'Array of geofence IDs' }),
+              ruleIds: z
+                .array(z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }))
+                .max(15)
+                .meta({ description: 'Array of rule IDs' }),
+            })
+            .meta({ description: 'Rules to be disassociated from the devices' }),
+          trackingIds: z
+            .array(
+              z
+                .string()
+                .min(1)
+                .max(50)
+                .meta({
+                  description:
+                    'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+                }),
+            )
+            .min(1)
+            .max(50)
+            .meta({ description: 'Array of tracking IDs (external IDs are also permitted here)' }),
+        })
+        .meta({
+          description:
+            'Body containing arrays of ruleIds and geofenceIds to disassociate\n(oldRules) from and associate (newRules) to the devices identified\nin trackingIds array.\n',
+        }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/associations/v3/devices/:trackingId/batchCreate',
+    sValidator(
+      'param',
+      z.object({
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    sValidator(
+      'json',
+      z
+        .strictObject({
+          geofenceIds: z
+            .array(z.uuid().meta({ description: 'Geofence ID' }))
+            .max(15)
+            .meta({ description: 'Array of geofence IDs' }),
+          ruleIds: z
+            .array(z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }))
+            .max(15)
+            .meta({ description: 'Array of rule IDs' }),
+        })
+        .meta({
+          description:
+            'Body containing arrays of ruleIds and geofenceIds to associate with the shipment or device.',
+        }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/associations/v3/devices/:trackingId/batchDelete',
+    sValidator(
+      'param',
+      z.object({
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    sValidator(
+      'json',
+      z
+        .strictObject({
+          geofenceIds: z
+            .array(z.uuid().meta({ description: 'Geofence ID' }))
+            .max(15)
+            .meta({ description: 'Array of geofence IDs' }),
+          ruleIds: z
+            .array(z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }))
+            .max(15)
+            .meta({ description: 'Array of rule IDs' }),
+        })
+        .meta({
+          description:
+            'Body containing arrays of ruleIds and geofenceIds to disassociate from the shipment or device.',
+        }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/associations/v3/geofences/:geofenceId',
+    sValidator('param', z.object({ geofenceId: z.uuid() })),
+    sValidator(
+      'query',
+      z.object({
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/associations/v3/health', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/associations/v3/rules/:ruleId',
+    sValidator(
+      'param',
+      z.object({ ruleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }) }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/associations/v3/sensors/:sensorRuleId',
+    sValidator(
+      'param',
+      z.object({ sensorRuleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }) }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/associations/v3/version', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/associations/v3/:trackingId/geofences',
+    sValidator(
+      'param',
+      z.object({
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        appId: z.string().min(8).exactOptional(),
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+        type: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.enum(['circle', 'polygon', 'poi'])),
+          )
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/associations/v3/:trackingId/geofences/:geofenceId',
+    sValidator(
+      'param',
+      z.object({
+        geofenceId: z.uuid(),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/associations/v3/:trackingId/geofences/:geofenceId',
+    sValidator(
+      'param',
+      z.object({
+        geofenceId: z.uuid(),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/associations/v3/:trackingId/rules',
+    sValidator(
+      'param',
+      z.object({
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        appId: z.string().min(8).exactOptional(),
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/associations/v3/:trackingId/rules/:ruleId',
+    sValidator(
+      'param',
+      z.object({
+        ruleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/associations/v3/:trackingId/rules/:ruleId',
+    sValidator(
+      'param',
+      z.object({
+        ruleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/associations/v3/:trackingId/sensors',
+    sValidator(
+      'param',
+      z.object({
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        appId: z.string().min(8).exactOptional(),
+        pageToken: z.string().exactOptional(),
+        count: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .default(100)
+          .exactOptional(),
+      }),
+    ),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/associations/v3/:trackingId/sensors/:sensorRuleId',
+    sValidator(
+      'param',
+      z.object({
+        sensorRuleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/associations/v3/:trackingId/sensors/:sensorRuleId',
+    sValidator(
+      'param',
+      z.object({
+        sensorRuleId: z.uuid().meta({ description: 'Must be a valid UUIDv4.\n' }),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    ),
+    sValidator('query', z.object({ appId: z.string().min(8).exactOptional() })),
+    sValidator('header', z.object({ 'x-request-id': z.uuid().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )

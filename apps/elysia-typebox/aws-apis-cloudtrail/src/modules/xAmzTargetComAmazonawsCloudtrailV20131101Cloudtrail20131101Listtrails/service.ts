@@ -1,0 +1,1 @@
+export abstract class XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101Listtrails {}

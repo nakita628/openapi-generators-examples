@@ -1,0 +1,71 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const actionDeleteClusterHandler = new Hono()
+  .get(
+    '/#Action=DeleteCluster',
+    sValidator(
+      'query',
+      v.object({
+        ClusterIdentifier: v.pipe(v.string(), v.maxCodePoints(2147483647)),
+        SkipFinalClusterSnapshot: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        FinalClusterSnapshotIdentifier: v.optional(v.pipe(v.string(), v.maxCodePoints(2147483647))),
+        FinalClusterSnapshotRetentionPeriod: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+        ),
+        Action: v.literal('DeleteCluster'),
+        Version: v.literal('2012-12-01'),
+      }),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DeleteCluster',
+    sValidator(
+      'query',
+      v.object({ Action: v.literal('DeleteCluster'), Version: v.literal('2012-12-01') }),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

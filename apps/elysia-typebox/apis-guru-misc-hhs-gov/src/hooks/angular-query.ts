@@ -1,0 +1,963 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getResourcesKey() {
+  return ['resources'] as const
+}
+
+export function getResourcesJsonKey() {
+  return ['resources.json'] as const
+}
+
+export function getResourcesJsonQueryKey(
+  options: Parameters<(typeof client)['resources.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources.json', '/resources.json', keyArgs] as const
+}
+
+export function getResourcesJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['resources.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['resources.json']['get']>>['error'], null>,
+>(options: Parameters<(typeof client)['resources.json']['get']>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<(typeof client)['resources.json']['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesJsonQueryKey>
+  >({
+    queryKey: getResourcesJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['resources.json'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['resources.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['resources.json']['get']>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['resources.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client)['resources.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getResourcesJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getResourcesCampaignsJsonQueryKey(
+  options?: Parameters<(typeof client.resources)['campaigns.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/campaigns.json', keyArgs] as const
+}
+
+export function getResourcesCampaignsJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.resources)['campaigns.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesCampaignsJsonQueryKey>
+  >({
+    queryKey: getResourcesCampaignsJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources['campaigns.json'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesCampaignsJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources)['campaigns.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesCampaignsJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.resources)['campaigns.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getResourcesCampaignsJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getResourcesCampaignsIdMediaJsonQueryKey(
+  params: Parameters<typeof client.resources.campaigns>[0],
+  options?: Parameters<ReturnType<typeof client.resources.campaigns>['media.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/campaigns/{id}/media.json', params, keyArgs] as const
+}
+
+export function getResourcesCampaignsIdMediaJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.campaigns>[0],
+  options?: Parameters<ReturnType<typeof client.resources.campaigns>['media.json']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesCampaignsIdMediaJsonQueryKey>
+  >({
+    queryKey: getResourcesCampaignsIdMediaJsonQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .campaigns(params)
+        ['media.json'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesCampaignsIdMediaJson<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.campaigns>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.resources.campaigns>['media.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesCampaignsIdMediaJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.resources.campaigns>['media.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesCampaignsIdMediaJsonQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesLanguagesJsonQueryKey(
+  options?: Parameters<(typeof client.resources)['languages.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/languages.json', keyArgs] as const
+}
+
+export function getResourcesLanguagesJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.resources)['languages.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesLanguagesJsonQueryKey>
+  >({
+    queryKey: getResourcesLanguagesJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources['languages.json'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesLanguagesJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources)['languages.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesLanguagesJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.resources)['languages.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getResourcesLanguagesJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getResourcesMediaJsonQueryKey(
+  options?: Parameters<(typeof client.resources)['media.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/media.json', keyArgs] as const
+}
+
+export function getResourcesMediaJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.resources)['media.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaJsonQueryKey>
+  >({
+    queryKey: getResourcesMediaJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources['media.json'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources)['media.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.resources)['media.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getResourcesMediaJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getResourcesMediaFeaturedJsonQueryKey(
+  options?: Parameters<(typeof client.resources.media)['featured.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/media/featured.json', keyArgs] as const
+}
+
+export function getResourcesMediaFeaturedJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.resources.media)['featured.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaFeaturedJsonQueryKey>
+  >({
+    queryKey: getResourcesMediaFeaturedJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources.media['featured.json'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaFeaturedJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources.media)['featured.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaFeaturedJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.resources.media)['featured.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getResourcesMediaFeaturedJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getResourcesMediaSearchResultsJsonQueryKey(
+  options: Parameters<(typeof client.resources.media)['searchResults.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/media/searchResults.json', keyArgs] as const
+}
+
+export function getResourcesMediaSearchResultsJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>['error'],
+    null
+  >,
+>(options: Parameters<(typeof client.resources.media)['searchResults.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaSearchResultsJsonQueryKey>
+  >({
+    queryKey: getResourcesMediaSearchResultsJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources.media['searchResults.json'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaSearchResultsJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources.media)['searchResults.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaSearchResultsJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client.resources.media)['searchResults.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getResourcesMediaSearchResultsJsonQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesMediaIdContentQueryKey(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['content']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/media/{id}/content', params, keyArgs] as const
+}
+
+export function getResourcesMediaIdContentQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['content']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaIdContentQueryKey>
+  >({
+    queryKey: getResourcesMediaIdContentQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .media(params)
+        .content.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaIdContent<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.media>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.resources.media>['content']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaIdContentQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.resources.media>['content']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesMediaIdContentQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesMediaIdEmbedJsonQueryKey(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['embed.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/media/{id}/embed.json', params, keyArgs] as const
+}
+
+export function getResourcesMediaIdEmbedJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['embed.json']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaIdEmbedJsonQueryKey>
+  >({
+    queryKey: getResourcesMediaIdEmbedJsonQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .media(params)
+        ['embed.json'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaIdEmbedJson<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.media>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.resources.media>['embed.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaIdEmbedJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.resources.media>['embed.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesMediaIdEmbedJsonQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesMediaIdPreviewJpgQueryKey(
+  params: Parameters<typeof client.resources.media>[0],
+) {
+  return ['resources', '/resources/media/{id}/preview.jpg', params] as const
+}
+
+export function getResourcesMediaIdPreviewJpgQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['preview.jpg']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaIdPreviewJpgQueryKey>
+  >({
+    queryKey: getResourcesMediaIdPreviewJpgQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .media(params)
+        ['preview.jpg'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaIdPreviewJpg<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.media>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.resources.media>['preview.jpg']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaIdPreviewJpgQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.resources.media>['preview.jpg']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesMediaIdPreviewJpgQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesMediaIdThumbnailJpgQueryKey(
+  params: Parameters<typeof client.resources.media>[0],
+) {
+  return ['resources', '/resources/media/{id}/thumbnail.jpg', params] as const
+}
+
+export function getResourcesMediaIdThumbnailJpgQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaIdThumbnailJpgQueryKey>
+  >({
+    queryKey: getResourcesMediaIdThumbnailJpgQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .media(params)
+        ['thumbnail.jpg'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaIdThumbnailJpg<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.media>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaIdThumbnailJpgQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.resources.media>['thumbnail.jpg']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesMediaIdThumbnailJpgQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesMediaIdYoutubeMetaDataJsonQueryKey(
+  params: Parameters<typeof client.resources.media>[0],
+) {
+  return ['resources', '/resources/media/{id}/youtubeMetaData.json', params] as const
+}
+
+export function getResourcesMediaIdYoutubeMetaDataJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.resources.media>[0],
+  options?: Parameters<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesMediaIdYoutubeMetaDataJsonQueryKey>
+  >({
+    queryKey: getResourcesMediaIdYoutubeMetaDataJsonQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources
+        .media(params)
+        ['youtubeMetaData.json'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesMediaIdYoutubeMetaDataJson<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.resources.media>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesMediaIdYoutubeMetaDataJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<typeof client.resources.media>['youtubeMetaData.json']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getResourcesMediaIdYoutubeMetaDataJsonQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getResourcesSourcesJsonQueryKey(
+  options?: Parameters<(typeof client.resources)['sources.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['resources', '/resources/sources.json', keyArgs] as const
+}
+
+export function getResourcesSourcesJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.resources)['sources.json']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getResourcesSourcesJsonQueryKey>
+  >({
+    queryKey: getResourcesSourcesJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.resources['sources.json'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectResourcesSourcesJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.resources)['sources.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getResourcesSourcesJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.resources)['sources.json']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getResourcesSourcesJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

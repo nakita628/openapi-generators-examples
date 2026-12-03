@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  ClusterSchema,
+  ClusterEndpointEncryptionTypeSchema,
+  ClusterListSchema,
+  ClusterNameListSchema,
+  ClusterNotFoundFaultSchema,
+  DescribeClustersRequestSchema,
+  DescribeClustersResponseSchema,
+  EndpointSchema,
+  IntegerSchema,
+  IntegerOptionalSchema,
+  InvalidParameterCombinationExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NodeSchema,
+  NodeIdentifierListSchema,
+  NodeListSchema,
+  NotificationConfigurationSchema,
+  ParameterGroupStatusSchema,
+  SSEDescriptionSchema,
+  SSEStatusSchema,
+  SecurityGroupMembershipSchema,
+  SecurityGroupMembershipListSchema,
+  ServiceLinkedRoleNotFoundFaultSchema,
+  StringSchema,
+  TStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazondaxv3DescribeclustersModel } from './model'
+
+export const xAmzTargetAmazondaxv3Describeclusters = new Elysia()
+  .model({
+    Cluster: ClusterSchema,
+    ClusterEndpointEncryptionType: ClusterEndpointEncryptionTypeSchema,
+    ClusterList: ClusterListSchema,
+    ClusterNameList: ClusterNameListSchema,
+    ClusterNotFoundFault: ClusterNotFoundFaultSchema,
+    DescribeClustersRequest: DescribeClustersRequestSchema,
+    DescribeClustersResponse: DescribeClustersResponseSchema,
+    Endpoint: EndpointSchema,
+    Integer: IntegerSchema,
+    IntegerOptional: IntegerOptionalSchema,
+    InvalidParameterCombinationException: InvalidParameterCombinationExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    Node: NodeSchema,
+    NodeIdentifierList: NodeIdentifierListSchema,
+    NodeList: NodeListSchema,
+    NotificationConfiguration: NotificationConfigurationSchema,
+    ParameterGroupStatus: ParameterGroupStatusSchema,
+    SSEDescription: SSEDescriptionSchema,
+    SSEStatus: SSEStatusSchema,
+    SecurityGroupMembership: SecurityGroupMembershipSchema,
+    SecurityGroupMembershipList: SecurityGroupMembershipListSchema,
+    ServiceLinkedRoleNotFoundFault: ServiceLinkedRoleNotFoundFaultSchema,
+    String: StringSchema,
+    TStamp: TStampSchema,
+  })
+  .post('/#X-Amz-Target=AmazonDAXV3.DescribeClusters', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAmazondaxv3DescribeclustersModel.DescribeClustersHeaders,
+    body: 'DescribeClustersRequest',
+    response: {
+      200: 'DescribeClustersResponse',
+      480: 'ClusterNotFoundFault',
+      481: 'ServiceLinkedRoleNotFoundFault',
+      482: 'InvalidParameterValueException',
+      483: 'InvalidParameterCombinationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Returns information about all provisioned DAX clusters if no cluster identifier is specified, or about a specific DAX cluster if a cluster identifier is supplied.</p> <p>If the cluster is in the CREATING state, only cluster level information will be displayed until all of the nodes are successfully provisioned.</p> <p>If the cluster is in the DELETING state, only cluster level information will be displayed.</p> <p>If nodes are currently being added to the DAX cluster, node endpoint information and creation time for the additional nodes will not be displayed until they are completely provisioned. When the DAX cluster state is <i>available</i>, the cluster is ready for use.</p> <p>If nodes are currently being removed from the DAX cluster, no endpoint information for the removed nodes is displayed.</p>',
+      operationId: 'DescribeClusters',
+    },
+  })

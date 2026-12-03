@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DoubleValueSchema,
+  EntityNotFoundExceptionSchema,
+  GenericStringSchema,
+  GetStatementRequestSchema,
+  GetStatementResponseSchema,
+  IllegalSessionStateExceptionSchema,
+  IntegerValueSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  LongValueSchema,
+  NameStringSchema,
+  OperationTimeoutExceptionSchema,
+  OrchestrationNameStringSchema,
+  OrchestrationStringListSchema,
+  StatementSchema,
+  StatementOutputSchema,
+  StatementOutputDataSchema,
+  StatementStateSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueGetstatementModel } from './model'
+
+export const xAmzTargetAwsglueGetstatement = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DoubleValue: DoubleValueSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    GenericString: GenericStringSchema,
+    GetStatementRequest: GetStatementRequestSchema,
+    GetStatementResponse: GetStatementResponseSchema,
+    IllegalSessionStateException: IllegalSessionStateExceptionSchema,
+    IntegerValue: IntegerValueSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    LongValue: LongValueSchema,
+    NameString: NameStringSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    OrchestrationNameString: OrchestrationNameStringSchema,
+    OrchestrationStringList: OrchestrationStringListSchema,
+    Statement: StatementSchema,
+    StatementOutput: StatementOutputSchema,
+    StatementOutputData: StatementOutputDataSchema,
+    StatementState: StatementStateSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.GetStatement', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueGetstatementModel.GetStatementHeaders,
+    body: 'GetStatementRequest',
+    response: {
+      200: 'GetStatementResponse',
+      480: 'AccessDeniedException',
+      481: 'EntityNotFoundException',
+      482: 'InternalServiceException',
+      483: 'OperationTimeoutException',
+      484: 'InvalidInputException',
+      485: 'IllegalSessionStateException',
+    },
+    detail: { tags: [], description: 'Retrieves the statement.', operationId: 'GetStatement' },
+  })

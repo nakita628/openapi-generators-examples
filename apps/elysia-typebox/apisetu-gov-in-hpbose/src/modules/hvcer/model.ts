@@ -1,0 +1,83 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { ConsentArtifactSchemaSchema } from '../../components/schemas'
+
+export const HvcerModel = {
+  hvcerBody: t.Object({
+    certificateParameters: t.Optional(
+      t.Object({
+        DOB: t.String({ example: 'dd-mm-yyyy', description: 'Date of Birth' }),
+        FullName: t.String({ example: 'Sunil Kumar', description: 'Full name' }),
+        ROLL: t.String({ example: '18110000', description: 'Roll No.' }),
+        YOP: t.String({ example: '2018', description: 'Year of Passing' }),
+      }),
+    ),
+    consentArtifact: t.Optional(ConsentArtifactSchemaSchema),
+    format: t.Literal('pdf', { description: 'The format of the certificate in response.' }),
+    txnId: t.String({
+      format: 'uuid',
+      example: 'f7f1469c-29b0-4325-9dfc-c567200a70f7',
+      description:
+        'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+    }),
+  }),
+  hvcerResponse400: t.Object({
+    error: t.Optional(
+      t.UnionEnum(
+        [
+          'missing_parameter',
+          'invalid_parameter',
+          'invalid_format',
+          'invalid_txnid',
+          'invalid_consentid',
+        ],
+        { default: undefined },
+      ),
+    ),
+    errorDescription: t.Optional(
+      t.UnionEnum(
+        [
+          'Please provide all mandatory parameters',
+          'Bad request',
+          'The format parameter is invalid',
+          'The txnId parameter must be in UUID format',
+          'The consentId parameter must be in UUID format',
+        ],
+        { default: undefined },
+      ),
+    ),
+  }),
+  hvcerResponse401: t.Object({
+    error: t.Optional(
+      t.UnionEnum(['invalid_authentication', 'invalid_authorization'], { default: undefined }),
+    ),
+    errorDescription: t.Optional(
+      t.UnionEnum(['Authentication failed', 'You are not authorized to use this API'], {
+        default: undefined,
+      }),
+    ),
+  }),
+  hvcerResponse404: t.Object({
+    error: t.Optional(t.UnionEnum(['record_not_found', 'url_not_found'], { default: undefined })),
+    errorDescription: t.Optional(
+      t.UnionEnum(['No record found', 'Your API url or path is incorrect'], { default: undefined }),
+    ),
+  }),
+  hvcerResponse500: t.Object({
+    error: t.Optional(t.Literal('internal_server_error')),
+    errorDescription: t.Optional(t.Literal('Internal server error')),
+  }),
+  hvcerResponse502: t.Object({
+    error: t.Optional(t.Literal('bad_gatewy')),
+    errorDescription: t.Optional(t.Literal('Publisher service returned an invalid response')),
+  }),
+  hvcerResponse503: t.Object({
+    error: t.Optional(t.Literal('service_unavailable')),
+    errorDescription: t.Optional(t.Literal('Publisher service is temporarily unavailable')),
+  }),
+  hvcerResponse504: t.Object({
+    error: t.Optional(t.Literal('gateway_timeout')),
+    errorDescription: t.Optional(t.Literal('Publisher service did not respond in time')),
+  }),
+} as const
+
+export type HvcerModel = { [k in keyof typeof HvcerModel]: UnwrapSchema<(typeof HvcerModel)[k]> }

@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// AWS IoT 2015-05-28, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/iot/2015-05-28/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/iot/2015-05-28/openapi.yaml', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })

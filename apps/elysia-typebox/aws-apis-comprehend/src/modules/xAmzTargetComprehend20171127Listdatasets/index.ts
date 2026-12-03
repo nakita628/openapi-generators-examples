@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AnyLengthStringSchema,
+  ComprehendArnNameSchema,
+  ComprehendDatasetArnSchema,
+  ComprehendFlywheelArnSchema,
+  DatasetFilterSchema,
+  DatasetPropertiesSchema,
+  DatasetPropertiesListSchema,
+  DatasetStatusSchema,
+  DatasetTypeSchema,
+  DescriptionSchema,
+  InternalServerExceptionSchema,
+  InvalidFilterExceptionSchema,
+  InvalidRequestExceptionSchema,
+  ListDatasetsRequestSchema,
+  ListDatasetsResponseSchema,
+  MaxResultsIntegerSchema,
+  NumberOfDocumentsSchema,
+  ResourceNotFoundExceptionSchema,
+  S3UriSchema,
+  StringSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehend20171127ListdatasetsModel } from './model'
+
+export const xAmzTargetComprehend20171127Listdatasets = new Elysia()
+  .model({
+    AnyLengthString: AnyLengthStringSchema,
+    ComprehendArnName: ComprehendArnNameSchema,
+    ComprehendDatasetArn: ComprehendDatasetArnSchema,
+    ComprehendFlywheelArn: ComprehendFlywheelArnSchema,
+    DatasetFilter: DatasetFilterSchema,
+    DatasetProperties: DatasetPropertiesSchema,
+    DatasetPropertiesList: DatasetPropertiesListSchema,
+    DatasetStatus: DatasetStatusSchema,
+    DatasetType: DatasetTypeSchema,
+    Description: DescriptionSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidFilterException: InvalidFilterExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ListDatasetsRequest: ListDatasetsRequestSchema,
+    ListDatasetsResponse: ListDatasetsResponseSchema,
+    MaxResultsInteger: MaxResultsIntegerSchema,
+    NumberOfDocuments: NumberOfDocumentsSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3Uri: S3UriSchema,
+    String: StringSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Comprehend_20171127.ListDatasets', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetComprehend20171127ListdatasetsModel.ListDatasetsQuery,
+    headers: XAmzTargetComprehend20171127ListdatasetsModel.ListDatasetsHeaders,
+    body: 'ListDatasetsRequest',
+    response: {
+      200: 'ListDatasetsResponse',
+      480: 'InvalidRequestException',
+      481: 'TooManyRequestsException',
+      482: 'InvalidFilterException',
+      483: 'ResourceNotFoundException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'List the datasets that you have configured in this Region. For more information about datasets, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"> Flywheel overview</a> in the <i>Amazon Comprehend Developer Guide</i>.',
+      operationId: 'ListDatasets',
+    },
+  })

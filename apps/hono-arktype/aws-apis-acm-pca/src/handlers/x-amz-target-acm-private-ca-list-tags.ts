@@ -1,0 +1,24 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { ListTagsRequestSchema } from '../components'
+
+export const xAmzTargetAcmPrivateCaListTagsHandler = new Hono().post(
+  '/#X-Amz-Target=ACMPrivateCA.ListTags',
+  sValidator('query', type({ 'MaxResults?': 'string', 'NextToken?': 'string' })),
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'ACMPrivateCA.ListTags'",
+    }),
+  ),
+  sValidator('json', ListTagsRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,97 @@
+import { type } from 'arktype'
+
+export const MessageContentBlobSchema = type('string')
+
+export type MessageContentBlobSchema = typeof MessageContentBlobSchema.infer
+
+export const GetRawMessageContentResponseSchema = type({
+  messageContent: type(MessageContentBlobSchema).and(
+    type('unknown').describe('The raw content of the email message, in MIME format.'),
+  ),
+})
+
+export type GetRawMessageContentResponseSchema = typeof GetRawMessageContentResponseSchema.infer
+
+export const ResourceNotFoundExceptionSchema = type('unknown')
+
+export type ResourceNotFoundExceptionSchema = typeof ResourceNotFoundExceptionSchema.infer
+
+export const PutRawMessageContentResponseSchema = type({})
+
+export type PutRawMessageContentResponseSchema = typeof PutRawMessageContentResponseSchema.infer
+
+export const S3BucketIdTypeSchema = type('string')
+  .and(/^[a-z0-9][a-z0-9\-]*/)
+  .narrow((data, ctx) => [...data].length >= 3 || ctx.mustBe('at least 3 characters'))
+  .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters'))
+
+export type S3BucketIdTypeSchema = typeof S3BucketIdTypeSchema.infer
+
+export const S3KeyIdTypeSchema = type('string')
+  .and(/[a-zA-Z0-9\-\/]*/)
+  .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+  .narrow((data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'))
+
+export type S3KeyIdTypeSchema = typeof S3KeyIdTypeSchema.infer
+
+export const S3VersionTypeSchema = type('string')
+  .and(/.+/)
+  .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+  .narrow((data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'))
+
+export type S3VersionTypeSchema = typeof S3VersionTypeSchema.infer
+
+export const S3ReferenceSchema = type({
+  bucket: type(S3BucketIdTypeSchema).and(type('unknown').describe('The S3 bucket name.')),
+  key: type(S3KeyIdTypeSchema).and(type('unknown').describe('The S3 key object name.')),
+  'objectVersion?': type(S3VersionTypeSchema).and(
+    type('unknown').describe(
+      'If you enable versioning for the bucket, you can specify the object version.',
+    ),
+  ),
+}).describe(
+  '<p>Amazon S3 object representing the updated message content, in MIME format.</p> <note> <p>The region for the S3 bucket containing the S3 object must match the region used for WorkMail operations. Also, for WorkMail to process an S3 object, it must have permission to access that object. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/update-with-lambda.html"> Updating message content with AWS Lambda</a>.</p> </note>',
+)
+
+export type S3ReferenceSchema = typeof S3ReferenceSchema.infer
+
+export const InvalidContentLocationSchema = type('unknown')
+
+export type InvalidContentLocationSchema = typeof InvalidContentLocationSchema.infer
+
+export const MessageRejectedSchema = type('unknown')
+
+export type MessageRejectedSchema = typeof MessageRejectedSchema.infer
+
+export const MessageFrozenSchema = type('unknown')
+
+export type MessageFrozenSchema = typeof MessageFrozenSchema.infer
+
+export const MessageIdTypeSchema = type('string')
+  .and(/[a-z0-9\-]*/)
+  .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+  .narrow((data, ctx) => [...data].length <= 120 || ctx.mustBe('at most 120 characters'))
+
+export type MessageIdTypeSchema = typeof MessageIdTypeSchema.infer
+
+export const GetRawMessageContentRequestSchema = type({})
+
+export type GetRawMessageContentRequestSchema = typeof GetRawMessageContentRequestSchema.infer
+
+export const RawMessageContentSchema = type({
+  s3Reference: type(S3ReferenceSchema).and(
+    type('unknown').describe('The S3 reference of an email message.'),
+  ),
+}).describe(
+  '<p>Provides the MIME content of the updated email message as an S3 object. All MIME content must meet the following criteria:</p> <ul> <li> <p>Each part of a multipart MIME message must be formatted properly.</p> </li> <li> <p>Attachments must be of a content type that Amazon SES supports. For more information, see <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/mime-types-appendix.html">Unsupported Attachment Types</a>.</p> </li> <li> <p>If any of the MIME parts in a message contain content that is outside of the 7-bit ASCII character range, we recommend encoding that content.</p> </li> <li> <p>Per <a href="https://tools.ietf.org/html/rfc5321#section-4.5.3.1.6">RFC 5321</a>, the maximum length of each line of text, including the &lt;CRLF&gt;, must not exceed 1,000 characters.</p> </li> <li> <p>The message must contain all the required header fields. Check the returned error message for more information.</p> </li> <li> <p>The value of immutable headers must remain unchanged. Check the returned error message for more information.</p> </li> <li> <p>Certain unique headers can only appear once. Check the returned error message for more information.</p> </li> </ul>',
+)
+
+export type RawMessageContentSchema = typeof RawMessageContentSchema.infer
+
+export const PutRawMessageContentRequestSchema = type({
+  content: type(RawMessageContentSchema).and(
+    type('unknown').describe('Describes the raw message content of the updated email message.'),
+  ),
+})
+
+export type PutRawMessageContentRequestSchema = typeof PutRawMessageContentRequestSchema.infer

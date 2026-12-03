@@ -1,0 +1,58 @@
+import * as z from 'zod'
+
+export const UrlNotificationSchema = z
+  .object({
+    notifyTime: z
+      .string()
+      .meta({
+        description:
+          'Creation timestamp for this notification. Users should _not_ specify it, the field is ignored at the request time.',
+      })
+      .exactOptional(),
+    type: z
+      .enum(['URL_NOTIFICATION_TYPE_UNSPECIFIED', 'URL_UPDATED', 'URL_DELETED'])
+      .meta({ description: 'The URL life cycle event that Google is being notified about.' })
+      .exactOptional(),
+    url: z
+      .string()
+      .meta({
+        description:
+          'The object of this notification. The URL must be owned by the publisher of this notification and, in case of `URL_UPDATED` notifications, it _must_ be crawlable by Google.',
+      })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      '`UrlNotification` is the resource used in all Indexing API calls. It describes one event in the life cycle of a Web Document.',
+  })
+
+export type UrlNotificationSchema = z.infer<typeof UrlNotificationSchema>
+
+export const UrlNotificationMetadataSchema = z
+  .object({
+    latestRemove: UrlNotificationSchema.meta({
+      description: 'Latest notification received with type `URL_REMOVED`.',
+    }).exactOptional(),
+    latestUpdate: UrlNotificationSchema.meta({
+      description: 'Latest notification received with type `URL_UPDATED`.',
+    }).exactOptional(),
+    url: z.string().meta({ description: 'URL to which this metadata refers.' }).exactOptional(),
+  })
+  .meta({
+    description:
+      'Summary of the most recent Indexing API notifications successfully received, for a given URL.',
+  })
+
+export type UrlNotificationMetadataSchema = z.infer<typeof UrlNotificationMetadataSchema>
+
+export const PublishUrlNotificationResponseSchema = z
+  .object({
+    urlNotificationMetadata: UrlNotificationMetadataSchema.meta({
+      description: 'Description of the notification events received for this URL.',
+    }).exactOptional(),
+  })
+  .meta({ description: 'Output for PublishUrlNotification' })
+
+export type PublishUrlNotificationResponseSchema = z.infer<
+  typeof PublishUrlNotificationResponseSchema
+>

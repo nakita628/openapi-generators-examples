@@ -1,0 +1,513 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  EmptySchema,
+  ListSubscriptionsResponseSchema,
+  ListTopicSubscriptionsResponseSchema,
+  ListTopicsResponseSchema,
+  PolicySchema,
+  PublishResponseSchema,
+  PubsubMessageSchema,
+  PullResponseSchema,
+  PushConfigSchema,
+  SubscriptionSchema,
+  TestIamPermissionsResponseSchema,
+  TopicSchema,
+} from './components'
+
+export const contract = {
+  putV1beta2Name: oc
+    .route({
+      method: 'PUT',
+      path: '/v1beta2/{name}',
+      tags: ['projects'],
+      description: 'Creates the given topic with the given name.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        name: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(TopicSchema),
+  getV1beta2ProjectSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{project}/subscriptions',
+      tags: ['projects'],
+      description: 'Lists matching subscriptions.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        project: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListSubscriptionsResponseSchema),
+  getV1beta2ProjectTopics: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{project}/topics',
+      tags: ['projects'],
+      description: 'Lists matching topics.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        project: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListTopicsResponseSchema),
+  getV1beta2ResourceGetIamPolicy: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{resource}:getIamPolicy',
+      tags: ['projects'],
+      description:
+        'Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        resource: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        'options.requestedPolicyVersion': z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(PolicySchema),
+  postV1beta2ResourceSetIamPolicy: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{resource}:setIamPolicy',
+      tags: ['projects'],
+      description:
+        'Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        resource: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        policy: PolicySchema.exactOptional(),
+      }),
+    )
+    .output(PolicySchema),
+  postV1beta2ResourceTestIamPermissions: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{resource}:testIamPermissions',
+      tags: ['projects'],
+      description:
+        'Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        resource: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        permissions: z
+          .array(z.string())
+          .meta({
+            description:
+              'The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see [IAM Overview](https://cloud.google.com/iam/docs/overview#permissions).',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(TestIamPermissionsResponseSchema),
+  getV1beta2Subscription: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{subscription}',
+      tags: ['projects'],
+      description: 'Gets the configuration details of a subscription.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(SubscriptionSchema),
+  deleteV1beta2Subscription: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1beta2/{subscription}',
+      tags: ['projects'],
+      description:
+        'Deletes an existing subscription. All pending messages in the subscription are immediately dropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is deleted, a new one may be created with the same name, but the new one has no association with the old subscription, or its topic unless the same topic is specified.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(EmptySchema),
+  postV1beta2SubscriptionAcknowledge: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{subscription}:acknowledge',
+      tags: ['projects'],
+      description:
+        'Acknowledges the messages associated with the `ack_ids` in the `AcknowledgeRequest`. The Pub/Sub system can remove the relevant messages from the subscription. Acknowledging a message whose ack deadline has expired may succeed, but such a message may be redelivered later. Acknowledging a message more than once will not result in an error.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        ackIds: z
+          .array(z.string())
+          .meta({
+            description:
+              'The acknowledgment ID for the messages being acknowledged that was returned by the Pub/Sub system in the `Pull` response. Must not be empty.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(EmptySchema),
+  postV1beta2SubscriptionModifyAckDeadline: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{subscription}:modifyAckDeadline',
+      tags: ['projects'],
+      description:
+        'Modifies the ack deadline for a specific message. This method is useful to indicate that more time is needed to process a message by the subscriber, or to make the message available for redelivery if the processing was interrupted. Note that this does not modify the subscription-level `ackDeadlineSeconds` used for subsequent messages.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        ackDeadlineSeconds: z
+          .int32()
+          .meta({
+            description:
+              'The new ack deadline with respect to the time this request was sent to the Pub/Sub system. Must be >= 0. For example, if the value is 10, the new ack deadline will expire 10 seconds after the `ModifyAckDeadline` call was made. Specifying zero may immediately make the message available for another pull request.',
+          })
+          .exactOptional(),
+        ackId: z
+          .string()
+          .meta({
+            description:
+              'The acknowledgment ID. Either this or ack_ids must be populated, but not both.',
+          })
+          .exactOptional(),
+        ackIds: z
+          .array(z.string())
+          .meta({ description: 'List of acknowledgment IDs.' })
+          .exactOptional(),
+      }),
+    )
+    .output(EmptySchema),
+  postV1beta2SubscriptionModifyPushConfig: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{subscription}:modifyPushConfig',
+      tags: ['projects'],
+      description:
+        'Modifies the `PushConfig` for a specified subscription. This may be used to change a push subscription to a pull one (signified by an empty `PushConfig`) or vice versa, or change the endpoint URL and other attributes of a push subscription. Messages will accumulate for delivery continuously through the call regardless of changes to the `PushConfig`.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        pushConfig: PushConfigSchema.exactOptional(),
+      }),
+    )
+    .output(EmptySchema),
+  postV1beta2SubscriptionPull: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{subscription}:pull',
+      tags: ['projects'],
+      description:
+        'Pulls messages from the server. Returns an empty list if there are no messages available in the backlog. The server may return `UNAVAILABLE` if there are too many concurrent pull requests pending for the given subscription.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        subscription: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        maxMessages: z
+          .int32()
+          .meta({
+            description:
+              'The maximum number of messages returned for this request. The Pub/Sub system may return fewer than the number specified.',
+          })
+          .exactOptional(),
+        returnImmediately: z
+          .boolean()
+          .meta({
+            description:
+              'Optional. If this is specified as true the system will respond immediately even if it is not able to return a message in the `Pull` response. Otherwise the system is allowed to wait until at least one message is available rather than returning no messages. The client may cancel the request if it does not wish to wait any longer for the response. Warning: setting this field to `true` is discouraged because it adversely impacts the performance of `Pull` operations. We recommend that users do not set this field.',
+            deprecated: true,
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(PullResponseSchema),
+  getV1beta2Topic: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{topic}',
+      tags: ['projects'],
+      description: 'Gets the configuration of a topic.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        topic: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(TopicSchema),
+  deleteV1beta2Topic: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1beta2/{topic}',
+      tags: ['projects'],
+      description:
+        'Deletes the topic with the given name. Returns `NOT_FOUND` if the topic does not exist. After a topic is deleted, a new topic may be created with the same name; this is an entirely new topic with none of the old configuration or subscriptions. Existing subscriptions to this topic are not deleted, but their `topic` field is set to `_deleted-topic_`.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        topic: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(EmptySchema),
+  getV1beta2TopicSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{topic}/subscriptions',
+      tags: ['projects'],
+      description: 'Lists the name of the subscriptions for this topic.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        topic: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListTopicSubscriptionsResponseSchema),
+  postV1beta2TopicPublish: oc
+    .route({
+      method: 'POST',
+      path: '/v1beta2/{topic}:publish',
+      tags: ['projects'],
+      description:
+        'Adds one or more messages to the topic. Returns `NOT_FOUND` if the topic does not exist. The message payload must not be empty; it must contain either a non-empty data field, or at least one attribute.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        topic: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        messages: z
+          .array(PubsubMessageSchema)
+          .meta({ description: 'The messages to publish.' })
+          .exactOptional(),
+      }),
+    )
+    .output(PublishResponseSchema),
+}

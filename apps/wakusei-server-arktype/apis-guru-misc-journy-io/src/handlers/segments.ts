@@ -1,0 +1,46 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+
+export const getSegmentsAccounts = os
+  .route({
+    method: 'GET',
+    path: '/segments/accounts',
+    tags: ['Segments'],
+    summary: 'Get account segments',
+    description: 'Endpoint to list account segments.',
+    successDescription: 'Account Segments',
+  })
+  .output(
+    type(
+      type({ meta: type({ requestId: 'string', status: 'number' }) }).describe(
+        'The basic response containing the unique ID of the request and the response status',
+      ),
+    ).and(
+      type({
+        data: type(type({ id: 'string', name: 'string' }).describe('Segment details')).array(),
+      }),
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getSegmentsUsers = os
+  .route({
+    method: 'GET',
+    path: '/segments/users',
+    tags: ['Segments'],
+    summary: 'Get user segments',
+    description: 'Endpoint to list user segments.',
+    successDescription: 'User Segments',
+  })
+  .output(
+    type(
+      type({ meta: type({ requestId: 'string', status: 'number' }) }).describe(
+        'The basic response containing the unique ID of the request and the response status',
+      ),
+    ).and(
+      type({
+        data: type(type({ id: 'string', name: 'string' }).describe('Segment details')).array(),
+      }),
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

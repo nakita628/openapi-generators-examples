@@ -1,0 +1,6 @@
+export const BasicSecurityScheme = {
+  description:
+    'To authenticate with the API you have to fill the `Authorization` HTTP request header with your Public API credentials.\n\nYou can create your credentials on the <a target="_blank" href="https://app.configcat.com/my-account/public-api-credentials">Public API credentials management page</a>.',
+  scheme: 'basic',
+  type: 'http',
+} as const

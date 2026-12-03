@@ -1,0 +1,197 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ApiAccessSchema,
+  ConflictExceptionSchema,
+  CreateUserResponseSchema,
+  DisableUserResponseSchema,
+  EmailSchema,
+  EnableUserResponseSchema,
+  FirstNameSchema,
+  GetUserResponseSchema,
+  InternalServerExceptionSchema,
+  LastNameSchema,
+  LimitExceededExceptionSchema,
+  ListPermissionGroupsByUserResponseSchema,
+  PaginationTokenSchema,
+  PasswordSchema,
+  PermissionGroupByUserSchema,
+  PermissionGroupByUserListSchema,
+  PermissionGroupIdSchema,
+  PermissionGroupMembershipStatusSchema,
+  PermissionGroupNameSchema,
+  ResetUserPasswordResponseSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleArnSchema,
+  ThrottlingExceptionSchema,
+  TimestampEpochSchema,
+  UpdateUserResponseSchema,
+  UserIdSchema,
+  UserStatusSchema,
+  UserTypeSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { UserModel } from './model'
+
+export const user = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ApiAccess: ApiAccessSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateUserResponse: CreateUserResponseSchema,
+    DisableUserResponse: DisableUserResponseSchema,
+    Email: EmailSchema,
+    EnableUserResponse: EnableUserResponseSchema,
+    FirstName: FirstNameSchema,
+    GetUserResponse: GetUserResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    LastName: LastNameSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListPermissionGroupsByUserResponse: ListPermissionGroupsByUserResponseSchema,
+    PaginationToken: PaginationTokenSchema,
+    Password: PasswordSchema,
+    PermissionGroupByUser: PermissionGroupByUserSchema,
+    PermissionGroupByUserList: PermissionGroupByUserListSchema,
+    PermissionGroupId: PermissionGroupIdSchema,
+    PermissionGroupMembershipStatus: PermissionGroupMembershipStatusSchema,
+    PermissionGroupName: PermissionGroupNameSchema,
+    ResetUserPasswordResponse: ResetUserPasswordResponseSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    RoleArn: RoleArnSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    TimestampEpoch: TimestampEpochSchema,
+    UpdateUserResponse: UpdateUserResponseSchema,
+    UserId: UserIdSchema,
+    UserStatus: UserStatusSchema,
+    UserType: UserTypeSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/user', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: UserModel.CreateUserHeaders,
+    body: UserModel.CreateUserBody,
+    response: {
+      200: 'CreateUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'LimitExceededException',
+      485: 'ConflictException',
+    },
+    detail: { tags: [], description: 'Creates a new user in FinSpace.', operationId: 'CreateUser' },
+  })
+  .post('/user/:userId/disable', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: UserModel.DisableUserParams,
+    headers: UserModel.DisableUserHeaders,
+    body: UserModel.DisableUserBody,
+    response: {
+      200: 'DisableUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Denies access to the FinSpace web application and API for the specified user.',
+      operationId: 'DisableUser',
+    },
+  })
+  .post('/user/:userId/enable', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: UserModel.EnableUserParams,
+    headers: UserModel.EnableUserHeaders,
+    body: UserModel.EnableUserBody,
+    response: {
+      200: 'EnableUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'LimitExceededException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: ' Allows the specified user to access the FinSpace web application and API.',
+      operationId: 'EnableUser',
+    },
+  })
+  .get('/user/:userId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: UserModel.GetUserParams,
+    headers: UserModel.GetUserHeaders,
+    response: {
+      200: 'GetUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves details for a specific user.',
+      operationId: 'GetUser',
+    },
+  })
+  .put('/user/:userId', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: UserModel.UpdateUserParams,
+    headers: UserModel.UpdateUserHeaders,
+    body: UserModel.UpdateUserBody,
+    response: {
+      200: 'UpdateUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Modifies the details of the specified user account. You cannot update the <code>userId</code> for a user.',
+      operationId: 'UpdateUser',
+    },
+  })
+  .get('/user/:userId/permission-groups#maxResults', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: UserModel.ListPermissionGroupsByUserParams,
+    query: UserModel.ListPermissionGroupsByUserQuery,
+    headers: UserModel.ListPermissionGroupsByUserHeaders,
+    response: {
+      200: 'ListPermissionGroupsByUserResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists all the permission groups that are associated with a specific user account.',
+      operationId: 'ListPermissionGroupsByUser',
+    },
+  })
+  .post('/user/:userId/password', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: UserModel.ResetUserPasswordParams,
+    headers: UserModel.ResetUserPasswordHeaders,
+    body: UserModel.ResetUserPasswordBody,
+    response: {
+      200: 'ResetUserPasswordResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Resets the password for a specified user ID and generates a temporary one. Only a superuser can reset password for other users. Resetting the password immediately invalidates the previous password associated with the user.',
+      operationId: 'ResetUserPassword',
+    },
+  })

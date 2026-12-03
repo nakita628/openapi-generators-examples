@@ -1,0 +1,422 @@
+import { Elysia, t } from 'elysia'
+import {
+  ChallengeV4Schema,
+  CompanyV4Schema,
+  CreateIndividualV3NameSchema,
+  CreateIndividualV4Schema,
+  CreatePayeeAddressV4Schema,
+  CreatePayeeV4Schema,
+  CreatePayeesCSVResponseV3RejectedCsvRowsSchema,
+  CreatePayeesCSVResponseV4Schema,
+  CreatePayeesRequestV4Schema,
+  CreatePaymentChannelV4Schema,
+  ErrorSchema,
+  ErrorDataSchema,
+  FailedPayeeV4Schema,
+  FailedSubmissionV4Schema,
+  FundingAuditSchema,
+  FundingEventSchema,
+  FxSummarySchema,
+  GetFundingsResponseSchema,
+  GetFundingsResponseLinksSchema,
+  GetPayeeListResponseCompanyV4Schema,
+  GetPayeeListResponseIndividualV4Schema,
+  GetPayeeListResponseV4Schema,
+  GetPaymentsForPayoutResponseV4Schema,
+  GetPaymentsForPayoutResponseV4SummarySchema,
+  GetPayoutStatisticsSchema,
+  GetPayoutsResponseSchema,
+  GetPayoutsResponseV3LinksSchema,
+  IndividualV3NameSchema,
+  IndividualV4Schema,
+  InvitePayeeRequestV4Schema,
+  ListPaymentsResponseV3PageSchema,
+  ListPaymentsResponseV4Schema,
+  LocalisationDetailsSchema,
+  NameV4Schema,
+  PagedPayeeInvitationStatusResponseV3PageSchema,
+  PagedPayeeInvitationStatusResponseV4Schema,
+  PagedPayeeResponseV3LinksSchema,
+  PagedPayeeResponseV3PageSchema,
+  PagedPayeeResponseV3SummarySchema,
+  PagedPayeeResponseV4Schema,
+  PagedUserResponsePageSchema,
+  PayableIssueV4Schema,
+  PayeeAddressV4Schema,
+  PayeeDeltaResponseV3PageSchema,
+  PayeeDeltaResponseV4Schema,
+  PayeeDeltaResponseV4LinksSchema,
+  PayeeDeltaV4Schema,
+  PayeeDetailResponseV4Schema,
+  PayeeInvitationStatusResponseV4Schema,
+  PayeePayorRefV4Schema,
+  PayeeTypeEnumSchema,
+  PaymentDeltaSchema,
+  PaymentDeltaResponseSchema,
+  PaymentEventResponseSchema,
+  PaymentResponseV4Schema,
+  PaymentResponseV4PayoutSchema,
+  PayoutPayorSchema,
+  PayoutPrincipalSchema,
+  PayoutScheduleSchema,
+  PayoutSummaryAuditSchema,
+  PostInstructFxInfoSchema,
+  QueryBatchResponseV4Schema,
+  SourceAccountSummarySchema,
+  UpdatePayeeDetailsRequestV4Schema,
+  UpdateRemoteIdRequestV4Schema,
+  InlineResponse400Schema,
+  InlineResponse401Schema,
+  InlineResponse403Schema,
+  InlineResponse404Schema,
+  InlineResponse409Schema,
+} from '../../components/schemas'
+import { V4Model } from './model'
+
+export const v4 = new Elysia()
+  .model({
+    ChallengeV4: ChallengeV4Schema,
+    CompanyV4: CompanyV4Schema,
+    CreateIndividualV3Name: CreateIndividualV3NameSchema,
+    CreateIndividualV4: CreateIndividualV4Schema,
+    CreatePayeeAddressV4: CreatePayeeAddressV4Schema,
+    CreatePayeeV4: CreatePayeeV4Schema,
+    CreatePayeesCSVResponseV3RejectedCsvRows: CreatePayeesCSVResponseV3RejectedCsvRowsSchema,
+    CreatePayeesCSVResponseV4: CreatePayeesCSVResponseV4Schema,
+    CreatePayeesRequestV4: CreatePayeesRequestV4Schema,
+    CreatePaymentChannelV4: CreatePaymentChannelV4Schema,
+    Error: ErrorSchema,
+    ErrorData: ErrorDataSchema,
+    FailedPayeeV4: FailedPayeeV4Schema,
+    FailedSubmissionV4: FailedSubmissionV4Schema,
+    FundingAudit: FundingAuditSchema,
+    FundingEvent: FundingEventSchema,
+    FxSummary: FxSummarySchema,
+    GetFundingsResponse: GetFundingsResponseSchema,
+    GetFundingsResponseLinks: GetFundingsResponseLinksSchema,
+    GetPayeeListResponseCompanyV4: GetPayeeListResponseCompanyV4Schema,
+    GetPayeeListResponseIndividualV4: GetPayeeListResponseIndividualV4Schema,
+    GetPayeeListResponseV4: GetPayeeListResponseV4Schema,
+    GetPaymentsForPayoutResponseV4: GetPaymentsForPayoutResponseV4Schema,
+    GetPaymentsForPayoutResponseV4Summary: GetPaymentsForPayoutResponseV4SummarySchema,
+    GetPayoutStatistics: GetPayoutStatisticsSchema,
+    GetPayoutsResponse: GetPayoutsResponseSchema,
+    GetPayoutsResponseV3Links: GetPayoutsResponseV3LinksSchema,
+    IndividualV3Name: IndividualV3NameSchema,
+    IndividualV4: IndividualV4Schema,
+    InvitePayeeRequestV4: InvitePayeeRequestV4Schema,
+    ListPaymentsResponseV3Page: ListPaymentsResponseV3PageSchema,
+    ListPaymentsResponseV4: ListPaymentsResponseV4Schema,
+    LocalisationDetails: LocalisationDetailsSchema,
+    NameV4: NameV4Schema,
+    PagedPayeeInvitationStatusResponseV3Page: PagedPayeeInvitationStatusResponseV3PageSchema,
+    PagedPayeeInvitationStatusResponseV4: PagedPayeeInvitationStatusResponseV4Schema,
+    PagedPayeeResponseV3Links: PagedPayeeResponseV3LinksSchema,
+    PagedPayeeResponseV3Page: PagedPayeeResponseV3PageSchema,
+    PagedPayeeResponseV3Summary: PagedPayeeResponseV3SummarySchema,
+    PagedPayeeResponseV4: PagedPayeeResponseV4Schema,
+    PagedUserResponsePage: PagedUserResponsePageSchema,
+    PayableIssueV4: PayableIssueV4Schema,
+    PayeeAddressV4: PayeeAddressV4Schema,
+    PayeeDeltaResponseV3Page: PayeeDeltaResponseV3PageSchema,
+    PayeeDeltaResponseV4: PayeeDeltaResponseV4Schema,
+    PayeeDeltaResponseV4Links: PayeeDeltaResponseV4LinksSchema,
+    PayeeDeltaV4: PayeeDeltaV4Schema,
+    PayeeDetailResponseV4: PayeeDetailResponseV4Schema,
+    PayeeInvitationStatusResponseV4: PayeeInvitationStatusResponseV4Schema,
+    PayeePayorRefV4: PayeePayorRefV4Schema,
+    PayeeTypeEnum: PayeeTypeEnumSchema,
+    PaymentDelta: PaymentDeltaSchema,
+    PaymentDeltaResponse: PaymentDeltaResponseSchema,
+    PaymentEventResponse: PaymentEventResponseSchema,
+    PaymentResponseV4: PaymentResponseV4Schema,
+    PaymentResponseV4Payout: PaymentResponseV4PayoutSchema,
+    PayoutPayor: PayoutPayorSchema,
+    PayoutPrincipal: PayoutPrincipalSchema,
+    PayoutSchedule: PayoutScheduleSchema,
+    PayoutSummaryAudit: PayoutSummaryAuditSchema,
+    PostInstructFxInfo: PostInstructFxInfoSchema,
+    QueryBatchResponseV4: QueryBatchResponseV4Schema,
+    SourceAccountSummary: SourceAccountSummarySchema,
+    UpdatePayeeDetailsRequestV4: UpdatePayeeDetailsRequestV4Schema,
+    UpdateRemoteIdRequestV4: UpdateRemoteIdRequestV4Schema,
+    InlineResponse400: InlineResponse400Schema,
+    InlineResponse401: InlineResponse401Schema,
+    InlineResponse403: InlineResponse403Schema,
+    InlineResponse404: InlineResponse404Schema,
+    InlineResponse409: InlineResponse409Schema,
+  })
+  .get('/v4/payees', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.listPayeesV4Query,
+    response: {
+      200: 'PagedPayeeResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payees'],
+      summary: 'List Payees',
+      description: 'Get a paginated response listing the payees for a payor.',
+      operationId: 'listPayeesV4',
+    },
+  })
+  .post('/v4/payees', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreatePayeesRequestV4',
+    response: {
+      201: 'CreatePayeesCSVResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payee Invitation'],
+      summary: 'Initiate Payee Creation',
+      description:
+        '<p>Initiate the process of creating 1 to 2000 payees in a batch</p>\n<p>Use the batchId in the response to query for status.</p>\n<p>In addition to standard semantic validations, a 400 will also result if: </p>\n<ul>\n<li>there is a duplicate remote id within the batch</li>\n<li>there is a duplicate email within the batch, i.e. if there is a conflict between the data provided for one payee within the batch and\nthat provided for another payee within the same batch).</li>\n</ul>\n<p>The validation at this stage is intra-batch only.</p>\n<p>Validation against payees who have already been invited occurs subsequently during processing of the batch.</p>\n',
+      operationId: 'v4CreatePayee',
+    },
+  })
+  .get('/v4/payees/batch/:batchId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V4Model.queryBatchStatusV4Params,
+    response: {
+      200: 'QueryBatchResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payee Invitation'],
+      summary: 'Query Batch Status',
+      description:
+        'Fetch the status of a specific batch of payees. The batch is fully processed when status is ACCEPTED and pendingCount is 0 ( 200 - OK, 404 - batch not found ).\n',
+      operationId: 'queryBatchStatusV4',
+    },
+  })
+  .get('/v4/payees/deltas', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.listPayeeChangesV4Query,
+    response: { 200: 'PayeeDeltaResponseV4', 400: t.Void() },
+    detail: {
+      tags: ['Payees'],
+      summary: 'List Payee Changes',
+      description:
+        'Get a paginated response listing payee changes (updated since a particular time) to a limited set of fields:\n- dbaName\n- displayName\n- email\n- onboardedStatus\n- payeeCountry\n- payeeId\n- remoteId\n',
+      operationId: 'listPayeeChangesV4',
+    },
+  })
+  .get('/v4/payees/payors/:payorId/invitationStatus', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V4Model.getPayeesInvitationStatusV4Params,
+    query: V4Model.getPayeesInvitationStatusV4Query,
+    response: {
+      200: 'PagedPayeeInvitationStatusResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payee Invitation'],
+      summary: 'Get Payee Invitation Status',
+      description:
+        'Returns a filtered, paginated list of payees associated with a payor, along with invitation status and grace period end date.\n',
+      operationId: 'getPayeesInvitationStatusV4',
+    },
+  })
+  .get('/v4/payees/:payeeId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V4Model.getPayeeByIdV4Params,
+    query: V4Model.getPayeeByIdV4Query,
+    response: { 200: 'PayeeDetailResponseV4', 404: t.Void() },
+    detail: {
+      tags: ['Payees'],
+      summary: 'Get Payee by Id',
+      description: 'Get Payee by Id',
+      operationId: 'getPayeeByIdV4',
+    },
+  })
+  .delete('/v4/payees/:payeeId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V4Model.deletePayeeByIdV4Params,
+    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    detail: {
+      tags: ['Payees'],
+      summary: 'Delete Payee by Id',
+      description:
+        '<p>This API will delete Payee by Id (UUID). Deletion by ID is not allowed if:</p>\n<p>* Payee ID is not found</p>\n<p>* If Payee has not been on-boarded</p>\n<p>* If Payee is in grace period</p>\n<p>* If Payee has existing payments</p>\n',
+      operationId: 'deletePayeeByIdV4',
+    },
+  })
+  .post('/v4/payees/:payeeId/invite', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V4Model.resendPayeeInviteV4Params,
+    body: 'InvitePayeeRequestV4',
+    response: {
+      200: t.Void(),
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+      409: 'InlineResponse409',
+    },
+    detail: {
+      tags: ['Payee Invitation'],
+      summary: 'Resend Payee Invite',
+      description:
+        '<p>Resend an invite to the Payee The payee must have already been invited by the payor and not yet accepted or declined</p>\n<p>Any previous invites to the payee by this Payor will be invalidated</p>\n',
+      operationId: 'resendPayeeInviteV4',
+    },
+  })
+  .post('/v4/payees/:payeeId/payeeDetailsUpdate', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V4Model.payeeDetailsUpdateV4Params,
+    body: 'UpdatePayeeDetailsRequestV4',
+    response: {
+      204: t.Void(),
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payees'],
+      summary: 'Update Payee Details',
+      description:
+        '<p>Update payee details for the given Payee Id.</p>\n<p>Payors may only update the payee details if the payee has not yet onboarded</p>\n',
+      operationId: 'payeeDetailsUpdateV4',
+    },
+  })
+  .post('/v4/payees/:payeeId/remoteIdUpdate', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V4Model.postV4PayeesByPayeeIdRemoteIdUpdateParams,
+    body: 'UpdateRemoteIdRequestV4',
+    response: {
+      204: t.Void(),
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+      409: 'InlineResponse409',
+    },
+    detail: {
+      tags: ['Payees'],
+      summary: 'Update Payee Remote Id',
+      description: '<p>Update the remote Id for the given Payee Id.</p>\n',
+      operationId: 'postV4PayeesByPayeeIdRemoteIdUpdate',
+    },
+  })
+  .get('/v4/paymentaudit/fundings', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.getFundingsV4Query,
+    response: {
+      200: 'GetFundingsResponse',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get Fundings for Payor',
+      description: '<p>Get a list of Fundings for a payor.</p>\n',
+      operationId: 'getFundingsV4',
+    },
+  })
+  .get('/v4/paymentaudit/payments', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.listPaymentsAuditV4Query,
+    response: {
+      200: 'ListPaymentsResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get List of Payments',
+      description: 'Get payments for the given payor Id',
+      operationId: 'listPaymentsAuditV4',
+    },
+  })
+  .get('/v4/paymentaudit/payments/:paymentId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V4Model.getPaymentDetailsV4Params,
+    query: V4Model.getPaymentDetailsV4Query,
+    response: {
+      200: 'PaymentResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get Payment',
+      description: 'Get the payment with the given id. This contains the payment history.\n',
+      operationId: 'getPaymentDetailsV4',
+    },
+  })
+  .get('/v4/paymentaudit/payoutStatistics', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.getPayoutStatsV4Query,
+    response: {
+      200: 'GetPayoutStatistics',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get Payout Statistics',
+      description: '<p>Get payout statistics for a payor.</p>\n',
+      operationId: 'getPayoutStatsV4',
+    },
+  })
+  .get('/v4/paymentaudit/payouts', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.getPayoutsForPayorV4Query,
+    response: {
+      200: 'GetPayoutsResponse',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get Payouts for Payor',
+      description: 'Get List of payouts for payor\n',
+      operationId: 'getPayoutsForPayorV4',
+    },
+  })
+  .get('/v4/paymentaudit/payouts/:payoutId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V4Model.getPaymentsForPayoutV4Params,
+    query: V4Model.getPaymentsForPayoutV4Query,
+    response: {
+      200: 'GetPaymentsForPayoutResponseV4',
+      400: 'InlineResponse400',
+      401: 'InlineResponse401',
+      403: 'InlineResponse403',
+      404: 'InlineResponse404',
+    },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Get Payments for Payout',
+      description: 'Get List of payments for Payout, allowing for RETURNED status\n',
+      operationId: 'getPaymentsForPayoutV4',
+    },
+  })
+  .get('/v4/paymentaudit/transactions', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.exportTransactionsCSVV4Query,
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'Export Transactions',
+      description:
+        'Download a CSV file containing payments in a date range. Uses Transfer-Encoding - chunked to stream to the client. Date range is inclusive of both the start and end dates.',
+      operationId: 'exportTransactionsCSVV4',
+    },
+  })
+  .get('/v4/payments/deltas', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V4Model.listPaymentChangesV4Query,
+    response: { 200: 'PaymentDeltaResponse', 400: t.Void() },
+    detail: {
+      tags: ['Payment Audit Service'],
+      summary: 'List Payment Changes',
+      description: 'Get a paginated response listing payment changes.',
+      operationId: 'listPaymentChangesV4',
+    },
+  })

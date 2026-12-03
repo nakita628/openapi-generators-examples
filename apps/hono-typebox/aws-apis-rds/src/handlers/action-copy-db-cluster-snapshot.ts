@@ -1,0 +1,73 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+import { TagSchema } from '../components'
+
+export const actionCopyDbClusterSnapshotHandler = new Hono()
+  .get(
+    '/#Action=CopyDBClusterSnapshot',
+    tbValidator(
+      'query',
+      Type.Object({
+        SourceDBClusterSnapshotIdentifier: Type.String(),
+        TargetDBClusterSnapshotIdentifier: Type.String(),
+        KmsKeyId: Type.Optional(Type.String()),
+        PreSignedUrl: Type.Optional(Type.String()),
+        CopyTags: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        Tags: Type.Optional(
+          Type.Array(Type.Intersect([TagSchema, Type.Any()]), {
+            description:
+              'A list of tags. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html">Tagging Amazon RDS Resources</a> in the <i>Amazon RDS User Guide.</i> ',
+          }),
+        ),
+        SourceRegion: Type.Optional(Type.String()),
+        Action: Type.Literal('CopyDBClusterSnapshot'),
+        Version: Type.Literal('2014-10-31'),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'x-amz-content-sha256': Type.Optional(Type.String()),
+        'x-amz-date': Type.Optional(Type.String()),
+        'x-amz-algorithm': Type.Optional(Type.String()),
+        'x-amz-credential': Type.Optional(Type.String()),
+        'x-amz-security-token': Type.Optional(Type.String()),
+        'x-amz-signature': Type.Optional(Type.String()),
+        'x-amz-signedheaders': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=CopyDBClusterSnapshot',
+    tbValidator(
+      'query',
+      Type.Object({
+        Action: Type.Literal('CopyDBClusterSnapshot'),
+        Version: Type.Literal('2014-10-31'),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'x-amz-content-sha256': Type.Optional(Type.String()),
+        'x-amz-date': Type.Optional(Type.String()),
+        'x-amz-algorithm': Type.Optional(Type.String()),
+        'x-amz-credential': Type.Optional(Type.String()),
+        'x-amz-security-token': Type.Optional(Type.String()),
+        'x-amz-signature': Type.Optional(Type.String()),
+        'x-amz-signedheaders': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

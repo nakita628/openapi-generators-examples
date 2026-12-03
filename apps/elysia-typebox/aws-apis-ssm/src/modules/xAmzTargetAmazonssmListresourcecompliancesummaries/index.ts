@@ -1,0 +1,87 @@
+import { Elysia } from 'elysia'
+import {
+  ComplianceExecutionIdSchema,
+  ComplianceExecutionSummarySchema,
+  ComplianceExecutionTypeSchema,
+  ComplianceFilterValueSchema,
+  ComplianceQueryOperatorTypeSchema,
+  ComplianceResourceIdSchema,
+  ComplianceResourceTypeSchema,
+  ComplianceSeveritySchema,
+  ComplianceStatusSchema,
+  ComplianceStringFilterSchema,
+  ComplianceStringFilterKeySchema,
+  ComplianceStringFilterListSchema,
+  ComplianceStringFilterValueListSchema,
+  ComplianceSummaryCountSchema,
+  ComplianceTypeNameSchema,
+  CompliantSummarySchema,
+  DateTimeSchema,
+  InternalServerErrorSchema,
+  InvalidFilterSchema,
+  InvalidNextTokenSchema,
+  ListResourceComplianceSummariesRequestSchema,
+  ListResourceComplianceSummariesResultSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  NonCompliantSummarySchema,
+  ResourceComplianceSummaryItemSchema,
+  ResourceComplianceSummaryItemListSchema,
+  SeveritySummarySchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmListresourcecompliancesummariesModel } from './model'
+
+export const xAmzTargetAmazonssmListresourcecompliancesummaries = new Elysia()
+  .model({
+    ComplianceExecutionId: ComplianceExecutionIdSchema,
+    ComplianceExecutionSummary: ComplianceExecutionSummarySchema,
+    ComplianceExecutionType: ComplianceExecutionTypeSchema,
+    ComplianceFilterValue: ComplianceFilterValueSchema,
+    ComplianceQueryOperatorType: ComplianceQueryOperatorTypeSchema,
+    ComplianceResourceId: ComplianceResourceIdSchema,
+    ComplianceResourceType: ComplianceResourceTypeSchema,
+    ComplianceSeverity: ComplianceSeveritySchema,
+    ComplianceStatus: ComplianceStatusSchema,
+    ComplianceStringFilter: ComplianceStringFilterSchema,
+    ComplianceStringFilterKey: ComplianceStringFilterKeySchema,
+    ComplianceStringFilterList: ComplianceStringFilterListSchema,
+    ComplianceStringFilterValueList: ComplianceStringFilterValueListSchema,
+    ComplianceSummaryCount: ComplianceSummaryCountSchema,
+    ComplianceTypeName: ComplianceTypeNameSchema,
+    CompliantSummary: CompliantSummarySchema,
+    DateTime: DateTimeSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidFilter: InvalidFilterSchema,
+    InvalidNextToken: InvalidNextTokenSchema,
+    ListResourceComplianceSummariesRequest: ListResourceComplianceSummariesRequestSchema,
+    ListResourceComplianceSummariesResult: ListResourceComplianceSummariesResultSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    NonCompliantSummary: NonCompliantSummarySchema,
+    ResourceComplianceSummaryItem: ResourceComplianceSummaryItemSchema,
+    ResourceComplianceSummaryItemList: ResourceComplianceSummaryItemListSchema,
+    SeveritySummary: SeveritySummarySchema,
+  })
+  .post(
+    '/#X-Amz-Target=AmazonSSM.ListResourceComplianceSummaries',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetAmazonssmListresourcecompliancesummariesModel.ListResourceComplianceSummariesQuery,
+      headers:
+        XAmzTargetAmazonssmListresourcecompliancesummariesModel.ListResourceComplianceSummariesHeaders,
+      body: 'ListResourceComplianceSummariesRequest',
+      response: {
+        200: 'ListResourceComplianceSummariesResult',
+        480: 'InvalidFilter',
+        481: 'InvalidNextToken',
+        482: 'InternalServerError',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns a resource-level summary count. The summary includes information about compliant and non-compliant statuses and detailed compliance-item severity counts, according to the filter criteria you specify.',
+        operationId: 'ListResourceComplianceSummaries',
+      },
+    },
+  )

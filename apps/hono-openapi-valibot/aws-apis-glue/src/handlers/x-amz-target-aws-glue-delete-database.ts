@@ -1,0 +1,64 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  InvalidInputExceptionSchema,
+  InternalServiceExceptionSchema,
+  EntityNotFoundExceptionSchema,
+  OperationTimeoutExceptionSchema,
+  ConcurrentModificationExceptionSchema,
+  DeleteDatabaseResponseSchema,
+  DeleteDatabaseRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsGlueDeleteDatabaseHandler = new Hono().post(
+  '/#X-Amz-Target=AWSGlue.DeleteDatabase',
+  describeRoute({
+    operationId: 'DeleteDatabase',
+    description:
+      '<p>Removes a specified database from a Data Catalog.</p> <note> <p>After completing this operation, you no longer have access to the tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted database. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources, before calling <code>DeleteDatabase</code>, use <code>DeleteTableVersion</code> or <code>BatchDeleteTableVersion</code>, <code>DeletePartition</code> or <code>BatchDeletePartition</code>, <code>DeleteUserDefinedFunction</code>, and <code>DeleteTable</code> or <code>BatchDeleteTable</code>, to delete any resources that belong to the database.</p> </note>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(DeleteDatabaseResponseSchema) } },
+      },
+      '480': {
+        description: 'EntityNotFoundException',
+        content: { 'application/json': { schema: resolver(EntityNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidInputException',
+        content: { 'application/json': { schema: resolver(InvalidInputExceptionSchema) } },
+      },
+      '482': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '483': {
+        description: 'OperationTimeoutException',
+        content: { 'application/json': { schema: resolver(OperationTimeoutExceptionSchema) } },
+      },
+      '484': {
+        description: 'ConcurrentModificationException',
+        content: {
+          'application/json': { schema: resolver(ConcurrentModificationExceptionSchema) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('AWSGlue.DeleteDatabase'),
+    }),
+  ),
+  validator('json', DeleteDatabaseRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

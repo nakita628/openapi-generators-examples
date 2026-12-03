@@ -1,0 +1,789 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  ClassificationSchema,
+  CollaborationsSchema,
+  FolderSchema,
+  ItemsSchema,
+  MetadataSchema,
+  MetadatasSchema,
+  TrashFolderRestoredSchema,
+  TrashFolderSchema,
+  WatermarkSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const foldersRouter = t.router({
+  postFolders: t.procedure
+    .input(
+      z.object({
+        fields: z.array(z.string()).exactOptional(),
+        folder_upload_email: z
+          .intersection(
+            z
+              .object({
+                access: z
+                  .enum(['open', 'collaborators'])
+                  .meta({
+                    description:
+                      'When this parameter has been set, users can email files\nto the email address that has been automatically\ncreated for this folder.\n\nTo create an email address, set this property either when\ncreating or updating the folder.\n\nWhen set to `collaborators`, only emails from registered email\naddresses for collaborators will be accepted. This includes\nany email aliases a user might have registered.\n\nWhen set to `open` it will accept emails from any email\naddress.',
+                    examples: ['open'],
+                  })
+                  .exactOptional(),
+              })
+              .meta({ description: 'The Write Folder Upload Email object' }),
+            z
+              .any()
+              .meta({
+                description:
+                  'Setting this object enables the upload email address.\n\nThis email address can be used by users to directly\nupload files directly to the folder via email.',
+              }),
+          )
+          .exactOptional(),
+        name: z
+          .string()
+          .min(1)
+          .max(255)
+          .meta({
+            description:
+              'The name for the new folder.\n\nThere are some restrictions to the file name. Names containing\nnon-printable ASCII characters, forward and backward slashes\n(`/`, `\\`), as well as names with trailing spaces are\nprohibited.\n\nAdditionally, the names `.` and `..` are\nnot allowed either.',
+            examples: ['New Folder'],
+          }),
+        parent: z
+          .object({
+            id: z.string().meta({ description: 'The ID of parent folder', examples: ['0'] }),
+          })
+          .meta({ description: 'The parent folder to create the new folder within.' }),
+        sync_state: z
+          .enum(['synced', 'not_synced', 'partially_synced'])
+          .meta({
+            description:
+              "Specifies whether a folder should be synced to a\nuser's device or not. This is used by Box Sync\n(discontinued) and is not used by Box Drive.",
+            examples: ['synced'],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersTrashItems: t.procedure
+    .input(
+      z.object({
+        fields: z.array(z.string()).exactOptional(),
+        limit: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64().max(1000n))
+          .exactOptional(),
+        offset: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .default(0n)
+          .exactOptional(),
+        usemarker: z.boolean().exactOptional(),
+        marker: z.string().exactOptional(),
+        direction: z.enum(['ASC', 'DESC']).exactOptional(),
+        sort: z.enum(['id', 'name', 'date', 'size']).exactOptional(),
+      }),
+    )
+    .output(ItemsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderId: t.procedure
+    .input(z.object({ folder_id: z.string(), fields: z.array(z.string()).exactOptional() }))
+    .output(FolderSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderId: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        can_non_owners_invite: z
+          .boolean()
+          .meta({
+            description:
+              'Specifies if users who are not the owner\nof the folder can invite new collaborators to the folder.',
+            examples: [true],
+          })
+          .exactOptional(),
+        can_non_owners_view_collaborators: z
+          .boolean()
+          .meta({
+            description:
+              'Restricts collaborators who are not the owner of\nthis folder from viewing other collaborations on\nthis folder.\n\nIt also restricts non-owners from inviting new\ncollaborators.\n\nWhen setting this field to `false`, it is required\nto also set `can_non_owners_invite_collaborators` to\n`false` if it has not already been set.',
+            examples: [true],
+          })
+          .exactOptional(),
+        collections: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({
+                    description: 'The unique identifier for this object',
+                    examples: ['11446498'],
+                  })
+                  .exactOptional(),
+                type: z
+                  .string()
+                  .meta({ description: 'The type for this object', examples: ['file'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'The bare basic reference for an object' }),
+          )
+          .meta({
+            description:
+              'An array of collections to make this folder\na member of. Currently\nwe only support the `favorites` collection.\n\nTo get the ID for a collection, use the\n[List all collections][1] endpoint.\n\nPassing an empty array `[]` or `null` will remove\nthe folder from all collections.\n\n[1]: ../advanced-files-and-folders/#get-collections',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .max(256)
+          .meta({
+            description: 'The optional description of this folder',
+            examples: ['Legal contracts for the new ACME deal'],
+          })
+          .exactOptional(),
+        folder_upload_email: z
+          .intersection(
+            z
+              .object({
+                access: z
+                  .enum(['open', 'collaborators'])
+                  .meta({
+                    description:
+                      'When this parameter has been set, users can email files\nto the email address that has been automatically\ncreated for this folder.\n\nTo create an email address, set this property either when\ncreating or updating the folder.\n\nWhen set to `collaborators`, only emails from registered email\naddresses for collaborators will be accepted. This includes\nany email aliases a user might have registered.\n\nWhen set to `open` it will accept emails from any email\naddress.',
+                    examples: ['open'],
+                  })
+                  .exactOptional(),
+              })
+              .meta({ description: 'The Write Folder Upload Email object' }),
+            z
+              .any()
+              .meta({
+                description:
+                  'Setting this object enables the upload email address.\n\nThis email address can be used by users to directly\nupload files directly to the folder via email.\n\nSetting the value to `null` will disable the email address.',
+              }),
+          )
+          .exactOptional(),
+        is_collaboration_restricted_to_enterprise: z
+          .boolean()
+          .meta({
+            description:
+              'Specifies if new invites to this folder are restricted to users\nwithin the enterprise. This does not affect existing\ncollaborations.',
+            examples: [true],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The optional new name for this folder.', examples: ['New Folder'] })
+          .exactOptional(),
+        parent: z
+          .object({
+            id: z
+              .string()
+              .meta({ description: 'The ID of the new parent folder', examples: ['0'] })
+              .exactOptional(),
+          })
+          .meta({
+            description:
+              'The parent folder for this folder. Use this to move\nthe folder or to restore it out of the trash.',
+          })
+          .exactOptional(),
+        shared_link: z
+          .intersection(
+            z
+              .object({
+                access: z
+                  .enum(['open', 'company', 'collaborators'])
+                  .meta({
+                    description:
+                      'The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the folder (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ "shared_link": {} }`.\n\nThe `company` access level is only available to paid\naccounts.',
+                    examples: ['open'],
+                  })
+                  .exactOptional(),
+                password: z
+                  .string()
+                  .meta({
+                    description:
+                      'The password required to access the shared link. Set the\npassword to `null` to remove it.\n\nA password can only be set when `access` is set to `open`.',
+                    examples: ['do-not-use-this-password'],
+                  })
+                  .exactOptional(),
+                permissions: z
+                  .object({
+                    can_download: z
+                      .boolean()
+                      .meta({
+                        description:
+                          'If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.',
+                        examples: [true],
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+                unshared_at: z.iso
+                  .datetime({ offset: true })
+                  .meta({
+                    description:
+                      'The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts.',
+                    examples: ['2012-12-12T10:53:43-08:00'],
+                  })
+                  .exactOptional(),
+                vanity_name: z
+                  .string()
+                  .meta({
+                    description:
+                      'Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared links.',
+                    examples: ['my-shared-link'],
+                  })
+                  .exactOptional(),
+              })
+              .meta({
+                description:
+                  'Defines a shared link for an item. Set this to `null` to remove\nthe shared link.',
+              }),
+            z.any().meta({ description: 'Enables the creation of a shared link for a folder.' }),
+          )
+          .exactOptional(),
+        sync_state: z
+          .enum(['synced', 'not_synced', 'partially_synced'])
+          .meta({
+            description:
+              "Specifies whether a folder should be synced to a\nuser's device or not. This is used by Box Sync\n(discontinued) and is not used by Box Drive.",
+            examples: ['synced'],
+          })
+          .exactOptional(),
+        tags: z
+          .array(z.string())
+          .min(1)
+          .max(100)
+          .meta({
+            description:
+              "The tags for this item. These tags are shown in\nthe Box web app and mobile apps next to an item.\n\nTo add or remove a tag, retrieve the item's current tags,\nmodify them, and then update this field.\n\nThere is a limit of 100 tags per item, and 10,000\nunique tags per enterprise.",
+            examples: [['approved']],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postFoldersFolderId: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description: 'An optional new name for the folder.',
+            examples: ['Restored Photos'],
+          })
+          .exactOptional(),
+        parent: z
+          .intersection(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'The ID of parent item', examples: ['123'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'The parent for this item' }),
+            z
+              .any()
+              .meta({
+                description:
+                  'Specifies an optional ID of a folder to restore the folder\nto when the original folder no longer exists.\n\nPlease be aware that this ID will only be used if the original\nfolder no longer exists. Use this ID to provide a fallback\nlocation to restore the folder to if the original location\nhas been deleted.',
+              }),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(TrashFolderRestoredSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteFoldersFolderId: t.procedure
+    .input(z.object({ folder_id: z.string(), recursive: z.boolean().exactOptional() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdAddSharedLink: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.string(),
+        shared_link: z
+          .object({
+            access: z
+              .enum(['open', 'company', 'collaborators'])
+              .meta({
+                description:
+                  'The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the folder (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ "shared_link": {} }`.\n\nThe `company` access level is only available to paid\naccounts.',
+                examples: ['open'],
+              })
+              .exactOptional(),
+            password: z
+              .string()
+              .meta({
+                description:
+                  'The password required to access the shared link. Set the\npassword to `null` to remove it.\n\nA password can only be set when `access` is set to `open`.',
+                examples: ['do-not-use-this-password'],
+              })
+              .exactOptional(),
+            permissions: z
+              .object({
+                can_download: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                can_edit: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'This value can only be `false` for items\nwith a `type` of `folder`.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                can_preview: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If the shared link allows for previewing of files.\nThis value is always `true`. For shared links on folders\nthis also applies to any items in the folder.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            unshared_at: z.iso
+              .datetime({ offset: true })
+              .meta({
+                description:
+                  'The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts. The value must be greater than the\ncurrent date and time.',
+                examples: ['2012-12-12T10:53:43-08:00'],
+              })
+              .exactOptional(),
+            vanity_name: z
+              .string()
+              .min(12)
+              .meta({
+                description:
+                  'Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared\nlinks.',
+                examples: ['my-shared-link'],
+              })
+              .exactOptional(),
+          })
+          .meta({
+            description:
+              'The settings for the shared link to create on the folder.\n\nUse an empty object (`{}`) to use the default settings for shared\nlinks.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdGetSharedLink: t.procedure
+    .input(z.object({ folder_id: z.string(), fields: z.string() }))
+    .output(FolderSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdRemoveSharedLink: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.string(),
+        shared_link: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'By setting this value to `null`, the shared link\nis removed from the folder.',
+            examples: [null],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdUpdateSharedLink: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.string(),
+        shared_link: z
+          .object({
+            access: z
+              .enum(['open', 'company', 'collaborators'])
+              .meta({
+                description:
+                  'The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the folder (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ "shared_link": {} }`.\n\nThe `company` access level is only available to paid\naccounts.',
+                examples: ['open'],
+              })
+              .exactOptional(),
+            password: z
+              .string()
+              .meta({
+                description:
+                  'The password required to access the shared link. Set the\npassword to `null` to remove it.\n\nA password can only be set when `access` is set to `open`.',
+                examples: ['do-not-use-this-password'],
+              })
+              .exactOptional(),
+            permissions: z
+              .object({
+                can_download: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                can_edit: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'This value can only be `false` for items\nwith a `type` of `folder`.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                can_preview: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If the shared link allows for previewing of files.\nThis value is always `true`. For shared links on folders\nthis also applies to any items in the folder.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            unshared_at: z.iso
+              .datetime({ offset: true })
+              .meta({
+                description:
+                  'The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts. The value must be greater than the\ncurrent date and time.',
+                examples: ['2012-12-12T10:53:43-08:00'],
+              })
+              .exactOptional(),
+            vanity_name: z
+              .string()
+              .min(12)
+              .meta({
+                description:
+                  'Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared\nlinks.',
+                examples: ['my-shared-link'],
+              })
+              .exactOptional(),
+          })
+          .meta({ description: 'The settings for the shared link to update.' })
+          .exactOptional(),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdCollaborations: t.procedure
+    .input(z.object({ folder_id: z.string(), fields: z.array(z.string()).exactOptional() }))
+    .output(CollaborationsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postFoldersFolderIdCopy: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        name: z
+          .string()
+          .min(1)
+          .max(255)
+          .meta({
+            description:
+              'An optional new name for the copied folder.\n\nThere are some restrictions to the file name. Names containing\nnon-printable ASCII characters, forward and backward slashes\n(`/`, `\\`), as well as names with trailing spaces are\nprohibited.\n\nAdditionally, the names `.` and `..` are\nnot allowed either.',
+            examples: ['New Folder'],
+          })
+          .exactOptional(),
+        parent: z
+          .object({
+            id: z.string().meta({ description: 'The ID of parent folder', examples: ['0'] }),
+          })
+          .meta({ description: 'The destination folder to copy the folder to.' }),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdItems: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        usemarker: z.boolean().exactOptional(),
+        marker: z.string().exactOptional(),
+        offset: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .default(0n)
+          .exactOptional(),
+        limit: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64().max(1000n))
+          .exactOptional(),
+        sort: z.enum(['id', 'name', 'date', 'size']).exactOptional(),
+        direction: z.enum(['ASC', 'DESC']).exactOptional(),
+      }),
+    )
+    .output(ItemsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdMetadata: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .output(MetadatasSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdMetadataEnterpriseSecurityClassification6VMVochwUWo: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .output(ClassificationSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdMetadataEnterpriseSecurityClassification6VMVochwUWo: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        body: z
+          .array(
+            z
+              .object({
+                op: z
+                  .literal('replace')
+                  .meta({ description: '`replace`', examples: ['replace'] })
+                  .exactOptional(),
+                path: z
+                  .literal('/Box__Security__Classification__Key')
+                  .meta({
+                    description: '`/Box__Security__Classification__Key`',
+                    examples: ['/Box__Security__Classification__Key'],
+                  })
+                  .exactOptional(),
+                value: z
+                  .string()
+                  .meta({
+                    description:
+                      'The name of the classification to apply to this folder.\n\nTo list the available classifications in an enterprise,\nuse the classification API to retrieve the\n[classification template](e://get_metadata_templates_enterprise_securityClassification-6VMVochwUWo_schema)\nwhich lists all available classification keys.',
+                    examples: ['Sensitive'],
+                  })
+                  .exactOptional(),
+              })
+              .meta({
+                description:
+                  'The operation to perform on the classification\nmetadata template instance. In this case, it use\nused to replace the value stored for the\n`Box__Security__Classification__Key` field with a new\nvalue.',
+              }),
+          )
+          .meta({
+            description:
+              'A list containing the one change to make, to\nupdate the classification label.',
+          }),
+      }),
+    )
+    .output(ClassificationSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postFoldersFolderIdMetadataEnterpriseSecurityClassification6VMVochwUWo: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        Box__Security__Classification__Key: z
+          .string()
+          .meta({
+            description:
+              'The name of the classification to apply to this folder.\n\nTo list the available classifications in an enterprise,\nuse the classification API to retrieve the\n[classification template](e://get_metadata_templates_enterprise_securityClassification-6VMVochwUWo_schema)\nwhich lists all available classification keys.',
+            examples: ['Sensitive'],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(ClassificationSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteFoldersFolderIdMetadataEnterpriseSecurityClassification6VMVochwUWo: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdMetadataScopeTemplateKey: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        scope: z.enum(['global', 'enterprise']),
+        template_key: z.string(),
+      }),
+    )
+    .output(MetadataSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdMetadataScopeTemplateKey: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        scope: z.enum(['global', 'enterprise']),
+        template_key: z.string(),
+        body: z
+          .array(
+            z
+              .object({
+                from: z
+                  .string()
+                  .meta({
+                    description:
+                      'The location in the metadata JSON object to move or copy a value\nfrom. Required for `move` or `copy` operations and must be in the\nformat of a [JSON-Pointer](https://tools.ietf.org/html/rfc6901).',
+                    examples: ['/nextState'],
+                  })
+                  .exactOptional(),
+                op: z
+                  .enum(['add', 'replace', 'remove', 'test', 'move', 'copy'])
+                  .meta({
+                    description:
+                      'The type of change to perform on the template. Some\nof these are hazardous as they will change existing templates.',
+                    examples: ['add'],
+                  })
+                  .exactOptional(),
+                path: z
+                  .string()
+                  .meta({
+                    description:
+                      'The location in the metadata JSON object\nto apply the changes to, in the format of a\n[JSON-Pointer](https://tools.ietf.org/html/rfc6901).\n\nThe path must always be prefixed with a `/` to represent the root\nof the template. The characters `~` and `/` are reserved\ncharacters and must be escaped in the key.',
+                    examples: ['/currentState'],
+                  })
+                  .exactOptional(),
+                value: z
+                  .string()
+                  .meta({
+                    description:
+                      'The value to be set or tested.\n\nRequired for `add`, `replace`, and `test` operations. For `add`,\nif the value exists already the previous value will be overwritten\nby the new value. For `replace`, the value must exist before\nreplacing.\n\nFor `test`, the existing value at the `path` location must match\nthe specified value.',
+                    examples: ['reviewed'],
+                  })
+                  .exactOptional(),
+              })
+              .meta({
+                description:
+                  'A [JSON-Patch](https://tools.ietf.org/html/rfc6902) operation for a\nchange to make to the metadata instance.',
+              }),
+          )
+          .meta({
+            description:
+              'A [JSON-Patch](https://tools.ietf.org/html/rfc6902)\nspecification for the changes to make to the metadata\ninstance.\n\nThe changes are represented as a JSON array of\noperation objects.',
+          }),
+      }),
+    )
+    .output(MetadataSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postFoldersFolderIdMetadataScopeTemplateKey: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        scope: z.enum(['global', 'enterprise']),
+        template_key: z.string(),
+        body: z
+          .record(
+            z.string(),
+            z
+              .string()
+              .meta({
+                description:
+                  'A value for each of the fields that are present on the metadata\ntemplate.\n\nFor the `global.properties` template this can be an a list of zero\nor more fields, as this template allows for any generic key-value\npairs to be stored on the template.',
+                examples: ['Aaron Levie'],
+              }),
+          )
+          .meta({ examples: [{ name: 'Aaron Levie' }] }),
+      }),
+    )
+    .output(MetadataSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteFoldersFolderIdMetadataScopeTemplateKey: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        scope: z.enum(['global', 'enterprise']),
+        template_key: z.string(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdTrash: t.procedure
+    .input(z.object({ folder_id: z.string(), fields: z.array(z.string()).exactOptional() }))
+    .output(TrashFolderSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteFoldersFolderIdTrash: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getFoldersFolderIdWatermark: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .output(WatermarkSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putFoldersFolderIdWatermark: t.procedure
+    .input(
+      z.object({
+        folder_id: z.string(),
+        watermark: z
+          .object({
+            imprint: z
+              .literal('default')
+              .meta({
+                description:
+                  'The type of watermark to apply.\n\nCurrently only supports one option.',
+                examples: ['default'],
+              }),
+          })
+          .meta({ description: 'The watermark to imprint on the folder' }),
+      }),
+    )
+    .output(WatermarkSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteFoldersFolderIdWatermark: t.procedure
+    .input(z.object({ folder_id: z.string() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

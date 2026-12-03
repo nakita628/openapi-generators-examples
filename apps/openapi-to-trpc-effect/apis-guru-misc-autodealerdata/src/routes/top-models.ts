@@ -1,0 +1,23 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema } from 'effect'
+import { TopModelRespSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const topModelsRouter = t.router({
+  getTopModels: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          jwt: Schema.String,
+          regionName: Schema.String.pipe(
+            Schema.withDecodingDefault(Effect.succeed('REGION_STATE_CA')),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(TopModelRespSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Dialogflow API v3beta1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/dialogflow/v3beta1/openapi.yaml', schema: 'zod', openapi: true })

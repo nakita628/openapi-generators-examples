@@ -1,0 +1,34 @@
+import {
+  AlterConfigBatchRequestDataSchema,
+  CreateAclRequestDataListSchema,
+  CreateAclRequestDataSchema,
+  CreateTopicRequestDataSchema,
+  ProduceBatchRequestSchema,
+  ProduceRequestSchema,
+  UpdateConfigRequestDataSchema,
+  UpdatePartitionCountRequestDataSchema,
+} from './schemas'
+
+export const AlterBrokerConfigBatchRequestRequestBodySchema = AlterConfigBatchRequestDataSchema
+
+export const AlterClusterConfigBatchRequestRequestBodySchema = AlterConfigBatchRequestDataSchema
+
+export const AlterTopicConfigBatchRequestRequestBodySchema = AlterConfigBatchRequestDataSchema
+
+export const CreateAclRequestRequestBodySchema = CreateAclRequestDataSchema
+
+export const BatchCreateAclRequestRequestBodySchema = CreateAclRequestDataListSchema
+
+export const CreateTopicRequestRequestBodySchema = CreateTopicRequestDataSchema
+
+export const ProduceBatchRequestRequestBodySchema = ProduceBatchRequestSchema
+
+export const ProduceRequestRequestBodySchema = ProduceRequestSchema
+
+export const UpdateBrokerConfigRequestRequestBodySchema = UpdateConfigRequestDataSchema
+
+export const UpdateClusterConfigRequestRequestBodySchema = UpdateConfigRequestDataSchema
+
+export const UpdateTopicConfigRequestRequestBodySchema = UpdateConfigRequestDataSchema
+
+export const UpdatePartitionCountRequestRequestBodySchema = UpdatePartitionCountRequestDataSchema

@@ -1,0 +1,69 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidRequestExceptionSchema,
+  NotFoundExceptionSchema,
+  InternalServiceExceptionSchema,
+  UnsupportedRegionExceptionSchema,
+  LimitExceededExceptionSchema,
+  TaggingFailedExceptionSchema,
+  CreateMatchmakingConfigurationOutputSchema,
+  CreateMatchmakingConfigurationInputSchema,
+} from '../components'
+
+export const xAmzTargetGameLiftCreateMatchmakingConfigurationHandler = new Hono().post(
+  '/#X-Amz-Target=GameLift.CreateMatchmakingConfiguration',
+  describeRoute({
+    operationId: 'CreateMatchmakingConfiguration',
+    description:
+      '<p>Defines a new matchmaking configuration for use with FlexMatch. Whether your are using FlexMatch with Amazon GameLift hosting or as a standalone matchmaking service, the matchmaking configuration sets out rules for matching players and forming teams. If you\'re also using Amazon GameLift hosting, it defines how to start game sessions for each match. Your matchmaking system can use multiple configurations to handle different game scenarios. All matchmaking requests identify the matchmaking configuration to use and provide player attributes consistent with that configuration. </p> <p>To create a matchmaking configuration, you must provide the following: configuration name and FlexMatch mode (with or without Amazon GameLift hosting); a rule set that specifies how to evaluate players and find acceptable matches; whether player acceptance is required; and the maximum time allowed for a matchmaking attempt. When using FlexMatch with Amazon GameLift hosting, you also need to identify the game session queue to use when starting a game session for the match.</p> <p>In addition, you must set up an Amazon Simple Notification Service topic to receive matchmaking notifications. Provide the topic ARN in the matchmaking configuration.</p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/match-configuration.html"> Design a FlexMatch matchmaker</a> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/match-notification.html"> Set up FlexMatch event notification</a> </p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': { schema: resolver(CreateMatchmakingConfigurationOutputSchema) },
+        },
+      },
+      '480': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '481': {
+        description: 'LimitExceededException',
+        content: { 'application/json': { schema: resolver(LimitExceededExceptionSchema) } },
+      },
+      '482': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '484': {
+        description: 'UnsupportedRegionException',
+        content: { 'application/json': { schema: resolver(UnsupportedRegionExceptionSchema) } },
+      },
+      '485': {
+        description: 'TaggingFailedException',
+        content: { 'application/json': { schema: resolver(TaggingFailedExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'GameLift.CreateMatchmakingConfiguration'",
+    }),
+  ),
+  validator('json', CreateMatchmakingConfigurationInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

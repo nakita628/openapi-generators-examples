@@ -1,0 +1,175 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Effect, Schema, SchemaTransformation } from 'effect'
+import { ZoneNameSchema, TargetIdSchema } from '../components'
+
+export const actionDeregisterTargetsHandler = new Hono()
+  .get(
+    '/#Action=DeregisterTargets',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          TargetGroupArn: Schema.String,
+          Targets: Schema.Unknown.pipe(
+            Schema.decodeTo(
+              Schema.Unknown,
+              SchemaTransformation.transform<unknown, unknown>({
+                decode: (input) => (input === undefined || Array.isArray(input) ? input : [input]),
+                encode: (output) => output,
+              }),
+            ),
+            Schema.decodeTo(
+              Schema.Array(
+                Schema.Struct({
+                  Id: (() => {
+                    const M0 = TargetIdSchema
+                    const M1 = Schema.Unknown.annotate({
+                      description:
+                        'The ID of the target. If the target type of the target group is <code>instance</code>, specify an instance ID. If the target type is <code>ip</code>, specify an IP address. If the target type is <code>lambda</code>, specify the ARN of the Lambda function. If the target type is <code>alb</code>, specify the ARN of the Application Load Balancer target. ',
+                    })
+                    const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                      Schema.is(M0)(input) && Schema.is(M1)(input)
+                    return Schema.Unknown.pipe(
+                      Schema.decodeTo(Schema.declare(isAll), {
+                        decode: SchemaGetter.transformEffect((input) =>
+                          Effect.all([
+                            Schema.decodeUnknownEffect(M0)(input),
+                            Schema.decodeUnknownEffect(M1)(input),
+                          ]).pipe(
+                            Effect.mapError((error) => error.issue),
+                            Effect.flatMap((values) => {
+                              const merged = values.every(
+                                (value) =>
+                                  typeof value === 'object' &&
+                                  value !== null &&
+                                  !Array.isArray(value),
+                              )
+                                ? Object.assign({}, ...values)
+                                : values[0]
+                              return isAll(merged)
+                                ? Effect.succeed(merged)
+                                : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                            }),
+                          ),
+                        ),
+                        encode: SchemaGetter.passthrough({ strict: false }),
+                      }),
+                    )
+                  })(),
+                  Port: Schema.optionalKey(
+                    Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+                      .pipe(
+                        Schema.decodeTo(
+                          Schema.Finite,
+                          SchemaTransformation.transform({
+                            decode: (input) => Number(input),
+                            encode: (output) => String(output),
+                          }),
+                        ),
+                      )
+                      .check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1),
+                        Schema.isLessThanOrEqualTo(65535),
+                      )
+                      .check(
+                        Schema.makeFilter((input) =>
+                          Schema.is(
+                            Schema.Unknown.annotate({
+                              description:
+                                'The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is <code>alb</code>, the targeted Application Load Balancer must have at least one listener whose port matches the target group port. Not used if the target is a Lambda function.',
+                            }),
+                          )(input),
+                        ),
+                      ),
+                  ),
+                  AvailabilityZone: Schema.optionalKey(
+                    (() => {
+                      const M0 = ZoneNameSchema
+                      const M1 = Schema.Unknown.annotate({
+                        description:
+                          '<p>An Availability Zone or <code>all</code>. This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.</p> <p>For Application Load Balancer target groups, the specified Availability Zone value is only applicable when cross-zone load balancing is off. Otherwise the parameter is ignored and treated as <code>all</code>.</p> <p>This parameter is not supported if the target type of the target group is <code>instance</code> or <code>alb</code>.</p> <p>If the target type is <code>ip</code> and the IP address is in a subnet of the VPC for the target group, the Availability Zone is automatically detected and this parameter is optional. If the IP address is outside the VPC, this parameter is required.</p> <p>For Application Load Balancer target groups with cross-zone load balancing off, if the target type is <code>ip</code> and the IP address is outside of the VPC for the target group, this should be an Availability Zone inside the VPC for the target group.</p> <p>If the target type is <code>lambda</code>, this parameter is optional and the only supported value is <code>all</code>.</p>',
+                      })
+                      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                        Schema.is(M0)(input) && Schema.is(M1)(input)
+                      return Schema.Unknown.pipe(
+                        Schema.decodeTo(Schema.declare(isAll), {
+                          decode: SchemaGetter.transformEffect((input) =>
+                            Effect.all([
+                              Schema.decodeUnknownEffect(M0)(input),
+                              Schema.decodeUnknownEffect(M1)(input),
+                            ]).pipe(
+                              Effect.mapError((error) => error.issue),
+                              Effect.flatMap((values) => {
+                                const merged = values.every(
+                                  (value) =>
+                                    typeof value === 'object' &&
+                                    value !== null &&
+                                    !Array.isArray(value),
+                                )
+                                  ? Object.assign({}, ...values)
+                                  : values[0]
+                                return isAll(merged)
+                                  ? Effect.succeed(merged)
+                                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                              }),
+                            ),
+                          ),
+                          encode: SchemaGetter.passthrough({ strict: false }),
+                        }),
+                      )
+                    })(),
+                  ),
+                }).annotate({ description: 'Information about a target.' }),
+              ),
+            ),
+          ),
+          Action: Schema.Literal('DeregisterTargets'),
+          Version: Schema.Literal('2015-12-01'),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DeregisterTargets',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          Action: Schema.Literal('DeregisterTargets'),
+          Version: Schema.Literal('2015-12-01'),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

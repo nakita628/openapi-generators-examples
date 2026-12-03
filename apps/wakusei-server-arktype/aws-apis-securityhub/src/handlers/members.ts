@@ -1,0 +1,135 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  AccountDetailsSchema,
+  CreateMembersResponseSchema,
+  DeleteMembersResponseSchema,
+  DisassociateMembersResponseSchema,
+  GetMembersResponseSchema,
+  InviteMembersResponseSchema,
+  ListMembersResponseSchema,
+  NonEmptyStringSchema,
+} from '../components'
+
+export const getMembers = os
+  .route({
+    method: 'GET',
+    path: '/members',
+    description:
+      '<p>Lists details about all member accounts for the current Security Hub administrator account.</p> <p>The results include both member accounts that belong to an organization and member accounts that were invited manually.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'OnlyAssociated?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'MaxResults?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50'),
+      'NextToken?': type('string'),
+    }),
+  )
+  .output(ListMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postMembers = os
+  .route({
+    method: 'POST',
+    path: '/members',
+    description:
+      '<p>Creates a member association in Security Hub between the specified accounts and the account used to make the request, which is the administrator account. If you are integrated with Organizations, then the administrator account is designated by the organization management account.</p> <p> <code>CreateMembers</code> is always used to add accounts that are not organization members.</p> <p>For accounts that are managed using Organizations, <code>CreateMembers</code> is only used in the following cases:</p> <ul> <li> <p>Security Hub is not configured to automatically add new organization accounts.</p> </li> <li> <p>The account was disassociated or deleted in Security Hub.</p> </li> </ul> <p>This action can only be used by an account that has Security Hub enabled. To enable Security Hub, you can use the <code>EnableSecurityHub</code> operation.</p> <p>For accounts that are not organization members, you create the account association and then send an invitation to the member account. To send the invitation, you use the <code>InviteMembers</code> operation. If the account owner accepts the invitation, the account becomes a member account in Security Hub.</p> <p>Accounts that are managed using Organizations do not receive an invitation. They automatically become a member account in Security Hub.</p> <ul> <li> <p>If the organization account does not have Security Hub enabled, then Security Hub and the default standards are automatically enabled. Note that Security Hub cannot be enabled automatically for the organization management account. The organization management account must enable Security Hub before the administrator account enables it as a member account.</p> </li> <li> <p>For organization accounts that already have Security Hub enabled, Security Hub does not make any other changes to those accounts. It does not change their enabled standards or controls.</p> </li> </ul> <p>A permissions policy is added that permits the administrator account to view the findings generated in the member account.</p> <p>To remove the association between the administrator and member accounts, use the <code>DisassociateFromMasterAccount</code> or <code>DisassociateMembers</code> operation.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      AccountDetails: type(AccountDetailsSchema)
+        .array()
+        .describe(
+          'The list of accounts to associate with the Security Hub administrator account. For each account, the list includes the account ID and optionally the email address.',
+        ),
+    }),
+  )
+  .output(CreateMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postMembersDelete = os
+  .route({
+    method: 'POST',
+    path: '/members/delete',
+    description:
+      '<p>Deletes the specified member accounts from Security Hub.</p> <p>Can be used to delete member accounts that belong to an organization as well as member accounts that were invited manually.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      AccountIds: type(NonEmptyStringSchema)
+        .array()
+        .describe('The list of account IDs for the member accounts to delete.'),
+    }),
+  )
+  .output(DeleteMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postMembersDisassociate = os
+  .route({
+    method: 'POST',
+    path: '/members/disassociate',
+    description:
+      '<p>Disassociates the specified member accounts from the associated administrator account.</p> <p>Can be used to disassociate both accounts that are managed using Organizations and accounts that were invited manually.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      AccountIds: type(NonEmptyStringSchema)
+        .array()
+        .describe(
+          'The account IDs of the member accounts to disassociate from the administrator account.',
+        ),
+    }),
+  )
+  .output(DisassociateMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postMembersGet = os
+  .route({
+    method: 'POST',
+    path: '/members/get',
+    description:
+      '<p>Returns the details for the Security Hub member accounts for the specified account IDs.</p> <p>An administrator account can be either the delegated Security Hub administrator account for an organization or an administrator account that enabled Security Hub manually.</p> <p>The results include both member accounts that are managed using Organizations and accounts that were invited manually.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      AccountIds: type(NonEmptyStringSchema)
+        .array()
+        .describe(
+          'The list of account IDs for the Security Hub member accounts to return the details for. ',
+        ),
+    }),
+  )
+  .output(GetMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postMembersInvite = os
+  .route({
+    method: 'POST',
+    path: '/members/invite',
+    description:
+      '<p>Invites other Amazon Web Services accounts to become member accounts for the Security Hub administrator account that the invitation is sent from.</p> <p>This operation is only used to invite accounts that do not belong to an organization. Organization accounts do not receive invitations.</p> <p>Before you can use this action to invite a member, you must first use the <code>CreateMembers</code> action to create the member account in Security Hub.</p> <p>When the account owner enables Security Hub and accepts the invitation to become a member account, the administrator account can view the findings generated from the member account.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      AccountIds: type(NonEmptyStringSchema)
+        .array()
+        .describe(
+          'The list of account IDs of the Amazon Web Services accounts to invite to Security Hub as members. ',
+        ),
+    }),
+  )
+  .output(InviteMembersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

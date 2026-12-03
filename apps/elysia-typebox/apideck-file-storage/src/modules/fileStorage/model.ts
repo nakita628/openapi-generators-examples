@@ -1,0 +1,288 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  CreateFileRequestSchema,
+  DriveGroupsFilterSchema,
+  DrivesFilterSchema,
+  FilesFilterSchema,
+  FilesSortSchema,
+  PassThroughQuerySchema,
+} from '../../components/schemas'
+
+export const FileStorageModel = {
+  driveGroupsAllQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    cursor: t.Optional(t.Union([t.String(), t.Null()])),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 200, default: 20 })),
+    filter: t.Optional(DriveGroupsFilterSchema),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  driveGroupsAllHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  driveGroupsAddQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  driveGroupsAddHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  driveGroupsOneParams: t.Object({ id: t.String() }),
+  driveGroupsOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  driveGroupsOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  driveGroupsDeleteParams: t.Object({ id: t.String() }),
+  driveGroupsDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  driveGroupsDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  driveGroupsUpdateParams: t.Object({ id: t.String() }),
+  driveGroupsUpdateQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  driveGroupsUpdateHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  drivesAllQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    cursor: t.Optional(t.Union([t.String(), t.Null()])),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 200, default: 20 })),
+    filter: t.Optional(DrivesFilterSchema),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  drivesAllHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  drivesAddQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  drivesAddHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  drivesOneParams: t.Object({ id: t.String() }),
+  drivesOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  drivesOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  drivesDeleteParams: t.Object({ id: t.String() }),
+  drivesDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  drivesDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  drivesUpdateParams: t.Object({ id: t.String() }),
+  drivesUpdateQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  drivesUpdateHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesAllQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    cursor: t.Optional(t.Union([t.String(), t.Null()])),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 200, default: 20 })),
+    filter: t.Optional(FilesFilterSchema),
+    sort: t.Optional(FilesSortSchema),
+    pass_through: t.Optional(PassThroughQuerySchema),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  filesAllHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesUploadQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  filesUploadHeaders: t.Object({
+    'x-apideck-metadata': CreateFileRequestSchema,
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesSearchQuery: t.Object({
+    pass_through: t.Optional(PassThroughQuerySchema),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  filesSearchHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesOneParams: t.Object({ id: t.String() }),
+  filesOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  filesOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesDeleteParams: t.Object({ id: t.String() }),
+  filesDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  filesDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesUpdateParams: t.Object({ id: t.String() }),
+  filesUpdateQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  filesUpdateHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  filesDownloadParams: t.Object({ id: t.String() }),
+  filesDownloadQuery: t.Object({ fields: t.Optional(t.Union([t.String(), t.Null()])) }),
+  filesDownloadHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  foldersAddQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  foldersAddHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  foldersOneParams: t.Object({ id: t.String() }),
+  foldersOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  foldersOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  foldersDeleteParams: t.Object({ id: t.String() }),
+  foldersDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  foldersDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  foldersUpdateParams: t.Object({ id: t.String() }),
+  foldersUpdateQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  foldersUpdateHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  foldersCopyParams: t.Object({ id: t.String() }),
+  foldersCopyQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  foldersCopyHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  sharedLinksAllQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    cursor: t.Optional(t.Union([t.String(), t.Null()])),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 200, default: 20 })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  sharedLinksAllHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  sharedLinksAddQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  sharedLinksAddHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  sharedLinksOneParams: t.Object({ id: t.String() }),
+  sharedLinksOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  sharedLinksOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  sharedLinksDeleteParams: t.Object({ id: t.String() }),
+  sharedLinksDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  sharedLinksDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  sharedLinksUpdateParams: t.Object({ id: t.String() }),
+  sharedLinksUpdateQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  sharedLinksUpdateHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  uploadSessionsAddQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  uploadSessionsAddHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  uploadSessionsOneParams: t.Object({ id: t.String() }),
+  uploadSessionsOneQuery: t.Object({
+    raw: t.Optional(t.Boolean({ default: false })),
+    fields: t.Optional(t.Union([t.String(), t.Null()])),
+  }),
+  uploadSessionsOneHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  uploadSessionsUploadParams: t.Object({ id: t.String() }),
+  uploadSessionsUploadQuery: t.Object({
+    part_number: t.Number({ minimum: 0, maximum: 10000, example: 0 }),
+    raw: t.Optional(t.Boolean({ default: false })),
+  }),
+  uploadSessionsUploadHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+    digest: t.Optional(t.String({ example: 'sha=fpRyg5eVQletdZqEKaFlqwBXJzM=' })),
+  }),
+  uploadSessionsDeleteParams: t.Object({ id: t.String() }),
+  uploadSessionsDeleteQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  uploadSessionsDeleteHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+  }),
+  uploadSessionsFinishParams: t.Object({ id: t.String() }),
+  uploadSessionsFinishQuery: t.Object({ raw: t.Optional(t.Boolean({ default: false })) }),
+  uploadSessionsFinishHeaders: t.Object({
+    'x-apideck-consumer-id': t.String(),
+    'x-apideck-app-id': t.String(),
+    'x-apideck-service-id': t.Optional(t.String()),
+    digest: t.Optional(t.String({ example: 'sha=fpRyg5eVQletdZqEKaFlqwBXJzM=' })),
+  }),
+  uploadSessionsFinishBody: t.Object({}, { additionalProperties: false }),
+} as const
+
+export type FileStorageModel = {
+  [k in keyof typeof FileStorageModel]: UnwrapSchema<(typeof FileStorageModel)[k]>
+}

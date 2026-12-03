@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AudioAssetSchema,
+  ClipSchema,
+  CropSchema,
+  EditSchema,
+  FontSchema,
+  HtmlAssetSchema,
+  ImageAssetSchema,
+  LumaAssetSchema,
+  OffsetSchema,
+  OutputSchema,
+  PosterSchema,
+  QueuedResponseSchema,
+  QueuedResponseDataSchema,
+  RangeSchema,
+  RenderResponseSchema,
+  RenderResponseDataSchema,
+  ShotstackDestinationSchema,
+  SizeSchema,
+  SoundtrackSchema,
+  ThumbnailSchema,
+  TimelineSchema,
+  TitleAssetSchema,
+  TrackSchema,
+  TransitionSchema,
+  VideoAssetSchema,
+} from '../../components/schemas'
+import { RenderModel } from './model'
+
+export const render = new Elysia()
+  .model({
+    AudioAsset: AudioAssetSchema,
+    Clip: ClipSchema,
+    Crop: CropSchema,
+    Edit: EditSchema,
+    Font: FontSchema,
+    HtmlAsset: HtmlAssetSchema,
+    ImageAsset: ImageAssetSchema,
+    LumaAsset: LumaAssetSchema,
+    Offset: OffsetSchema,
+    Output: OutputSchema,
+    Poster: PosterSchema,
+    QueuedResponse: QueuedResponseSchema,
+    QueuedResponseData: QueuedResponseDataSchema,
+    Range: RangeSchema,
+    RenderResponse: RenderResponseSchema,
+    RenderResponseData: RenderResponseDataSchema,
+    ShotstackDestination: ShotstackDestinationSchema,
+    Size: SizeSchema,
+    Soundtrack: SoundtrackSchema,
+    Thumbnail: ThumbnailSchema,
+    Timeline: TimelineSchema,
+    TitleAsset: TitleAssetSchema,
+    Track: TrackSchema,
+    Transition: TransitionSchema,
+    VideoAsset: VideoAssetSchema,
+  })
+  .post('/render', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'Edit',
+    response: { 201: 'QueuedResponse' },
+    detail: {
+      tags: ['Edit'],
+      summary: 'Render Asset',
+      description: 'Queue and render the contents of a timeline as a video, image or audio file.',
+      operationId: 'postRender',
+      security: [{ DeveloperKey: [] }],
+    },
+  })
+  .get('/render/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: RenderModel.getRenderParams,
+    response: { 200: 'RenderResponse' },
+    detail: {
+      tags: ['Edit'],
+      summary: 'Get Render Status',
+      description:
+        'Get the rendering status, temporary asset url and details of a render by ID.\n\n**base URL:** https://api.shotstack.io/{version}',
+      operationId: 'getRender',
+      security: [{ DeveloperKey: [] }],
+    },
+  })

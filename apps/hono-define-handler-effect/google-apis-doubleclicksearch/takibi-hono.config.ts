@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Search Ads 360 API v2, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/doubleclicksearch/v2/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/doubleclicksearch/v2/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

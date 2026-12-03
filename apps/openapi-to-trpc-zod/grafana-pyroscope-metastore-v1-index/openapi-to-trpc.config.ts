@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// metastore.v1 v1.0.0, official OpenAPI spec:
+// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/metastore/v1/index.openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/metastore/v1/index.openapi.yaml', schema: 'zod' })

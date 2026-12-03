@@ -1,0 +1,3525 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const meHandler = new Hono()
+  .get('/me', (c) => { throw new Error('Not implemented') })
+  .patch(
+    '/me',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          bio: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The user's bio.",
+              jsonSchemaExamples: [
+                'This is where you will find videos and news updates from the staff',
+              ],
+            }),
+          ),
+          content_filter: Schema.optionalKey(
+            Schema.Array(Schema.String).annotate({
+              description:
+                'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint. You must provide a comma-separated list if you are using a query string or an array if you are using JSON.',
+            }),
+          ),
+          link: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The user's custom Vimeo URL slug.",
+              jsonSchemaExamples: ['staff'],
+            }),
+          ),
+          location: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The user's location.",
+              jsonSchemaExamples: ['New York City'],
+            }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The user's display name.",
+              jsonSchemaExamples: ['Vimeo Staff'],
+            }),
+          ),
+          password: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The default password for all future videos that this user uploads. To use this field, the `videos.privacy.view` field must be `password`.',
+              jsonSchemaExamples: ['hunter1'],
+            }),
+          ),
+          videos: Schema.optionalKey(
+            Schema.Struct({
+              privacy: Schema.optionalKey(
+                Schema.Struct({
+                  add: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description:
+                        'Whether a user can add the video to an album, channel, or group. This value becomes the default add setting for all future videos uploaded by the user.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  comments: Schema.optionalKey(
+                    Schema.Literals(['anybody', 'contacts', 'nobody']).annotate({
+                      description:
+                        'Who can comment on the video. This value becomes the default comment setting for all future videos that this user uploads.',
+                    }),
+                  ),
+                  download: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description:
+                        'Whether a user can download the video. This value becomes the default download setting for all future videos that this user uploads.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  embed: Schema.optionalKey(
+                    Schema.Literals(['private', 'public', 'whitelist']).annotate({
+                      description:
+                        'The privacy for embed videos. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for adding and removing domains.',
+                    }),
+                  ),
+                  view: Schema.optionalKey(
+                    Schema.Literals([
+                      'anybody',
+                      'contacts',
+                      'disable',
+                      'nobody',
+                      'password',
+                      'unlisted',
+                      'users',
+                    ]).annotate({
+                      description:
+                        'Who can view the video. This value becomes the default view setting for all future videos that this user uploads.',
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date', 'duration', 'videos'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          brand_color: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The hexadecimal code for the color of the player buttons.',
+              jsonSchemaExamples: ['ff66ee'],
+            }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The description of the album.',
+              jsonSchemaExamples: ['Vimeo holiday videos!'],
+            }),
+          ),
+          hide_nav: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether to hide Vimeo navigation when displaying the album.',
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+          layout: Schema.optionalKey(
+            Schema.Literals(['grid', 'player']).annotate({
+              description: 'The type of layout for presenting the album.',
+            }),
+          ),
+          name: Schema.String.annotate({
+            description: 'The name of the album.',
+            jsonSchemaExamples: ['Vimeo Holiday Videos!'],
+          }),
+          password: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The album's password. Required only if **privacy** is `password`.",
+              jsonSchemaExamples: ['hunter1'],
+            }),
+          ),
+          privacy: Schema.optionalKey(
+            Schema.Literals(['anybody', 'embed_only', 'password']).annotate({
+              description: 'The privacy level of the album.',
+            }),
+          ),
+          review_mode: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether album videos should use the review mode URL.',
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]).annotate({ description: "The default sort order of the album's videos." }),
+          ),
+          theme: Schema.optionalKey(
+            Schema.Literals(['dark', 'standard']).annotate({
+              description: 'The color theme of the album.',
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/albums/:album_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          brand_color: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The hexadecimal code for the color of the player buttons.',
+              jsonSchemaExamples: ['ff66ee'],
+            }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The description of the album.',
+              jsonSchemaExamples: ['Vimeo holiday videos!'],
+            }),
+          ),
+          domain: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description: 'The custom domain a user has selected for their album.',
+              jsonSchemaExamples: ['mycustomdomain.com'],
+            }),
+          ),
+          hide_nav: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether to hide Vimeo navigation when displaying the album.',
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+          layout: Schema.optionalKey(
+            Schema.Literals(['grid', 'player']).annotate({
+              description: 'The type of layout for presenting the album.',
+            }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The name of the album.',
+              jsonSchemaExamples: ['Vimeo Holiday Videos!'],
+            }),
+          ),
+          password: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The album's password. Required only if **privacy** is `password`.",
+              jsonSchemaExamples: ['hunter1'],
+            }),
+          ),
+          privacy: Schema.optionalKey(
+            Schema.Literals(['anybody', 'embed_only', 'password']).annotate({
+              description: 'The privacy level of the album.',
+            }),
+          ),
+          review_mode: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether album videos should use the review mode URL.',
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]).annotate({ description: "The default sort order of the album's videos." }),
+          ),
+          theme: Schema.optionalKey(
+            Schema.Literals(['dark', 'standard']).annotate({
+              description: 'The color theme of the album.',
+            }),
+          ),
+          url: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description: 'The custom Vimeo URL a user has selected for their album.',
+              jsonSchemaExamples: ['my-custom-url'],
+            }),
+          ),
+          use_custom_domain: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether the user has opted in to use a custom domain for their album.',
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          containing_uri: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['/videos/258684937'] }),
+          ),
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('embeddable')),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          password: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['hunter1'] })),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'alphabetical',
+              'comments',
+              'date',
+              'default',
+              'duration',
+              'likes',
+              'manual',
+              'modified_time',
+              'plays',
+            ]),
+          ),
+          weak_search: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['false'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          videos: Schema.String.annotate({
+            description: 'A comma-separated list of video URIs.',
+            jsonSchemaExamples: ['/videos/258684937,/videos/273576296'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3706071] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [196367152] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          password: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['hunter1'] })),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [196367152] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [196367152] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums/:album_id/videos/:video_id/set_album_thumbnail',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          album_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [196367152] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          time_code: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: 'The video frame time in seconds to use as the album thumbnail.',
+              jsonSchemaExamples: [300],
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/appearances',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('embeddable')),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date', 'name'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories/:category',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ category: Schema.String.annotate({ jsonSchemaExamples: ['animation'] }) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/categories/:category',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          category: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [0] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/categories/:category',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ category: Schema.String.annotate({ jsonSchemaExamples: ['animation'] }) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('moderated')),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals(['alphabetical', 'date', 'followers', 'videos']),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels/:channel_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          channel_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [927] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/channels/:channel_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          channel_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [927] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/channels/:channel_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          channel_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [927] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/me/customlogos', (c) => { throw new Error('Not implemented') })
+  .post('/me/customlogos', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/me/customlogos/:logo_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          logo_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/feed',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          offset: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['280'] })),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          type: Schema.optionalKey(
+            Schema.Literals([
+              'appears',
+              'category_featured',
+              'channel',
+              'facebook_feed',
+              'following',
+              'group',
+              'likes',
+              'ondemand_publish',
+              'share',
+              'tagged_with',
+              'twitter_timeline',
+              'uploads',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/followers',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('online')),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/following',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          users: Schema.Array(Schema.String).annotate({
+            description: 'An array of user URIs for the list of users to follow.',
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following/:follow_user_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          follow_user_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3766357] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/following/:follow_user_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          follow_user_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3766357] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/following/:follow_user_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          follow_user_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [3766357] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('moderated')),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date', 'members', 'videos'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups/:group_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          group_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [1108] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/groups/:group_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          group_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [1108] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/groups/:group_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          group_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [1108] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          filter: Schema.optionalKey(Schema.Literal('embeddable')),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/likes/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/likes/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/pages',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literals(['film', 'series'])),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'added',
+              'alphabetical',
+              'date',
+              'modified_time',
+              'name',
+              'publish.time',
+              'rating',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/ondemand/pages',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          accepted_currencies: Schema.optionalKey(
+            Schema.Literals([
+              'AUD',
+              'CAD',
+              'CHF',
+              'DKK',
+              'EUR',
+              'GBP',
+              'JPY',
+              'KRW',
+              'NOK',
+              'PLN',
+              'SEK',
+              'USD',
+            ]).annotate({
+              description:
+                'An array of accepted currencies.\n\nOption descriptions:\n * `AUD` - Australian Dollar\n * `CAD` - Canadian Dollar\n * `CHF` - Swiss Franc\n * `DKK` - Danish Krone\n * `EUR` - Euro\n * `GBP` - British Pound\n * `JPY` - Japanese Yen\n * `KRW` - South Korean Won\n * `NOK` - Norwegian Krone\n * `PLN` - Polish Zloty\n * `SEK` - Swedish Krona\n * `USD` - US Dollar\n',
+            }),
+          ),
+          buy: Schema.optionalKey(
+            Schema.Struct({
+              active: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description:
+                    'Whether the Buy action is active. *Required if `rent.active` is false.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              download: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description:
+                    'Whether people who buy the video can download it. To use this field, `type` must be `film`.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              price: Schema.optionalKey(
+                Schema.Struct({
+                  AUD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in AUD.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  CAD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in CAD.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  CHF: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in CHF.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  DKK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in DKK.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  EUR: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in EUR.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  GBP: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in GBP.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  JPY: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in JPY.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  KRW: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in KRW.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  NOK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in NOK.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  PLN: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in PLN.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  SEK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The purchase price of this video in SEK.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                  USD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description:
+                        'The purchase price of this video in USD when `type` is `film`, or the purchase price of the entire collection in USD when `type` is `series`.',
+                      jsonSchemaExamples: [2.99],
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+          content_rating: Schema.Literals([
+            'drugs',
+            'language',
+            'nudity',
+            'safe',
+            'unrated',
+            'violence',
+          ]).annotate({
+            description:
+              'One or more ratings, either as a comma-separated list or as a JSON array depending on the request format.',
+          }),
+          description: Schema.String.annotate({
+            description: 'The description of the On Demand page.',
+            jsonSchemaExamples: [
+              'DARBY FOREVER follows the fantasies of Darby, a shopgirl at "Bobbins & Notions".',
+            ],
+          }),
+          domain_link: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The custom domain of the On Demand page.',
+              jsonSchemaExamples: ['https://example.com'],
+            }),
+          ),
+          episodes: Schema.optionalKey(
+            Schema.Struct({
+              buy: Schema.optionalKey(
+                Schema.Struct({
+                  active: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Whether episodes can be bought.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  download: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description:
+                        'Whether people who buy the episode can download it. To use this field, `type` must be `series`.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  price: Schema.optionalKey(
+                    Schema.Struct({
+                      USD: Schema.optionalKey(
+                        Schema.Number.annotate({
+                          description:
+                            'The purchase price per episode. *Required if `episodes.buy.active` is true.',
+                          jsonSchemaExamples: [1.99],
+                        }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+              rent: Schema.optionalKey(
+                Schema.Struct({
+                  active: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Whether episodes can be rented',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  period: Schema.optionalKey(
+                    Schema.Literals([
+                      '1 week',
+                      '1 year',
+                      '24 hour',
+                      '3 month',
+                      '30 day',
+                      '48 hour',
+                      '6 month',
+                      '72 hour',
+                    ]).annotate({
+                      description: 'The period in which this episode can be rented for.',
+                    }),
+                  ),
+                  price: Schema.optionalKey(
+                    Schema.Struct({
+                      USD: Schema.optionalKey(
+                        Schema.Number.annotate({
+                          description:
+                            'The default price to rent an episode. This field is applicable only when `type` is `series`. *Required if `episodes.rent.active` is true.',
+                          jsonSchemaExamples: [0.99],
+                        }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+          link: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The custom string to use in this On Demand page's Vimeo URL.",
+              jsonSchemaExamples: ['darbyforever'],
+            }),
+          ),
+          name: Schema.String.annotate({
+            description: 'The name of the On Demand page.',
+            jsonSchemaExamples: ['Darby Forever'],
+          }),
+          rent: Schema.optionalKey(
+            Schema.Struct({
+              active: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description:
+                    'Whether the video can be rented. *Required if `buy.active` is false.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              period: Schema.optionalKey(
+                Schema.Literals([
+                  '1 week',
+                  '1 year',
+                  '24 hour',
+                  '3 month',
+                  '30 day',
+                  '48 hour',
+                  '6 month',
+                  '72 hour',
+                ]).annotate({ description: 'The period in which this can be rented for.' }),
+              ),
+              price: Schema.optionalKey(
+                Schema.Struct({
+                  AUD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in AUD.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  CAD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in CAD.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  CHF: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in CHF.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  DKK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in DKK.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  EUR: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in EUR.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  GBP: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in GBP.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  JPY: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in JPY.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  KRW: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in KRW.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  NOK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in NOK.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  PLN: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in PLN.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  SEK: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description: 'The rental price of this video in SEK.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                  USD: Schema.optionalKey(
+                    Schema.Number.annotate({
+                      description:
+                        'The rental price of this video in USD when `type` is `film`, or the rental price of the entire collection in USD when `type` is `series`.',
+                      jsonSchemaExamples: [0.99],
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+          subscription: Schema.optionalKey(
+            Schema.Struct({
+              monthly: Schema.optionalKey(
+                Schema.Struct({
+                  active: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description:
+                        'Whether monthly subscription is active. *Required if `rent.active` and `buy.active` are false.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  price: Schema.optionalKey(
+                    Schema.Struct({
+                      USD: Schema.optionalKey(
+                        Schema.Number.annotate({
+                          description:
+                            'The monthly subscription price in USD. *Required if `subscription.active` is true.',
+                          jsonSchemaExamples: [9.99],
+                        }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+          type: Schema.Literals(['film', 'series']).annotate({
+            description: 'The type of On Demand page.',
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.Literals([
+              'all',
+              'expiring_soon',
+              'film',
+              'important',
+              'purchased',
+              'rented',
+              'series',
+              'subscription',
+              'unwatched',
+              'watched',
+            ]),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'added',
+              'alphabetical',
+              'date',
+              'name',
+              'purchase_time',
+              'rating',
+              'release_date',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases/:ondemand_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          ondemand_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [61326] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/pictures',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/me/pictures', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/me/pictures/:portraitset_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portraitset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/pictures/:portraitset_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portraitset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/pictures/:portraitset_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portraitset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          active: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: "Whether the picture is the user's active portrait.",
+              jsonSchemaExamples: ['true'],
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['alphabetical', 'date'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portfolio_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portfolio_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          containing_uri: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['/videos/258684937'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('embeddable')),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'alphabetical',
+              'comments',
+              'date',
+              'default',
+              'likes',
+              'manual',
+              'plays',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portfolio_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portfolio_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          portfolio_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          preset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/presets/:preset_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          preset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          outro: Schema.optionalKey(
+            Schema.Literal('nothing').annotate({ description: 'Disable the outro.' }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          preset_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(Schema.Literals(['date', 'default', 'modified_time', 'name'])),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/projects',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          name: Schema.String.annotate({
+            description: 'The name of the project.',
+            jsonSchemaExamples: ['Rough cuts'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          should_delete_clips: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/projects/:project_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          name: Schema.String.annotate({
+            description: 'The name of the project.',
+            jsonSchemaExamples: ['Rough cuts'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'alphabetical',
+              'date',
+              'default',
+              'duration',
+              'last_user_action_event_date',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          uris: Schema.String.annotate({
+            jsonSchemaExamples: ['/videos/258684937,/videos/273576296'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          should_delete_clips: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['false'] }),
+          ),
+          uris: Schema.String.annotate({
+            jsonSchemaExamples: ['/videos/258684937,/videos/273576296'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [12345] }),
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          containing_uri: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['/videos/258684937'] }),
+          ),
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.Literals(['app_only', 'embeddable', 'featured', 'playable']),
+          ),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          filter_playable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals([
+              'alphabetical',
+              'comments',
+              'date',
+              'default',
+              'duration',
+              'last_user_action_event_date',
+              'likes',
+              'modified_time',
+              'plays',
+            ]),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/videos',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          content_rating: Schema.optionalKey(
+            Schema.Array(Schema.String).annotate({
+              description:
+                'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint.',
+            }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The description of the video.',
+              jsonSchemaExamples: ['A celebration of 10 years of Staff Picks.'],
+            }),
+          ),
+          embed: Schema.optionalKey(
+            Schema.Struct({
+              buttons: Schema.optionalKey(
+                Schema.Struct({
+                  embed: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Embed button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  fullscreen: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Fullscreen button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  hd: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the HD button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  like: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Like button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  scaling: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description:
+                        'Show or hide the Scaling button (shown only in Fullscreen mode).',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  share: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Share button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                  watchlater: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Watch Later button.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                }),
+              ),
+              color: Schema.optionalKey(
+                Schema.String.annotate({
+                  description: 'The main color of the embed player.',
+                  jsonSchemaExamples: ['#1ab7ea'],
+                }),
+              ),
+              logos: Schema.optionalKey(
+                Schema.Struct({
+                  custom: Schema.optionalKey(
+                    Schema.Struct({
+                      active: Schema.optionalKey(
+                        Schema.Boolean.annotate({
+                          description: 'Show or hide your custom logo.',
+                          jsonSchemaExamples: ['true'],
+                        }),
+                      ),
+                      link: Schema.optionalKey(
+                        Schema.String.annotate({
+                          description: 'The URL that loads when the user clicks your custom logo.',
+                          jsonSchemaExamples: ['https://example.com'],
+                        }),
+                      ),
+                      sticky: Schema.optionalKey(
+                        Schema.Boolean.annotate({
+                          description:
+                            'Whether always to show the custom logo or to hide it after time with the rest of the UI.',
+                          jsonSchemaExamples: ['true'],
+                        }),
+                      ),
+                    }),
+                  ),
+                  vimeo: Schema.optionalKey(
+                    Schema.Boolean.annotate({
+                      description: 'Show or hide the Vimeo logo.',
+                      jsonSchemaExamples: ['true'],
+                    }),
+                  ),
+                }),
+              ),
+              playbar: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description: 'Show or hide the playbar.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              title: Schema.optionalKey(
+                Schema.Struct({
+                  name: Schema.optionalKey(
+                    Schema.Literals(['hide', 'show', 'user']).annotate({
+                      description:
+                        'Show or hide the video title, or enable the user to determine whether the video title appears.',
+                    }),
+                  ),
+                  owner: Schema.optionalKey(
+                    Schema.Literals(['hide', 'show', 'user']).annotate({
+                      description:
+                        'Show or hide the owner information, or enable the user to determine whether the owner information appears.',
+                    }),
+                  ),
+                  portrait: Schema.optionalKey(
+                    Schema.Literals(['hide', 'show', 'user']).annotate({
+                      description:
+                        'Show or hide the owner portrait, or enable the user to determine whether the owner portrait appears.',
+                    }),
+                  ),
+                }),
+              ),
+              volume: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description: 'Show or hide the volume selector.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+            }),
+          ),
+          license: Schema.optionalKey(
+            Schema.Literals([
+              'by',
+              'by-nc',
+              'by-nc-nd',
+              'by-nc-sa',
+              'by-nd',
+              'by-sa',
+              'cc0',
+            ]).annotate({ description: 'The Creative Commons license.' }),
+          ),
+          locale: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "The video's default language. For a full list of valid languages, use the [/languages?filter=texttracks](https://developer.vimeo.com/api/endpoints/videos#GET/languages) endpoint.",
+              jsonSchemaExamples: ['en_US'],
+            }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The title of the video.',
+              jsonSchemaExamples: ['Celebrating 10 Years of Staff Picks'],
+            }),
+          ),
+          password: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The password. When you set `privacy.view` to `password`, you must provide the password as an additional parameter.',
+              jsonSchemaExamples: ['hunter1'],
+            }),
+          ),
+          privacy: Schema.optionalKey(
+            Schema.Struct({
+              add: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description: 'Whether a user can add the video to an album, channel, or group.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              comments: Schema.optionalKey(
+                Schema.Literals(['anybody', 'contacts', 'nobody']).annotate({
+                  description: 'The privacy level required to comment on the video.',
+                }),
+              ),
+              download: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description:
+                    'Whether a user can download the video. Not available to users with a Basic membership',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+              embed: Schema.optionalKey(
+                Schema.Literals(['private', 'public', 'whitelist']).annotate({
+                  description:
+                    "The video's embed settings. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for details on adding and removing domains.",
+                }),
+              ),
+              view: Schema.optionalKey(
+                Schema.Literals([
+                  'anybody',
+                  'contacts',
+                  'disable',
+                  'nobody',
+                  'password',
+                  'unlisted',
+                  'users',
+                ]).annotate({
+                  description:
+                    "The video's privacy setting. When privacy is `users`, `application/json` is the only valid content type. Basic users can't set privacy to `unlisted`.",
+                }),
+              ),
+            }),
+          ),
+          ratings: Schema.optionalKey(
+            Schema.Struct({
+              mpaa: Schema.optionalKey(
+                Schema.Struct({
+                  reason: Schema.optionalKey(
+                    Schema.Literals(['at', 'bn', 'n', 'sl', 'ss', 'v']).annotate({
+                      description:
+                        "The reason for the video's MPAA rating.\n\nOption descriptions:\n * `at` - Adult themes\n * `bn` - Brief nudity\n * `n` - Nudity\n * `sl` - Strong language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    }),
+                  ),
+                }),
+              ),
+              tv: Schema.optionalKey(
+                Schema.Struct({
+                  reason: Schema.optionalKey(
+                    Schema.Literals(['d', 'fv', 'l', 'ss', 'v']).annotate({
+                      description:
+                        "The reason for the video's TV rating.\n\nOption descriptions:\n * `d` - Suggestive dialogue\n * `fv` - Fantasy violence\n * `l` - Language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+          review_page: Schema.optionalKey(
+            Schema.Struct({
+              active: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description: 'Enable or disable video review.',
+                  jsonSchemaExamples: ['true'],
+                }),
+              ),
+            }),
+          ),
+          spatial: Schema.optionalKey(
+            Schema.Struct({
+              director_timeline: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Struct({
+                    pitch: Schema.Number.annotate({
+                      description: 'The timeline pitch. This value must be between -90 and 90.',
+                      jsonSchemaExamples: [70],
+                    }),
+                    roll: Schema.optionalKey(
+                      Schema.Number.annotate({ description: 'The timeline roll.' }),
+                    ),
+                    time_code: Schema.Number.annotate({
+                      description: 'The 360 director timeline time code.',
+                      jsonSchemaExamples: [5],
+                    }),
+                    yaw: Schema.Number.annotate({
+                      description: 'The timeline yaw. This value must be between 0 and 360.',
+                      jsonSchemaExamples: [125],
+                    }),
+                  }),
+                ).annotate({ description: 'The 360 director timeline.' }),
+              ),
+              field_of_view: Schema.optionalKey(
+                Schema.Number.annotate({
+                  description: 'The 360 field of view: default 50, minimum 30, maximum 90.',
+                  jsonSchemaExamples: [50],
+                }),
+              ),
+              projection: Schema.optionalKey(
+                Schema.Literals([
+                  'cubical',
+                  'cylindrical',
+                  'dome',
+                  'equirectangular',
+                  'pyramid',
+                ]).annotate({ description: 'The 360 spatial projection.' }),
+              ),
+              stereo_format: Schema.optionalKey(
+                Schema.Literals(['left-right', 'mono', 'top-bottom']).annotate({
+                  description: 'The 360 spatial stereo format.',
+                }),
+              ),
+            }),
+          ),
+          upload: Schema.Struct({
+            approach: Schema.Literals(['post', 'pull', 'streaming', 'tus']).annotate({
+              description: 'The upload approach.',
+            }),
+            link: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  'The public URL at which the video is hosted. The URL must be valid for at least 24 hours. Use this parameter when `approach` is `pull`.',
+                jsonSchemaExamples: ['https://example.com/video.mp4'],
+              }),
+            ),
+            redirect_url: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "The app's redirect URL. Use this parameter when `approach` is `post`.",
+                jsonSchemaExamples: ['https://example.com'],
+              }),
+            ),
+            size: Schema.optionalKey(
+              Schema.String.annotate({
+                description: 'The size in bytes of the video to upload.',
+                jsonSchemaExamples: ['13623861'],
+              }),
+            ),
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watched/videos',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete('/me/watched/videos', (c) => { throw new Error('Not implemented') })
+  .delete(
+    '/me/watched/videos/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          direction: Schema.optionalKey(
+            Schema.Literals(['asc', 'desc']).annotate({ jsonSchemaExamples: ['asc'] }),
+          ),
+          filter: Schema.optionalKey(Schema.Literal('embeddable')),
+          filter_embeddable: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            )
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Boolean,
+                  SchemaTransformation.transform({
+                    decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                    encode: (output) => (output ? 'true' : 'false'),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: ['true'] }),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .annotate({ jsonSchemaExamples: [10] }),
+          ),
+          query: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Stop motion'] }),
+          ),
+          sort: Schema.optionalKey(
+            Schema.Literals(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/watchlater/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/watchlater/:video_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          video_id: Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          )
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .annotate({ jsonSchemaExamples: [258684937] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

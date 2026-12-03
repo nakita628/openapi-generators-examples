@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  AppliedTerminologySchema,
+  AppliedTerminologyListSchema,
+  ContentTypeSchema,
+  DocumentSchema,
+  DocumentContentSchema,
+  FormalitySchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LanguageCodeStringSchema,
+  LimitExceededExceptionSchema,
+  ProfanitySchema,
+  ResourceNameSchema,
+  ResourceNameListSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  TermSchema,
+  TermListSchema,
+  TooManyRequestsExceptionSchema,
+  TranslateDocumentRequestSchema,
+  TranslateDocumentResponseSchema,
+  TranslatedDocumentSchema,
+  TranslatedDocumentContentSchema,
+  TranslationSettingsSchema,
+  UnsupportedLanguagePairExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsshinefrontendservice20170701TranslatedocumentModel } from './model'
+
+export const xAmzTargetAwsshinefrontendservice20170701Translatedocument = new Elysia()
+  .model({
+    AppliedTerminology: AppliedTerminologySchema,
+    AppliedTerminologyList: AppliedTerminologyListSchema,
+    ContentType: ContentTypeSchema,
+    Document: DocumentSchema,
+    DocumentContent: DocumentContentSchema,
+    Formality: FormalitySchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LanguageCodeString: LanguageCodeStringSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    Profanity: ProfanitySchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNameList: ResourceNameListSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    Term: TermSchema,
+    TermList: TermListSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    TranslateDocumentRequest: TranslateDocumentRequestSchema,
+    TranslateDocumentResponse: TranslateDocumentResponseSchema,
+    TranslatedDocument: TranslatedDocumentSchema,
+    TranslatedDocumentContent: TranslatedDocumentContentSchema,
+    TranslationSettings: TranslationSettingsSchema,
+    UnsupportedLanguagePairException: UnsupportedLanguagePairExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSShineFrontendService_20170701.TranslateDocument',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwsshinefrontendservice20170701TranslatedocumentModel.TranslateDocumentHeaders,
+      body: 'TranslateDocumentRequest',
+      response: {
+        200: 'TranslateDocumentResponse',
+        480: 'InvalidRequestException',
+        481: 'LimitExceededException',
+        482: 'TooManyRequestsException',
+        483: 'ResourceNotFoundException',
+        484: 'UnsupportedLanguagePairException',
+        485: 'InternalServerException',
+        486: 'ServiceUnavailableException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Translates the input document from the source language to the target language. This synchronous operation supports plain text or HTML for the input document. <code>TranslateDocument</code> supports translations from English to any supported language, and from any supported language to English. Therefore, specify either the source language code or the target language code as “en” (English). </p> <p> <code>TranslateDocument</code> does not support language auto-detection. </p> <p> If you set the <code>Formality</code> parameter, the request will fail if the target language does not support formality. For a list of target languages that support formality, see <a href="https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-formality.html">Setting formality</a>. </p>',
+        operationId: 'TranslateDocument',
+      },
+    },
+  )

@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  ClusterSchema,
+  ClusterEndpointEncryptionTypeSchema,
+  ClusterNotFoundFaultSchema,
+  DeleteClusterRequestSchema,
+  DeleteClusterResponseSchema,
+  EndpointSchema,
+  IntegerSchema,
+  IntegerOptionalSchema,
+  InvalidClusterStateFaultSchema,
+  InvalidParameterCombinationExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NodeSchema,
+  NodeIdentifierListSchema,
+  NodeListSchema,
+  NotificationConfigurationSchema,
+  ParameterGroupStatusSchema,
+  SSEDescriptionSchema,
+  SSEStatusSchema,
+  SecurityGroupMembershipSchema,
+  SecurityGroupMembershipListSchema,
+  ServiceLinkedRoleNotFoundFaultSchema,
+  StringSchema,
+  TStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazondaxv3DeleteclusterModel } from './model'
+
+export const xAmzTargetAmazondaxv3Deletecluster = new Elysia()
+  .model({
+    Cluster: ClusterSchema,
+    ClusterEndpointEncryptionType: ClusterEndpointEncryptionTypeSchema,
+    ClusterNotFoundFault: ClusterNotFoundFaultSchema,
+    DeleteClusterRequest: DeleteClusterRequestSchema,
+    DeleteClusterResponse: DeleteClusterResponseSchema,
+    Endpoint: EndpointSchema,
+    Integer: IntegerSchema,
+    IntegerOptional: IntegerOptionalSchema,
+    InvalidClusterStateFault: InvalidClusterStateFaultSchema,
+    InvalidParameterCombinationException: InvalidParameterCombinationExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    Node: NodeSchema,
+    NodeIdentifierList: NodeIdentifierListSchema,
+    NodeList: NodeListSchema,
+    NotificationConfiguration: NotificationConfigurationSchema,
+    ParameterGroupStatus: ParameterGroupStatusSchema,
+    SSEDescription: SSEDescriptionSchema,
+    SSEStatus: SSEStatusSchema,
+    SecurityGroupMembership: SecurityGroupMembershipSchema,
+    SecurityGroupMembershipList: SecurityGroupMembershipListSchema,
+    ServiceLinkedRoleNotFoundFault: ServiceLinkedRoleNotFoundFaultSchema,
+    String: StringSchema,
+    TStamp: TStampSchema,
+  })
+  .post('/#X-Amz-Target=AmazonDAXV3.DeleteCluster', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAmazondaxv3DeleteclusterModel.DeleteClusterHeaders,
+    body: 'DeleteClusterRequest',
+    response: {
+      200: 'DeleteClusterResponse',
+      480: 'ClusterNotFoundFault',
+      481: 'InvalidClusterStateFault',
+      482: 'ServiceLinkedRoleNotFoundFault',
+      483: 'InvalidParameterValueException',
+      484: 'InvalidParameterCombinationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Deletes a previously provisioned DAX cluster. <i>DeleteCluster</i> deletes all associated nodes, node endpoints and the DAX cluster itself. When you receive a successful response from this action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action.',
+      operationId: 'DeleteCluster',
+    },
+  })

@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { DeleteTagOptionInputSchema, DeleteTagOptionOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetAWS242ServiceCatalogServiceDeleteTagOptionRouter = t.router({
+  postXAmzTargetAWS242ServiceCatalogServiceDeleteTagOption: t.procedure
+    .input(DeleteTagOptionInputSchema)
+    .output(DeleteTagOptionOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

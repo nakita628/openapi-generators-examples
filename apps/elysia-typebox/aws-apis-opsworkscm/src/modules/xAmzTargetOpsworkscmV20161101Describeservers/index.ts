@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  CustomDomainSchema,
+  DescribeServersRequestSchema,
+  DescribeServersResponseSchema,
+  EngineAttributeSchema,
+  EngineAttributeNameSchema,
+  EngineAttributeValueSchema,
+  EngineAttributesSchema,
+  IntegerSchema,
+  InvalidNextTokenExceptionSchema,
+  MaintenanceStatusSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  ServerSchema,
+  ServerNameSchema,
+  ServerStatusSchema,
+  ServersSchema,
+  StringSchema,
+  StringsSchema,
+  TimeWindowDefinitionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetOpsworkscmV20161101DescribeserversModel } from './model'
+
+export const xAmzTargetOpsworkscmV20161101Describeservers = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    CustomDomain: CustomDomainSchema,
+    DescribeServersRequest: DescribeServersRequestSchema,
+    DescribeServersResponse: DescribeServersResponseSchema,
+    EngineAttribute: EngineAttributeSchema,
+    EngineAttributeName: EngineAttributeNameSchema,
+    EngineAttributeValue: EngineAttributeValueSchema,
+    EngineAttributes: EngineAttributesSchema,
+    Integer: IntegerSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    MaintenanceStatus: MaintenanceStatusSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Server: ServerSchema,
+    ServerName: ServerNameSchema,
+    ServerStatus: ServerStatusSchema,
+    Servers: ServersSchema,
+    String: StringSchema,
+    Strings: StringsSchema,
+    TimeWindowDefinition: TimeWindowDefinitionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=OpsWorksCM_V2016_11_01.DescribeServers', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetOpsworkscmV20161101DescribeserversModel.DescribeServersQuery,
+    headers: XAmzTargetOpsworkscmV20161101DescribeserversModel.DescribeServersHeaders,
+    body: 'DescribeServersRequest',
+    response: {
+      200: 'DescribeServersResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'InvalidNextTokenException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p> Lists all configuration management servers that are identified with your account. Only the stored results from Amazon DynamoDB are returned. AWS OpsWorks CM does not query other services. </p> <p> This operation is synchronous. </p> <p> A <code>ResourceNotFoundException</code> is thrown when the server does not exist. A <code>ValidationException</code> is raised when parameters of the request are not valid. </p>',
+      operationId: 'DescribeServers',
+    },
+  })

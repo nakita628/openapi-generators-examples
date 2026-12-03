@@ -1,0 +1,187 @@
+import { type, scope } from 'arktype'
+
+export const AltLabelModeSchema = type('1 | 2')
+
+export type AltLabelModeSchema = typeof AltLabelModeSchema.infer
+
+export const AltLabelSchema = type({
+  'langIdent?': 'string | null',
+  'mode?': AltLabelModeSchema,
+  'text?': 'string | null',
+  '+': 'reject',
+})
+
+export type AltLabelSchema = typeof AltLabelSchema.infer
+
+export const ParentRefSchema = type({
+  'parentValueIdent?': 'string | null',
+  'parentVariableIdent?': 'string | null',
+  '+': 'reject',
+})
+
+export type ParentRefSchema = typeof ParentRefSchema.infer
+
+export const DataItemSchema = type({
+  'ident?': 'string | null',
+  'parentIdent?': type(ParentRefSchema).or('null'),
+  'values?': 'string[] | null',
+  '+': 'reject',
+})
+
+export type DataItemSchema = typeof DataItemSchema.infer
+
+export const LevelSchema = type({ 'ident?': 'string | null', '+': 'reject' })
+
+export type LevelSchema = typeof LevelSchema.infer
+
+export const HierarchicalInterviewSchema = scope({
+  DataItemSchema: DataItemSchema,
+  LevelSchema: LevelSchema,
+  HierarchicalInterviewSchema: {
+    'dataItems?': 'DataItemSchema[] | null',
+    'hierarchicalInterviews?': 'HierarchicalInterviewSchema[] | null',
+    'ident?': 'string | null',
+    'level?': 'LevelSchema | null',
+    '+': 'reject',
+  },
+}).export().HierarchicalInterviewSchema
+
+export type HierarchicalInterviewSchema = typeof HierarchicalInterviewSchema.infer
+
+export const LanguageSchema = scope({
+  LanguageSchema: {
+    'ident?': 'string | null',
+    'name?': 'string | null',
+    'subLanguages?': 'LanguageSchema[] | null',
+    '+': 'reject',
+  },
+}).export().LanguageSchema
+
+export type LanguageSchema = typeof LanguageSchema.infer
+
+export const LabelSchema = type({
+  'altLabels?': type(type(AltLabelSchema).array()).or('null'),
+  'text?': 'string | null',
+  '+': 'reject',
+})
+
+export type LabelSchema = typeof LabelSchema.infer
+
+export const ParentTypeSchema = type('1 | 2 | 3')
+
+export type ParentTypeSchema = typeof ParentTypeSchema.infer
+
+export const VariableTypeSchema = type('1 | 2 | 3 | 4 | 5 | 6 | 7 | 8')
+
+export type VariableTypeSchema = typeof VariableTypeSchema.infer
+
+export const UseTypeSchema = type('1 | 2 | 3 | 4')
+
+export type UseTypeSchema = typeof UseTypeSchema.infer
+
+export const ValueRangeSchema = type({
+  'from?': 'string | null',
+  'to?': 'string | null',
+  '+': 'reject',
+})
+
+export type ValueRangeSchema = typeof ValueRangeSchema.infer
+
+export const ValueSchema = type({
+  'code?': 'string | null',
+  'ident?': 'string | null',
+  'label?': type(LabelSchema).or('null'),
+  'score?': 'number.integer >= -2147483648 & number.integer <= 2147483647 | null',
+  '+': 'reject',
+})
+
+export type ValueSchema = typeof ValueSchema.infer
+
+export const VariableValuesSchema = type({
+  'range?': type(ValueRangeSchema).or('null'),
+  'values?': type(type(ValueSchema).array()).or('null'),
+  '+': 'reject',
+})
+
+export type VariableValuesSchema = typeof VariableValuesSchema.infer
+
+export const VariableSchema = scope({
+  LabelSchema: LabelSchema,
+  ParentTypeSchema: ParentTypeSchema,
+  VariableTypeSchema: VariableTypeSchema,
+  UseTypeSchema: UseTypeSchema,
+  VariableValuesSchema: VariableValuesSchema,
+  VariableSchema: {
+    'ident?': 'string | null',
+    'label?': 'LabelSchema | null',
+    'maxResponses?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+    'name?': 'string | null',
+    'parentType?': 'ParentTypeSchema',
+    'questions?': 'VariableSchema[] | null',
+    'type?': 'VariableTypeSchema',
+    'use?': 'UseTypeSchema',
+    'variableValues?': 'VariableValuesSchema | null',
+    '+': 'reject',
+  },
+}).export().VariableSchema
+
+export type VariableSchema = typeof VariableSchema.infer
+
+export const SurveyMetadataBaseSchema = type({
+  'interviewCount?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+  'languages?': type(type(LanguageSchema).array()).or('null'),
+  'name?': 'string | null',
+  'title?': 'string | null',
+  'variables?': type(type(VariableSchema).array()).or('null'),
+  '+': 'reject',
+})
+
+export type SurveyMetadataBaseSchema = typeof SurveyMetadataBaseSchema.infer
+
+export const ParentDetailsSchema = type({
+  'level?': 'string | null',
+  'linkVar?': 'string | null',
+  'ordered?': 'boolean',
+  '+': 'reject',
+})
+
+export type ParentDetailsSchema = typeof ParentDetailsSchema.infer
+
+export const HierarchySchema = type({
+  'ident?': 'string | null',
+  'metadata?': type(SurveyMetadataBaseSchema).or('null'),
+  'parent?': type(ParentDetailsSchema).or('null'),
+  '+': 'reject',
+})
+
+export type HierarchySchema = typeof HierarchySchema.infer
+
+export const InterviewSchema = type({
+  'dataItems?': type(type(DataItemSchema).array()).or('null'),
+  'hierarchicalInterviews?': type(type(HierarchicalInterviewSchema).array()).or('null'),
+  'ident?': 'string | null',
+  '+': 'reject',
+})
+
+export type InterviewSchema = typeof InterviewSchema.infer
+
+export const SurveyDetailSchema = type({
+  'id?': 'string.uuid',
+  'name?': 'string | null',
+  'title?': 'string | null',
+  '+': 'reject',
+})
+
+export type SurveyDetailSchema = typeof SurveyDetailSchema.infer
+
+export const SurveyMetadataSchema = type({
+  'hierarchies?': type(type(HierarchySchema).array()).or('null'),
+  'interviewCount?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+  'languages?': type(type(LanguageSchema).array()).or('null'),
+  'name?': 'string | null',
+  'title?': 'string | null',
+  'variables?': type(type(VariableSchema).array()).or('null'),
+  '+': 'reject',
+})
+
+export type SurveyMetadataSchema = typeof SurveyMetadataSchema.infer

@@ -1,0 +1,138 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { ErrorSchema, ErrorsSchema } from '../components'
+
+export const errorsHandler = new Hono()
+  .get(
+    '/errors',
+    describeRoute({
+      description:
+        'Returns the various error codes that can be produced by the API.\n \nThis method is provided for discovery, documentation, and testing purposes, it is not expected many applications will consume it during normal operation.\n \nFor testing purposes, look into the /errors/{id} method which simulates errors given a code.\n \nThis method returns a list of errors.\n',
+      responses: {
+        '200': { content: { '*/*': { schema: resolver(ErrorsSchema) } }, description: 'OK' },
+        '400': {
+          description:
+            'bad_parameter Ã¢â‚¬â€œ 400 An invalid parameter was passed, this includes even "high level" parameters like key or site.\n',
+        },
+        '401': {
+          description:
+            'access_token_required Ã¢â‚¬â€œ 401 A method that requires an access token (obtained via authentication) was called without one.\n',
+        },
+        '402': {
+          description:
+            'invalid_access_token Ã¢â‚¬â€œ 402 An invalid access token was passed to a method.\n',
+        },
+        '403': {
+          description:
+            'access_denied Ã¢â‚¬â€œ 403 A method which requires certain permissions was called with an access token that lacks those permissions.\n',
+        },
+        '404': {
+          description:
+            'no_method Ã¢â‚¬â€œ 404 An attempt was made to call a method that does not exist. Note, calling methods that expect numeric ids (like /users/{ids}) with non-numeric ids can also result in this error.\n',
+        },
+        '405': {
+          description:
+            'key_required Ã¢â‚¬â€œ 405 A method was called in a manner that requires an application key (generally, with an access token), but no key was passed.\n',
+        },
+        '406': {
+          description:
+            'access_token_compromised Ã¢â‚¬â€œ 406 An access token is no longer believed to be secure, normally because it was used on a non-HTTPS call. The access token will be invalidated if this error is returned.\n',
+        },
+        '500': {
+          description:
+            "internal_error Ã¢â‚¬â€œ 500 An unexpected error occurred in the API. It has been logged, and Stack Exchange developers have been notified. You should report these errors on Stack Apps if you want to be notified when they're fixed.\n",
+        },
+        '502': {
+          description:
+            'throttle_violation Ã¢â‚¬â€œ 502 An application has violated part of the rate limiting contract, so the request was terminated.\n',
+        },
+        '503': {
+          description:
+            'temporarily_unavailable Ã¢â‚¬â€œ 503 Some or all of the API is unavailable. Applications should backoff on requests to the method invoked.\n',
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        pagesize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        filter: z.string().exactOptional(),
+        callback: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/errors/:id',
+    describeRoute({
+      description:
+        'This method allows you to generate an error.\n \nThis method is only intended for use when testing an application or library. Unlike other methods in the API, its contract is not frozen, and new error codes may be added at any time.\n \nThis method results in an error, which will be expressed with a 400 HTTP status code and setting the error* properties on the wrapper object.\n',
+      responses: {
+        '200': { content: { '*/*': { schema: resolver(ErrorSchema) } }, description: 'OK' },
+        '400': {
+          description:
+            'bad_parameter Ã¢â‚¬â€œ 400 An invalid parameter was passed, this includes even "high level" parameters like key or site.\n',
+        },
+        '401': {
+          description:
+            'access_token_required Ã¢â‚¬â€œ 401 A method that requires an access token (obtained via authentication) was called without one.\n',
+        },
+        '402': {
+          description:
+            'invalid_access_token Ã¢â‚¬â€œ 402 An invalid access token was passed to a method.\n',
+        },
+        '403': {
+          description:
+            'access_denied Ã¢â‚¬â€œ 403 A method which requires certain permissions was called with an access token that lacks those permissions.\n',
+        },
+        '404': {
+          description:
+            'no_method Ã¢â‚¬â€œ 404 An attempt was made to call a method that does not exist. Note, calling methods that expect numeric ids (like /users/{ids}) with non-numeric ids can also result in this error.\n',
+        },
+        '405': {
+          description:
+            'key_required Ã¢â‚¬â€œ 405 A method was called in a manner that requires an application key (generally, with an access token), but no key was passed.\n',
+        },
+        '406': {
+          description:
+            'access_token_compromised Ã¢â‚¬â€œ 406 An access token is no longer believed to be secure, normally because it was used on a non-HTTPS call. The access token will be invalidated if this error is returned.\n',
+        },
+        '500': {
+          description:
+            "internal_error Ã¢â‚¬â€œ 500 An unexpected error occurred in the API. It has been logged, and Stack Exchange developers have been notified. You should report these errors on Stack Apps if you want to be notified when they're fixed.\n",
+        },
+        '502': {
+          description:
+            'throttle_violation Ã¢â‚¬â€œ 502 An application has violated part of the rate limiting contract, so the request was terminated.\n',
+        },
+        '503': {
+          description:
+            'temporarily_unavailable Ã¢â‚¬â€œ 503 Some or all of the API is unavailable. Applications should backoff on requests to the method invoked.\n',
+        },
+      },
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

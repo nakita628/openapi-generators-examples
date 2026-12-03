@@ -1,0 +1,62 @@
+import { Elysia } from 'elysia'
+import {
+  A2CDateTimeSchema,
+  BaseCustomerSchema,
+  CountrySchema,
+  CurrencySchema,
+  CustomerAddressSchema,
+  ModelResponseOrderListSchema,
+  OrderSchema,
+  OrderItemSchema,
+  OrderItemOptionSchema,
+  OrderPaymentMethodSchema,
+  OrderRefundSchema,
+  OrderShippingMethodSchema,
+  OrderStatusSchema,
+  OrderStatusHistoryItemSchema,
+  OrderStatusRefundSchema,
+  OrderStatusRefundItemSchema,
+  OrderTotalSchema,
+  OrderTotalsSchema,
+  OrderTotalsNewDiscountSchema,
+  PaginationSchema,
+  ResponseOrderListResultSchema,
+  StateSchema,
+} from '../../components/schemas'
+import { OrderListJsonModel } from './model'
+
+export const orderListJson = new Elysia()
+  .model({
+    A2CDateTime: A2CDateTimeSchema,
+    BaseCustomer: BaseCustomerSchema,
+    Country: CountrySchema,
+    Currency: CurrencySchema,
+    CustomerAddress: CustomerAddressSchema,
+    ModelResponseOrderList: ModelResponseOrderListSchema,
+    Order: OrderSchema,
+    OrderItem: OrderItemSchema,
+    OrderItemOption: OrderItemOptionSchema,
+    OrderPaymentMethod: OrderPaymentMethodSchema,
+    OrderRefund: OrderRefundSchema,
+    OrderShippingMethod: OrderShippingMethodSchema,
+    OrderStatus: OrderStatusSchema,
+    OrderStatusHistoryItem: OrderStatusHistoryItemSchema,
+    OrderStatusRefund: OrderStatusRefundSchema,
+    OrderStatusRefundItem: OrderStatusRefundItemSchema,
+    OrderTotal: OrderTotalSchema,
+    OrderTotals: OrderTotalsSchema,
+    OrderTotalsNewDiscount: OrderTotalsNewDiscountSchema,
+    Pagination: PaginationSchema,
+    ResponseOrderListResult: ResponseOrderListResultSchema,
+    State: StateSchema,
+  })
+  .get('/order.list.json', ({ query }) => { throw new Error('Not implemented') }, {
+    query: OrderListJsonModel.OrderListQuery,
+    response: { 200: 'ModelResponseOrderList' },
+    detail: {
+      tags: ['order'],
+      description: 'Get list of orders from store.',
+      operationId: 'OrderList',
+      security: [{ api_key: [], store_key: [] }],
+    },
+  })

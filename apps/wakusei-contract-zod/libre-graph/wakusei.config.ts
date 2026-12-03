@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Libre Graph API v1.0.4, official OpenAPI spec:
+// https://github.com/owncloud/libre-graph-api/blob/d42b2868f6b7afec9b7e4f9f2cc5e55c8646cd0a/api/openapi-spec/v1.0.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/owncloud/libre-graph-api/main/api/openapi-spec/v1.0.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

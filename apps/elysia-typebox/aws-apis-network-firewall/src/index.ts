@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetNetworkfirewall20201112Associatefirewallpolicy } from './modules/xAmzTargetNetworkfirewall20201112Associatefirewallpolicy'
+import { xAmzTargetNetworkfirewall20201112Associatesubnets } from './modules/xAmzTargetNetworkfirewall20201112Associatesubnets'
+import { xAmzTargetNetworkfirewall20201112Createfirewall } from './modules/xAmzTargetNetworkfirewall20201112Createfirewall'
+import { xAmzTargetNetworkfirewall20201112Createfirewallpolicy } from './modules/xAmzTargetNetworkfirewall20201112Createfirewallpolicy'
+import { xAmzTargetNetworkfirewall20201112Createrulegroup } from './modules/xAmzTargetNetworkfirewall20201112Createrulegroup'
+import { xAmzTargetNetworkfirewall20201112Createtlsinspectionconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Createtlsinspectionconfiguration'
+import { xAmzTargetNetworkfirewall20201112Deletefirewall } from './modules/xAmzTargetNetworkfirewall20201112Deletefirewall'
+import { xAmzTargetNetworkfirewall20201112Deletefirewallpolicy } from './modules/xAmzTargetNetworkfirewall20201112Deletefirewallpolicy'
+import { xAmzTargetNetworkfirewall20201112Deleteresourcepolicy } from './modules/xAmzTargetNetworkfirewall20201112Deleteresourcepolicy'
+import { xAmzTargetNetworkfirewall20201112Deleterulegroup } from './modules/xAmzTargetNetworkfirewall20201112Deleterulegroup'
+import { xAmzTargetNetworkfirewall20201112Deletetlsinspectionconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Deletetlsinspectionconfiguration'
+import { xAmzTargetNetworkfirewall20201112Describefirewall } from './modules/xAmzTargetNetworkfirewall20201112Describefirewall'
+import { xAmzTargetNetworkfirewall20201112Describefirewallpolicy } from './modules/xAmzTargetNetworkfirewall20201112Describefirewallpolicy'
+import { xAmzTargetNetworkfirewall20201112Describeloggingconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Describeloggingconfiguration'
+import { xAmzTargetNetworkfirewall20201112Describeresourcepolicy } from './modules/xAmzTargetNetworkfirewall20201112Describeresourcepolicy'
+import { xAmzTargetNetworkfirewall20201112Describerulegroup } from './modules/xAmzTargetNetworkfirewall20201112Describerulegroup'
+import { xAmzTargetNetworkfirewall20201112Describerulegroupmetadata } from './modules/xAmzTargetNetworkfirewall20201112Describerulegroupmetadata'
+import { xAmzTargetNetworkfirewall20201112Describetlsinspectionconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Describetlsinspectionconfiguration'
+import { xAmzTargetNetworkfirewall20201112Disassociatesubnets } from './modules/xAmzTargetNetworkfirewall20201112Disassociatesubnets'
+import { xAmzTargetNetworkfirewall20201112Listfirewallpolicies } from './modules/xAmzTargetNetworkfirewall20201112Listfirewallpolicies'
+import { xAmzTargetNetworkfirewall20201112Listfirewalls } from './modules/xAmzTargetNetworkfirewall20201112Listfirewalls'
+import { xAmzTargetNetworkfirewall20201112Listrulegroups } from './modules/xAmzTargetNetworkfirewall20201112Listrulegroups'
+import { xAmzTargetNetworkfirewall20201112Listtlsinspectionconfigurations } from './modules/xAmzTargetNetworkfirewall20201112Listtlsinspectionconfigurations'
+import { xAmzTargetNetworkfirewall20201112Listtagsforresource } from './modules/xAmzTargetNetworkfirewall20201112Listtagsforresource'
+import { xAmzTargetNetworkfirewall20201112Putresourcepolicy } from './modules/xAmzTargetNetworkfirewall20201112Putresourcepolicy'
+import { xAmzTargetNetworkfirewall20201112Tagresource } from './modules/xAmzTargetNetworkfirewall20201112Tagresource'
+import { xAmzTargetNetworkfirewall20201112Untagresource } from './modules/xAmzTargetNetworkfirewall20201112Untagresource'
+import { xAmzTargetNetworkfirewall20201112Updatefirewalldeleteprotection } from './modules/xAmzTargetNetworkfirewall20201112Updatefirewalldeleteprotection'
+import { xAmzTargetNetworkfirewall20201112Updatefirewalldescription } from './modules/xAmzTargetNetworkfirewall20201112Updatefirewalldescription'
+import { xAmzTargetNetworkfirewall20201112Updatefirewallencryptionconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Updatefirewallencryptionconfiguration'
+import { xAmzTargetNetworkfirewall20201112Updatefirewallpolicy } from './modules/xAmzTargetNetworkfirewall20201112Updatefirewallpolicy'
+import { xAmzTargetNetworkfirewall20201112Updatefirewallpolicychangeprotection } from './modules/xAmzTargetNetworkfirewall20201112Updatefirewallpolicychangeprotection'
+import { xAmzTargetNetworkfirewall20201112Updateloggingconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Updateloggingconfiguration'
+import { xAmzTargetNetworkfirewall20201112Updaterulegroup } from './modules/xAmzTargetNetworkfirewall20201112Updaterulegroup'
+import { xAmzTargetNetworkfirewall20201112Updatesubnetchangeprotection } from './modules/xAmzTargetNetworkfirewall20201112Updatesubnetchangeprotection'
+import { xAmzTargetNetworkfirewall20201112Updatetlsinspectionconfiguration } from './modules/xAmzTargetNetworkfirewall20201112Updatetlsinspectionconfiguration'
+
+export const app = new Elysia()
+  .use(xAmzTargetNetworkfirewall20201112Associatefirewallpolicy)
+  .use(xAmzTargetNetworkfirewall20201112Associatesubnets)
+  .use(xAmzTargetNetworkfirewall20201112Createfirewall)
+  .use(xAmzTargetNetworkfirewall20201112Createfirewallpolicy)
+  .use(xAmzTargetNetworkfirewall20201112Createrulegroup)
+  .use(xAmzTargetNetworkfirewall20201112Createtlsinspectionconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Deletefirewall)
+  .use(xAmzTargetNetworkfirewall20201112Deletefirewallpolicy)
+  .use(xAmzTargetNetworkfirewall20201112Deleteresourcepolicy)
+  .use(xAmzTargetNetworkfirewall20201112Deleterulegroup)
+  .use(xAmzTargetNetworkfirewall20201112Deletetlsinspectionconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Describefirewall)
+  .use(xAmzTargetNetworkfirewall20201112Describefirewallpolicy)
+  .use(xAmzTargetNetworkfirewall20201112Describeloggingconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Describeresourcepolicy)
+  .use(xAmzTargetNetworkfirewall20201112Describerulegroup)
+  .use(xAmzTargetNetworkfirewall20201112Describerulegroupmetadata)
+  .use(xAmzTargetNetworkfirewall20201112Describetlsinspectionconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Disassociatesubnets)
+  .use(xAmzTargetNetworkfirewall20201112Listfirewallpolicies)
+  .use(xAmzTargetNetworkfirewall20201112Listfirewalls)
+  .use(xAmzTargetNetworkfirewall20201112Listrulegroups)
+  .use(xAmzTargetNetworkfirewall20201112Listtlsinspectionconfigurations)
+  .use(xAmzTargetNetworkfirewall20201112Listtagsforresource)
+  .use(xAmzTargetNetworkfirewall20201112Putresourcepolicy)
+  .use(xAmzTargetNetworkfirewall20201112Tagresource)
+  .use(xAmzTargetNetworkfirewall20201112Untagresource)
+  .use(xAmzTargetNetworkfirewall20201112Updatefirewalldeleteprotection)
+  .use(xAmzTargetNetworkfirewall20201112Updatefirewalldescription)
+  .use(xAmzTargetNetworkfirewall20201112Updatefirewallencryptionconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Updatefirewallpolicy)
+  .use(xAmzTargetNetworkfirewall20201112Updatefirewallpolicychangeprotection)
+  .use(xAmzTargetNetworkfirewall20201112Updateloggingconfiguration)
+  .use(xAmzTargetNetworkfirewall20201112Updaterulegroup)
+  .use(xAmzTargetNetworkfirewall20201112Updatesubnetchangeprotection)
+  .use(xAmzTargetNetworkfirewall20201112Updatetlsinspectionconfiguration)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

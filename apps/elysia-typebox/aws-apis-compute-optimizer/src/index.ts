@@ -1,0 +1,50 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetComputeoptimizerserviceDeleterecommendationpreferences } from './modules/xAmzTargetComputeoptimizerserviceDeleterecommendationpreferences'
+import { xAmzTargetComputeoptimizerserviceDescriberecommendationexportjobs } from './modules/xAmzTargetComputeoptimizerserviceDescriberecommendationexportjobs'
+import { xAmzTargetComputeoptimizerserviceExportautoscalinggrouprecommendations } from './modules/xAmzTargetComputeoptimizerserviceExportautoscalinggrouprecommendations'
+import { xAmzTargetComputeoptimizerserviceExportebsvolumerecommendations } from './modules/xAmzTargetComputeoptimizerserviceExportebsvolumerecommendations'
+import { xAmzTargetComputeoptimizerserviceExportec2instancerecommendations } from './modules/xAmzTargetComputeoptimizerserviceExportec2instancerecommendations'
+import { xAmzTargetComputeoptimizerserviceExportecsservicerecommendations } from './modules/xAmzTargetComputeoptimizerserviceExportecsservicerecommendations'
+import { xAmzTargetComputeoptimizerserviceExportlambdafunctionrecommendations } from './modules/xAmzTargetComputeoptimizerserviceExportlambdafunctionrecommendations'
+import { xAmzTargetComputeoptimizerserviceGetautoscalinggrouprecommendations } from './modules/xAmzTargetComputeoptimizerserviceGetautoscalinggrouprecommendations'
+import { xAmzTargetComputeoptimizerserviceGetebsvolumerecommendations } from './modules/xAmzTargetComputeoptimizerserviceGetebsvolumerecommendations'
+import { xAmzTargetComputeoptimizerserviceGetec2instancerecommendations } from './modules/xAmzTargetComputeoptimizerserviceGetec2instancerecommendations'
+import { xAmzTargetComputeoptimizerserviceGetec2recommendationprojectedmetrics } from './modules/xAmzTargetComputeoptimizerserviceGetec2recommendationprojectedmetrics'
+import { xAmzTargetComputeoptimizerserviceGetecsservicerecommendationprojectedmetrics } from './modules/xAmzTargetComputeoptimizerserviceGetecsservicerecommendationprojectedmetrics'
+import { xAmzTargetComputeoptimizerserviceGetecsservicerecommendations } from './modules/xAmzTargetComputeoptimizerserviceGetecsservicerecommendations'
+import { xAmzTargetComputeoptimizerserviceGeteffectiverecommendationpreferences } from './modules/xAmzTargetComputeoptimizerserviceGeteffectiverecommendationpreferences'
+import { xAmzTargetComputeoptimizerserviceGetenrollmentstatus } from './modules/xAmzTargetComputeoptimizerserviceGetenrollmentstatus'
+import { xAmzTargetComputeoptimizerserviceGetenrollmentstatusesfororganization } from './modules/xAmzTargetComputeoptimizerserviceGetenrollmentstatusesfororganization'
+import { xAmzTargetComputeoptimizerserviceGetlambdafunctionrecommendations } from './modules/xAmzTargetComputeoptimizerserviceGetlambdafunctionrecommendations'
+import { xAmzTargetComputeoptimizerserviceGetrecommendationpreferences } from './modules/xAmzTargetComputeoptimizerserviceGetrecommendationpreferences'
+import { xAmzTargetComputeoptimizerserviceGetrecommendationsummaries } from './modules/xAmzTargetComputeoptimizerserviceGetrecommendationsummaries'
+import { xAmzTargetComputeoptimizerservicePutrecommendationpreferences } from './modules/xAmzTargetComputeoptimizerservicePutrecommendationpreferences'
+import { xAmzTargetComputeoptimizerserviceUpdateenrollmentstatus } from './modules/xAmzTargetComputeoptimizerserviceUpdateenrollmentstatus'
+
+export const app = new Elysia()
+  .use(xAmzTargetComputeoptimizerserviceDeleterecommendationpreferences)
+  .use(xAmzTargetComputeoptimizerserviceDescriberecommendationexportjobs)
+  .use(xAmzTargetComputeoptimizerserviceExportautoscalinggrouprecommendations)
+  .use(xAmzTargetComputeoptimizerserviceExportebsvolumerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceExportec2instancerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceExportecsservicerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceExportlambdafunctionrecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGetautoscalinggrouprecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGetebsvolumerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGetec2instancerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGetec2recommendationprojectedmetrics)
+  .use(xAmzTargetComputeoptimizerserviceGetecsservicerecommendationprojectedmetrics)
+  .use(xAmzTargetComputeoptimizerserviceGetecsservicerecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGeteffectiverecommendationpreferences)
+  .use(xAmzTargetComputeoptimizerserviceGetenrollmentstatus)
+  .use(xAmzTargetComputeoptimizerserviceGetenrollmentstatusesfororganization)
+  .use(xAmzTargetComputeoptimizerserviceGetlambdafunctionrecommendations)
+  .use(xAmzTargetComputeoptimizerserviceGetrecommendationpreferences)
+  .use(xAmzTargetComputeoptimizerserviceGetrecommendationsummaries)
+  .use(xAmzTargetComputeoptimizerservicePutrecommendationpreferences)
+  .use(xAmzTargetComputeoptimizerserviceUpdateenrollmentstatus)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

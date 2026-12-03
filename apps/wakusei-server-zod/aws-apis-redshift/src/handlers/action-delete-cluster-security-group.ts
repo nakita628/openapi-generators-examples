@@ -1,0 +1,32 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const getActionDeleteClusterSecurityGroup = os
+  .route({
+    method: 'GET',
+    path: '/#Action=DeleteClusterSecurityGroup',
+    description:
+      '<p>Deletes an Amazon Redshift security group.</p> <note> <p>You cannot delete a security group that is associated with any clusters. You cannot delete the default security group.</p> </note> <p> For information about managing security groups, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html">Amazon Redshift Cluster Security Groups</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      ClusterSecurityGroupName: z.string().max(2147483647),
+      Action: z.literal('DeleteClusterSecurityGroup'),
+      Version: z.literal('2012-12-01'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionDeleteClusterSecurityGroup = os
+  .route({
+    method: 'POST',
+    path: '/#Action=DeleteClusterSecurityGroup',
+    description:
+      '<p>Deletes an Amazon Redshift security group.</p> <note> <p>You cannot delete a security group that is associated with any clusters. You cannot delete the default security group.</p> </note> <p> For information about managing security groups, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html">Amazon Redshift Cluster Security Groups</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({ Action: z.literal('DeleteClusterSecurityGroup'), Version: z.literal('2012-12-01') }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,364 @@
+import { Schema } from 'effect'
+
+export const ArEVentilaOSchema = Schema.Struct({
+  Date: Schema.String,
+  Point: Schema.Number.check(Schema.isInt32()),
+  Until: Schema.String,
+}).annotate({
+  jsonSchemaExamples: [
+    { Date: '2016-10-18T16:53:31.0842607Z', Point: 1, Until: '2017-04-16T16:53:31.0842607Z' },
+  ],
+})
+
+export type ArEVentilaOSchema = Schema.Schema.Type<typeof ArEVentilaOSchema>
+
+export const DEPRECATEDDocumentRequestSchema = Schema.Struct({
+  field: Schema.optionalKey(
+    Schema.String.annotate({ description: 'This can be any JSON document field.' }),
+  ),
+}).annotate({ description: 'This can be any pure JSON document.' })
+
+export type DEPRECATEDDocumentRequestSchema = Schema.Schema.Type<
+  typeof DEPRECATEDDocumentRequestSchema
+>
+
+export const ScoresSchema = Schema.Struct({
+  'Ar e Ventilação': Schema.Array(ArEVentilaOSchema).annotate({ description: '' }),
+}).annotate({
+  jsonSchemaExamples: [
+    {
+      'Ar e Ventilação': [
+        { Date: '2016-10-18T16:53:31.0842607Z', Point: 1, Until: '2017-04-16T16:53:31.0842607Z' },
+      ],
+    },
+  ],
+})
+
+export type ScoresSchema = Schema.Schema.Type<typeof ScoresSchema>
+
+export const DepartmentVisitedTagSchema = Schema.Struct({
+  DisplayValue: Schema.String,
+  Scores: ScoresSchema,
+}).annotate({
+  jsonSchemaExamples: [
+    {
+      DisplayValue: 'Ar e Ventilação',
+      Scores: {
+        'Ar e Ventilação': [
+          { Date: '2016-10-18T16:53:31.0842607Z', Point: 1, Until: '2017-04-16T16:53:31.0842607Z' },
+        ],
+      },
+    },
+  ],
+})
+
+export type DepartmentVisitedTagSchema = Schema.Schema.Type<typeof DepartmentVisitedTagSchema>
+
+export const DocumentSchema = Schema.Struct({
+  accountId: Schema.String,
+  accountName: Schema.String,
+  carttag: Schema.NullOr(Schema.String),
+  checkouttag: Schema.NullOr(Schema.String),
+  dataEntityId: Schema.String,
+  departmentVisitedTag: DepartmentVisitedTagSchema,
+  email: Schema.String,
+  followers: Schema.Array(Schema.String).annotate({ description: '' }),
+  id: Schema.String,
+  rclastsession: Schema.String,
+  rclastsessiondate: Schema.String,
+}).annotate({
+  jsonSchemaExamples: [
+    {
+      accountId: 'my-account-id',
+      accountName: 'my-account',
+      carttag: null,
+      checkouttag: null,
+      dataEntityId: 'Client',
+      departmentVisitedTag: {
+        DisplayValue: 'Ar e Ventilação',
+        Scores: {
+          'Ar e Ventilação': [
+            {
+              Date: '2016-10-18T16:53:31.0842607Z',
+              Point: 1,
+              Until: '2017-04-16T16:53:31.0842607Z',
+            },
+          ],
+        },
+      },
+      email: 'teste@mail.com',
+      followers: [],
+      id: 'my-id',
+      rclastsession: '163054c0-954f-11e6-891e-4d2b1c3450a4',
+      rclastsessiondate: '2016-10-18T16:53:00',
+    },
+  ],
+})
+
+export type DocumentSchema = Schema.Schema.Type<typeof DocumentSchema>
+
+export const DocumentRequestSchema = Schema.Record(
+  Schema.String,
+  Schema.String.annotate({ description: 'JSON document fields.' }),
+).annotate({
+  description: 'This can be any pure JSON document. Add new _Key-Value_ pairs to test.',
+})
+
+export type DocumentRequestSchema = Schema.Schema.Type<typeof DocumentRequestSchema>
+
+export const GetversionSchema = Schema.Struct({
+  author: Schema.String,
+  document: DocumentSchema,
+  id: Schema.String,
+}).annotate({
+  jsonSchemaExamples: [
+    {
+      author: 'user-id',
+      document: {
+        accountId: 'my-account-id',
+        accountName: 'my-account',
+        carttag: null,
+        checkouttag: null,
+        dataEntityId: 'Client',
+        departmentVisitedTag: {
+          DisplayValue: 'Ar e Ventilação',
+          Scores: {
+            'Ar e Ventilação': [
+              {
+                Date: '2016-10-18T16:53:31.0842607Z',
+                Point: 1,
+                Until: '2017-04-16T16:53:31.0842607Z',
+              },
+            ],
+          },
+        },
+        email: 'teste@mail.com',
+        followers: [],
+        id: 'my-id',
+        rclastsession: '163054c0-954f-11e6-891e-4d2b1c3450a4',
+        rclastsessiondate: '2016-10-18T16:53:00',
+      },
+      id: 'version-id',
+    },
+  ],
+})
+
+export type GetversionSchema = Schema.Schema.Type<typeof GetversionSchema>
+
+export const ListversionSchema = Schema.Struct({
+  date: Schema.String,
+  document: Schema.optionalKey(Schema.Struct({})),
+  id: Schema.String,
+})
+
+export type ListversionSchema = Schema.Schema.Type<typeof ListversionSchema>
+
+export const NameSchema = Schema.Struct({ type: Schema.String }).annotate({
+  jsonSchemaExamples: [{ type: 'string' }],
+})
+
+export type NameSchema = Schema.Schema.Type<typeof NameSchema>
+
+export const PropertiesSchema = Schema.Struct({ name: NameSchema }).annotate({
+  jsonSchemaExamples: [{ name: { type: 'string' } }],
+})
+
+export type PropertiesSchema = Schema.Schema.Type<typeof PropertiesSchema>
+
+export const PutindicesRequestSchema = Schema.Struct({
+  fields: Schema.String.annotate({ description: 'Comma-separted fields of the index' }),
+  multiple: Schema.Boolean.annotate({
+    description:
+      'Determines whether the values need to be unique. If false, values must be unique.',
+  }),
+  name: Schema.String.annotate({ description: 'Name to identify the index' }),
+}).annotate({ jsonSchemaExamples: [{ fields: 'fieldName', multiple: false, name: 'indexName' }] })
+
+export type PutindicesRequestSchema = Schema.Schema.Type<typeof PutindicesRequestSchema>
+
+export const SaveschemabynameRequestSchema = Schema.Struct({
+  properties: PropertiesSchema,
+}).annotate({ jsonSchemaExamples: [{ properties: { name: { type: 'string' } } }] })
+
+export type SaveschemabynameRequestSchema = Schema.Schema.Type<typeof SaveschemabynameRequestSchema>
+
+export const UsingFieldsAllSchema = Schema.Struct({
+  accountId: Schema.String,
+  accountName: Schema.String,
+  dataEntityId: Schema.String,
+  id: Schema.String,
+}).annotate({
+  jsonSchemaExamples: [
+    {
+      accountId: '14af940d-9300-4279-9355-61d44c2ff879',
+      accountName: 'my-store-name',
+      dataEntityId: 'Client',
+      id: 'b818cbda-e489-11e6-94f4-0ac138d2d42e',
+    },
+  ],
+})
+
+export type UsingFieldsAllSchema = Schema.Schema.Type<typeof UsingFieldsAllSchema>
+
+export const ValidatedocumentbyclustersRequestSchema = Schema.Struct({
+  name: Schema.String,
+  rule: Schema.String,
+}).annotate({ jsonSchemaExamples: [{ name: 'male', rule: 'gender=male' }] })
+
+export type ValidatedocumentbyclustersRequestSchema = Schema.Schema.Type<
+  typeof ValidatedocumentbyclustersRequestSchema
+>
+
+export const CreateUpdateAddressRequestsSchema = Schema.Struct({
+  addressName: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Address name.',
+      jsonSchemaExamples: ['My house'],
+    }),
+  ),
+  addressType: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Type of address. For example, `Residential` or `Pickup`, among others.',
+      jsonSchemaExamples: ['residential'],
+    }),
+  ),
+  city: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'City of the shipping address.',
+      jsonSchemaExamples: ['Rio de Janeiro'],
+    }),
+  ),
+  complement: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Complement to the shipping address in case it applies.',
+      jsonSchemaExamples: ['3rd floor'],
+    }),
+  ),
+  country: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Three letter ISO code of the country of the shipping address.',
+      jsonSchemaExamples: ['BRA'],
+    }),
+  ),
+  neighborhood: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Neighborhood of the address.',
+      jsonSchemaExamples: ['Botafogo'],
+    }),
+  ),
+  number: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Number of the building, house or apartment in the shipping address.',
+      jsonSchemaExamples: ['300'],
+    }),
+  ),
+  postalCode: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Postal Code.',
+      jsonSchemaExamples: ['12345-000'],
+    }),
+  ),
+  receiverName: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Name of the person who is going to receive the order.',
+      jsonSchemaExamples: ['Clark Kent.'],
+    }),
+  ),
+  reference: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description:
+        'Complement that might help locate the shipping address more precisely in case of delivery.',
+      jsonSchemaExamples: ['Grey building'],
+    }),
+  ),
+  state: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'State of the shipping address.',
+      jsonSchemaExamples: ['Rio de Janeiro'],
+    }),
+  ),
+  street: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Street of the address.',
+      jsonSchemaExamples: ['Praia de Botafogo'],
+    }),
+  ),
+  userId: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'ID of the customer to whom the address belongs.',
+      jsonSchemaExamples: ['7e03m794-a33a-11e9-84rt6-0adfa64s5a8e'],
+    }),
+  ),
+})
+
+export type CreateUpdateAddressRequestsSchema = Schema.Schema.Type<
+  typeof CreateUpdateAddressRequestsSchema
+>
+
+export const CreateUpdateProfileRequestsSchema = Schema.Struct({
+  document: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client document.',
+      jsonSchemaExamples: ['12345678900'],
+    }),
+  ),
+  documentType: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client document type.',
+      jsonSchemaExamples: ['CPF'],
+    }),
+  ),
+  email: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client email address.',
+      jsonSchemaExamples: ['clark.kent@examplemail.com'],
+    }),
+  ),
+  firstName: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client first name.',
+      jsonSchemaExamples: ['Clark'],
+    }),
+  ),
+  isCorporate: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description: 'Indicates whether client is corporate.',
+      jsonSchemaExamples: [false],
+    }),
+  ),
+  isNewsletterOptIn: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description: 'Indicates whether client otped to receive the store newsletter.',
+      jsonSchemaExamples: [false],
+    }),
+  ),
+  lastName: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client last name.',
+      jsonSchemaExamples: ['Kent'],
+    }),
+  ),
+  localeDefault: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Default locale, used to set store language and currency, for example.',
+      jsonSchemaExamples: ['en-US'],
+    }),
+  ),
+  phone: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Client telephone number.',
+      jsonSchemaExamples: ['+12025550195'],
+    }),
+  ),
+})
+
+export type CreateUpdateProfileRequestsSchema = Schema.Schema.Type<
+  typeof CreateUpdateProfileRequestsSchema
+>
+
+export const DocumentResponseSchema = Schema.Struct({
+  Href: Schema.String.annotate({ description: 'Document reference URL.' }),
+  Id: Schema.String.annotate({ description: 'ID of the document that was created or updated.' }),
+})
+
+export type DocumentResponseSchema = Schema.Schema.Type<typeof DocumentResponseSchema>

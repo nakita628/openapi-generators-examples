@@ -1,0 +1,61 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { ComputerVisionErrorSchema, ImageUrlSchema, ReadOperationResultSchema } from '../components'
+
+export const readHandler = new Hono()
+  .post(
+    '/read/core/asyncBatchAnalyze',
+    describeRoute({
+      description:
+        "Use this interface to get the result of a Read operation, employing the state-of-the-art Optical Character Recognition (OCR) algorithms optimized for text-heavy documents. When you use the Read File interface, the response contains a field called 'Operation-Location'. The 'Operation-Location' field contains the URL that you must use for your 'GetReadOperationResult' operation to access OCR results.​",
+      operationId: 'BatchReadFile',
+      responses: {
+        '202': {
+          description: 'The service has accepted the request and will start processing later.',
+          headers: {
+            'Operation-Location': {
+              description:
+                'URL to query for status of the operation. The operation ID will expire in 48 hours. ',
+              schema: { type: 'string' },
+            },
+          },
+        },
+        default: {
+          content: { 'application/json': { schema: resolver(ComputerVisionErrorSchema) } },
+          description: 'Error response.',
+        },
+      },
+    }),
+    validator('json', ImageUrlSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/read/operations/:operationId',
+    describeRoute({
+      description:
+        "This interface is used for getting OCR results of Read operation. The URL to this interface should be retrieved from 'Operation-Location' field returned from Batch Read File interface.",
+      operationId: 'GetReadOperationResult',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                'Successful Get Read Operation Result request': {
+                  $ref: '#/components/examples/Successful_Get_Read_Operation_Result_request',
+                },
+              },
+              schema: resolver(ReadOperationResultSchema),
+            },
+          },
+          description: 'Returns the read operation status.',
+        },
+        default: {
+          content: { 'application/json': { schema: resolver(ComputerVisionErrorSchema) } },
+          description: 'Error response.',
+        },
+      },
+    }),
+    validator('param', z.object({ operationId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

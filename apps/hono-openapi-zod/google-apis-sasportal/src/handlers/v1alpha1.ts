@@ -1,0 +1,929 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  SasPortalCreateSignedDeviceRequestSchema,
+  SasPortalDeploymentSchema,
+  SasPortalDeviceSchema,
+  SasPortalEmptySchema,
+  SasPortalGenerateSecretRequestSchema,
+  SasPortalGenerateSecretResponseSchema,
+  SasPortalGetPolicyRequestSchema,
+  SasPortalListCustomersResponseSchema,
+  SasPortalListDeploymentsResponseSchema,
+  SasPortalListDevicesResponseSchema,
+  SasPortalListNodesResponseSchema,
+  SasPortalMoveNodeRequestSchema,
+  SasPortalNodeSchema,
+  SasPortalOperationSchema,
+  SasPortalPolicySchema,
+  SasPortalProvisionDeploymentRequestSchema,
+  SasPortalProvisionDeploymentResponseSchema,
+  SasPortalSetPolicyRequestSchema,
+  SasPortalSignDeviceRequestSchema,
+  SasPortalTestPermissionsRequestSchema,
+  SasPortalTestPermissionsResponseSchema,
+  SasPortalUpdateSignedDeviceRequestSchema,
+  SasPortalValidateInstallerRequestSchema,
+  SasPortalValidateInstallerResponseSchema,
+} from '../components'
+
+export const v1alpha1Handler = new Hono()
+  .get(
+    '/v1alpha1/customers',
+    describeRoute({
+      description: 'Returns a list of requested customers.',
+      operationId: 'sasportal.customers.list',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalListCustomersResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['customers'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/customers:provisionDeployment',
+    describeRoute({
+      description:
+        'Creates a new SAS deployment through the GCP workflow. Creates a SAS organization if an organization match is not found.',
+      operationId: 'sasportal.customers.provisionDeployment',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalProvisionDeploymentResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['customers'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalProvisionDeploymentRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/installer:generateSecret',
+    describeRoute({
+      description: 'Generates a secret to be used with the ValidateInstaller.',
+      operationId: 'sasportal.installer.generateSecret',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalGenerateSecretResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['installer'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalGenerateSecretRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/installer:validate',
+    describeRoute({
+      description: 'Validates the identity of a Certified Professional Installer (CPI).',
+      operationId: 'sasportal.installer.validate',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalValidateInstallerResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['installer'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalValidateInstallerRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/policies:get',
+    describeRoute({
+      description:
+        'Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.',
+      operationId: 'sasportal.policies.get',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalPolicySchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['policies'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalGetPolicyRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/policies:set',
+    describeRoute({
+      description:
+        'Sets the access control policy on the specified resource. Replaces any existing policy.',
+      operationId: 'sasportal.policies.set',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalPolicySchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['policies'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalSetPolicyRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/policies:test',
+    describeRoute({
+      description: 'Returns permissions that a caller has on the specified resource.',
+      operationId: 'sasportal.policies.test',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalTestPermissionsResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['policies'],
+    }),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalTestPermissionsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1alpha1/:name',
+    describeRoute({
+      description: 'Returns a requested node.',
+      operationId: 'sasportal.nodes.nodes.get',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalNodeSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/v1alpha1/:name',
+    describeRoute({
+      description: 'Deletes a node.',
+      operationId: 'sasportal.nodes.nodes.delete',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalEmptySchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/v1alpha1/:name',
+    describeRoute({
+      description: 'Updates an existing node.',
+      operationId: 'sasportal.nodes.nodes.patch',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalNodeSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        updateMask: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalNodeSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:name:move',
+    describeRoute({
+      description: 'Moves a node under another node or customer.',
+      operationId: 'sasportal.nodes.nodes.move',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalOperationSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalMoveNodeRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:name:signDevice',
+    describeRoute({
+      description: 'Signs a device.',
+      operationId: 'sasportal.nodes.devices.signDevice',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalEmptySchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalSignDeviceRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/v1alpha1/:name:updateSigned',
+    describeRoute({
+      description: 'Updates a signed device.',
+      operationId: 'sasportal.nodes.devices.updateSigned',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalDeviceSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ name: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalUpdateSignedDeviceRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1alpha1/:parent/deployments',
+    describeRoute({
+      description: 'Lists deployments.',
+      operationId: 'sasportal.nodes.nodes.deployments.list',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(SasPortalListDeploymentsResponseSchema) },
+          },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        filter: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:parent/deployments',
+    describeRoute({
+      description: 'Creates a new deployment.',
+      operationId: 'sasportal.nodes.nodes.deployments.create',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalDeploymentSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalDeploymentSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1alpha1/:parent/devices',
+    describeRoute({
+      description: 'Lists devices under a node or customer.',
+      operationId: 'sasportal.nodes.nodes.devices.list',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalListDevicesResponseSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        filter: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:parent/devices',
+    describeRoute({
+      description: 'Creates a device under a node or customer.',
+      operationId: 'sasportal.nodes.nodes.devices.create',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalDeviceSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalDeviceSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:parent/devices:createSigned',
+    describeRoute({
+      description: 'Creates a signed device under a node or customer.',
+      operationId: 'sasportal.nodes.nodes.devices.createSigned',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalDeviceSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalCreateSignedDeviceRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1alpha1/:parent/nodes',
+    describeRoute({
+      description: 'Lists nodes.',
+      operationId: 'sasportal.nodes.nodes.nodes.list',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalListNodesResponseSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        filter: z.string().exactOptional(),
+        pageSize: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1alpha1/:parent/nodes',
+    describeRoute({
+      description: 'Creates a new node.',
+      operationId: 'sasportal.nodes.nodes.nodes.create',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SasPortalNodeSchema) } },
+          description: 'Successful response',
+        },
+      },
+      security: [
+        {
+          Oauth2: ['https://www.googleapis.com/auth/cloud-platform'],
+          Oauth2c: ['https://www.googleapis.com/auth/cloud-platform'],
+        },
+        {
+          Oauth2: ['https://www.googleapis.com/auth/sasportal'],
+          Oauth2c: ['https://www.googleapis.com/auth/sasportal'],
+        },
+      ],
+      tags: ['nodes'],
+    }),
+    validator('param', z.object({ parent: z.string() })),
+    validator(
+      'query',
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    ),
+    validator('json', SasPortalNodeSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

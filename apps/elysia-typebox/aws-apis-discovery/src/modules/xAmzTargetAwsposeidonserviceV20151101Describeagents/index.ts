@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AgentIdSchema,
+  AgentIdsSchema,
+  AgentInfoSchema,
+  AgentNetworkInfoSchema,
+  AgentNetworkInfoListSchema,
+  AgentStatusSchema,
+  AgentsInfoSchema,
+  AuthorizationErrorExceptionSchema,
+  ConditionSchema,
+  DescribeAgentsRequestSchema,
+  DescribeAgentsResponseSchema,
+  FilterSchema,
+  FilterValueSchema,
+  FilterValuesSchema,
+  FiltersSchema,
+  HomeRegionNotSetExceptionSchema,
+  IntegerSchema,
+  InvalidParameterExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  ServerInternalErrorExceptionSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsposeidonserviceV20151101DescribeagentsModel } from './model'
+
+export const xAmzTargetAwsposeidonserviceV20151101Describeagents = new Elysia()
+  .model({
+    AgentId: AgentIdSchema,
+    AgentIds: AgentIdsSchema,
+    AgentInfo: AgentInfoSchema,
+    AgentNetworkInfo: AgentNetworkInfoSchema,
+    AgentNetworkInfoList: AgentNetworkInfoListSchema,
+    AgentStatus: AgentStatusSchema,
+    AgentsInfo: AgentsInfoSchema,
+    AuthorizationErrorException: AuthorizationErrorExceptionSchema,
+    Condition: ConditionSchema,
+    DescribeAgentsRequest: DescribeAgentsRequestSchema,
+    DescribeAgentsResponse: DescribeAgentsResponseSchema,
+    Filter: FilterSchema,
+    FilterValue: FilterValueSchema,
+    FilterValues: FilterValuesSchema,
+    Filters: FiltersSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    Integer: IntegerSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    ServerInternalErrorException: ServerInternalErrorExceptionSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=AWSPoseidonService_V2015_11_01.DescribeAgents', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsposeidonserviceV20151101DescribeagentsModel.DescribeAgentsHeaders,
+    body: 'DescribeAgentsRequest',
+    response: {
+      200: 'DescribeAgentsResponse',
+      480: 'AuthorizationErrorException',
+      481: 'InvalidParameterException',
+      482: 'InvalidParameterValueException',
+      483: 'ServerInternalErrorException',
+      484: 'HomeRegionNotSetException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists agents or connectors as specified by ID or other filters. All agents/connectors associated with your user account can be listed if you call <code>DescribeAgents</code> as is without passing any parameters.',
+      operationId: 'DescribeAgents',
+    },
+  })

@@ -1,0 +1,63 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  EmailSchema,
+  EnrollmentIdSchema,
+  EnrollmentStatusSchema,
+  FilterSchema,
+  FilterKeySchema,
+  FilterListSchema,
+  FilterValueSchema,
+  FilterValueListSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  SearchUsersRequestSchema,
+  SearchUsersResponseSchema,
+  SortSchema,
+  SortKeySchema,
+  SortListSchema,
+  SortValueSchema,
+  TotalCountSchema,
+  UserDataSchema,
+  UserDataListSchema,
+  UserFirstNameSchema,
+  UserLastNameSchema,
+} from '../../components/schemas'
+import { XAmzTargetAlexaforbusinessSearchusersModel } from './model'
+
+export const xAmzTargetAlexaforbusinessSearchusers = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    Email: EmailSchema,
+    EnrollmentId: EnrollmentIdSchema,
+    EnrollmentStatus: EnrollmentStatusSchema,
+    Filter: FilterSchema,
+    FilterKey: FilterKeySchema,
+    FilterList: FilterListSchema,
+    FilterValue: FilterValueSchema,
+    FilterValueList: FilterValueListSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    SearchUsersRequest: SearchUsersRequestSchema,
+    SearchUsersResponse: SearchUsersResponseSchema,
+    Sort: SortSchema,
+    SortKey: SortKeySchema,
+    SortList: SortListSchema,
+    SortValue: SortValueSchema,
+    TotalCount: TotalCountSchema,
+    UserData: UserDataSchema,
+    UserDataList: UserDataListSchema,
+    UserFirstName: UserFirstNameSchema,
+    UserLastName: UserLastNameSchema,
+  })
+  .post('/#X-Amz-Target=AlexaForBusiness.SearchUsers', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAlexaforbusinessSearchusersModel.SearchUsersQuery,
+    headers: XAmzTargetAlexaforbusinessSearchusersModel.SearchUsersHeaders,
+    body: 'SearchUsersRequest',
+    response: { 200: 'SearchUsersResponse' },
+    detail: {
+      tags: [],
+      description: 'Searches users and lists the ones that meet a set of filter and sort criteria.',
+      operationId: 'SearchUsers',
+    },
+  })

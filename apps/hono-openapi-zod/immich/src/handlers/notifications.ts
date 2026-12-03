@@ -1,0 +1,148 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  NotificationDeleteAllDtoSchema,
+  NotificationDtoSchema,
+  NotificationLevelSchema,
+  NotificationTypeSchema,
+  NotificationUpdateAllDtoSchema,
+  NotificationUpdateDtoSchema,
+} from '../components'
+
+export const notificationsHandler = new Hono()
+  .get(
+    '/notifications',
+    describeRoute({
+      description: 'Retrieve a list of notifications.',
+      operationId: 'getNotifications',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(z.array(NotificationDtoSchema)) } },
+          description: '',
+        },
+      },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Retrieve notifications',
+      tags: ['Notifications'],
+    }),
+    validator(
+      'query',
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+          )
+          .exactOptional(),
+        level: NotificationLevelSchema.exactOptional(),
+        type: NotificationTypeSchema.exactOptional(),
+        unread: z.stringbool().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/notifications',
+    describeRoute({
+      description:
+        'Update a list of notifications. Allows to bulk-set the read status of notifications.',
+      operationId: 'updateNotifications',
+      responses: { '204': { description: '' } },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Update notifications',
+      tags: ['Notifications'],
+    }),
+    validator('json', NotificationUpdateAllDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/notifications',
+    describeRoute({
+      description: 'Delete a list of notifications at once.',
+      operationId: 'deleteNotifications',
+      responses: { '204': { description: '' } },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Delete notifications',
+      tags: ['Notifications'],
+    }),
+    validator('json', NotificationDeleteAllDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/notifications/:id',
+    describeRoute({
+      description: 'Retrieve a specific notification identified by id.',
+      operationId: 'getNotification',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(NotificationDtoSchema) } },
+          description: '',
+        },
+      },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Get a notification',
+      tags: ['Notifications'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/notifications/:id',
+    describeRoute({
+      description: 'Update a specific notification to set its read status.',
+      operationId: 'updateNotification',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(NotificationDtoSchema) } },
+          description: '',
+        },
+      },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Update a notification',
+      tags: ['Notifications'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+          ),
+      }),
+    ),
+    validator('json', NotificationUpdateDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/notifications/:id',
+    describeRoute({
+      description: 'Delete a specific notification.',
+      operationId: 'deleteNotification',
+      responses: { '204': { description: '' } },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Delete a notification',
+      tags: ['Notifications'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

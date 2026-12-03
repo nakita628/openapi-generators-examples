@@ -1,0 +1,77 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  ResourceNotFoundExceptionSchema,
+  InvalidParameterExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  NotAuthorizedExceptionSchema,
+  InternalErrorExceptionSchema,
+  PasswordResetRequiredExceptionSchema,
+  UserNotConfirmedExceptionSchema,
+  ForbiddenExceptionSchema,
+  GlobalSignOutResponseSchema,
+  GlobalSignOutRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsCognitoIdentityProviderServiceGlobalSignOutHandler = new Hono().post(
+  '/#X-Amz-Target=AWSCognitoIdentityProviderService.GlobalSignOut',
+  describeRoute({
+    operationId: 'GlobalSignOut',
+    description:
+      "<p>Signs out a user from all devices. <code>GlobalSignOut</code> invalidates all identity, access and refresh tokens that Amazon Cognito has issued to a user. A user can still use a hosted UI cookie to retrieve new tokens for the duration of the 1-hour cookie validity period.</p> <p>Your app isn't aware that a user's access token is revoked unless it attempts to authorize a user pools API request with an access token that contains the scope <code>aws.cognito.signin.user.admin</code>. Your app might otherwise accept access tokens until they expire.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito native and OIDC APIs</a>.</p> </note>",
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(GlobalSignOutResponseSchema) } },
+      },
+      '480': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '482': {
+        description: 'NotAuthorizedException',
+        content: { 'application/json': { schema: resolver(NotAuthorizedExceptionSchema) } },
+      },
+      '483': {
+        description: 'TooManyRequestsException',
+        content: { 'application/json': { schema: resolver(TooManyRequestsExceptionSchema) } },
+      },
+      '484': {
+        description: 'PasswordResetRequiredException',
+        content: { 'application/json': { schema: resolver(PasswordResetRequiredExceptionSchema) } },
+      },
+      '485': {
+        description: 'UserNotConfirmedException',
+        content: { 'application/json': { schema: resolver(UserNotConfirmedExceptionSchema) } },
+      },
+      '486': {
+        description: 'InternalErrorException',
+        content: { 'application/json': { schema: resolver(InternalErrorExceptionSchema) } },
+      },
+      '487': {
+        description: 'ForbiddenException',
+        content: { 'application/json': { schema: resolver(ForbiddenExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('AWSCognitoIdentityProviderService.GlobalSignOut'),
+    }),
+  ),
+  validator('json', GlobalSignOutRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

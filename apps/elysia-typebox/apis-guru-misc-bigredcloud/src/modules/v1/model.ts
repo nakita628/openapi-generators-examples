@@ -1,0 +1,247 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  AccountTranDtoSchema,
+  BatchItemBankAccountDtoSchema,
+  BatchItemCashPaymentDtoSchema,
+  BatchItemCashReceiptDtoSchema,
+  BatchItemCustomerDtoSchema,
+  BatchItemPaymentDtoSchema,
+  BatchItemProductDtoSchema,
+  BatchItemPurchaseDtoSchema,
+  BatchItemQuoteDtoSchema,
+  BatchItemSaleRepsDtoSchema,
+  BatchItemSalesEntryDtoSchema,
+  BatchItemSalesInvoiceCreditNoteDtoSchema,
+  BatchItemSupplierDtoSchema,
+  OwnerOpeningBalanceDtoSchema,
+  QuoteDtoSchema,
+  VatRatesByVatCategoryDtoSchema,
+} from '../../components/schemas'
+
+export const V1Model = {
+  BankAccounts_PostResponse200: t.Object({}),
+  BankAccounts_ProcessBatchBody: t.Array(BatchItemBankAccountDtoSchema),
+  BankAccounts_ProcessBatchResponse200: t.Object({}),
+  getV1BankAccountsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  BankAccounts_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  BankAccounts_PutResponse200: t.Object({}),
+  BankAccounts_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  BankAccounts_DeleteQuery: t.Object({ timestamp: t.String() }),
+  BankAccounts_DeleteResponse200: t.Object({}),
+  CashPayments_PostResponse200: t.Object({}),
+  CashPayments_ProcessBatchBody: t.Array(BatchItemCashPaymentDtoSchema),
+  CashPayments_ProcessBatchResponse200: t.Object({}),
+  getV1CashPaymentsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashPayments_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashPayments_PutResponse200: t.Object({}),
+  CashPayments_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashPayments_DeleteQuery: t.Object({ timestamp: t.String() }),
+  CashPayments_DeleteResponse200: t.Object({}),
+  CashReceipts_PostResponse200: t.Object({}),
+  CashReceipts_ProcessBatchBody: t.Array(BatchItemCashReceiptDtoSchema),
+  CashReceipts_ProcessBatchResponse200: t.Object({}),
+  getV1CashReceiptsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashReceipts_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashReceipts_PutResponse200: t.Object({}),
+  CashReceipts_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  CashReceipts_DeleteQuery: t.Object({ timestamp: t.String() }),
+  CashReceipts_DeleteResponse200: t.Object({}),
+  Customers_PostResponse200: t.Object({}),
+  Customers_ProcessBatchBody: t.Array(BatchItemCustomerDtoSchema),
+  Customers_ProcessBatchResponse200: t.Object({}),
+  getV1CustomersByItemIdParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  getV1CustomersByItemIdQuery: t.Object({ needBalance: t.Optional(t.Boolean()) }),
+  Customers_PutParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_PutResponse200: t.Object({}),
+  Customers_DeleteParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Customers_DeleteResponse200: t.Object({}),
+  Customers_GetAccountTransParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_GetAccountTransResponse200: t.Array(AccountTranDtoSchema),
+  Customers_GetOpeningBalanceParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_GetOpeningBalanceListParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_GetOpeningBalanceListResponse200: t.Array(OwnerOpeningBalanceDtoSchema),
+  Customers_GetQuotesParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Customers_GetQuotesResponse200: t.Array(QuoteDtoSchema),
+  Email_SendEmailStatementResponse200: t.Object({}),
+  Email_SendQuoteResponse200: t.Object({}),
+  Email_SendSalesInvoiceResponse200: t.Object({}),
+  Payments_PostResponse200: t.Object({}),
+  Payments_ProcessBatchBody: t.Array(BatchItemPaymentDtoSchema),
+  Payments_ProcessBatchResponse200: t.Object({}),
+  getV1PaymentsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Payments_PutParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Payments_PutResponse200: t.Object({}),
+  Payments_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Payments_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Payments_DeleteResponse200: t.Object({}),
+  Products_PostResponse200: t.Object({}),
+  Products_ProcessBatchBody: t.Array(BatchItemProductDtoSchema),
+  Products_ProcessBatchResponse200: t.Object({}),
+  getV1ProductsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Products_PutParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Products_PutResponse200: t.Object({}),
+  Products_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Products_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Products_DeleteResponse200: t.Object({}),
+  Purchases_PostResponse200: t.Object({}),
+  Purchases_ProcessBatchBody: t.Array(BatchItemPurchaseDtoSchema),
+  Purchases_ProcessBatchResponse200: t.Object({}),
+  getV1PurchasesByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Purchases_PutParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Purchases_PutResponse200: t.Object({}),
+  Purchases_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Purchases_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Purchases_DeleteResponse200: t.Object({}),
+  Quote_PostResponse200: t.Object({}),
+  Quote_ProcessBatchBody: t.Array(BatchItemQuoteDtoSchema),
+  Quote_ProcessBatchResponse200: t.Object({}),
+  Quote_CloseParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Quote_CloseResponse200: t.Object({}),
+  Quote_Post_CreateQuoteWithGeneratingReferenceResponse200: t.Object({}),
+  Quote_Post_GenerateSaleInvoiceResponse200: t.Object({}),
+  Quote_ReopenParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Quote_ReopenResponse200: t.Object({}),
+  getV1QuotesByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Quote_PutParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Quote_PutResponse200: t.Object({}),
+  Quote_DeleteParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  Quote_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Quote_DeleteResponse200: t.Object({}),
+  SalesCreditNotes_PostResponse200: t.Object({}),
+  SalesCreditNotes_ProcessBatchBody: t.Array(BatchItemSalesInvoiceCreditNoteDtoSchema),
+  SalesCreditNotes_ProcessBatchResponse200: t.Object({}),
+  getV1SalesCreditNotesByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesCreditNotes_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesCreditNotes_PutResponse200: t.Object({}),
+  SalesCreditNotes_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesCreditNotes_DeleteQuery: t.Object({ timestamp: t.String() }),
+  SalesCreditNotes_DeleteResponse200: t.Object({}),
+  SalesEntries_PostResponse200: t.Object({}),
+  SalesEntries_ProcessBatchBody: t.Array(BatchItemSalesEntryDtoSchema),
+  SalesEntries_ProcessBatchResponse200: t.Object({}),
+  getV1SalesEntriesByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesEntries_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesEntries_PutResponse200: t.Object({}),
+  SalesEntries_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesEntries_DeleteQuery: t.Object({ timestamp: t.String() }),
+  SalesEntries_DeleteResponse200: t.Object({}),
+  SalesInvoices_PostResponse200: t.Object({}),
+  SalesInvoices_ProcessBatchBody: t.Array(BatchItemSalesInvoiceCreditNoteDtoSchema),
+  SalesInvoices_ProcessBatchResponse200: t.Object({}),
+  SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReferenceResponse200: t.Object({}),
+  getV1SalesInvoicesByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesInvoices_PutParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesInvoices_PutResponse200: t.Object({}),
+  SalesInvoices_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesInvoices_DeleteQuery: t.Object({ timestamp: t.String() }),
+  SalesInvoices_DeleteResponse200: t.Object({}),
+  SalesRep_PostResponse200: t.Object({}),
+  SalesRep_ProcessBatchBody: t.Array(BatchItemSaleRepsDtoSchema),
+  SalesRep_ProcessBatchResponse200: t.Object({}),
+  getV1SalesRepsByIdParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesRep_PutParams: t.Object({ id: t.Integer({ format: 'int64', maximum: 9007199254740991 }) }),
+  SalesRep_PutResponse200: t.Object({}),
+  SalesRep_DeleteParams: t.Object({
+    id: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  SalesRep_DeleteQuery: t.Object({ timestamp: t.String() }),
+  SalesRep_DeleteResponse200: t.Object({}),
+  Suppliers_PostResponse200: t.Object({}),
+  Suppliers_ProcessBatchBody: t.Array(BatchItemSupplierDtoSchema),
+  Suppliers_ProcessBatchResponse200: t.Object({}),
+  getV1SuppliersByItemIdParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  getV1SuppliersByItemIdQuery: t.Object({ needBalance: t.Optional(t.Boolean()) }),
+  Suppliers_PutParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Suppliers_PutResponse200: t.Object({}),
+  Suppliers_DeleteParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Suppliers_DeleteQuery: t.Object({ timestamp: t.String() }),
+  Suppliers_DeleteResponse200: t.Object({}),
+  Suppliers_GetAccountTransParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Suppliers_GetAccountTransResponse200: t.Array(AccountTranDtoSchema),
+  Suppliers_GetOpeningBalanceParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Suppliers_GetOpeningBalanceListParams: t.Object({
+    itemId: t.Integer({ format: 'int64', maximum: 9007199254740991 }),
+  }),
+  Suppliers_GetOpeningBalanceListResponse200: t.Array(OwnerOpeningBalanceDtoSchema),
+  VatCategories_ProcessVatRatesBody: t.Array(VatRatesByVatCategoryDtoSchema),
+  VatCategories_ProcessVatRatesResponse200: t.Object({}),
+} as const
+
+export type V1Model = { [k in keyof typeof V1Model]: UnwrapSchema<(typeof V1Model)[k]> }

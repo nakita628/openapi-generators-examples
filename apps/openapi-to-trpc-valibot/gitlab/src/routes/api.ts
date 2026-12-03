@@ -18232,6 +18232,13 @@ export const apiRouter = t.router({
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
         ),
+        progress_widget: v.optional(v.nullable(v.object({}))),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+        ),
         order_by: v.optional(
           v.nullable(
             v.picklist([
@@ -18845,6 +18852,13 @@ export const apiRouter = t.router({
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
         ),
+        progress_widget: v.optional(v.nullable(v.object({}))),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+        ),
         order_by: v.optional(
           v.nullable(
             v.picklist([
@@ -19454,6 +19468,13 @@ export const apiRouter = t.router({
         verification_status_widget: v.optional(v.nullable(v.object({}))),
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
+        ),
+        progress_widget: v.optional(v.nullable(v.object({}))),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100))),
         ),
         order_by: v.optional(
           v.nullable(

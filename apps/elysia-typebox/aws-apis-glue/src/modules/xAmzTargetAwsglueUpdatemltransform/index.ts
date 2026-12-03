@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ColumnNameStringSchema,
+  DescriptionStringSchema,
+  EntityNotFoundExceptionSchema,
+  FindMatchesParametersSchema,
+  GenericBoundedDoubleSchema,
+  GlueVersionStringSchema,
+  HashStringSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  NameStringSchema,
+  NullableBooleanSchema,
+  NullableDoubleSchema,
+  NullableIntegerSchema,
+  OperationTimeoutExceptionSchema,
+  RoleStringSchema,
+  TimeoutSchema,
+  TransformParametersSchema,
+  TransformTypeSchema,
+  UpdateMLTransformRequestSchema,
+  UpdateMLTransformResponseSchema,
+  WorkerTypeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueUpdatemltransformModel } from './model'
+
+export const xAmzTargetAwsglueUpdatemltransform = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ColumnNameString: ColumnNameStringSchema,
+    DescriptionString: DescriptionStringSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    FindMatchesParameters: FindMatchesParametersSchema,
+    GenericBoundedDouble: GenericBoundedDoubleSchema,
+    GlueVersionString: GlueVersionStringSchema,
+    HashString: HashStringSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    NameString: NameStringSchema,
+    NullableBoolean: NullableBooleanSchema,
+    NullableDouble: NullableDoubleSchema,
+    NullableInteger: NullableIntegerSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    RoleString: RoleStringSchema,
+    Timeout: TimeoutSchema,
+    TransformParameters: TransformParametersSchema,
+    TransformType: TransformTypeSchema,
+    UpdateMLTransformRequest: UpdateMLTransformRequestSchema,
+    UpdateMLTransformResponse: UpdateMLTransformResponseSchema,
+    WorkerType: WorkerTypeSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.UpdateMLTransform', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueUpdatemltransformModel.UpdateMLTransformHeaders,
+    body: 'UpdateMLTransformRequest',
+    response: {
+      200: 'UpdateMLTransformResponse',
+      480: 'EntityNotFoundException',
+      481: 'InvalidInputException',
+      482: 'OperationTimeoutException',
+      483: 'InternalServiceException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Updates an existing machine learning transform. Call this operation to tune the algorithm parameters to achieve better results.</p> <p>After calling this operation, you can call the <code>StartMLEvaluationTaskRun</code> operation to assess how well your new parameters achieved your goals (such as improving the quality of your machine learning transform, or making it more cost-effective).</p>',
+      operationId: 'UpdateMLTransform',
+    },
+  })

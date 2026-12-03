@@ -1,0 +1,53 @@
+import { type } from 'arktype'
+
+export const OperatorSchema = type(
+  "'is' | 'in' | 'match' | 'less' | 'greater' | 'matchesIPv4' | 'matchesIPv6' | '!is' | '!in' | '!match' | '!less' | '!greater' | '!matchesIPv4' | '!matchesIPv6'",
+)
+
+export type OperatorSchema = typeof OperatorSchema.infer
+
+export const CheckSchema = type({
+  class: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  value: 'string',
+  operator: OperatorSchema,
+})
+
+export type CheckSchema = typeof CheckSchema.infer
+
+export const OCSMetaSchema = type({
+  status: 'string',
+  statuscode: 'number.integer',
+  'message?': 'string',
+  'totalitems?': 'string',
+  'itemsperpage?': 'string',
+})
+
+export type OCSMetaSchema = typeof OCSMetaSchema.infer
+
+export const RuleSchema = type({
+  id: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  class: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  name: 'string',
+  checks: type(CheckSchema).array(),
+  operation: 'string',
+  entity: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  events: type(
+    type('string').narrow(
+      (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+    ),
+  ).array(),
+})
+
+export type RuleSchema = typeof RuleSchema.infer

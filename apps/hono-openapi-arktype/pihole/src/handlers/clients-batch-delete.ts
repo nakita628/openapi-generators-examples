@@ -1,0 +1,61 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+
+export const clientsBatchDeleteHandler = new Hono().post(
+  '/clients:batchDelete',
+  describeRoute({
+    summary: 'Delete multiple clients',
+    tags: ['Client management'],
+    operationId: 'batchDelete_clients',
+    description:
+      'Deletes multiple clients in the `clients` object. The `{client}`s themselves are specified in the request body (POST JSON).\n\nClients may be described either by their IP addresses (IPv4 and IPv6 are supported),\nIP subnets (CIDR notation, like `192.168.2.0/24`), their MAC addresses (like `12:34:56:78:9A:BC`), by their hostnames (like `localhost`), or by the interface they are connected to (prefaced with a colon, like `:eth0`).</p>\n\n*Note:* There will be no content on success.\n',
+    responses: {
+      '204': { description: 'Items deleted' },
+      '400': {
+        description: 'Bad request',
+        content: {
+          'application/json': {
+            schema: resolver(
+              type(Paths1listsPostResponses400ContentApplication1jsonSchemaAllOf0).and(
+                Paths1authDeleteResponses404ContentApplication1jsonSchema,
+              ),
+            ),
+            examples: {
+              no_payload: {
+                $ref: '#/paths/~1clients/post/responses/400/content/application~1json/examples/no_payload',
+              },
+            },
+          },
+        },
+      },
+      '401': {
+        description: 'Unauthorized',
+        content: {
+          'application/json': {
+            schema: resolver(
+              type(Paths1paddGetResponses401ContentApplication1jsonSchemaAllOf0).and(
+                Paths1authDeleteResponses404ContentApplication1jsonSchema,
+              ),
+            ),
+          },
+        },
+      },
+      '404': {
+        description: 'Item not found',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/paths/~1auth/delete/responses/404/content/application~1json/schema',
+            },
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'json',
+    type(type({ item: type('string').describe('client IP / MAC / hostname / interface') })).array(),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

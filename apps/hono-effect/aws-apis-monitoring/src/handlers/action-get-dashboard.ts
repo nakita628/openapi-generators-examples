@@ -1,0 +1,60 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+
+export const actionGetDashboardHandler = new Hono()
+  .get(
+    '/#Action=GetDashboard',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          DashboardName: Schema.String,
+          Action: Schema.Literal('GetDashboard'),
+          Version: Schema.Literal('2010-08-01'),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=GetDashboard',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          Action: Schema.Literal('GetDashboard'),
+          Version: Schema.Literal('2010-08-01'),
+        }),
+      ),
+    ),
+    sValidator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

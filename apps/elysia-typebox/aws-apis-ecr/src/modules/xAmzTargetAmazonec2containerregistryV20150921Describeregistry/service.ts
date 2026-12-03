@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAmazonec2containerregistryV20150921Describeregistry {}

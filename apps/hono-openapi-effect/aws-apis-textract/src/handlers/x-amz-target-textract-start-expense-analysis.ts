@@ -1,0 +1,153 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  InvalidParameterExceptionSchema,
+  InvalidS3ObjectExceptionSchema,
+  UnsupportedDocumentExceptionSchema,
+  DocumentTooLargeExceptionSchema,
+  BadDocumentExceptionSchema,
+  AccessDeniedExceptionSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  InternalServerErrorSchema,
+  ThrottlingExceptionSchema,
+  InvalidKMSKeyExceptionSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  LimitExceededExceptionSchema,
+  StartExpenseAnalysisResponseSchema,
+  StartExpenseAnalysisRequestSchema,
+} from '../components'
+
+export const xAmzTargetTextractStartExpenseAnalysisHandler = new Hono().post(
+  '/#X-Amz-Target=Textract.StartExpenseAnalysis',
+  describeRoute({
+    operationId: 'StartExpenseAnalysis',
+    description:
+      '<p>Starts the asynchronous analysis of invoices or receipts for data like contact information, items purchased, and vendor names.</p> <p> <code>StartExpenseAnalysis</code> can analyze text in documents that are in JPEG, PNG, and PDF format. The documents must be stored in an Amazon S3 bucket. Use the <a>DocumentLocation</a> parameter to specify the name of your S3 bucket and the name of the document in that bucket. </p> <p> <code>StartExpenseAnalysis</code> returns a job identifier (<code>JobId</code>) that you will provide to <code>GetExpenseAnalysis</code> to retrieve the results of the operation. When the analysis of the input invoices/receipts is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you provide to the <code>NotificationChannel</code>. To obtain the results of the invoice and receipt analysis operation, ensure that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetExpenseAnalysis</a>, and pass the job identifier (<code>JobId</code>) that was returned by your call to <code>StartExpenseAnalysis</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/invoice-receipts.html">Analyzing Invoices and Receipts</a>.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(StartExpenseAnalysisResponseSchema)),
+          },
+        },
+      },
+      '480': {
+        description: 'InvalidParameterException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InvalidParameterExceptionSchema)),
+          },
+        },
+      },
+      '481': {
+        description: 'InvalidS3ObjectException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InvalidS3ObjectExceptionSchema)),
+          },
+        },
+      },
+      '482': {
+        description: 'InvalidKMSKeyException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InvalidKMSKeyExceptionSchema)),
+          },
+        },
+      },
+      '483': {
+        description: 'UnsupportedDocumentException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(UnsupportedDocumentExceptionSchema)),
+          },
+        },
+      },
+      '484': {
+        description: 'DocumentTooLargeException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(DocumentTooLargeExceptionSchema)),
+          },
+        },
+      },
+      '485': {
+        description: 'BadDocumentException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(BadDocumentExceptionSchema)),
+          },
+        },
+      },
+      '486': {
+        description: 'AccessDeniedException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(AccessDeniedExceptionSchema)),
+          },
+        },
+      },
+      '487': {
+        description: 'ProvisionedThroughputExceededException',
+        content: {
+          'application/json': {
+            schema: resolver(
+              Schema.toStandardSchemaV1(ProvisionedThroughputExceededExceptionSchema),
+            ),
+          },
+        },
+      },
+      '488': {
+        description: 'InternalServerError',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InternalServerErrorSchema)),
+          },
+        },
+      },
+      '489': {
+        description: 'IdempotentParameterMismatchException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(IdempotentParameterMismatchExceptionSchema)),
+          },
+        },
+      },
+      '490': {
+        description: 'ThrottlingException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ThrottlingExceptionSchema)),
+          },
+        },
+      },
+      '491': {
+        description: 'LimitExceededException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(LimitExceededExceptionSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('Textract.StartExpenseAnalysis'),
+      }),
+    ),
+  ),
+  validator('json', Schema.toStandardSchemaV1(StartExpenseAnalysisRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,29 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { PolicySchema, TemplateSchema } from '../components'
+
+export const postTemplatesInfo = os
+  .route({
+    method: 'POST',
+    path: '/templates.info',
+    tags: ['Templates'],
+    summary: 'Retrieve a template',
+    description: 'Retrieve a template by its unique identifier.',
+  })
+  .input(
+    z.object({
+      id: z
+        .string()
+        .meta({
+          description:
+            'Unique identifier for the template. Either the UUID or the urlId is acceptable.',
+        }),
+    }),
+  )
+  .output(
+    z.object({
+      data: TemplateSchema.exactOptional(),
+      policies: z.array(PolicySchema).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

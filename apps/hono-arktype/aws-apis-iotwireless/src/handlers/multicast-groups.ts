@@ -1,0 +1,437 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import {
+  TagSchema,
+  PingSlotPeriodSchema,
+  SupportedRfRegionSchema,
+  DlClassSchema,
+  LoRaWANMulticastMetadataSchema,
+  DlDrSchema,
+  DlFreqSchema,
+  SessionStartTimeTimestampSchema,
+  SessionTimeoutSchema,
+} from '../components'
+
+export const multicastGroupsHandler = new Hono()
+  .put(
+    '/multicast-groups/:Id/wireless-device',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        WirelessDeviceId: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the wireless device.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/multicast-groups/:Id/session',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/multicast-groups/:Id/session',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        LoRaWAN: type({
+          'DlDr?': DlDrSchema,
+          'DlFreq?': DlFreqSchema,
+          'SessionStartTime?': SessionStartTimeTimestampSchema,
+          'SessionTimeout?': SessionTimeoutSchema,
+          'PingSlotPeriod?': type(PingSlotPeriodSchema).and(
+            type('unknown').describe('The PingSlotPeriod value.'),
+          ),
+        }).describe('The LoRaWAN information used with the multicast session.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/multicast-groups/:Id/session',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/multicast-groups',
+    sValidator(
+      'query',
+      type({
+        'nextToken?': type('string').narrow(
+          (data, ctx) => [...data].length <= 4096 || ctx.mustBe('at most 4096 characters'),
+        ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 250')
+          .describe('The maximum number of results to return in this operation.'),
+        'MaxResults?': 'string',
+        'NextToken?': 'string',
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/multicast-groups',
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        'Name?': type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The name of the multicast group.'),
+        'Description?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe('The description of the new resource.'),
+        'ClientRequestToken?': type('string')
+          .and(/^[a-zA-Z0-9-_]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters'))
+          .describe(
+            'Each resource must have a unique client request token. If you try to create a new resource with the same token as a resource that already exists, an exception occurs. If you omit this value, AWS SDKs will automatically generate a unique client request.',
+          ),
+        LoRaWAN: type({ 'RfRegion?': SupportedRfRegionSchema, 'DlClass?': DlClassSchema }).describe(
+          'The LoRaWAN information that is to be used with the multicast group.',
+        ),
+        'Tags?': type(type(TagSchema).array())
+          .and(type('0 <= unknown[] <= 200'))
+          .describe(
+            'The tag to attach to the specified resource. Tags are metadata that you can use to manage a resource.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/multicast-groups/:Id',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/multicast-groups/:Id',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/multicast-groups/:Id',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        'Name?': type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The name of the multicast group.'),
+        'Description?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe('The description of the new resource.'),
+        'LoRaWAN?': type({
+          'RfRegion?': SupportedRfRegionSchema,
+          'DlClass?': DlClassSchema,
+        }).describe('The LoRaWAN information that is to be used with the multicast group.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/multicast-groups/:Id/wireless-devices/:WirelessDeviceId',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+        WirelessDeviceId: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the wireless device.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/multicast-groups/:Id/data',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        PayloadData: type('string')
+          .and(/^(?:[A-Za-z0-9+\/]{4})*(?:[A-Za-z0-9+\/]{2}==|[A-Za-z0-9+\/]{3}=)?$/)
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe('The binary to be sent to the end device, encoded in base64.'),
+        WirelessMetadata: type({ 'LoRaWAN?': LoRaWANMulticastMetadataSchema }).describe(
+          'Wireless metadata that is to be sent to multicast group.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/multicast-groups/:Id/bulk',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        'QueryString?': type('string')
+          .narrow((data, ctx) => [...data].length <= 4096 || ctx.mustBe('at most 4096 characters'))
+          .describe(
+            'Query string used to search for wireless devices as part of the bulk associate and disassociate process.',
+          ),
+        'Tags?': type(type(TagSchema).array())
+          .and(type('0 <= unknown[] <= 200'))
+          .describe(
+            'The tag to attach to the specified resource. Tags are metadata that you can use to manage a resource.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/multicast-groups/:Id/bulk',
+    sValidator(
+      'param',
+      type({
+        Id: type('string')
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe('The ID of the multicast group.'),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        'QueryString?': type('string')
+          .narrow((data, ctx) => [...data].length <= 4096 || ctx.mustBe('at most 4096 characters'))
+          .describe(
+            'Query string used to search for wireless devices as part of the bulk associate and disassociate process.',
+          ),
+        'Tags?': type(type(TagSchema).array())
+          .and(type('0 <= unknown[] <= 200'))
+          .describe(
+            'The tag to attach to the specified resource. Tags are metadata that you can use to manage a resource.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

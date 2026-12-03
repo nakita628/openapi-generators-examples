@@ -1,0 +1,1256 @@
+import * as v from 'valibot'
+
+export const FieldErrorSchema = v.partial(v.object({ field: v.string(), message: v.string() }))
+
+export type FieldErrorSchema = v.InferOutput<typeof FieldErrorSchema>
+
+export const ErrorSchema = v.object({
+  type: v.pipe(v.string(), v.metadata({ examples: ['https://api.homer/errors/invalid_argument'] })),
+  title: v.pipe(v.string(), v.metadata({ examples: ['Invalid argument'] })),
+  status: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [400] })),
+  detail: v.optional(
+    v.pipe(v.string(), v.metadata({ examples: ['Field `from` must be <= `to`'] })),
+  ),
+  errors: v.optional(v.array(FieldErrorSchema)),
+})
+
+export type ErrorSchema = v.InferOutput<typeof ErrorSchema>
+
+export const ErrorResponseSchema = v.object({ error: ErrorSchema })
+
+export type ErrorResponseSchema = v.InferOutput<typeof ErrorResponseSchema>
+
+export const PaginationSchema = v.partial(
+  v.object({
+    limit: v.pipe(v.number(), v.integer()),
+    next_cursor: v.string(),
+    prev_cursor: v.string(),
+    total: v.pipe(v.number(), v.integer()),
+    has_more: v.boolean(),
+  }),
+)
+
+export type PaginationSchema = v.InferOutput<typeof PaginationSchema>
+
+export const MetaSchema = v.partial(
+  v.object({
+    request_id: v.string(),
+    trace_id: v.string(),
+    pagination: PaginationSchema,
+    message: v.string(),
+  }),
+)
+
+export type MetaSchema = v.InferOutput<typeof MetaSchema>
+
+export const IdResponseSchema = v.partial(v.object({ data: v.string(), meta: MetaSchema }))
+
+export type IdResponseSchema = v.InferOutput<typeof IdResponseSchema>
+
+export const LoginRequestSchema = v.object({
+  username: v.pipe(v.string(), v.metadata({ examples: ['admin'] })),
+  password: v.pipe(
+    v.string(),
+    v.description(
+      'User password (not the default bootstrap password unless configured explicitly)',
+    ),
+    v.metadata({ examples: ['your-password'] }),
+  ),
+})
+
+export type LoginRequestSchema = v.InferOutput<typeof LoginRequestSchema>
+
+export const LoginResponseSchema = v.partial(
+  v.object({
+    data: v.partial(
+      v.object({
+        token: v.pipe(v.string(), v.description('JWT token')),
+        scope: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['b9f6q23a-0bde-41ce-cd36-da3dbc17ea12'] }),
+        ),
+        user: v.partial(v.object({ admin: v.boolean() })),
+      }),
+    ),
+    meta: MetaSchema,
+  }),
+)
+
+export type LoginResponseSchema = v.InferOutput<typeof LoginResponseSchema>
+
+export const OAuth2TokenExchangeSchema = v.object({
+  token: v.pipe(v.string(), v.metadata({ examples: ['token'] })),
+})
+
+export type OAuth2TokenExchangeSchema = v.InferOutput<typeof OAuth2TokenExchangeSchema>
+
+export const AuthProvidersResponseSchema = v.partial(
+  v.object({
+    data: v.partial(
+      v.object({
+        internal: v.partial(
+          v.object({
+            enable: v.boolean(),
+            name: v.string(),
+            position: v.pipe(v.number(), v.integer()),
+            type: v.string(),
+          }),
+        ),
+        oauth2: v.pipe(
+          v.pipe(
+            v.array(
+              v.partial(
+                v.object({
+                  enable: v.boolean(),
+                  name: v.string(),
+                  position: v.pipe(v.number(), v.integer()),
+                  provider_image: v.string(),
+                  provider_name: v.string(),
+                  type: v.string(),
+                  url: v.string(),
+                  auto_redirect: v.boolean(),
+                }),
+              ),
+            ),
+            v.maxLength(1),
+          ),
+          v.description(
+            'At most one OAuth2 provider; coordinator config uses a single oauth2_provider object.',
+          ),
+        ),
+      }),
+    ),
+    meta: MetaSchema,
+  }),
+)
+
+export type AuthProvidersResponseSchema = v.InferOutput<typeof AuthProvidersResponseSchema>
+
+export const UserCreateSchema = v.object({
+  username: v.string(),
+  partid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [10] })),
+  email: v.string(),
+  password: v.optional(v.string()),
+  name: v.optional(v.pipe(v.string(), v.description('Display name (stored as users.full_name)'))),
+  enabled: v.optional(v.boolean()),
+  firstname: v.string(),
+  lastname: v.string(),
+  department: v.string(),
+  user_group: v.string(),
+})
+
+export type UserCreateSchema = v.InferOutput<typeof UserCreateSchema>
+
+export const UserPatchSchema = v.partial(
+  v.object({
+    partid: v.pipe(v.number(), v.integer()),
+    email: v.string(),
+    password: v.string(),
+    name: v.pipe(v.string(), v.description('Display name (users.full_name)')),
+    enabled: v.boolean(),
+    firstname: v.string(),
+    lastname: v.string(),
+    department: v.string(),
+    user_group: v.string(),
+  }),
+)
+
+export type UserPatchSchema = v.InferOutput<typeof UserPatchSchema>
+
+export const UserSchema = v.partial(
+  v.object({
+    guid: v.pipe(v.string(), v.metadata({ examples: ['e71771a2-1ea0-498f-8d27-391713e10664'] })),
+    username: v.string(),
+    name: v.pipe(v.string(), v.description('Display name')),
+    partid: v.pipe(v.number(), v.integer()),
+    email: v.string(),
+    enabled: v.boolean(),
+    firstname: v.string(),
+    lastname: v.string(),
+    department: v.string(),
+    user_group: v.string(),
+  }),
+)
+
+export type UserSchema = v.InferOutput<typeof UserSchema>
+
+export const UserResponseSchema = v.partial(v.object({ data: UserSchema, meta: MetaSchema }))
+
+export type UserResponseSchema = v.InferOutput<typeof UserResponseSchema>
+
+export const UserListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(UserSchema) })), meta: MetaSchema }),
+)
+
+export type UserListResponseSchema = v.InferOutput<typeof UserListResponseSchema>
+
+export const UserProfileSchema = v.partial(
+  v.object({
+    guid: v.string(),
+    username: v.string(),
+    display_name: v.string(),
+    avatar: v.string(),
+    group: v.string(),
+    admin: v.boolean(),
+    external_auth: v.boolean(),
+    external_profile: v.string(),
+  }),
+)
+
+export type UserProfileSchema = v.InferOutput<typeof UserProfileSchema>
+
+export const UserProfileResponseSchema = v.partial(
+  v.object({ data: UserProfileSchema, meta: MetaSchema }),
+)
+
+export type UserProfileResponseSchema = v.InferOutput<typeof UserProfileResponseSchema>
+
+export const DashboardElementSchema = v.partial(
+  v.object({
+    cssclass: v.string(),
+    href: v.string(),
+    id: v.string(),
+    owner: v.string(),
+    name: v.string(),
+    param: v.string(),
+    shared: v.boolean(),
+    type: v.pipe(v.number(), v.integer()),
+    weight: v.number(),
+  }),
+)
+
+export type DashboardElementSchema = v.InferOutput<typeof DashboardElementSchema>
+
+export const UserSettingSchema = v.partial(
+  v.object({
+    category: v.string(),
+    data: DashboardElementSchema,
+    guid: v.string(),
+    id: v.pipe(v.number(), v.integer()),
+    param: v.string(),
+    partid: v.pipe(v.number(), v.integer()),
+    user_name: v.string(),
+  }),
+)
+
+export type UserSettingSchema = v.InferOutput<typeof UserSettingSchema>
+
+export const UserSettingUpsertSchema = v.object({
+  category: v.optional(v.string()),
+  param: v.string(),
+  data: v.object({}),
+})
+
+export type UserSettingUpsertSchema = v.InferOutput<typeof UserSettingUpsertSchema>
+
+export const UserSettingListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(UserSettingSchema) })), meta: MetaSchema }),
+)
+
+export type UserSettingListResponseSchema = v.InferOutput<typeof UserSettingListResponseSchema>
+
+export const SearchObjectSchema = v.partial(
+  v.object({
+    filter: v.partial(
+      v.object({
+        proto_type: v.pipe(
+          v.pipe(v.number(), v.integer()),
+          v.description('Protocol type (e.g. 1 for SIP)'),
+        ),
+        event_type: v.pipe(
+          v.picklist(['call', 'registration', 'rtp', 'rtcp', 'log']),
+          v.description('Transaction/event type'),
+        ),
+        method: v.string(),
+        call_id: v.string(),
+        ruri_user: v.string(),
+        from_user: v.string(),
+        to_user: v.string(),
+        user_agent: v.string(),
+        src_ip: v.string(),
+        dst_ip: v.string(),
+        src_port: v.pipe(v.number(), v.integer()),
+        dst_port: v.pipe(v.number(), v.integer()),
+        capture_id: v.pipe(v.number(), v.integer()),
+        node: v.string(),
+      }),
+    ),
+    param: v.partial(
+      v.object({
+        transaction: v.object({}),
+        limit: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [200] })),
+        search: v.any(),
+        orlogic: v.boolean(),
+        whitelist: v.array(v.string()),
+        location: v.partial(v.object({ node: v.array(v.string()) })),
+        timezone: v.partial(v.object({ value: v.pipe(v.number(), v.integer()), name: v.string() })),
+      }),
+    ),
+    timestamp: v.partial(
+      v.object({
+        from: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+        to: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+      }),
+    ),
+  }),
+)
+
+export type SearchObjectSchema = v.InferOutput<typeof SearchObjectSchema>
+
+export const CallSearchRequestSchema = SearchObjectSchema
+
+export type CallSearchRequestSchema = v.InferOutput<typeof CallSearchRequestSchema>
+
+export const TransactionSessionRequestSchema = v.pipe(
+  v.object({
+    session_id: v.optional(
+      v.pipe(v.string(), v.description('Session identifier to lookup messages/logs/QoS.')),
+    ),
+    session_ids: v.optional(
+      v.pipe(
+        v.pipe(v.array(v.string()), v.maxLength(50)),
+        v.description('Multiple Call-IDs (OR filter; B2B leg matching where applicable).'),
+      ),
+    ),
+    proto_type: v.optional(
+      v.pipe(v.pipe(v.number(), v.integer()), v.description('HEP protocol type (default 1).')),
+    ),
+    event_type: v.optional(
+      v.pipe(v.string(), v.description('Event type (call, registration, default).')),
+    ),
+    timestamp: v.optional(
+      v.pipe(
+        v.partial(
+          v.object({
+            from: v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+            to: v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+          }),
+        ),
+        v.description('Optional millisecond UTC window (from/to).'),
+      ),
+    ),
+    whitelist: v.optional(
+      v.pipe(
+        v.array(v.string()),
+        v.description(
+          'IPs to exclude from PCAP/text export only (legacy Homer 7 field name; not an allow-list). A row is omitted when src_ip or dst_ip equals any listed address. Applied on POST /transactions/export/pcap, /transactions/export/text, and share export links.\n',
+        ),
+        v.metadata({ examples: [['10.0.0.1', '192.168.0.1']] }),
+      ),
+    ),
+    correlate: v.pipe(
+      v.optional(v.boolean(), false),
+      v.description(
+        'PCAP/text export only. When true, also export the call legs that the call flow correlates with the requested session id(s) (B2BUA / X-CID, via the enabled correlation script for the proto_type/event_type), instead of only the requested ids. Skipped for event_type "all"; falls back to the requested ids if correlation is unavailable or fails. Applied on POST /transactions/export/pcap, /transactions/export/text, and share export links.\n',
+      ),
+    ),
+  }),
+  v.description(
+    'Use session_id for one Call-ID, or session_ids (non-empty, max 50) for an OR filter across sessions. When session_ids is set it takes precedence over session_id. Supported on messages, qos, logs, callinfo, events, sub, hepsub, and export endpoints; responses include session_id on rows for grouping. For SIP call (proto_type=1, event_type=call), POST /transactions/callinfo returns one summary object per Call-ID (ringing_seconds, call_duration_seconds, codecs, UAC/UAS, setup delays, status, from_party, ruri_party, methods_distribution for the legacy methods chart, etc.).\n',
+  ),
+)
+
+export type TransactionSessionRequestSchema = v.InferOutput<typeof TransactionSessionRequestSchema>
+
+export const ProtocolHeaderSchema = v.partial(
+  v.object({
+    dst_ip: v.string(),
+    src_ip: v.string(),
+    dst_port: v.pipe(v.number(), v.integer()),
+    src_port: v.pipe(v.number(), v.integer()),
+    protocol: v.pipe(v.number(), v.integer()),
+    capture_id: v.pipe(v.number(), v.integer()),
+    capture_pass: v.string(),
+    payload_type: v.pipe(v.number(), v.integer()),
+    time_seconds: v.pipe(v.number(), v.integer()),
+    time_useconds: v.pipe(v.number(), v.integer()),
+    protocol_family: v.pipe(v.number(), v.integer()),
+  }),
+)
+
+export type ProtocolHeaderSchema = v.InferOutput<typeof ProtocolHeaderSchema>
+
+export const DataHeaderSchema = v.partial(
+  v.object({
+    call_id: v.string(),
+    method: v.string(),
+    to_tag: v.string(),
+    to_user: v.string(),
+    from_tag: v.string(),
+    pid_user: v.string(),
+    auth_user: v.string(),
+    from_user: v.string(),
+    ruri_user: v.string(),
+    user_agent: v.string(),
+    ruri_domain: v.string(),
+  }),
+)
+
+export type DataHeaderSchema = v.InferOutput<typeof DataHeaderSchema>
+
+export const MessageSchema = v.partial(
+  v.object({
+    id: v.pipe(v.number(), v.integer()),
+    sid: v.string(),
+    protocol_header: ProtocolHeaderSchema,
+    data_header: DataHeaderSchema,
+    raw: v.string(),
+  }),
+)
+
+export type MessageSchema = v.InferOutput<typeof MessageSchema>
+
+export const CallElementSchema = v.partial(
+  v.object({
+    id: v.number(),
+    sid: v.string(),
+    dst_host: v.string(),
+    src_host: v.string(),
+    dst_id: v.string(),
+    src_id: v.string(),
+    src_ip: v.string(),
+    dst_ip: v.string(),
+    src_port: v.number(),
+    dst_port: v.number(),
+    alias_src: v.string(),
+    alias_dst: v.string(),
+    method: v.string(),
+    method_text: v.string(),
+    create_date: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    protocol: v.number(),
+    msg_color: v.string(),
+    table: v.string(),
+    ruri_user: v.string(),
+    destination: v.pipe(v.number(), v.integer()),
+    micro_ts: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    storage_lake: v.string(),
+    storage_volume: v.string(),
+  }),
+)
+
+export type CallElementSchema = v.InferOutput<typeof CallElementSchema>
+
+export const CallListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(CallElementSchema), keys: v.array(v.string()) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type CallListResponseSchema = v.InferOutput<typeof CallListResponseSchema>
+
+export const MessageResponseSchema = v.partial(v.object({ data: MessageSchema, meta: MetaSchema }))
+
+export type MessageResponseSchema = v.InferOutput<typeof MessageResponseSchema>
+
+export const MessageListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(MessageSchema) })), meta: MetaSchema }),
+)
+
+export type MessageListResponseSchema = v.InferOutput<typeof MessageListResponseSchema>
+
+export const MessageDecodedSchema = v.partial(
+  v.object({
+    data: v.array(v.object({})),
+    isup: v.pipe(
+      v.object({}),
+      v.description(
+        'ITU-T Q.763 decode of an application/isup SIP body, when the message is SIP-I.',
+      ),
+    ),
+    shark: v.pipe(
+      v.any(),
+      v.description('tshark -T json dissection when coordinator.decoder_shark.active is true.'),
+    ),
+    shark_error: v.pipe(
+      v.string(),
+      v.description('tshark failure. The rest of the decode is still returned.'),
+    ),
+  }),
+)
+
+export type MessageDecodedSchema = v.InferOutput<typeof MessageDecodedSchema>
+
+export const MessageDecodedResponseSchema = v.partial(
+  v.object({ data: MessageDecodedSchema, meta: MetaSchema }),
+)
+
+export type MessageDecodedResponseSchema = v.InferOutput<typeof MessageDecodedResponseSchema>
+
+export const SearchTransactionRtpSchema = v.partial(
+  v.object({
+    id: v.number(),
+    sid: v.string(),
+    dst_ip: v.string(),
+    src_ip: v.string(),
+    dst_port: v.number(),
+    src_port: v.number(),
+    payload_type: v.pipe(v.number(), v.integer()),
+    micro_ts: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type SearchTransactionRtpSchema = v.InferOutput<typeof SearchTransactionRtpSchema>
+
+export const SearchTransactionRtcpSchema = v.partial(
+  v.object({
+    id: v.number(),
+    sid: v.string(),
+    dst_ip: v.string(),
+    src_ip: v.string(),
+    dst_port: v.number(),
+    src_port: v.number(),
+    payload_type: v.pipe(v.number(), v.integer()),
+    micro_ts: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type SearchTransactionRtcpSchema = v.InferOutput<typeof SearchTransactionRtcpSchema>
+
+export const SearchTransactionRtpListSchema = v.partial(
+  v.object({ data: v.array(SearchTransactionRtpSchema) }),
+)
+
+export type SearchTransactionRtpListSchema = v.InferOutput<typeof SearchTransactionRtpListSchema>
+
+export const SearchTransactionRtcpListSchema = v.partial(
+  v.object({ data: v.array(SearchTransactionRtcpSchema) }),
+)
+
+export type SearchTransactionRtcpListSchema = v.InferOutput<typeof SearchTransactionRtcpListSchema>
+
+export const SearchTransactionQosSchema = v.partial(
+  v.object({
+    rtcp: SearchTransactionRtcpListSchema,
+    rtp: SearchTransactionRtpListSchema,
+    vqrtcp: v.partial(v.object({ data: v.array(v.any()) })),
+  }),
+)
+
+export type SearchTransactionQosSchema = v.InferOutput<typeof SearchTransactionQosSchema>
+
+export const SearchTransactionLogSchema = v.partial(
+  v.object({
+    capture_id: v.string(),
+    capture_pass: v.string(),
+    correlation_id: v.string(),
+    create_date: v.string(),
+    dbnode: v.string(),
+    dst_ip: v.string(),
+    src_ip: v.string(),
+    dst_port: v.number(),
+    src_port: v.number(),
+    id: v.number(),
+    payload_type: v.pipe(v.number(), v.integer()),
+    profile: v.string(),
+    proto: v.string(),
+    protocol: v.pipe(v.number(), v.integer()),
+    protocol_family: v.pipe(v.number(), v.integer()),
+    raw: v.string(),
+    sid: v.string(),
+    time_seconds: v.pipe(v.number(), v.integer()),
+    time_useconds: v.pipe(v.number(), v.integer()),
+    node: v.array(v.string()),
+  }),
+)
+
+export type SearchTransactionLogSchema = v.InferOutput<typeof SearchTransactionLogSchema>
+
+export const QosResponseSchema = v.partial(
+  v.object({ data: SearchTransactionQosSchema, meta: MetaSchema }),
+)
+
+export type QosResponseSchema = v.InferOutput<typeof QosResponseSchema>
+
+export const LogListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(SearchTransactionLogSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type LogListResponseSchema = v.InferOutput<typeof LogListResponseSchema>
+
+export const ExportRequestSchema = v.object({
+  type: v.picklist(['pcap', 'text']),
+  query: v.object({}),
+})
+
+export type ExportRequestSchema = v.InferOutput<typeof ExportRequestSchema>
+
+export const ExportResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ export_id: v.string(), status: v.string() })),
+    meta: MetaSchema,
+  }),
+)
+
+export type ExportResponseSchema = v.InferOutput<typeof ExportResponseSchema>
+
+export const ExportStatusResponseSchema = v.partial(
+  v.object({
+    data: v.partial(
+      v.object({ export_id: v.string(), status: v.string(), download_url: v.string() }),
+    ),
+    meta: MetaSchema,
+  }),
+)
+
+export type ExportStatusResponseSchema = v.InferOutput<typeof ExportStatusResponseSchema>
+
+export const ImportResponseSchema = v.partial(
+  v.object({
+    data: v.partial(
+      v.object({
+        inserted: v.pipe(v.number(), v.integer()),
+        rejected: v.pipe(v.number(), v.integer()),
+      }),
+    ),
+    meta: MetaSchema,
+  }),
+)
+
+export type ImportResponseSchema = v.InferOutput<typeof ImportResponseSchema>
+
+export const DashboardUpsertSchema = DashboardElementSchema
+
+export type DashboardUpsertSchema = v.InferOutput<typeof DashboardUpsertSchema>
+
+export const DashboardResponseSchema = v.partial(
+  v.object({ data: DashboardElementSchema, meta: MetaSchema }),
+)
+
+export type DashboardResponseSchema = v.InferOutput<typeof DashboardResponseSchema>
+
+export const DashboardListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(DashboardElementSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type DashboardListResponseSchema = v.InferOutput<typeof DashboardListResponseSchema>
+
+export const MappingSchemaSchema = v.partial(
+  v.object({
+    guid: v.string(),
+    profile: v.string(),
+    hepid: v.pipe(v.number(), v.integer()),
+    hep_alias: v.string(),
+    partid: v.pipe(v.number(), v.integer()),
+    version: v.pipe(v.number(), v.integer()),
+    retention: v.pipe(v.number(), v.integer()),
+    partition_step: v.pipe(v.number(), v.integer()),
+    create_index: v.object({}),
+    create_table: v.string(),
+    correlation_mapping: v.object({}),
+    fields_mapping: v.object({}),
+    fields_settings: v.object({}),
+    schema_mapping: v.object({}),
+    schema_settings: v.object({}),
+  }),
+)
+
+export type MappingSchemaSchema = v.InferOutput<typeof MappingSchemaSchema>
+
+export const MappingUpsertSchema = MappingSchemaSchema
+
+export type MappingUpsertSchema = v.InferOutput<typeof MappingUpsertSchema>
+
+export const MappingResponseSchema = v.partial(
+  v.object({ data: MappingSchemaSchema, meta: MetaSchema }),
+)
+
+export type MappingResponseSchema = v.InferOutput<typeof MappingResponseSchema>
+
+export const MappingListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(MappingSchemaSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type MappingListResponseSchema = v.InferOutput<typeof MappingListResponseSchema>
+
+export const SmartSearchFieldSchema = v.partial(
+  v.object({ category: v.string(), name: v.string(), value: v.string() }),
+)
+
+export type SmartSearchFieldSchema = v.InferOutput<typeof SmartSearchFieldSchema>
+
+export const MappingFieldsResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(SmartSearchFieldSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type MappingFieldsResponseSchema = v.InferOutput<typeof MappingFieldsResponseSchema>
+
+export const HepsubSchemaSchema = v.partial(
+  v.object({
+    guid: v.string(),
+    profile: v.string(),
+    hepid: v.pipe(v.number(), v.integer()),
+    hep_alias: v.string(),
+    version: v.pipe(v.number(), v.integer()),
+    mapping: v.object({}),
+  }),
+)
+
+export type HepsubSchemaSchema = v.InferOutput<typeof HepsubSchemaSchema>
+
+export const HepsubUpsertSchema = HepsubSchemaSchema
+
+export type HepsubUpsertSchema = v.InferOutput<typeof HepsubUpsertSchema>
+
+export const HepsubResponseSchema = v.partial(
+  v.object({ data: HepsubSchemaSchema, meta: MetaSchema }),
+)
+
+export type HepsubResponseSchema = v.InferOutput<typeof HepsubResponseSchema>
+
+export const HepsubListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(HepsubSchemaSchema) })), meta: MetaSchema }),
+)
+
+export type HepsubListResponseSchema = v.InferOutput<typeof HepsubListResponseSchema>
+
+export const AliasStructSchema = v.partial(
+  v.object({
+    id: v.pipe(v.number(), v.integer()),
+    guid: v.string(),
+    alias: v.string(),
+    ip: v.string(),
+    port: v.pipe(v.number(), v.integer()),
+    mask: v.pipe(v.number(), v.integer()),
+    capture_id: v.string(),
+    status: v.boolean(),
+    custom_image: v.pipe(
+      v.string(),
+      v.description('Optional image URL shown with this alias in the UI / enriched rows'),
+    ),
+    tag1: v.pipe(v.string(), v.description('Free-form tag (e.g. device type)')),
+    tag2: v.pipe(v.string(), v.description('Free-form tag (e.g. OS)')),
+    tag3: v.string(),
+    tag4: v.string(),
+  }),
+)
+
+export type AliasStructSchema = v.InferOutput<typeof AliasStructSchema>
+
+export const AliasUpsertSchema = AliasStructSchema
+
+export type AliasUpsertSchema = v.InferOutput<typeof AliasUpsertSchema>
+
+export const AliasListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(AliasStructSchema) })), meta: MetaSchema }),
+)
+
+export type AliasListResponseSchema = v.InferOutput<typeof AliasListResponseSchema>
+
+export const AuthTokenItemSchema = v.partial(
+  v.object({
+    guid: v.string(),
+    creator_guid: v.string(),
+    name: v.string(),
+    user_object: v.partial(
+      v.object({
+        username: v.string(),
+        firstname: v.string(),
+        lastname: v.string(),
+        email: v.string(),
+        user_group: v.string(),
+        id: v.pipe(v.number(), v.integer()),
+        partid: v.pipe(v.number(), v.integer()),
+      }),
+    ),
+    ip_address: v.string(),
+    create_date: v.string(),
+    lastusage_date: v.string(),
+    expire_date: v.string(),
+    usage_calls: v.pipe(v.number(), v.integer()),
+    limit_calls: v.pipe(v.number(), v.integer()),
+    active: v.boolean(),
+  }),
+)
+
+export type AuthTokenItemSchema = v.InferOutput<typeof AuthTokenItemSchema>
+
+export const AuthTokenCreateSchema = v.partial(
+  v.object({
+    name: v.string(),
+    expire_date: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+    limit_calls: v.pipe(v.number(), v.integer()),
+    active: v.boolean(),
+  }),
+)
+
+export type AuthTokenCreateSchema = v.InferOutput<typeof AuthTokenCreateSchema>
+
+export const AuthTokenUpdateSchema = AuthTokenCreateSchema
+
+export type AuthTokenUpdateSchema = v.InferOutput<typeof AuthTokenUpdateSchema>
+
+export const AuthTokenCreateResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ token: v.string() })), meta: MetaSchema }),
+)
+
+export type AuthTokenCreateResponseSchema = v.InferOutput<typeof AuthTokenCreateResponseSchema>
+
+export const AuthTokenResponseSchema = v.partial(
+  v.object({ data: AuthTokenItemSchema, meta: MetaSchema }),
+)
+
+export type AuthTokenResponseSchema = v.InferOutput<typeof AuthTokenResponseSchema>
+
+export const AuthTokenListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(AuthTokenItemSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type AuthTokenListResponseSchema = v.InferOutput<typeof AuthTokenListResponseSchema>
+
+export const AgentSubSchema = v.partial(
+  v.object({
+    uuid: v.string(),
+    gid: v.pipe(v.number(), v.integer()),
+    host: v.string(),
+    port: v.pipe(v.number(), v.integer()),
+    protocol: v.string(),
+    path: v.string(),
+    node: v.string(),
+    type: v.string(),
+    ttl: v.pipe(v.number(), v.integer()),
+    create_date: v.string(),
+    expire_date: v.string(),
+    active: v.pipe(v.number(), v.integer()),
+  }),
+)
+
+export type AgentSubSchema = v.InferOutput<typeof AgentSubSchema>
+
+export const AgentSubUpsertSchema = AgentSubSchema
+
+export type AgentSubUpsertSchema = v.InferOutput<typeof AgentSubUpsertSchema>
+
+export const AgentSubResponseSchema = v.partial(
+  v.object({ data: AgentSubSchema, meta: MetaSchema }),
+)
+
+export type AgentSubResponseSchema = v.InferOutput<typeof AgentSubResponseSchema>
+
+export const AgentSubListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(AgentSubSchema) })), meta: MetaSchema }),
+)
+
+export type AgentSubListResponseSchema = v.InferOutput<typeof AgentSubListResponseSchema>
+
+export const AgentTypeListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type AgentTypeListResponseSchema = v.InferOutput<typeof AgentTypeListResponseSchema>
+
+export const AgentSearchRequestSchema = v.partial(v.object({ guid: v.string(), type: v.string() }))
+
+export type AgentSearchRequestSchema = v.InferOutput<typeof AgentSearchRequestSchema>
+
+export const NodeSchema = v.partial(
+  v.object({
+    arhive: v.boolean(),
+    db_archive: v.string(),
+    db_name: v.string(),
+    host: v.string(),
+    name: v.string(),
+    node: v.string(),
+    online: v.boolean(),
+    primary: v.boolean(),
+    table_prefix: v.string(),
+    value: v.string(),
+  }),
+)
+
+export type NodeSchema = v.InferOutput<typeof NodeSchema>
+
+export const NodeListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(NodeSchema) })), meta: MetaSchema }),
+)
+
+export type NodeListResponseSchema = v.InferOutput<typeof NodeListResponseSchema>
+
+export const ModulesStatusResponseSchema = v.partial(
+  v.object({
+    data: v.partial(
+      v.object({
+        loki: v.partial(
+          v.object({ enable: v.boolean(), template: v.string(), external_url: v.string() }),
+        ),
+      }),
+    ),
+    meta: MetaSchema,
+  }),
+)
+
+export type ModulesStatusResponseSchema = v.InferOutput<typeof ModulesStatusResponseSchema>
+
+export const StatisticQuerySchema = v.partial(
+  v.object({
+    param: v.partial(
+      v.object({
+        limit: v.pipe(v.number(), v.integer()),
+        precision: v.pipe(v.number(), v.integer()),
+        query: v.array(
+          v.partial(
+            v.object({
+              main: v.string(),
+              database: v.string(),
+              retention: v.string(),
+              rawquery: v.string(),
+              type: v.array(v.string()),
+              tag: v.array(v.string()),
+            }),
+          ),
+        ),
+        bfrom: v.pipe(v.number(), v.integer()),
+        total: v.boolean(),
+      }),
+    ),
+    timestamp: v.partial(
+      v.object({
+        from: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+        to: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+      }),
+    ),
+  }),
+)
+
+export type StatisticQuerySchema = v.InferOutput<typeof StatisticQuerySchema>
+
+export const StatisticResponseSchema = v.partial(
+  v.object({ data: v.object({}), total: v.pipe(v.number(), v.integer()), meta: MetaSchema }),
+)
+
+export type StatisticResponseSchema = v.InferOutput<typeof StatisticResponseSchema>
+
+export const StatisticDbResponseSchema = v.partial(
+  v.object({
+    data: v.object({}),
+    status: v.string(),
+    total: v.pipe(v.number(), v.integer()),
+    meta: MetaSchema,
+  }),
+)
+
+export type StatisticDbResponseSchema = v.InferOutput<typeof StatisticDbResponseSchema>
+
+export const StatisticMeasurementsResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type StatisticMeasurementsResponseSchema = v.InferOutput<
+  typeof StatisticMeasurementsResponseSchema
+>
+
+export const StatisticMetricsResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type StatisticMetricsResponseSchema = v.InferOutput<typeof StatisticMetricsResponseSchema>
+
+export const StatisticTagsResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type StatisticTagsResponseSchema = v.InferOutput<typeof StatisticTagsResponseSchema>
+
+export const LokiLabelsResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type LokiLabelsResponseSchema = v.InferOutput<typeof LokiLabelsResponseSchema>
+
+export const LokiValuesResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.string()) })), meta: MetaSchema }),
+)
+
+export type LokiValuesResponseSchema = v.InferOutput<typeof LokiValuesResponseSchema>
+
+export const LokiQuerySchema = v.partial(
+  v.object({
+    param: v.partial(
+      v.object({
+        limit: v.pipe(v.number(), v.integer()),
+        search: v.string(),
+        server: v.string(),
+        timezone: v.object({}),
+      }),
+    ),
+    timestamp: v.partial(
+      v.object({
+        from: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+        to: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.description('Unix epoch milliseconds (UTC).'),
+        ),
+      }),
+    ),
+  }),
+)
+
+export type LokiQuerySchema = v.InferOutput<typeof LokiQuerySchema>
+
+export const LokiQueryResponseSchema = v.partial(
+  v.object({
+    data: v.array(
+      v.partial(
+        v.object({
+          custom_1: v.string(),
+          custom_2: v.string(),
+          id: v.pipe(v.number(), v.integer()),
+          micro_ts: v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+        }),
+      ),
+    ),
+    total: v.pipe(v.number(), v.integer()),
+    meta: MetaSchema,
+  }),
+)
+
+export type LokiQueryResponseSchema = v.InferOutput<typeof LokiQueryResponseSchema>
+
+export const GrafanaStatusResponseSchema = v.partial(
+  v.object({ data: v.object({}), meta: MetaSchema }),
+)
+
+export type GrafanaStatusResponseSchema = v.InferOutput<typeof GrafanaStatusResponseSchema>
+
+export const GrafanaFoldersResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(v.object({})) })), meta: MetaSchema }),
+)
+
+export type GrafanaFoldersResponseSchema = v.InferOutput<typeof GrafanaFoldersResponseSchema>
+
+export const GrafanaDashboardResponseSchema = v.partial(
+  v.object({ data: v.object({}), meta: MetaSchema }),
+)
+
+export type GrafanaDashboardResponseSchema = v.InferOutput<typeof GrafanaDashboardResponseSchema>
+
+export const GlobalSettingUpsertSchema = v.object({
+  guid: v.optional(v.string()),
+  partid: v.optional(v.pipe(v.number(), v.integer())),
+  category: v.string(),
+  param: v.optional(v.string()),
+  data: v.optional(v.object({})),
+})
+
+export type GlobalSettingUpsertSchema = v.InferOutput<typeof GlobalSettingUpsertSchema>
+
+export const GlobalSettingSchema = v.partial(
+  v.object({
+    id: v.pipe(v.number(), v.integer()),
+    guid: v.string(),
+    partid: v.pipe(v.number(), v.integer()),
+    category: v.string(),
+    param: v.string(),
+    data: v.object({}),
+  }),
+)
+
+export type GlobalSettingSchema = v.InferOutput<typeof GlobalSettingSchema>
+
+export const GlobalSettingListResponseSchema = v.partial(
+  v.object({
+    data: v.partial(v.object({ items: v.array(GlobalSettingSchema) })),
+    meta: MetaSchema,
+  }),
+)
+
+export type GlobalSettingListResponseSchema = v.InferOutput<typeof GlobalSettingListResponseSchema>
+
+export const GlobalSettingResponseSchema = v.partial(
+  v.object({ data: GlobalSettingSchema, meta: MetaSchema }),
+)
+
+export type GlobalSettingResponseSchema = v.InferOutput<typeof GlobalSettingResponseSchema>
+
+export const HepScriptUpsertSchema = v.partial(
+  v.object({
+    guid: v.string(),
+    profile: v.string(),
+    hep_alias: v.string(),
+    type: v.string(),
+    hepid: v.pipe(v.number(), v.integer()),
+    status: v.boolean(),
+    script: v.string(),
+  }),
+)
+
+export type HepScriptUpsertSchema = v.InferOutput<typeof HepScriptUpsertSchema>
+
+export const HepScriptSchema = v.partial(
+  v.object({
+    id: v.pipe(v.number(), v.integer()),
+    guid: v.string(),
+    profile: v.string(),
+    hep_alias: v.string(),
+    type: v.string(),
+    hepid: v.pipe(v.number(), v.integer()),
+    status: v.boolean(),
+    script: v.string(),
+  }),
+)
+
+export type HepScriptSchema = v.InferOutput<typeof HepScriptSchema>
+
+export const HepScriptListResponseSchema = v.partial(
+  v.object({ data: v.partial(v.object({ items: v.array(HepScriptSchema) })), meta: MetaSchema }),
+)
+
+export type HepScriptListResponseSchema = v.InferOutput<typeof HepScriptListResponseSchema>
+
+export const HepScriptResponseSchema = v.partial(
+  v.object({ data: HepScriptSchema, meta: MetaSchema }),
+)
+
+export type HepScriptResponseSchema = v.InferOutput<typeof HepScriptResponseSchema>

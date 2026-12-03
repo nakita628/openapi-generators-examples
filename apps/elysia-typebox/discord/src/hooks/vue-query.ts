@@ -7,63 +7,7 @@ import type {
 } from '@tanstack/vue-query'
 import { computed, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
-import type { Static } from 'elysia'
-import type { WidgetResponseSchema } from '../components/schemas'
-import { client, clientOrigin } from '../lib'
-
-const ISO8601 =
-  /(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))/u
-
-const FORMAL_DATE =
-  /(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{2}\s\d{4}\s\d{2}:\d{2}:\d{2}\sGMT(?:\+|-)\d{4}\s\([^)]+\)/u
-
-const SHORTENED_DATE =
-  /^(?:(?:(?:(?:0?[1-9]|[12][0-9]|3[01])[/\s-](?:0?[1-9]|1[0-2])[/\s-](?:19|20)\d{2})|(?:(?:19|20)\d{2}[/\s-](?:0?[1-9]|1[0-2])[/\s-](?:0?[1-9]|[12][0-9]|3[01]))))(?:\s(?:1[012]|0?[1-9]):[0-5][0-9](?::[0-5][0-9])?(?:\s[AP]M)?)?$/u
-
-function reviveDate(_key: string, value: unknown) {
-  if (typeof value !== 'string') return value
-  const text = value.replace(/"/gu, '')
-  if (!ISO8601.test(text) && !FORMAL_DATE.test(text) && !SHORTENED_DATE.test(text)) return value
-  const date = new Date(text)
-  return Number.isNaN(date.getTime()) ? value : date
-}
-
-async function readResponse(res: Response, as: 'json' | 'text' | 'bytes' = 'json') {
-  if (res.ok && as === 'bytes') return res.arrayBuffer()
-  const text = await res.text()
-  if (res.ok) {
-    if (as === 'text') return text
-    return text === '' ? undefined : JSON.parse(text, reviveDate)
-  }
-  let error: unknown
-  try {
-    error = JSON.parse(text, reviveDate)
-  } catch {
-    error = Object.assign(new Error(`${res.status} ${res.statusText}`.trim()), {
-      status: res.status,
-      value: text,
-    })
-  }
-  throw error
-}
-
-function toSearch(query: Record<string, unknown> | undefined) {
-  const search = new URLSearchParams()
-  for (const [key, value] of Object.entries(query ?? {})) {
-    for (const item of Array.isArray(value) ? value : [value]) {
-      if (item === undefined || item === null) continue
-      search.append(
-        key,
-        item instanceof Date
-          ? item.toISOString()
-          : typeof item === 'object'
-            ? JSON.stringify(item)
-            : String(item),
-      )
-    }
-  }
-  return search
-}
+import { client } from '../lib'
 
 export function getApplicationsKey() {
   return ['applications'] as const
@@ -16041,46 +15985,60 @@ export function usePatchGuildsGuildIdWidget<
   )
 }
 
-export function getGuildsGuildIdWidgetJsonQueryKey(params: MaybeRefOrGetter<string>) {
+export function getGuildsGuildIdWidgetJsonQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
+) {
   return ['guilds', '/guilds/{guild_id}/widget.json', toValue(params)] as const
 }
 
 export function getGuildsGuildIdWidgetJsonQueryOptions(
-  params: MaybeRefOrGetter<string>,
-  options?: { headers?: Record<string, string> },
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
+  options?: Parameters<ReturnType<typeof client.guilds>['widget.json']['get']>[0],
 ) {
   return {
     queryKey: computed(() => getGuildsGuildIdWidgetJsonQueryKey(params)),
     queryFn: async ({ signal }: QueryFunctionContext) => {
-      const res = await fetch(
-        `${clientOrigin}/guilds/${encodeURIComponent(toValue(params))}/widget.json`,
-        { headers: options?.headers, signal },
-      )
-      return readResponse(res)
+      const { data, error } = await client
+        .guilds(toValue(params))
+        ['widget.json'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
     },
   }
 }
 
 export function useGuildsGuildIdWidgetJson<
-  TData = Static<typeof WidgetResponseSchema>,
-  TError = unknown,
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.json']['get']>>['error'],
+    null
+  >,
 >(
-  params: MaybeRefOrGetter<string>,
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
   options?: {
     query?: Omit<
       Extract<
         UseQueryOptions<
-          Static<typeof WidgetResponseSchema>,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.json']['get']>>,
+            { error: null }
+          >['data'],
           TError,
           TData,
-          Static<typeof WidgetResponseSchema>,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.json']['get']>>,
+            { error: null }
+          >['data'],
           ReturnType<typeof getGuildsGuildIdWidgetJsonQueryKey>
         >,
         { queryKey: unknown }
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string> }
+    options?: Parameters<ReturnType<typeof client.guilds>['widget.json']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
@@ -16090,11 +16048,11 @@ export function useGuildsGuildIdWidgetJson<
       ...queryOptions,
       queryKey: computed(() => getGuildsGuildIdWidgetJsonQueryKey(params)),
       queryFn: async ({ signal }) => {
-        const res = await fetch(
-          `${clientOrigin}/guilds/${encodeURIComponent(toValue(params))}/widget.json`,
-          { headers: clientOptions?.headers, signal },
-        )
-        return readResponse(res)
+        const { data, error } = await client
+          .guilds(toValue(params))
+          ['widget.json'].get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
       },
     },
     queryClient,
@@ -16102,47 +16060,61 @@ export function useGuildsGuildIdWidgetJson<
 }
 
 export function getGuildsGuildIdWidgetPngQueryKey(
-  params: MaybeRefOrGetter<string>,
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> },
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
+  options?: Parameters<ReturnType<typeof client.guilds>['widget.png']['get']>[0],
 ) {
-  const { headers: _a, ...keyArgs } = options ?? {}
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return ['guilds', '/guilds/{guild_id}/widget.png', toValue(params), keyArgs] as const
 }
 
 export function getGuildsGuildIdWidgetPngQueryOptions(
-  params: MaybeRefOrGetter<string>,
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> },
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
+  options?: Parameters<ReturnType<typeof client.guilds>['widget.png']['get']>[0],
 ) {
   return {
     queryKey: computed(() => getGuildsGuildIdWidgetPngQueryKey(params, options)),
     queryFn: async ({ signal }: QueryFunctionContext) => {
-      const search = toSearch(options?.query)
-      const res = await fetch(
-        `${clientOrigin}/guilds/${encodeURIComponent(toValue(params))}/widget.png${search.size ? `?${search}` : ''}`,
-        { headers: options?.headers, signal },
-      )
-      return readResponse(res, 'bytes')
+      const { data, error } = await client
+        .guilds(toValue(params))
+        ['widget.png'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
     },
   }
 }
 
-export function useGuildsGuildIdWidgetPng<TData = ArrayBuffer, TError = unknown>(
-  params: MaybeRefOrGetter<string>,
+export function useGuildsGuildIdWidgetPng<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.png']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.png']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.guilds>[0]>,
   options?: {
     query?: Omit<
       Extract<
         UseQueryOptions<
-          ArrayBuffer,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.png']['get']>>,
+            { error: null }
+          >['data'],
           TError,
           TData,
-          ArrayBuffer,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.guilds>['widget.png']['get']>>,
+            { error: null }
+          >['data'],
           ReturnType<typeof getGuildsGuildIdWidgetPngQueryKey>
         >,
         { queryKey: unknown }
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+    options?: Parameters<ReturnType<typeof client.guilds>['widget.png']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
@@ -16152,12 +16124,11 @@ export function useGuildsGuildIdWidgetPng<TData = ArrayBuffer, TError = unknown>
       ...queryOptions,
       queryKey: computed(() => getGuildsGuildIdWidgetPngQueryKey(params, clientOptions)),
       queryFn: async ({ signal }) => {
-        const search = toSearch(clientOptions?.query)
-        const res = await fetch(
-          `${clientOrigin}/guilds/${encodeURIComponent(toValue(params))}/widget.png${search.size ? `?${search}` : ''}`,
-          { headers: clientOptions?.headers, signal },
-        )
-        return readResponse(res, 'bytes')
+        const { data, error } = await client
+          .guilds(toValue(params))
+          ['widget.png'].get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
       },
     },
     queryClient,

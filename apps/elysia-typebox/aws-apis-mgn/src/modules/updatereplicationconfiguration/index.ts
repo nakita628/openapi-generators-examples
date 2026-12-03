@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  ARNSchema,
+  AccessDeniedExceptionSchema,
+  BooleanSchema,
+  BoundedStringSchema,
+  ConflictExceptionSchema,
+  EC2InstanceTypeSchema,
+  PositiveIntegerSchema,
+  ReplicationConfigurationSchema,
+  ReplicationConfigurationDataPlaneRoutingSchema,
+  ReplicationConfigurationDefaultLargeStagingDiskTypeSchema,
+  ReplicationConfigurationEbsEncryptionSchema,
+  ReplicationConfigurationReplicatedDiskSchema,
+  ReplicationConfigurationReplicatedDiskStagingDiskTypeSchema,
+  ReplicationConfigurationReplicatedDisksSchema,
+  ReplicationServersSecurityGroupsIDsSchema,
+  ResourceNotFoundExceptionSchema,
+  SecurityGroupIDSchema,
+  SmallBoundedStringSchema,
+  SourceServerIDSchema,
+  SubnetIDSchema,
+  TagValueSchema,
+  TagsMapSchema,
+  UninitializedAccountExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { UpdatereplicationconfigurationModel } from './model'
+
+export const updatereplicationconfiguration = new Elysia()
+  .model({
+    ARN: ARNSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Boolean: BooleanSchema,
+    BoundedString: BoundedStringSchema,
+    ConflictException: ConflictExceptionSchema,
+    EC2InstanceType: EC2InstanceTypeSchema,
+    PositiveInteger: PositiveIntegerSchema,
+    ReplicationConfiguration: ReplicationConfigurationSchema,
+    ReplicationConfigurationDataPlaneRouting: ReplicationConfigurationDataPlaneRoutingSchema,
+    ReplicationConfigurationDefaultLargeStagingDiskType:
+      ReplicationConfigurationDefaultLargeStagingDiskTypeSchema,
+    ReplicationConfigurationEbsEncryption: ReplicationConfigurationEbsEncryptionSchema,
+    ReplicationConfigurationReplicatedDisk: ReplicationConfigurationReplicatedDiskSchema,
+    ReplicationConfigurationReplicatedDiskStagingDiskType:
+      ReplicationConfigurationReplicatedDiskStagingDiskTypeSchema,
+    ReplicationConfigurationReplicatedDisks: ReplicationConfigurationReplicatedDisksSchema,
+    ReplicationServersSecurityGroupsIDs: ReplicationServersSecurityGroupsIDsSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SecurityGroupID: SecurityGroupIDSchema,
+    SmallBoundedString: SmallBoundedStringSchema,
+    SourceServerID: SourceServerIDSchema,
+    SubnetID: SubnetIDSchema,
+    TagValue: TagValueSchema,
+    TagsMap: TagsMapSchema,
+    UninitializedAccountException: UninitializedAccountExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/UpdateReplicationConfiguration', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: UpdatereplicationconfigurationModel.UpdateReplicationConfigurationHeaders,
+    body: UpdatereplicationconfigurationModel.UpdateReplicationConfigurationBody,
+    response: {
+      200: 'ReplicationConfiguration',
+      480: 'UninitializedAccountException',
+      481: 'ResourceNotFoundException',
+      482: 'ValidationException',
+      483: 'AccessDeniedException',
+      484: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Allows you to update multiple ReplicationConfigurations by Source Server ID.',
+      operationId: 'UpdateReplicationConfiguration',
+    },
+  })

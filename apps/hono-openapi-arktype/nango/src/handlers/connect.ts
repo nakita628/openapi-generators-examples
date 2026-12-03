@@ -1,0 +1,85 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ConnectSessionInputSchema,
+  ConnectSessionReconnectInputSchema,
+  ConnectSessionSchema,
+  BadRequestResponse,
+  UnauthorizedResponse,
+  NotFoundResponse,
+} from '../components'
+
+export const connectHandler = new Hono()
+  .post(
+    '/connect/sessions',
+    describeRoute({
+      summary: 'Create connect session',
+      description: 'Create a new connect session',
+      responses: {
+        '201': {
+          description: 'Successfully created a connect session',
+          content: {
+            'application/json': { schema: resolver(type({ data: ConnectSessionSchema })) },
+          },
+        },
+        '400': BadRequestResponse,
+        '401': UnauthorizedResponse,
+      },
+    }),
+    validator('json', ConnectSessionInputSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/connect/sessions/reconnect',
+    describeRoute({
+      summary: 'Reconnect with connect session',
+      description:
+        "Create a new connect session to reconnect to a specific integration. The token is used like a standard connect session.\nOnly connections created with a connect session are compatible with this endpoint.\nUse this method when a user needs to input new credentials or to manually refresh token.\nThe connection keeps its connection ID. When the user authorizes, the connection's tags are replaced by the ones built from `tags` and `end_user`. If that leaves no tags, for example when neither is passed or `tags` is `{}`, the connection keeps its existing tags.\n",
+      responses: {
+        '201': {
+          description: 'Successfully created a connect session',
+          content: {
+            'application/json': { schema: resolver(type({ data: ConnectSessionSchema })) },
+          },
+        },
+        '400': BadRequestResponse,
+        '401': UnauthorizedResponse,
+      },
+    }),
+    validator('json', ConnectSessionReconnectInputSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/connect/session',
+    describeRoute({
+      summary: 'Get connect session',
+      description: 'Retrieve a connect session',
+      responses: {
+        '200': {
+          description: 'Successfully retrieved a connect session',
+          content: {
+            'application/json': { schema: resolver(type({ data: ConnectSessionSchema })) },
+          },
+        },
+        '400': BadRequestResponse,
+        '401': UnauthorizedResponse,
+        '404': NotFoundResponse,
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/connect/session',
+    describeRoute({
+      summary: 'Delete connect session',
+      description: 'Delete a connect session',
+      responses: {
+        '204': { description: 'Successfully deleted a connect session' },
+        '400': BadRequestResponse,
+        '401': UnauthorizedResponse,
+        '404': NotFoundResponse,
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

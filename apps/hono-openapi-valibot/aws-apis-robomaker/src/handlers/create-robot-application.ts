@@ -1,0 +1,133 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  InvalidParameterExceptionSchema,
+  ThrottlingExceptionSchema,
+  InternalServerExceptionSchema,
+  TagValueSchema,
+  LimitExceededExceptionSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  CreateRobotApplicationResponseSchema,
+  SourceConfigSchema,
+  RobotSoftwareSuiteTypeSchema,
+  RobotSoftwareSuiteVersionTypeSchema,
+  RepositoryUrlSchema,
+} from '../components'
+
+export const createRobotApplicationHandler = new Hono().post(
+  '/createRobotApplication',
+  describeRoute({
+    operationId: 'CreateRobotApplication',
+    description: 'Creates a robot application. ',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(CreateRobotApplicationResponseSchema) } },
+      },
+      '480': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceAlreadyExistsException',
+        content: { 'application/json': { schema: resolver(ResourceAlreadyExistsExceptionSchema) } },
+      },
+      '482': {
+        description: 'LimitExceededException',
+        content: { 'application/json': { schema: resolver(LimitExceededExceptionSchema) } },
+      },
+      '483': {
+        description: 'ThrottlingException',
+        content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+      },
+      '484': {
+        description: 'InternalServerException',
+        content: { 'application/json': { schema: resolver(InternalServerExceptionSchema) } },
+      },
+      '485': {
+        description: 'IdempotentParameterMismatchException',
+        content: {
+          'application/json': { schema: resolver(IdempotentParameterMismatchExceptionSchema) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.partial(
+      v.object({
+        'x-amz-content-sha256': v.string(),
+        'x-amz-date': v.string(),
+        'x-amz-algorithm': v.string(),
+        'x-amz-credential': v.string(),
+        'x-amz-security-token': v.string(),
+        'x-amz-signature': v.string(),
+        'x-amz-signedheaders': v.string(),
+      }),
+    ),
+  ),
+  validator(
+    'json',
+    v.object({
+      name: v.pipe(
+        v.pipe(v.string(), v.regex(/[a-zA-Z0-9_\-]*/), v.minCodePoints(1), v.maxCodePoints(255)),
+        v.description('The name of the robot application.'),
+      ),
+      sources: v.optional(
+        v.pipe(v.array(SourceConfigSchema), v.description('The sources of the robot application.')),
+      ),
+      robotSoftwareSuite: v.pipe(
+        v.partial(
+          v.object({
+            name: v.intersect([
+              RobotSoftwareSuiteTypeSchema,
+              v.pipe(
+                v.any(),
+                v.description('The name of the robot software suite (ROS distribution).'),
+              ),
+            ]),
+            version: v.intersect([
+              RobotSoftwareSuiteVersionTypeSchema,
+              v.pipe(
+                v.any(),
+                v.description('The version of the robot software suite (ROS distribution).'),
+              ),
+            ]),
+          }),
+        ),
+        v.description('Information about a robot software suite (ROS distribution).'),
+      ),
+      tags: v.optional(
+        v.pipe(
+          v.record(v.string(), TagValueSchema),
+          v.description(
+            'A map that contains tag keys and tag values that are attached to the robot application.',
+          ),
+        ),
+      ),
+      environment: v.optional(
+        v.pipe(
+          v.partial(
+            v.object({
+              uri: v.intersect([
+                RepositoryUrlSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'The Docker image URI for either your robot or simulation applications.',
+                  ),
+                ),
+              ]),
+            }),
+          ),
+          v.description(
+            'The object that contains the Docker image URI for either your robot or simulation applications.',
+          ),
+        ),
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,14 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { ListEnvironmentTemplatesOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetAwsProton20200720ListEnvironmentTemplatesRouter = t.router({
+  postXAmzTargetAwsProton20200720ListEnvironmentTemplates: t.procedure
+    .input(type({ 'maxResults?': 'string', 'nextToken?': 'string' }))
+    .output(ListEnvironmentTemplatesOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

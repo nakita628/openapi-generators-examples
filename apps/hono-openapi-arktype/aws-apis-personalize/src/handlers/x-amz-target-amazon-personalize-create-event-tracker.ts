@@ -1,0 +1,67 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidInputExceptionSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  LimitExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceInUseExceptionSchema,
+  TooManyTagsExceptionSchema,
+  CreateEventTrackerResponseSchema,
+  CreateEventTrackerRequestSchema,
+} from '../components'
+
+export const xAmzTargetAmazonPersonalizeCreateEventTrackerHandler = new Hono().post(
+  '/#X-Amz-Target=AmazonPersonalize.CreateEventTracker',
+  describeRoute({
+    operationId: 'CreateEventTracker',
+    description:
+      '<p>Creates an event tracker that you use when adding event data to a specified dataset group using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UBS_PutEvents.html">PutEvents</a> API.</p> <note> <p>Only one event tracker can be associated with a dataset group. You will get an error if you call <code>CreateEventTracker</code> using the same dataset group as an existing event tracker.</p> </note> <p>When you create an event tracker, the response includes a tracking ID, which you pass as a parameter when you use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UBS_PutEvents.html">PutEvents</a> operation. Amazon Personalize then appends the event data to the Interactions dataset of the dataset group you specify in your event tracker. </p> <p>The event tracker can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING &gt; CREATE IN_PROGRESS &gt; ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING &gt; DELETE IN_PROGRESS</p> </li> </ul> <p>To get the status of the event tracker, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeEventTracker.html">DescribeEventTracker</a>.</p> <note> <p>The event tracker must be in the ACTIVE state before using the tracking ID.</p> </note> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListEventTrackers.html">ListEventTrackers</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeEventTracker.html">DescribeEventTracker</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteEventTracker.html">DeleteEventTracker</a> </p> </li> </ul>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(CreateEventTrackerResponseSchema) } },
+      },
+      '480': {
+        description: 'InvalidInputException',
+        content: { 'application/json': { schema: resolver(InvalidInputExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceAlreadyExistsException',
+        content: { 'application/json': { schema: resolver(ResourceAlreadyExistsExceptionSchema) } },
+      },
+      '482': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'LimitExceededException',
+        content: { 'application/json': { schema: resolver(LimitExceededExceptionSchema) } },
+      },
+      '484': {
+        description: 'ResourceInUseException',
+        content: { 'application/json': { schema: resolver(ResourceInUseExceptionSchema) } },
+      },
+      '485': {
+        description: 'TooManyTagsException',
+        content: { 'application/json': { schema: resolver(TooManyTagsExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'AmazonPersonalize.CreateEventTracker'",
+    }),
+  ),
+  validator('json', CreateEventTrackerRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

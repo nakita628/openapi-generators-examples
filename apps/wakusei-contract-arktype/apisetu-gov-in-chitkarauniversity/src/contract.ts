@@ -1,0 +1,30 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { ConsentArtifactSchemaSchema } from './components'
+
+export const contract = {
+  postDgcerCertificate: oc
+    .route({
+      method: 'POST',
+      path: '/dgcer/certificate',
+      tags: ['APIs'],
+      summary: 'Degree/ Diploma Certificate',
+      description: 'API to verify Degree/ Diploma Certificate.',
+      successDescription:
+        'The certificate data in response body in PDF, XML or JSON format as requested in format parameter.',
+    })
+    .input(
+      type({
+        'certificateParameters?': type({
+          DEGREE: type('string').describe('Degree Name'),
+          FullName: type('string').describe('Full name'),
+          RROLL: type('string').describe('Roll No.'),
+        }),
+        'consentArtifact?': ConsentArtifactSchemaSchema,
+        format: type("'pdf'").describe('The format of the certificate in response.'),
+        txnId: type('string.uuid').describe(
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        ),
+      }),
+    ),
+}

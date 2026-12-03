@@ -1,0 +1,100 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AppBoundaryKeySchema,
+  CloudFormationCostEstimationResourceCollectionFilterSchema,
+  ConflictExceptionSchema,
+  CostSchema,
+  CostEstimationResourceCollectionFilterSchema,
+  CostEstimationServiceResourceCountSchema,
+  CostEstimationServiceResourceStateSchema,
+  CostEstimationStackNamesSchema,
+  CostEstimationStatusSchema,
+  CostEstimationTagValuesSchema,
+  CostEstimationTimeRangeSchema,
+  GetCostEstimationResponseSchema,
+  InternalServerExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceTypeSchema,
+  ServiceResourceCostSchema,
+  ServiceResourceCostsSchema,
+  StackNameSchema,
+  StartCostEstimationResponseSchema,
+  TagCostEstimationResourceCollectionFilterSchema,
+  TagCostEstimationResourceCollectionFiltersSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UuidNextTokenSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { CostEstimationModel } from './model'
+
+export const costEstimation = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AppBoundaryKey: AppBoundaryKeySchema,
+    CloudFormationCostEstimationResourceCollectionFilter:
+      CloudFormationCostEstimationResourceCollectionFilterSchema,
+    ConflictException: ConflictExceptionSchema,
+    Cost: CostSchema,
+    CostEstimationResourceCollectionFilter: CostEstimationResourceCollectionFilterSchema,
+    CostEstimationServiceResourceCount: CostEstimationServiceResourceCountSchema,
+    CostEstimationServiceResourceState: CostEstimationServiceResourceStateSchema,
+    CostEstimationStackNames: CostEstimationStackNamesSchema,
+    CostEstimationStatus: CostEstimationStatusSchema,
+    CostEstimationTagValues: CostEstimationTagValuesSchema,
+    CostEstimationTimeRange: CostEstimationTimeRangeSchema,
+    GetCostEstimationResponse: GetCostEstimationResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceResourceCost: ServiceResourceCostSchema,
+    ServiceResourceCosts: ServiceResourceCostsSchema,
+    StackName: StackNameSchema,
+    StartCostEstimationResponse: StartCostEstimationResponseSchema,
+    TagCostEstimationResourceCollectionFilter: TagCostEstimationResourceCollectionFilterSchema,
+    TagCostEstimationResourceCollectionFilters: TagCostEstimationResourceCollectionFiltersSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    UuidNextToken: UuidNextTokenSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .get('/cost-estimation', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: CostEstimationModel.GetCostEstimationQuery,
+    headers: CostEstimationModel.GetCostEstimationHeaders,
+    response: {
+      200: 'GetCostEstimationResponse',
+      480: 'AccessDeniedException',
+      481: 'InternalServerException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Returns an estimate of the monthly cost for DevOps Guru to analyze your Amazon Web Services resources. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/cost-estimate.html">Estimate your Amazon DevOps Guru costs</a> and <a href="http://aws.amazon.com/devops-guru/pricing/">Amazon DevOps Guru pricing</a>.',
+      operationId: 'GetCostEstimation',
+    },
+  })
+  .put('/cost-estimation', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CostEstimationModel.StartCostEstimationHeaders,
+    body: CostEstimationModel.StartCostEstimationBody,
+    response: {
+      200: 'StartCostEstimationResponse',
+      480: 'AccessDeniedException',
+      481: 'ConflictException',
+      482: 'InternalServerException',
+      483: 'ResourceNotFoundException',
+      484: 'ThrottlingException',
+      485: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Starts the creation of an estimate of the monthly cost to analyze your Amazon Web Services resources.',
+      operationId: 'StartCostEstimation',
+    },
+  })

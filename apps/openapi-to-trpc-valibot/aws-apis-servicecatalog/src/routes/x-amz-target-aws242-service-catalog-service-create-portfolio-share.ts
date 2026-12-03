@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { CreatePortfolioShareInputSchema, CreatePortfolioShareOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetAWS242ServiceCatalogServiceCreatePortfolioShareRouter = t.router({
+  postXAmzTargetAWS242ServiceCatalogServiceCreatePortfolioShare: t.procedure
+    .input(CreatePortfolioShareInputSchema)
+    .output(CreatePortfolioShareOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,130 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { InputContentSchema, ContentClassifiersSchema } from '../components'
+
+export const humanLoopsHandler = new Hono()
+  .get(
+    '/human-loops/:HumanLoopName',
+    sValidator(
+      'param',
+      type({
+        HumanLoopName: type('string')
+          .and(/^[a-z0-9](-*[a-z0-9])*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters')),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/human-loops/:HumanLoopName',
+    sValidator(
+      'param',
+      type({
+        HumanLoopName: type('string')
+          .and(/^[a-z0-9](-*[a-z0-9])*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters')),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/human-loops',
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        HumanLoopName: type('string')
+          .and(/^[a-z0-9](-*[a-z0-9])*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters'))
+          .describe('The name of the human loop.'),
+        FlowDefinitionArn: type('string')
+          .and(/arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:flow-definition\/.*/)
+          .narrow((data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'))
+          .describe(
+            'The Amazon Resource Name (ARN) of the flow definition associated with this human loop.',
+          ),
+        HumanLoopInput: type({
+          'InputContent?': type(InputContentSchema).and(
+            type('unknown').describe(
+              'Serialized input from the human loop. The input must be a string representation of a file in JSON format.',
+            ),
+          ),
+        }).describe('An object containing the human loop input in JSON format.'),
+        'DataAttributes?': type({
+          'ContentClassifiers?': type(ContentClassifiersSchema).and(
+            type('unknown').describe(
+              '<p>Declares that your content is free of personally identifiable information or adult content.</p> <p>Amazon SageMaker can restrict the Amazon Mechanical Turk workers who can view your task based on this information.</p>',
+            ),
+          ),
+        }).describe(
+          'Attributes of the data specified by the customer. Use these to describe the data to be labeled.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/human-loops/stop',
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      type({
+        HumanLoopName: type('string')
+          .and(/^[a-z0-9](-*[a-z0-9])*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters'))
+          .describe('The name of the human loop that you want to stop.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

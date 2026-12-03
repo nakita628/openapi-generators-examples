@@ -1,0 +1,205 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const PostsJsonModel = {
+  listPostsQuery: t.Object({ before: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+  listPostsResponse200: t.Object(
+    {
+      latest_posts: t.Array(
+        t.Object(
+          {
+            id: t.Integer({ maximum: 9007199254740991 }),
+            name: t.Union([t.String(), t.Null()]),
+            username: t.String(),
+            avatar_template: t.String(),
+            created_at: t.String(),
+            cooked: t.String(),
+            post_number: t.Integer({ maximum: 9007199254740991 }),
+            post_type: t.Integer({ maximum: 9007199254740991 }),
+            posts_count: t.Integer({ maximum: 9007199254740991 }),
+            updated_at: t.String(),
+            reply_count: t.Integer({ maximum: 9007199254740991 }),
+            reply_to_post_number: t.Union([t.String(), t.Null()]),
+            quote_count: t.Integer({ maximum: 9007199254740991 }),
+            incoming_link_count: t.Integer({ maximum: 9007199254740991 }),
+            reads: t.Integer({ maximum: 9007199254740991 }),
+            readers_count: t.Integer({ maximum: 9007199254740991 }),
+            score: t.Number(),
+            yours: t.Boolean(),
+            topic_id: t.Integer({ maximum: 9007199254740991 }),
+            topic_slug: t.String(),
+            topic_title: t.String(),
+            topic_html_title: t.String(),
+            category_id: t.Integer({ maximum: 9007199254740991 }),
+            display_username: t.Union([t.String(), t.Null()]),
+            primary_group_name: t.Union([t.String(), t.Null()]),
+            flair_name: t.Union([t.String(), t.Null()]),
+            flair_url: t.Union([t.String(), t.Null()]),
+            flair_bg_color: t.Union([t.String(), t.Null()]),
+            flair_color: t.Union([t.String(), t.Null()]),
+            flair_group_id: t.Union([t.String(), t.Null()]),
+            badges_granted: t.Array(t.Unknown()),
+            version: t.Integer({ maximum: 9007199254740991 }),
+            can_edit: t.Boolean(),
+            can_delete: t.Boolean(),
+            can_recover: t.Boolean(),
+            can_see_hidden_post: t.Boolean(),
+            can_wiki: t.Boolean(),
+            user_title: t.Union([t.String(), t.Null()]),
+            bookmarked: t.Boolean(),
+            raw: t.String(),
+            actions_summary: t.Array(
+              t.Object(
+                { id: t.Integer({ maximum: 9007199254740991 }), can_act: t.Boolean() },
+                { additionalProperties: false },
+              ),
+            ),
+            moderator: t.Boolean(),
+            admin: t.Boolean(),
+            staff: t.Boolean(),
+            user_id: t.Integer({ maximum: 9007199254740991 }),
+            hidden: t.Boolean(),
+            trust_level: t.Integer({ maximum: 9007199254740991 }),
+            deleted_at: t.Union([t.String(), t.Null()]),
+            user_deleted: t.Boolean(),
+            edit_reason: t.Union([t.String(), t.Null()]),
+            can_view_edit_history: t.Boolean(),
+            wiki: t.Boolean(),
+            excerpt: t.String(),
+            truncated: t.Boolean(),
+            reviewable_id: t.Union([t.String(), t.Null()]),
+            reviewable_score_count: t.Integer({ maximum: 9007199254740991 }),
+            reviewable_score_pending_count: t.Integer({ maximum: 9007199254740991 }),
+            post_url: t.String(),
+          },
+          { additionalProperties: false },
+        ),
+      ),
+    },
+    { additionalProperties: false },
+  ),
+  createTopicPostPMBody: t.Object(
+    {
+      title: t.Optional(
+        t.String({ description: 'Required if creating a new topic or new private message.' }),
+      ),
+      raw: t.String(),
+      topic_id: t.Optional(
+        t.Integer({ maximum: 9007199254740991, description: 'Required if creating a new post.' }),
+      ),
+      category: t.Optional(
+        t.Integer({
+          maximum: 9007199254740991,
+          description: 'Optional if creating a new topic, and ignored if creating\na new post.',
+        }),
+      ),
+      target_recipients: t.Optional(
+        t.String({
+          example: 'blake,sam',
+          description: 'Required for private message, comma separated.',
+        }),
+      ),
+      target_usernames: t.Optional(
+        t.String({ description: 'Deprecated. Use target_recipients instead.', deprecated: true }),
+      ),
+      archetype: t.Optional(
+        t.String({ example: 'private_message', description: 'Required for new private message.' }),
+      ),
+      created_at: t.Optional(t.String()),
+      reply_to_post_number: t.Optional(
+        t.Integer({
+          maximum: 9007199254740991,
+          description: 'Optional, the post number to reply to inside a topic.',
+        }),
+      ),
+      embed_url: t.Optional(
+        t.String({
+          description:
+            'Provide a URL from a remote system to associate a forum\ntopic with that URL, typically for using Discourse as a comments\nsystem for an external blog.',
+        }),
+      ),
+      external_id: t.Optional(
+        t.String({
+          description:
+            'Provide an external_id from a remote system to associate\na forum topic with that id.',
+        }),
+      ),
+      auto_track: t.Optional(
+        t.Boolean({
+          description:
+            'If false, the user will not track the topic. By default,\nthe user will track the topic.',
+        }),
+      ),
+    },
+    { additionalProperties: false },
+  ),
+  createTopicPostPMResponse200: t.Object(
+    {
+      id: t.Integer({ maximum: 9007199254740991 }),
+      name: t.Union([t.String(), t.Null()]),
+      username: t.String(),
+      avatar_template: t.String(),
+      created_at: t.String(),
+      raw: t.Optional(t.String()),
+      cooked: t.String(),
+      post_number: t.Integer({ maximum: 9007199254740991 }),
+      post_type: t.Integer({ maximum: 9007199254740991 }),
+      posts_count: t.Integer({ maximum: 9007199254740991 }),
+      updated_at: t.String(),
+      reply_count: t.Integer({ maximum: 9007199254740991 }),
+      reply_to_post_number: t.Union([t.String(), t.Null()]),
+      quote_count: t.Integer({ maximum: 9007199254740991 }),
+      incoming_link_count: t.Integer({ maximum: 9007199254740991 }),
+      reads: t.Integer({ maximum: 9007199254740991 }),
+      readers_count: t.Integer({ maximum: 9007199254740991 }),
+      score: t.Number(),
+      yours: t.Boolean(),
+      topic_id: t.Integer({ maximum: 9007199254740991 }),
+      topic_slug: t.String(),
+      display_username: t.Union([t.String(), t.Null()]),
+      primary_group_name: t.Union([t.String(), t.Null()]),
+      flair_name: t.Union([t.String(), t.Null()]),
+      flair_url: t.Union([t.String(), t.Null()]),
+      flair_bg_color: t.Union([t.String(), t.Null()]),
+      flair_color: t.Union([t.String(), t.Null()]),
+      flair_group_id: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
+      badges_granted: t.Optional(t.Array(t.Unknown())),
+      version: t.Integer({ maximum: 9007199254740991 }),
+      can_edit: t.Boolean(),
+      can_delete: t.Boolean(),
+      can_recover: t.Boolean(),
+      can_see_hidden_post: t.Optional(t.Boolean()),
+      can_wiki: t.Boolean(),
+      user_title: t.Union([t.String(), t.Null()]),
+      bookmarked: t.Boolean(),
+      actions_summary: t.Array(
+        t.Object(
+          { id: t.Integer({ maximum: 9007199254740991 }), can_act: t.Boolean() },
+          { additionalProperties: false },
+        ),
+      ),
+      moderator: t.Boolean(),
+      admin: t.Boolean(),
+      staff: t.Boolean(),
+      user_id: t.Integer({ maximum: 9007199254740991 }),
+      draft_sequence: t.Integer({ maximum: 9007199254740991 }),
+      hidden: t.Boolean(),
+      trust_level: t.Integer({ maximum: 9007199254740991 }),
+      deleted_at: t.Union([t.String(), t.Null()]),
+      user_deleted: t.Boolean(),
+      edit_reason: t.Union([t.String(), t.Null()]),
+      can_view_edit_history: t.Boolean(),
+      wiki: t.Boolean(),
+      reviewable_id: t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+      reviewable_score_count: t.Integer({ maximum: 9007199254740991 }),
+      reviewable_score_pending_count: t.Integer({ maximum: 9007199254740991 }),
+      post_url: t.String(),
+      post_localizations: t.Optional(t.Array(t.Unknown())),
+      mentioned_users: t.Optional(t.Array(t.Unknown())),
+    },
+    { additionalProperties: false },
+  ),
+} as const
+
+export type PostsJsonModel = {
+  [k in keyof typeof PostsJsonModel]: UnwrapSchema<(typeof PostsJsonModel)[k]>
+}

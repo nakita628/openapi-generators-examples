@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Karnataka Department of Transport, Karnataka 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/transportka/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/transportka/3.0.0/openapi.yaml', schema: 'arktype', openapi: true })

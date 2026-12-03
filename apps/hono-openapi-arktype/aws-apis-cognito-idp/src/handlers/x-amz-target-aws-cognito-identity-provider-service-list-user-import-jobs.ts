@@ -1,0 +1,62 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ResourceNotFoundExceptionSchema,
+  InvalidParameterExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  NotAuthorizedExceptionSchema,
+  InternalErrorExceptionSchema,
+  ListUserImportJobsResponseSchema,
+  ListUserImportJobsRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsCognitoIdentityProviderServiceListUserImportJobsHandler = new Hono().post(
+  '/#X-Amz-Target=AWSCognitoIdentityProviderService.ListUserImportJobs',
+  describeRoute({
+    operationId: 'ListUserImportJobs',
+    description:
+      '<p>Lists user import jobs for a user pool.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListUserImportJobsResponseSchema) } },
+      },
+      '480': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '482': {
+        description: 'TooManyRequestsException',
+        content: { 'application/json': { schema: resolver(TooManyRequestsExceptionSchema) } },
+      },
+      '483': {
+        description: 'NotAuthorizedException',
+        content: { 'application/json': { schema: resolver(NotAuthorizedExceptionSchema) } },
+      },
+      '484': {
+        description: 'InternalErrorException',
+        content: { 'application/json': { schema: resolver(InternalErrorExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'AWSCognitoIdentityProviderService.ListUserImportJobs'",
+    }),
+  ),
+  validator('json', ListUserImportJobsRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

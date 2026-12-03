@@ -1,0 +1,45 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { ActionIDsSchema } from '../components'
+
+export const listTemplateActionsHandler = new Hono().post(
+  '/ListTemplateActions',
+  sValidator('query', type({ 'maxResults?': 'string', 'nextToken?': 'string' })),
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+    }),
+  ),
+  sValidator(
+    'json',
+    type({
+      'filters?': type({
+        'actionIDs?': type(ActionIDsSchema).and(
+          type('unknown').describe(
+            'Action IDs to filter template post migration custom actions by.',
+          ),
+        ),
+      }).describe('Template post migration custom action filters.'),
+      launchConfigurationTemplateID: type('string')
+        .and(/^lct-[0-9a-zA-Z]{17}$/)
+        .narrow((data, ctx) => [...data].length === 21 || ctx.mustBe('exactly 21 characters'))
+        .describe('Launch configuration template ID.'),
+      'maxResults?': type('number.integer >= 1 & number.integer <= 1000').describe(
+        'Maximum amount of items to return when listing template post migration custom actions.',
+      ),
+      'nextToken?': type('string')
+        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+        .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+        .describe('Next token to use when listing template post migration custom actions.'),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

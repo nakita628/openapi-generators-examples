@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Local Services API v1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/localservices/v1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/localservices/v1/openapi.yaml', schema: 'arktype', openapi: true })

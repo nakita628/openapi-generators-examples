@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  DependencyCopyPathSchema,
+  DependencyOriginPathSchema,
+  DescribeHubContentRequestSchema,
+  DescribeHubContentResponseSchema,
+  DocumentSchemaVersionSchema,
+  FailureReasonSchema,
+  HubArnSchema,
+  HubContentArnSchema,
+  HubContentDependencySchema,
+  HubContentDependencyListSchema,
+  HubContentDescriptionSchema,
+  HubContentDisplayNameSchema,
+  HubContentDocumentSchema,
+  HubContentMarkdownSchema,
+  HubContentNameSchema,
+  HubContentSearchKeywordListSchema,
+  HubContentStatusSchema,
+  HubContentTypeSchema,
+  HubContentVersionSchema,
+  HubNameSchema,
+  HubSearchKeywordSchema,
+  ResourceNotFoundSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerDescribehubcontentModel } from './model'
+
+export const xAmzTargetSagemakerDescribehubcontent = new Elysia()
+  .model({
+    DependencyCopyPath: DependencyCopyPathSchema,
+    DependencyOriginPath: DependencyOriginPathSchema,
+    DescribeHubContentRequest: DescribeHubContentRequestSchema,
+    DescribeHubContentResponse: DescribeHubContentResponseSchema,
+    DocumentSchemaVersion: DocumentSchemaVersionSchema,
+    FailureReason: FailureReasonSchema,
+    HubArn: HubArnSchema,
+    HubContentArn: HubContentArnSchema,
+    HubContentDependency: HubContentDependencySchema,
+    HubContentDependencyList: HubContentDependencyListSchema,
+    HubContentDescription: HubContentDescriptionSchema,
+    HubContentDisplayName: HubContentDisplayNameSchema,
+    HubContentDocument: HubContentDocumentSchema,
+    HubContentMarkdown: HubContentMarkdownSchema,
+    HubContentName: HubContentNameSchema,
+    HubContentSearchKeywordList: HubContentSearchKeywordListSchema,
+    HubContentStatus: HubContentStatusSchema,
+    HubContentType: HubContentTypeSchema,
+    HubContentVersion: HubContentVersionSchema,
+    HubName: HubNameSchema,
+    HubSearchKeyword: HubSearchKeywordSchema,
+    ResourceNotFound: ResourceNotFoundSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.DescribeHubContent', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerDescribehubcontentModel.DescribeHubContentHeaders,
+    body: 'DescribeHubContentRequest',
+    response: { 200: 'DescribeHubContentResponse', 480: 'ResourceNotFound' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Describe the content of a hub.</p> <note> <p>Hub APIs are only callable through SageMaker Studio.</p> </note>',
+      operationId: 'DescribeHubContent',
+    },
+  })

@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  CreateRepositoryRequestSchema,
+  CreateRepositoryResponseSchema,
+  CreationTimestampSchema,
+  EncryptionConfigurationSchema,
+  EncryptionTypeSchema,
+  ImageScanningConfigurationSchema,
+  ImageTagMutabilitySchema,
+  InvalidParameterExceptionSchema,
+  InvalidTagParameterExceptionSchema,
+  KmsExceptionSchema,
+  KmsKeySchema,
+  LimitExceededExceptionSchema,
+  RegistryIdSchema,
+  RepositorySchema,
+  RepositoryAlreadyExistsExceptionSchema,
+  RepositoryNameSchema,
+  ScanOnPushFlagSchema,
+  ServerExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TooManyTagsExceptionSchema,
+  UrlSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonec2containerregistryV20150921CreaterepositoryModel } from './model'
+
+export const xAmzTargetAmazonec2containerregistryV20150921Createrepository = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    CreateRepositoryRequest: CreateRepositoryRequestSchema,
+    CreateRepositoryResponse: CreateRepositoryResponseSchema,
+    CreationTimestamp: CreationTimestampSchema,
+    EncryptionConfiguration: EncryptionConfigurationSchema,
+    EncryptionType: EncryptionTypeSchema,
+    ImageScanningConfiguration: ImageScanningConfigurationSchema,
+    ImageTagMutability: ImageTagMutabilitySchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidTagParameterException: InvalidTagParameterExceptionSchema,
+    KmsException: KmsExceptionSchema,
+    KmsKey: KmsKeySchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    RegistryId: RegistryIdSchema,
+    Repository: RepositorySchema,
+    RepositoryAlreadyExistsException: RepositoryAlreadyExistsExceptionSchema,
+    RepositoryName: RepositoryNameSchema,
+    ScanOnPushFlag: ScanOnPushFlagSchema,
+    ServerException: ServerExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TooManyTagsException: TooManyTagsExceptionSchema,
+    Url: UrlSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AmazonEC2ContainerRegistry_V20150921.CreateRepository',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAmazonec2containerregistryV20150921CreaterepositoryModel.CreateRepositoryHeaders,
+      body: 'CreateRepositoryRequest',
+      response: {
+        200: 'CreateRepositoryResponse',
+        480: 'ServerException',
+        481: 'InvalidParameterException',
+        482: 'InvalidTagParameterException',
+        483: 'TooManyTagsException',
+        484: 'RepositoryAlreadyExistsException',
+        485: 'LimitExceededException',
+        486: 'KmsException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Creates a repository. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon ECR repositories</a> in the <i>Amazon Elastic Container Registry User Guide</i>.',
+        operationId: 'CreateRepository',
+      },
+    },
+  )

@@ -1,0 +1,1944 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  AdditionalAuthenticationProviderSchema,
+  AssociateApiResponseSchema,
+  AssociateMergedGraphqlApiResponseSchema,
+  AssociateSourceGraphqlApiResponseSchema,
+  AuthorizationConfigSchema,
+  BooleanSchema,
+  CachingKeysSchema,
+  ConflictDetectionTypeSchema,
+  ConflictHandlerTypeSchema,
+  CreateApiCacheResponseSchema,
+  CreateApiKeyResponseSchema,
+  CreateDataSourceResponseSchema,
+  CreateDomainNameResponseSchema,
+  CreateFunctionResponseSchema,
+  CreateGraphqlApiResponseSchema,
+  CreateResolverResponseSchema,
+  CreateTypeResponseSchema,
+  DefaultActionSchema,
+  DeleteApiCacheResponseSchema,
+  DeleteApiKeyResponseSchema,
+  DeleteDataSourceResponseSchema,
+  DeleteDomainNameResponseSchema,
+  DeleteFunctionResponseSchema,
+  DeleteGraphqlApiResponseSchema,
+  DeleteResolverResponseSchema,
+  DeleteTypeResponseSchema,
+  DeltaSyncConfigSchema,
+  DisassociateApiResponseSchema,
+  DisassociateMergedGraphqlApiResponseSchema,
+  DisassociateSourceGraphqlApiResponseSchema,
+  EvaluateCodeResponseSchema,
+  EvaluateMappingTemplateResponseSchema,
+  FieldLogLevelSchema,
+  FlushApiCacheResponseSchema,
+  FunctionsIdsSchema,
+  GetApiAssociationResponseSchema,
+  GetApiCacheResponseSchema,
+  GetDataSourceResponseSchema,
+  GetDomainNameResponseSchema,
+  GetFunctionResponseSchema,
+  GetGraphqlApiResponseSchema,
+  GetIntrospectionSchemaResponseSchema,
+  GetResolverResponseSchema,
+  GetSchemaCreationStatusResponseSchema,
+  GetSourceApiAssociationResponseSchema,
+  GetTypeResponseSchema,
+  LambdaConflictHandlerConfigSchema,
+  ListApiKeysResponseSchema,
+  ListDataSourcesResponseSchema,
+  ListDomainNamesResponseSchema,
+  ListFunctionsResponseSchema,
+  ListGraphqlApisResponseSchema,
+  ListResolversByFunctionResponseSchema,
+  ListResolversResponseSchema,
+  ListSourceApiAssociationsResponseSchema,
+  ListTagsForResourceResponseSchema,
+  ListTypesByAssociationResponseSchema,
+  ListTypesResponseSchema,
+  LongSchema,
+  MergeTypeSchema,
+  RdsHttpEndpointConfigSchema,
+  RelationalDatabaseSourceTypeSchema,
+  RuntimeNameSchema,
+  StartSchemaCreationResponseSchema,
+  StartSchemaMergeResponseSchema,
+  StringSchema,
+  TTLSchema,
+  TagKeySchema,
+  TagResourceResponseSchema,
+  TagValueSchema,
+  UntagResourceResponseSchema,
+  UpdateApiCacheResponseSchema,
+  UpdateApiKeyResponseSchema,
+  UpdateDataSourceResponseSchema,
+  UpdateDomainNameResponseSchema,
+  UpdateFunctionResponseSchema,
+  UpdateGraphqlApiResponseSchema,
+  UpdateResolverResponseSchema,
+  UpdateSourceApiAssociationResponseSchema,
+  UpdateTypeResponseSchema,
+} from './components'
+
+export const contract = {
+  getV1DomainnamesDomainNameApiassociation: oc
+    .route({
+      method: 'GET',
+      path: '/v1/domainnames/{domainName}/apiassociation',
+      description: 'Retrieves an <code>ApiAssociation</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+      }),
+    )
+    .output(GetApiAssociationResponseSchema),
+  postV1DomainnamesDomainNameApiassociation: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domainnames/{domainName}/apiassociation',
+      description: 'Maps an endpoint to your custom domain.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+        apiId: type('string').describe(
+          'The API ID. Private APIs can not be associated with custom domains.',
+        ),
+      }),
+    )
+    .output(AssociateApiResponseSchema),
+  deleteV1DomainnamesDomainNameApiassociation: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/domainnames/{domainName}/apiassociation',
+      description: 'Removes an <code>ApiAssociation</code> object from a custom domain.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+      }),
+    )
+    .output(DisassociateApiResponseSchema),
+  postV1SourceApisSourceApiIdentifierMergedApiAssociations: oc
+    .route({
+      method: 'POST',
+      path: '/v1/sourceApis/{sourceApiIdentifier}/mergedApiAssociations',
+      description:
+        "Creates an association between a Merged API and source API using the source API's identifier.",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        sourceApiIdentifier: type('string'),
+        mergedApiIdentifier: type('string').describe(
+          'The identifier of the AppSync Merged API. This is generated by the AppSync service. In most cases, Merged APIs (especially in your account) only require the API ID value or ARN of the merged API. However, Merged APIs in other accounts (cross-account use cases) strictly require the full resource ARN of the merged API.',
+        ),
+        'description?': type('string').describe('The description field.'),
+        'sourceApiAssociationConfig?': type({
+          'mergeType?': type(MergeTypeSchema).and(
+            type('unknown').describe(
+              '<p>The property that indicates which merging option is enabled in the source API association.</p> <p>Valid merge types are <code>MANUAL_MERGE</code> (default) and <code>AUTO_MERGE</code>. Manual merges are the default behavior and require the user to trigger any changes from the source APIs to the merged API manually. Auto merges subscribe the merged API to the changes performed on the source APIs so that any change in the source APIs are also made to the merged API. Auto merges use <code>MergedApiExecutionRoleArn</code> to perform merge operations.</p>',
+            ),
+          ),
+        }).describe('Describes properties used to specify configurations related to a source API.'),
+      }),
+    )
+    .output(AssociateMergedGraphqlApiResponseSchema),
+  postV1MergedApisMergedApiIdentifierSourceApiAssociations: oc
+    .route({
+      method: 'POST',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations',
+      description:
+        "Creates an association between a Merged API and source API using the Merged API's identifier.",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        mergedApiIdentifier: type('string'),
+        sourceApiIdentifier: type('string').describe(
+          'The identifier of the AppSync Source API. This is generated by the AppSync service. In most cases, source APIs (especially in your account) only require the API ID value or ARN of the source API. However, source APIs from other accounts (cross-account use cases) strictly require the full resource ARN of the source API.',
+        ),
+        'description?': type('string').describe('The description field.'),
+        'sourceApiAssociationConfig?': type({
+          'mergeType?': type(MergeTypeSchema).and(
+            type('unknown').describe(
+              '<p>The property that indicates which merging option is enabled in the source API association.</p> <p>Valid merge types are <code>MANUAL_MERGE</code> (default) and <code>AUTO_MERGE</code>. Manual merges are the default behavior and require the user to trigger any changes from the source APIs to the merged API manually. Auto merges subscribe the merged API to the changes performed on the source APIs so that any change in the source APIs are also made to the merged API. Auto merges use <code>MergedApiExecutionRoleArn</code> to perform merge operations.</p>',
+            ),
+          ),
+        }).describe('Describes properties used to specify configurations related to a source API.'),
+      }),
+    )
+    .output(AssociateSourceGraphqlApiResponseSchema),
+  getV1ApisApiIdApiCaches: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/ApiCaches',
+      description: 'Retrieves an <code>ApiCache</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(GetApiCacheResponseSchema),
+  postV1ApisApiIdApiCaches: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/ApiCaches',
+      description: 'Creates a cache for the GraphQL API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        ttl: type('number.integer').describe(
+          '<p>TTL in seconds for cache entries.</p> <p>Valid values are 1–3,600 seconds.</p>',
+        ),
+        'transitEncryptionEnabled?': type('boolean').describe(
+          'Transit encryption flag when connecting to cache. You cannot update this setting after creation.',
+        ),
+        'atRestEncryptionEnabled?': type('boolean').describe(
+          'At-rest encryption flag for cache. You cannot update this setting after creation.',
+        ),
+        apiCachingBehavior: type("'FULL_REQUEST_CACHING' | 'PER_RESOLVER_CACHING'").describe(
+          '<p>Caching behavior.</p> <ul> <li> <p> <b>FULL_REQUEST_CACHING</b>: All requests are fully cached.</p> </li> <li> <p> <b>PER_RESOLVER_CACHING</b>: Individual resolvers that you specify are cached.</p> </li> </ul>',
+        ),
+        type: type(
+          "'T2_SMALL' | 'T2_MEDIUM' | 'R4_LARGE' | 'R4_XLARGE' | 'R4_2XLARGE' | 'R4_4XLARGE' | 'R4_8XLARGE' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'XLARGE' | 'LARGE_2X' | 'LARGE_4X' | 'LARGE_8X' | 'LARGE_12X'",
+        ).describe(
+          '<p>The cache instance type. Valid values are </p> <ul> <li> <p> <code>SMALL</code> </p> </li> <li> <p> <code>MEDIUM</code> </p> </li> <li> <p> <code>LARGE</code> </p> </li> <li> <p> <code>XLARGE</code> </p> </li> <li> <p> <code>LARGE_2X</code> </p> </li> <li> <p> <code>LARGE_4X</code> </p> </li> <li> <p> <code>LARGE_8X</code> (not available in all regions)</p> </li> <li> <p> <code>LARGE_12X</code> </p> </li> </ul> <p>Historically, instance types were identified by an EC2-style value. As of July 2020, this is deprecated, and the generic identifiers above should be used.</p> <p>The following legacy instance types are available, but their use is discouraged:</p> <ul> <li> <p> <b>T2_SMALL</b>: A t2.small instance type.</p> </li> <li> <p> <b>T2_MEDIUM</b>: A t2.medium instance type.</p> </li> <li> <p> <b>R4_LARGE</b>: A r4.large instance type.</p> </li> <li> <p> <b>R4_XLARGE</b>: A r4.xlarge instance type.</p> </li> <li> <p> <b>R4_2XLARGE</b>: A r4.2xlarge instance type.</p> </li> <li> <p> <b>R4_4XLARGE</b>: A r4.4xlarge instance type.</p> </li> <li> <p> <b>R4_8XLARGE</b>: A r4.8xlarge instance type.</p> </li> </ul>',
+        ),
+      }),
+    )
+    .output(CreateApiCacheResponseSchema),
+  deleteV1ApisApiIdApiCaches: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/ApiCaches',
+      description: 'Deletes an <code>ApiCache</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(DeleteApiCacheResponseSchema),
+  getV1ApisApiIdApikeys: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/apikeys',
+      description:
+        "<p>Lists the API keys for a given API.</p> <note> <p>API keys are deleted automatically 60 days after they expire. However, they may still be included in the response until they have actually been deleted. You can safely call <code>DeleteApiKey</code> to manually delete a key before it's automatically deleted.</p> </note>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListApiKeysResponseSchema),
+  postV1ApisApiIdApikeys: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/apikeys',
+      description: 'Creates a unique key that you can distribute to clients who invoke your API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        'description?': type('string').describe('A description of the purpose of the API key.'),
+        'expires?': type('number.integer').describe(
+          'From the creation time, the time after which the API key expires. The date is represented as seconds since the epoch, rounded down to the nearest hour. The default value for this parameter is 7 days from creation time. For more information, see .',
+        ),
+      }),
+    )
+    .output(CreateApiKeyResponseSchema),
+  getV1ApisApiIdDatasources: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/datasources',
+      description: 'Lists the data sources for a given API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListDataSourcesResponseSchema),
+  postV1ApisApiIdDatasources: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/datasources',
+      description: 'Creates a <code>DataSource</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('A user-supplied name for the <code>DataSource</code>.'),
+        'description?': type('string').describe('A description of the <code>DataSource</code>.'),
+        type: type(
+          "'AWS_LAMBDA' | 'AMAZON_DYNAMODB' | 'AMAZON_ELASTICSEARCH' | 'NONE' | 'HTTP' | 'RELATIONAL_DATABASE' | 'AMAZON_OPENSEARCH_SERVICE' | 'AMAZON_EVENTBRIDGE'",
+        ).describe('The type of the <code>DataSource</code>.'),
+        'serviceRoleArn?': type('string').describe(
+          'The Identity and Access Management (IAM) service role Amazon Resource Name (ARN) for the data source. The system assumes this role when accessing the data source.',
+        ),
+        'dynamodbConfig?': type({
+          'tableName?': type(StringSchema).and(type('unknown').describe('The table name.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+          'useCallerCredentials?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to use Amazon Cognito credentials with this data source.',
+            ),
+          ),
+          'deltaSyncConfig?': type(DeltaSyncConfigSchema).and(
+            type('unknown').describe(
+              'The <code>DeltaSyncConfig</code> for a versioned data source.',
+            ),
+          ),
+          'versioned?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to use Conflict Detection and Resolution with this data source.',
+            ),
+          ),
+        }).describe('Describes an Amazon DynamoDB data source configuration.'),
+        'lambdaConfig?': type({
+          'lambdaFunctionArn?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Resource Name (ARN) for the Lambda function.'),
+          ),
+        }).describe('Describes an Lambda data source configuration.'),
+        'elasticsearchConfig?': type({
+          'endpoint?': type(StringSchema).and(type('unknown').describe('The endpoint.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+        }).describe(
+          '<p>Describes an OpenSearch data source configuration.</p> <p>As of September 2021, Amazon Elasticsearch service is Amazon OpenSearch Service. This configuration is deprecated. For new data sources, use <a>OpenSearchServiceDataSourceConfig</a> to specify an OpenSearch data source.</p>',
+        ),
+        'openSearchServiceConfig?': type({
+          'endpoint?': type(StringSchema).and(type('unknown').describe('The endpoint.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+        }).describe('Describes an OpenSearch data source configuration.'),
+        'httpConfig?': type({
+          'endpoint?': type(StringSchema).and(
+            type('unknown').describe(
+              "The HTTP URL endpoint. You can specify either the domain name or IP, and port combination, and the URL scheme must be HTTP or HTTPS. If you don't specify the port, AppSync uses the default port 80 for the HTTP endpoint and port 443 for HTTPS endpoints.",
+            ),
+          ),
+          'authorizationConfig?': type(AuthorizationConfigSchema).and(
+            type('unknown').describe(
+              'The authorization configuration in case the HTTP endpoint requires authorization.',
+            ),
+          ),
+        }).describe('Describes an HTTP data source configuration.'),
+        'relationalDatabaseConfig?': type({
+          'relationalDatabaseSourceType?': type(RelationalDatabaseSourceTypeSchema).and(
+            type('unknown').describe(
+              '<p>Source type for the relational database.</p> <ul> <li> <p> <b>RDS_HTTP_ENDPOINT</b>: The relational database source type is an Amazon Relational Database Service (Amazon RDS) HTTP endpoint.</p> </li> </ul>',
+            ),
+          ),
+          'rdsHttpEndpointConfig?': type(RdsHttpEndpointConfigSchema).and(
+            type('unknown').describe('Amazon RDS HTTP endpoint settings.'),
+          ),
+        }).describe('Describes a relational database data source configuration.'),
+        'eventBridgeConfig?': type({
+          'eventBusArn?': type(StringSchema).and(
+            type('unknown').describe(
+              'The ARN of the event bus. For more information about event buses, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html">Amazon EventBridge event buses</a>.',
+            ),
+          ),
+        }).describe('Describes an Amazon EventBridge bus data source configuration.'),
+      }),
+    )
+    .output(CreateDataSourceResponseSchema),
+  getV1Domainnames: oc
+    .route({
+      method: 'GET',
+      path: '/v1/domainnames',
+      description: 'Lists multiple custom domain names.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListDomainNamesResponseSchema),
+  postV1Domainnames: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domainnames',
+      description: 'Creates a custom <code>DomainName</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters'))
+          .describe('The domain name.'),
+        certificateArn: type('string')
+          .and(
+            /^arn:[a-z-]*:(acm|iam):[a-z0-9-]*:\d{12}:(certificate|server-certificate)\/[0-9A-Za-z_\/-]*$/,
+          )
+          .narrow((data, ctx) => [...data].length >= 20 || ctx.mustBe('at least 20 characters'))
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe(
+            'The Amazon Resource Name (ARN) of the certificate. This can be an Certificate Manager (ACM) certificate or an Identity and Access Management (IAM) server certificate.',
+          ),
+        'description?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters'))
+          .describe('A description of the <code>DomainName</code>.'),
+      }),
+    )
+    .output(CreateDomainNameResponseSchema),
+  getV1ApisApiIdFunctions: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/functions',
+      description: 'List multiple functions.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListFunctionsResponseSchema),
+  postV1ApisApiIdFunctions: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/functions',
+      description:
+        '<p>Creates a <code>Function</code> object.</p> <p>A function is a reusable entity. You can use multiple functions to compose the resolver logic.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            'The <code>Function</code> name. The function name does not have to be unique.',
+          ),
+        'description?': type('string').describe('The <code>Function</code> description.'),
+        dataSourceName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The <code>Function</code> <code>DataSource</code> name.'),
+        'requestMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            'The <code>Function</code> request mapping template. Functions support only the 2018-05-29 version of the request mapping template.',
+          ),
+        'responseMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The <code>Function</code> response mapping template.'),
+        'functionVersion?': type('string').describe(
+          'The <code>version</code> of the request mapping template. Currently, the supported value is 2018-05-29. Note that when using VTL and mapping templates, the <code>functionVersion</code> is required.',
+        ),
+        'syncConfig?': type({
+          'conflictHandler?': type(ConflictHandlerTypeSchema).and(
+            type('unknown').describe(
+              "<p>The Conflict Resolution strategy to perform in the event of a conflict.</p> <ul> <li> <p> <b>OPTIMISTIC_CONCURRENCY</b>: Resolve conflicts by rejecting mutations when versions don't match the latest version at the server.</p> </li> <li> <p> <b>AUTOMERGE</b>: Resolve conflicts with the Automerge conflict resolution strategy.</p> </li> <li> <p> <b>LAMBDA</b>: Resolve conflicts with an Lambda function supplied in the <code>LambdaConflictHandlerConfig</code>.</p> </li> </ul>",
+            ),
+          ),
+          'conflictDetection?': type(ConflictDetectionTypeSchema).and(
+            type('unknown').describe(
+              '<p>The Conflict Detection strategy to use.</p> <ul> <li> <p> <b>VERSION</b>: Detect conflicts based on object versions for this resolver.</p> </li> <li> <p> <b>NONE</b>: Do not detect conflicts when invoking this resolver.</p> </li> </ul>',
+            ),
+          ),
+          'lambdaConflictHandlerConfig?': type(LambdaConflictHandlerConfigSchema).and(
+            type('unknown').describe(
+              'The <code>LambdaConflictHandlerConfig</code> when configuring <code>LAMBDA</code> as the Conflict Handler.',
+            ),
+          ),
+        }).describe(
+          '<p>Describes a Sync configuration for a resolver.</p> <p>Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.</p>',
+        ),
+        'maxBatchSize?': type('number.integer >= 0 & number.integer <= 2000').describe(
+          'The maximum batching size for a resolver.',
+        ),
+        'runtime?': type({
+          'name?': type(RuntimeNameSchema).and(
+            type('unknown').describe(
+              'The <code>name</code> of the runtime to use. Currently, the only allowed value is <code>APPSYNC_JS</code>.',
+            ),
+          ),
+          'runtimeVersion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The <code>version</code> of the runtime to use. Currently, the only allowed version is <code>1.0.0</code>.',
+            ),
+          ),
+        }).describe(
+          'Describes a runtime used by an Amazon Web Services AppSync pipeline resolver or Amazon Web Services AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.',
+        ),
+        'code?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 32768 || ctx.mustBe('at most 32768 characters'),
+          )
+          .describe(
+            'The <code>function</code> code that contains the request and response functions. When code is used, the <code>runtime</code> is required. The <code>runtime</code> value must be <code>APPSYNC_JS</code>.',
+          ),
+      }),
+    )
+    .output(CreateFunctionResponseSchema),
+  getV1Apis: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis',
+      description: 'Lists your GraphQL APIs.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+        'apiType?': type("'GRAPHQL' | 'MERGED'"),
+        'owner?': type("'CURRENT_ACCOUNT' | 'OTHER_ACCOUNTS'"),
+      }),
+    )
+    .output(ListGraphqlApisResponseSchema),
+  postV1Apis: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis',
+      description: 'Creates a <code>GraphqlApi</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        name: type('string').describe('A user-supplied name for the <code>GraphqlApi</code>.'),
+        'logConfig?': type({
+          'fieldLogLevel?': type(FieldLogLevelSchema).and(
+            type('unknown').describe(
+              '<p>The field logging level. Values can be NONE, ERROR, or ALL.</p> <ul> <li> <p> <b>NONE</b>: No field-level logs are captured.</p> </li> <li> <p> <b>ERROR</b>: Logs the following information only for the fields that are in error:</p> <ul> <li> <p>The error section in the server response.</p> </li> <li> <p>Field-level errors.</p> </li> <li> <p>The generated request/response functions that got resolved for error fields.</p> </li> </ul> </li> <li> <p> <b>ALL</b>: The following information is logged for all fields in the query:</p> <ul> <li> <p>Field-level tracing information.</p> </li> <li> <p>The generated request/response functions that got resolved for each field.</p> </li> </ul> </li> </ul>',
+            ),
+          ),
+          'cloudWatchLogsRoleArn?': type(StringSchema).and(
+            type('unknown').describe(
+              'The service role that AppSync assumes to publish to CloudWatch logs in your account.',
+            ),
+          ),
+          'excludeVerboseContent?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to exclude sections that contain information such as headers, context, and evaluated mapping templates, regardless of logging level.',
+            ),
+          ),
+        }).describe('The Amazon CloudWatch Logs configuration.'),
+        authenticationType: type(
+          "'API_KEY' | 'AWS_IAM' | 'AMAZON_COGNITO_USER_POOLS' | 'OPENID_CONNECT' | 'AWS_LAMBDA'",
+        ).describe(
+          'The authentication type: API key, Identity and Access Management (IAM), OpenID Connect (OIDC), Amazon Cognito user pools, or Lambda.',
+        ),
+        'userPoolConfig?': type({
+          'userPoolId?': type(StringSchema).and(type('unknown').describe('The user pool ID.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The Amazon Web Services Region in which the user pool was created.',
+            ),
+          ),
+          'defaultAction?': type(DefaultActionSchema).and(
+            type('unknown').describe(
+              "The action that you want your GraphQL API to take when a request that uses Amazon Cognito user pool authentication doesn't match the Amazon Cognito user pool configuration.",
+            ),
+          ),
+          'appIdClientRegex?': type(StringSchema).and(
+            type('unknown').describe(
+              "A regular expression for validating the incoming Amazon Cognito user pool app client ID. If this value isn't set, no filtering is applied.",
+            ),
+          ),
+        }).describe('Describes an Amazon Cognito user pool configuration.'),
+        'openIDConnectConfig?': type({
+          'issuer?': type(StringSchema).and(
+            type('unknown').describe(
+              'The issuer for the OIDC configuration. The issuer returned by discovery must exactly match the value of <code>iss</code> in the ID token.',
+            ),
+          ),
+          'clientId?': type(StringSchema).and(
+            type('unknown').describe(
+              'The client identifier of the relying party at the OpenID identity provider. This identifier is typically obtained when the relying party is registered with the OpenID identity provider. You can specify a regular expression so that AppSync can validate against multiple client identifiers at a time.',
+            ),
+          ),
+          'iatTTL?': type(LongSchema).and(
+            type('unknown').describe(
+              "The number of milliseconds that a token is valid after it's issued to a user.",
+            ),
+          ),
+          'authTTL?': type(LongSchema).and(
+            type('unknown').describe(
+              'The number of milliseconds that a token is valid after being authenticated.',
+            ),
+          ),
+        }).describe('Describes an OpenID Connect (OIDC) configuration.'),
+        'tags?': type({ '[string]': TagValueSchema }).describe(
+          'A map with keys of <code>TagKey</code> objects and values of <code>TagValue</code> objects.',
+        ),
+        'additionalAuthenticationProviders?': type(AdditionalAuthenticationProviderSchema)
+          .array()
+          .describe(
+            'A list of additional authentication providers for the <code>GraphqlApi</code> API.',
+          ),
+        'xrayEnabled?': type('boolean').describe(
+          'A flag indicating whether to use X-Ray tracing for the <code>GraphqlApi</code>.',
+        ),
+        'lambdaAuthorizerConfig?': type({
+          'authorizerResultTtlInSeconds?': type(TTLSchema).and(
+            type('unknown').describe(
+              "The number of seconds a response should be cached for. The default is 0 seconds, which disables caching. If you don't specify a value for <code>authorizerResultTtlInSeconds</code>, the default value is used. The maximum value is one hour (3600 seconds). The Lambda function can override this by returning a <code>ttlOverride</code> key in its response.",
+            ),
+          ),
+          'authorizerUri?': type(StringSchema).and(
+            type('unknown').describe(
+              '<p>The Amazon Resource Name (ARN) of the Lambda function to be called for authorization. This can be a standard Lambda ARN, a version ARN (<code>.../v3</code>), or an alias ARN. </p> <p> <b>Note</b>: This Lambda function must have the following resource-based policy assigned to it. When configuring Lambda authorizers in the console, this is done for you. To use the Command Line Interface (CLI), run the following:</p> <p> <code>aws lambda add-permission --function-name "arn:aws:lambda:us-east-2:111122223333:function:my-function" --statement-id "appsync" --principal appsync.amazonaws.com --action lambda:InvokeFunction</code> </p>',
+            ),
+          ),
+          'identityValidationExpression?': type(StringSchema).and(
+            type('unknown').describe(
+              'A regular expression for validation of tokens before the Lambda function is called.',
+            ),
+          ),
+        }).describe(
+          'A <code>LambdaAuthorizerConfig</code> specifies how to authorize AppSync API access when using the <code>AWS_LAMBDA</code> authorizer mode. Be aware that an AppSync API can have only one Lambda authorizer configured at a time.',
+        ),
+        'visibility?': type("'GLOBAL' | 'PRIVATE'").describe(
+          'Sets the value of the GraphQL API to public (<code>GLOBAL</code>) or private (<code>PRIVATE</code>). If no value is provided, the visibility will be set to <code>GLOBAL</code> by default. This value cannot be changed once the API has been created.',
+        ),
+        'apiType?': type("'GRAPHQL' | 'MERGED'").describe(
+          'The value that indicates whether the GraphQL API is a standard API (<code>GRAPHQL</code>) or merged API (<code>MERGED</code>).',
+        ),
+        'mergedApiExecutionRoleArn?': type('string').describe(
+          'The Identity and Access Management service role ARN for a merged API. The AppSync service assumes this role on behalf of the Merged API to validate access to source APIs at runtime and to prompt the <code>AUTO_MERGE</code> to update the merged API endpoint with the source API changes automatically.',
+        ),
+        'ownerContact?': type('string').describe(
+          '<p>The owner contact information for an API resource.</p> <p>This field accepts any string input with a length of 0 - 256 characters.</p>',
+        ),
+      }),
+    )
+    .output(CreateGraphqlApiResponseSchema),
+  getV1ApisApiIdTypesTypeNameResolvers: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/types/{typeName}/resolvers',
+      description: 'Lists the resolvers for a given API and type.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListResolversResponseSchema),
+  postV1ApisApiIdTypesTypeNameResolvers: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/types/{typeName}/resolvers',
+      description:
+        "<p>Creates a <code>Resolver</code> object.</p> <p>A resolver converts incoming requests into a format that a data source can understand, and converts the data source's responses into GraphQL.</p>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        fieldName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The name of the field to attach the resolver to.'),
+        'dataSourceName?': type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The name of the data source for which the resolver is being created.'),
+        'requestMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            '<p>The mapping template to use for requests.</p> <p>A resolver uses a request mapping template to convert a GraphQL expression into a format that a data source can understand. Mapping templates are written in Apache Velocity Template Language (VTL).</p> <p>VTL request mapping templates are optional when using an Lambda data source. For all other data sources, VTL request and response mapping templates are required.</p>',
+          ),
+        'responseMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The mapping template to use for responses from the data source.'),
+        'kind?': type("'UNIT' | 'PIPELINE'").describe(
+          '<p>The resolver type.</p> <ul> <li> <p> <b>UNIT</b>: A UNIT resolver type. A UNIT resolver is the default resolver type. You can use a UNIT resolver to run a GraphQL query against a single data source.</p> </li> <li> <p> <b>PIPELINE</b>: A PIPELINE resolver type. You can use a PIPELINE resolver to invoke a series of <code>Function</code> objects in a serial manner. You can use a pipeline resolver to run a GraphQL query against multiple data sources.</p> </li> </ul>',
+        ),
+        'pipelineConfig?': type({
+          'functions?': type(FunctionsIdsSchema).and(
+            type('unknown').describe('A list of <code>Function</code> objects.'),
+          ),
+        }).describe('The pipeline configuration for a resolver of kind <code>PIPELINE</code>.'),
+        'syncConfig?': type({
+          'conflictHandler?': type(ConflictHandlerTypeSchema).and(
+            type('unknown').describe(
+              "<p>The Conflict Resolution strategy to perform in the event of a conflict.</p> <ul> <li> <p> <b>OPTIMISTIC_CONCURRENCY</b>: Resolve conflicts by rejecting mutations when versions don't match the latest version at the server.</p> </li> <li> <p> <b>AUTOMERGE</b>: Resolve conflicts with the Automerge conflict resolution strategy.</p> </li> <li> <p> <b>LAMBDA</b>: Resolve conflicts with an Lambda function supplied in the <code>LambdaConflictHandlerConfig</code>.</p> </li> </ul>",
+            ),
+          ),
+          'conflictDetection?': type(ConflictDetectionTypeSchema).and(
+            type('unknown').describe(
+              '<p>The Conflict Detection strategy to use.</p> <ul> <li> <p> <b>VERSION</b>: Detect conflicts based on object versions for this resolver.</p> </li> <li> <p> <b>NONE</b>: Do not detect conflicts when invoking this resolver.</p> </li> </ul>',
+            ),
+          ),
+          'lambdaConflictHandlerConfig?': type(LambdaConflictHandlerConfigSchema).and(
+            type('unknown').describe(
+              'The <code>LambdaConflictHandlerConfig</code> when configuring <code>LAMBDA</code> as the Conflict Handler.',
+            ),
+          ),
+        }).describe(
+          '<p>Describes a Sync configuration for a resolver.</p> <p>Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.</p>',
+        ),
+        'cachingConfig?': type({
+          'ttl?': type(LongSchema).and(
+            type('unknown').describe(
+              '<p>The TTL in seconds for a resolver that has caching activated.</p> <p>Valid values are 1–3,600 seconds.</p>',
+            ),
+          ),
+          'cachingKeys?': type(CachingKeysSchema).and(
+            type('unknown').describe(
+              '<p>The caching keys for a resolver that has caching activated.</p> <p>Valid values are entries from the <code>$context.arguments</code>, <code>$context.source</code>, and <code>$context.identity</code> maps.</p>',
+            ),
+          ),
+        }).describe('The caching configuration for a resolver that has caching activated.'),
+        'maxBatchSize?': type('number.integer >= 0 & number.integer <= 2000').describe(
+          'The maximum batching size for a resolver.',
+        ),
+        'runtime?': type({
+          'name?': type(RuntimeNameSchema).and(
+            type('unknown').describe(
+              'The <code>name</code> of the runtime to use. Currently, the only allowed value is <code>APPSYNC_JS</code>.',
+            ),
+          ),
+          'runtimeVersion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The <code>version</code> of the runtime to use. Currently, the only allowed version is <code>1.0.0</code>.',
+            ),
+          ),
+        }).describe(
+          'Describes a runtime used by an Amazon Web Services AppSync pipeline resolver or Amazon Web Services AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.',
+        ),
+        'code?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 32768 || ctx.mustBe('at most 32768 characters'),
+          )
+          .describe(
+            'The <code>resolver</code> code that contains the request and response functions. When code is used, the <code>runtime</code> is required. The <code>runtime</code> value must be <code>APPSYNC_JS</code>.',
+          ),
+      }),
+    )
+    .output(CreateResolverResponseSchema),
+  postV1ApisApiIdTypes: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/types',
+      description: 'Creates a <code>Type</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        definition: type('string').describe(
+          '<p>The type definition, in GraphQL Schema Definition Language (SDL) format.</p> <p>For more information, see the <a href="http://graphql.org/learn/schema/">GraphQL SDL documentation</a>.</p>',
+        ),
+        format: type("'SDL' | 'JSON'").describe('The type format: SDL or JSON.'),
+      }),
+    )
+    .output(CreateTypeResponseSchema),
+  postV1ApisApiIdApikeysId: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/apikeys/{id}',
+      description: "Updates an API key. You can update the key as long as it's not deleted.",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        id: type('string'),
+        'description?': type('string').describe('A description of the purpose of the API key.'),
+        'expires?': type('number.integer').describe(
+          'From the update time, the time after which the API key expires. The date is represented as seconds since the epoch. For more information, see .',
+        ),
+      }),
+    )
+    .output(UpdateApiKeyResponseSchema),
+  deleteV1ApisApiIdApikeysId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/apikeys/{id}',
+      description: 'Deletes an API key.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string'), id: type('string') }))
+    .output(DeleteApiKeyResponseSchema),
+  getV1ApisApiIdDatasourcesName: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/datasources/{name}',
+      description: 'Retrieves a <code>DataSource</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(GetDataSourceResponseSchema),
+  postV1ApisApiIdDatasourcesName: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/datasources/{name}',
+      description: 'Updates a <code>DataSource</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'description?': type('string').describe('The new description for the data source.'),
+        type: type(
+          "'AWS_LAMBDA' | 'AMAZON_DYNAMODB' | 'AMAZON_ELASTICSEARCH' | 'NONE' | 'HTTP' | 'RELATIONAL_DATABASE' | 'AMAZON_OPENSEARCH_SERVICE' | 'AMAZON_EVENTBRIDGE'",
+        ).describe('The new data source type.'),
+        'serviceRoleArn?': type('string').describe(
+          'The new service role Amazon Resource Name (ARN) for the data source.',
+        ),
+        'dynamodbConfig?': type({
+          'tableName?': type(StringSchema).and(type('unknown').describe('The table name.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+          'useCallerCredentials?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to use Amazon Cognito credentials with this data source.',
+            ),
+          ),
+          'deltaSyncConfig?': type(DeltaSyncConfigSchema).and(
+            type('unknown').describe(
+              'The <code>DeltaSyncConfig</code> for a versioned data source.',
+            ),
+          ),
+          'versioned?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to use Conflict Detection and Resolution with this data source.',
+            ),
+          ),
+        }).describe('Describes an Amazon DynamoDB data source configuration.'),
+        'lambdaConfig?': type({
+          'lambdaFunctionArn?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Resource Name (ARN) for the Lambda function.'),
+          ),
+        }).describe('Describes an Lambda data source configuration.'),
+        'elasticsearchConfig?': type({
+          'endpoint?': type(StringSchema).and(type('unknown').describe('The endpoint.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+        }).describe(
+          '<p>Describes an OpenSearch data source configuration.</p> <p>As of September 2021, Amazon Elasticsearch service is Amazon OpenSearch Service. This configuration is deprecated. For new data sources, use <a>OpenSearchServiceDataSourceConfig</a> to specify an OpenSearch data source.</p>',
+        ),
+        'openSearchServiceConfig?': type({
+          'endpoint?': type(StringSchema).and(type('unknown').describe('The endpoint.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe('The Amazon Web Services Region.'),
+          ),
+        }).describe('Describes an OpenSearch data source configuration.'),
+        'httpConfig?': type({
+          'endpoint?': type(StringSchema).and(
+            type('unknown').describe(
+              "The HTTP URL endpoint. You can specify either the domain name or IP, and port combination, and the URL scheme must be HTTP or HTTPS. If you don't specify the port, AppSync uses the default port 80 for the HTTP endpoint and port 443 for HTTPS endpoints.",
+            ),
+          ),
+          'authorizationConfig?': type(AuthorizationConfigSchema).and(
+            type('unknown').describe(
+              'The authorization configuration in case the HTTP endpoint requires authorization.',
+            ),
+          ),
+        }).describe('Describes an HTTP data source configuration.'),
+        'relationalDatabaseConfig?': type({
+          'relationalDatabaseSourceType?': type(RelationalDatabaseSourceTypeSchema).and(
+            type('unknown').describe(
+              '<p>Source type for the relational database.</p> <ul> <li> <p> <b>RDS_HTTP_ENDPOINT</b>: The relational database source type is an Amazon Relational Database Service (Amazon RDS) HTTP endpoint.</p> </li> </ul>',
+            ),
+          ),
+          'rdsHttpEndpointConfig?': type(RdsHttpEndpointConfigSchema).and(
+            type('unknown').describe('Amazon RDS HTTP endpoint settings.'),
+          ),
+        }).describe('Describes a relational database data source configuration.'),
+        'eventBridgeConfig?': type({
+          'eventBusArn?': type(StringSchema).and(
+            type('unknown').describe(
+              'The ARN of the event bus. For more information about event buses, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html">Amazon EventBridge event buses</a>.',
+            ),
+          ),
+        }).describe('Describes an Amazon EventBridge bus data source configuration.'),
+      }),
+    )
+    .output(UpdateDataSourceResponseSchema),
+  deleteV1ApisApiIdDatasourcesName: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/datasources/{name}',
+      description: 'Deletes a <code>DataSource</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(DeleteDataSourceResponseSchema),
+  getV1DomainnamesDomainName: oc
+    .route({
+      method: 'GET',
+      path: '/v1/domainnames/{domainName}',
+      description: 'Retrieves a custom <code>DomainName</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+      }),
+    )
+    .output(GetDomainNameResponseSchema),
+  postV1DomainnamesDomainName: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domainnames/{domainName}',
+      description: 'Updates a custom <code>DomainName</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+        'description?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters'))
+          .describe('A description of the <code>DomainName</code>.'),
+      }),
+    )
+    .output(UpdateDomainNameResponseSchema),
+  deleteV1DomainnamesDomainName: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/domainnames/{domainName}',
+      description: 'Deletes a custom <code>DomainName</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        domainName: type('string')
+          .and(/^(\*[\w\d-]*\.)?([\w\d-]+\.)+[\w\d-]+$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 253 || ctx.mustBe('at most 253 characters')),
+      }),
+    )
+    .output(DeleteDomainNameResponseSchema),
+  getV1ApisApiIdFunctionsFunctionId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/functions/{functionId}',
+      description: 'Get a <code>Function</code>.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        functionId: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(GetFunctionResponseSchema),
+  postV1ApisApiIdFunctionsFunctionId: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/functions/{functionId}',
+      description: 'Updates a <code>Function</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        functionId: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        name: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The <code>Function</code> name.'),
+        'description?': type('string').describe('The <code>Function</code> description.'),
+        dataSourceName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The <code>Function</code> <code>DataSource</code> name.'),
+        'requestMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            'The <code>Function</code> request mapping template. Functions support only the 2018-05-29 version of the request mapping template.',
+          ),
+        'responseMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The <code>Function</code> request mapping template.'),
+        'functionVersion?': type('string').describe(
+          'The <code>version</code> of the request mapping template. Currently, the supported value is 2018-05-29. Note that when using VTL and mapping templates, the <code>functionVersion</code> is required.',
+        ),
+        'syncConfig?': type({
+          'conflictHandler?': type(ConflictHandlerTypeSchema).and(
+            type('unknown').describe(
+              "<p>The Conflict Resolution strategy to perform in the event of a conflict.</p> <ul> <li> <p> <b>OPTIMISTIC_CONCURRENCY</b>: Resolve conflicts by rejecting mutations when versions don't match the latest version at the server.</p> </li> <li> <p> <b>AUTOMERGE</b>: Resolve conflicts with the Automerge conflict resolution strategy.</p> </li> <li> <p> <b>LAMBDA</b>: Resolve conflicts with an Lambda function supplied in the <code>LambdaConflictHandlerConfig</code>.</p> </li> </ul>",
+            ),
+          ),
+          'conflictDetection?': type(ConflictDetectionTypeSchema).and(
+            type('unknown').describe(
+              '<p>The Conflict Detection strategy to use.</p> <ul> <li> <p> <b>VERSION</b>: Detect conflicts based on object versions for this resolver.</p> </li> <li> <p> <b>NONE</b>: Do not detect conflicts when invoking this resolver.</p> </li> </ul>',
+            ),
+          ),
+          'lambdaConflictHandlerConfig?': type(LambdaConflictHandlerConfigSchema).and(
+            type('unknown').describe(
+              'The <code>LambdaConflictHandlerConfig</code> when configuring <code>LAMBDA</code> as the Conflict Handler.',
+            ),
+          ),
+        }).describe(
+          '<p>Describes a Sync configuration for a resolver.</p> <p>Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.</p>',
+        ),
+        'maxBatchSize?': type('number.integer >= 0 & number.integer <= 2000').describe(
+          'The maximum batching size for a resolver.',
+        ),
+        'runtime?': type({
+          'name?': type(RuntimeNameSchema).and(
+            type('unknown').describe(
+              'The <code>name</code> of the runtime to use. Currently, the only allowed value is <code>APPSYNC_JS</code>.',
+            ),
+          ),
+          'runtimeVersion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The <code>version</code> of the runtime to use. Currently, the only allowed version is <code>1.0.0</code>.',
+            ),
+          ),
+        }).describe(
+          'Describes a runtime used by an Amazon Web Services AppSync pipeline resolver or Amazon Web Services AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.',
+        ),
+        'code?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 32768 || ctx.mustBe('at most 32768 characters'),
+          )
+          .describe(
+            'The <code>function</code> code that contains the request and response functions. When code is used, the <code>runtime</code> is required. The <code>runtime</code> value must be <code>APPSYNC_JS</code>.',
+          ),
+      }),
+    )
+    .output(UpdateFunctionResponseSchema),
+  deleteV1ApisApiIdFunctionsFunctionId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/functions/{functionId}',
+      description: 'Deletes a <code>Function</code>.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        functionId: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(DeleteFunctionResponseSchema),
+  getV1ApisApiId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}',
+      description: 'Retrieves a <code>GraphqlApi</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(GetGraphqlApiResponseSchema),
+  postV1ApisApiId: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}',
+      description: 'Updates a <code>GraphqlApi</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        name: type('string').describe('The new name for the <code>GraphqlApi</code> object.'),
+        'logConfig?': type({
+          'fieldLogLevel?': type(FieldLogLevelSchema).and(
+            type('unknown').describe(
+              '<p>The field logging level. Values can be NONE, ERROR, or ALL.</p> <ul> <li> <p> <b>NONE</b>: No field-level logs are captured.</p> </li> <li> <p> <b>ERROR</b>: Logs the following information only for the fields that are in error:</p> <ul> <li> <p>The error section in the server response.</p> </li> <li> <p>Field-level errors.</p> </li> <li> <p>The generated request/response functions that got resolved for error fields.</p> </li> </ul> </li> <li> <p> <b>ALL</b>: The following information is logged for all fields in the query:</p> <ul> <li> <p>Field-level tracing information.</p> </li> <li> <p>The generated request/response functions that got resolved for each field.</p> </li> </ul> </li> </ul>',
+            ),
+          ),
+          'cloudWatchLogsRoleArn?': type(StringSchema).and(
+            type('unknown').describe(
+              'The service role that AppSync assumes to publish to CloudWatch logs in your account.',
+            ),
+          ),
+          'excludeVerboseContent?': type(BooleanSchema).and(
+            type('unknown').describe(
+              'Set to TRUE to exclude sections that contain information such as headers, context, and evaluated mapping templates, regardless of logging level.',
+            ),
+          ),
+        }).describe('The Amazon CloudWatch Logs configuration.'),
+        'authenticationType?': type(
+          "'API_KEY' | 'AWS_IAM' | 'AMAZON_COGNITO_USER_POOLS' | 'OPENID_CONNECT' | 'AWS_LAMBDA'",
+        ).describe('The new authentication type for the <code>GraphqlApi</code> object.'),
+        'userPoolConfig?': type({
+          'userPoolId?': type(StringSchema).and(type('unknown').describe('The user pool ID.')),
+          'awsRegion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The Amazon Web Services Region in which the user pool was created.',
+            ),
+          ),
+          'defaultAction?': type(DefaultActionSchema).and(
+            type('unknown').describe(
+              "The action that you want your GraphQL API to take when a request that uses Amazon Cognito user pool authentication doesn't match the Amazon Cognito user pool configuration.",
+            ),
+          ),
+          'appIdClientRegex?': type(StringSchema).and(
+            type('unknown').describe(
+              "A regular expression for validating the incoming Amazon Cognito user pool app client ID. If this value isn't set, no filtering is applied.",
+            ),
+          ),
+        }).describe('Describes an Amazon Cognito user pool configuration.'),
+        'openIDConnectConfig?': type({
+          'issuer?': type(StringSchema).and(
+            type('unknown').describe(
+              'The issuer for the OIDC configuration. The issuer returned by discovery must exactly match the value of <code>iss</code> in the ID token.',
+            ),
+          ),
+          'clientId?': type(StringSchema).and(
+            type('unknown').describe(
+              'The client identifier of the relying party at the OpenID identity provider. This identifier is typically obtained when the relying party is registered with the OpenID identity provider. You can specify a regular expression so that AppSync can validate against multiple client identifiers at a time.',
+            ),
+          ),
+          'iatTTL?': type(LongSchema).and(
+            type('unknown').describe(
+              "The number of milliseconds that a token is valid after it's issued to a user.",
+            ),
+          ),
+          'authTTL?': type(LongSchema).and(
+            type('unknown').describe(
+              'The number of milliseconds that a token is valid after being authenticated.',
+            ),
+          ),
+        }).describe('Describes an OpenID Connect (OIDC) configuration.'),
+        'additionalAuthenticationProviders?': type(AdditionalAuthenticationProviderSchema)
+          .array()
+          .describe(
+            'A list of additional authentication providers for the <code>GraphqlApi</code> API.',
+          ),
+        'xrayEnabled?': type('boolean').describe(
+          'A flag indicating whether to use X-Ray tracing for the <code>GraphqlApi</code>.',
+        ),
+        'lambdaAuthorizerConfig?': type({
+          'authorizerResultTtlInSeconds?': type(TTLSchema).and(
+            type('unknown').describe(
+              "The number of seconds a response should be cached for. The default is 0 seconds, which disables caching. If you don't specify a value for <code>authorizerResultTtlInSeconds</code>, the default value is used. The maximum value is one hour (3600 seconds). The Lambda function can override this by returning a <code>ttlOverride</code> key in its response.",
+            ),
+          ),
+          'authorizerUri?': type(StringSchema).and(
+            type('unknown').describe(
+              '<p>The Amazon Resource Name (ARN) of the Lambda function to be called for authorization. This can be a standard Lambda ARN, a version ARN (<code>.../v3</code>), or an alias ARN. </p> <p> <b>Note</b>: This Lambda function must have the following resource-based policy assigned to it. When configuring Lambda authorizers in the console, this is done for you. To use the Command Line Interface (CLI), run the following:</p> <p> <code>aws lambda add-permission --function-name "arn:aws:lambda:us-east-2:111122223333:function:my-function" --statement-id "appsync" --principal appsync.amazonaws.com --action lambda:InvokeFunction</code> </p>',
+            ),
+          ),
+          'identityValidationExpression?': type(StringSchema).and(
+            type('unknown').describe(
+              'A regular expression for validation of tokens before the Lambda function is called.',
+            ),
+          ),
+        }).describe(
+          'A <code>LambdaAuthorizerConfig</code> specifies how to authorize AppSync API access when using the <code>AWS_LAMBDA</code> authorizer mode. Be aware that an AppSync API can have only one Lambda authorizer configured at a time.',
+        ),
+        'mergedApiExecutionRoleArn?': type('string').describe(
+          'The Identity and Access Management service role ARN for a merged API. The AppSync service assumes this role on behalf of the Merged API to validate access to source APIs at runtime and to prompt the <code>AUTO_MERGE</code> to update the merged API endpoint with the source API changes automatically.',
+        ),
+        'ownerContact?': type('string').describe(
+          '<p>The owner contact information for an API resource.</p> <p>This field accepts any string input with a length of 0 - 256 characters.</p>',
+        ),
+      }),
+    )
+    .output(UpdateGraphqlApiResponseSchema),
+  deleteV1ApisApiId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}',
+      description: 'Deletes a <code>GraphqlApi</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(DeleteGraphqlApiResponseSchema),
+  getV1ApisApiIdTypesTypeNameResolversFieldName: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}',
+      description: 'Retrieves a <code>Resolver</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        fieldName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(GetResolverResponseSchema),
+  postV1ApisApiIdTypesTypeNameResolversFieldName: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}',
+      description: 'Updates a <code>Resolver</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        fieldName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'dataSourceName?': type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The new data source name.'),
+        'requestMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            '<p>The new request mapping template.</p> <p>A resolver uses a request mapping template to convert a GraphQL expression into a format that a data source can understand. Mapping templates are written in Apache Velocity Template Language (VTL).</p> <p>VTL request mapping templates are optional when using an Lambda data source. For all other data sources, VTL request and response mapping templates are required.</p>',
+          ),
+        'responseMappingTemplate?': type('string')
+          .and(/^.*$/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe('The new response mapping template.'),
+        'kind?': type("'UNIT' | 'PIPELINE'").describe(
+          '<p>The resolver type.</p> <ul> <li> <p> <b>UNIT</b>: A UNIT resolver type. A UNIT resolver is the default resolver type. You can use a UNIT resolver to run a GraphQL query against a single data source.</p> </li> <li> <p> <b>PIPELINE</b>: A PIPELINE resolver type. You can use a PIPELINE resolver to invoke a series of <code>Function</code> objects in a serial manner. You can use a pipeline resolver to run a GraphQL query against multiple data sources.</p> </li> </ul>',
+        ),
+        'pipelineConfig?': type({
+          'functions?': type(FunctionsIdsSchema).and(
+            type('unknown').describe('A list of <code>Function</code> objects.'),
+          ),
+        }).describe('The pipeline configuration for a resolver of kind <code>PIPELINE</code>.'),
+        'syncConfig?': type({
+          'conflictHandler?': type(ConflictHandlerTypeSchema).and(
+            type('unknown').describe(
+              "<p>The Conflict Resolution strategy to perform in the event of a conflict.</p> <ul> <li> <p> <b>OPTIMISTIC_CONCURRENCY</b>: Resolve conflicts by rejecting mutations when versions don't match the latest version at the server.</p> </li> <li> <p> <b>AUTOMERGE</b>: Resolve conflicts with the Automerge conflict resolution strategy.</p> </li> <li> <p> <b>LAMBDA</b>: Resolve conflicts with an Lambda function supplied in the <code>LambdaConflictHandlerConfig</code>.</p> </li> </ul>",
+            ),
+          ),
+          'conflictDetection?': type(ConflictDetectionTypeSchema).and(
+            type('unknown').describe(
+              '<p>The Conflict Detection strategy to use.</p> <ul> <li> <p> <b>VERSION</b>: Detect conflicts based on object versions for this resolver.</p> </li> <li> <p> <b>NONE</b>: Do not detect conflicts when invoking this resolver.</p> </li> </ul>',
+            ),
+          ),
+          'lambdaConflictHandlerConfig?': type(LambdaConflictHandlerConfigSchema).and(
+            type('unknown').describe(
+              'The <code>LambdaConflictHandlerConfig</code> when configuring <code>LAMBDA</code> as the Conflict Handler.',
+            ),
+          ),
+        }).describe(
+          '<p>Describes a Sync configuration for a resolver.</p> <p>Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.</p>',
+        ),
+        'cachingConfig?': type({
+          'ttl?': type(LongSchema).and(
+            type('unknown').describe(
+              '<p>The TTL in seconds for a resolver that has caching activated.</p> <p>Valid values are 1–3,600 seconds.</p>',
+            ),
+          ),
+          'cachingKeys?': type(CachingKeysSchema).and(
+            type('unknown').describe(
+              '<p>The caching keys for a resolver that has caching activated.</p> <p>Valid values are entries from the <code>$context.arguments</code>, <code>$context.source</code>, and <code>$context.identity</code> maps.</p>',
+            ),
+          ),
+        }).describe('The caching configuration for a resolver that has caching activated.'),
+        'maxBatchSize?': type('number.integer >= 0 & number.integer <= 2000').describe(
+          'The maximum batching size for a resolver.',
+        ),
+        'runtime?': type({
+          'name?': type(RuntimeNameSchema).and(
+            type('unknown').describe(
+              'The <code>name</code> of the runtime to use. Currently, the only allowed value is <code>APPSYNC_JS</code>.',
+            ),
+          ),
+          'runtimeVersion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The <code>version</code> of the runtime to use. Currently, the only allowed version is <code>1.0.0</code>.',
+            ),
+          ),
+        }).describe(
+          'Describes a runtime used by an Amazon Web Services AppSync pipeline resolver or Amazon Web Services AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.',
+        ),
+        'code?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 32768 || ctx.mustBe('at most 32768 characters'),
+          )
+          .describe(
+            'The <code>resolver</code> code that contains the request and response functions. When code is used, the <code>runtime</code> is required. The <code>runtime</code> value must be <code>APPSYNC_JS</code>.',
+          ),
+      }),
+    )
+    .output(UpdateResolverResponseSchema),
+  deleteV1ApisApiIdTypesTypeNameResolversFieldName: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}',
+      description: 'Deletes a <code>Resolver</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        fieldName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(DeleteResolverResponseSchema),
+  postV1ApisApiIdTypesTypeName: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/types/{typeName}',
+      description: 'Updates a <code>Type</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'definition?': type('string').describe('The new definition.'),
+        format: type("'SDL' | 'JSON'").describe('The new type format: SDL or JSON.'),
+      }),
+    )
+    .output(UpdateTypeResponseSchema),
+  deleteV1ApisApiIdTypesTypeName: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/types/{typeName}',
+      description: 'Deletes a <code>Type</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+      }),
+    )
+    .output(DeleteTypeResponseSchema),
+  deleteV1SourceApisSourceApiIdentifierMergedApiAssociationsAssociationId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/sourceApis/{sourceApiIdentifier}/mergedApiAssociations/{associationId}',
+      description:
+        "Deletes an association between a Merged API and source API using the source API's identifier and the association ID.",
+      successDescription: 'Success',
+    })
+    .input(type({ sourceApiIdentifier: type('string'), associationId: type('string') }))
+    .output(DisassociateMergedGraphqlApiResponseSchema),
+  getV1MergedApisMergedApiIdentifierSourceApiAssociationsAssociationId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}',
+      description: 'Retrieves a <code>SourceApiAssociation</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ mergedApiIdentifier: type('string'), associationId: type('string') }))
+    .output(GetSourceApiAssociationResponseSchema),
+  postV1MergedApisMergedApiIdentifierSourceApiAssociationsAssociationId: oc
+    .route({
+      method: 'POST',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}',
+      description:
+        'Updates some of the configuration choices of a particular source API association.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        associationId: type('string'),
+        mergedApiIdentifier: type('string'),
+        'description?': type('string').describe('The description field.'),
+        'sourceApiAssociationConfig?': type({
+          'mergeType?': type(MergeTypeSchema).and(
+            type('unknown').describe(
+              '<p>The property that indicates which merging option is enabled in the source API association.</p> <p>Valid merge types are <code>MANUAL_MERGE</code> (default) and <code>AUTO_MERGE</code>. Manual merges are the default behavior and require the user to trigger any changes from the source APIs to the merged API manually. Auto merges subscribe the merged API to the changes performed on the source APIs so that any change in the source APIs are also made to the merged API. Auto merges use <code>MergedApiExecutionRoleArn</code> to perform merge operations.</p>',
+            ),
+          ),
+        }).describe('Describes properties used to specify configurations related to a source API.'),
+      }),
+    )
+    .output(UpdateSourceApiAssociationResponseSchema),
+  deleteV1MergedApisMergedApiIdentifierSourceApiAssociationsAssociationId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}',
+      description:
+        "Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID.",
+      successDescription: 'Success',
+    })
+    .input(type({ mergedApiIdentifier: type('string'), associationId: type('string') }))
+    .output(DisassociateSourceGraphqlApiResponseSchema),
+  postV1DataplaneEvaluatecode: oc
+    .route({
+      method: 'POST',
+      path: '/v1/dataplane-evaluatecode',
+      description:
+        'Evaluates the given code and returns the response. The code definition requirements depend on the specified runtime. For <code>APPSYNC_JS</code> runtimes, the code defines the request and response functions. The request function takes the incoming request after a GraphQL operation is parsed and converts it into a request configuration for the selected data source operation. The response function interprets responses from the data source and maps it to the shape of the GraphQL field output type. ',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        runtime: type({
+          'name?': type(RuntimeNameSchema).and(
+            type('unknown').describe(
+              'The <code>name</code> of the runtime to use. Currently, the only allowed value is <code>APPSYNC_JS</code>.',
+            ),
+          ),
+          'runtimeVersion?': type(StringSchema).and(
+            type('unknown').describe(
+              'The <code>version</code> of the runtime to use. Currently, the only allowed version is <code>1.0.0</code>.',
+            ),
+          ),
+        }).describe(
+          'Describes a runtime used by an Amazon Web Services AppSync pipeline resolver or Amazon Web Services AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.',
+        ),
+        code: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 32768 || ctx.mustBe('at most 32768 characters'),
+          )
+          .describe(
+            'The code definition to be evaluated. Note that <code>code</code> and <code>runtime</code> are both required for this action. The <code>runtime</code> value must be <code>APPSYNC_JS</code>.',
+          ),
+        context: type('string')
+          .and(/^[\s\S]*$/)
+          .narrow((data, ctx) => [...data].length >= 2 || ctx.mustBe('at least 2 characters'))
+          .narrow(
+            (data, ctx) => [...data].length <= 28000 || ctx.mustBe('at most 28000 characters'),
+          )
+          .describe(
+            'The map that holds all of the contextual information for your resolver invocation. A <code>context</code> is required for this action.',
+          ),
+        'function?': type('string').describe(
+          'The function within the code to be evaluated. If provided, the valid values are <code>request</code> and <code>response</code>.',
+        ),
+      }),
+    )
+    .output(EvaluateCodeResponseSchema),
+  postV1DataplaneEvaluatetemplate: oc
+    .route({
+      method: 'POST',
+      path: '/v1/dataplane-evaluatetemplate',
+      description:
+        '<p>Evaluates a given template and returns the response. The mapping template can be a request or response template.</p> <p>Request templates take the incoming request after a GraphQL operation is parsed and convert it into a request configuration for the selected data source operation. Response templates interpret responses from the data source and map it to the shape of the GraphQL field output type.</p> <p>Mapping templates are written in the Apache Velocity Template Language (VTL).</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        template: type('string')
+          .and(/^[\s\S]*$/)
+          .narrow((data, ctx) => [...data].length >= 2 || ctx.mustBe('at least 2 characters'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          )
+          .describe(
+            'The mapping template; this can be a request or response template. A <code>template</code> is required for this action.',
+          ),
+        context: type('string')
+          .and(/^[\s\S]*$/)
+          .narrow((data, ctx) => [...data].length >= 2 || ctx.mustBe('at least 2 characters'))
+          .narrow(
+            (data, ctx) => [...data].length <= 28000 || ctx.mustBe('at most 28000 characters'),
+          )
+          .describe(
+            'The map that holds all of the contextual information for your resolver invocation. A <code>context</code> is required for this action.',
+          ),
+      }),
+    )
+    .output(EvaluateMappingTemplateResponseSchema),
+  deleteV1ApisApiIdFlushCache: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/apis/{apiId}/FlushCache',
+      description: 'Flushes an <code>ApiCache</code> object.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(FlushApiCacheResponseSchema),
+  getV1ApisApiIdSchemaFormat: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/schema#format',
+      description: 'Retrieves the introspection schema for a GraphQL API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        format: type("'SDL' | 'JSON'"),
+        'includeDirectives?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    )
+    .output(GetIntrospectionSchemaResponseSchema),
+  getV1ApisApiIdSchemacreation: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/schemacreation',
+      description: 'Retrieves the current status of a schema creation operation.',
+      successDescription: 'Success',
+    })
+    .input(type({ apiId: type('string') }))
+    .output(GetSchemaCreationStatusResponseSchema),
+  postV1ApisApiIdSchemacreation: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/schemacreation',
+      description:
+        '<p>Adds a new schema to your GraphQL API.</p> <p>This operation is asynchronous. Use to determine when it has completed.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        definition: type('string').describe(
+          'The schema definition, in GraphQL schema language format.',
+        ),
+      }),
+    )
+    .output(StartSchemaCreationResponseSchema),
+  getV1ApisApiIdTypesTypeNameFormat: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/types/{typeName}#format',
+      description: 'Retrieves a <code>Type</code> object.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        typeName: type('string')
+          .and(/[_A-Za-z][_0-9A-Za-z]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        format: type("'SDL' | 'JSON'"),
+      }),
+    )
+    .output(GetTypeResponseSchema),
+  getV1ApisApiIdFunctionsFunctionIdResolvers: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/functions/{functionId}/resolvers',
+      description: 'List the resolvers that are associated with a specific function.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        functionId: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListResolversByFunctionResponseSchema),
+  getV1ApisApiIdSourceApiAssociations: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/sourceApiAssociations',
+      description: 'Lists the <code>SourceApiAssociationSummary</code> data.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListSourceApiAssociationsResponseSchema),
+  getV1TagsResourceArn: oc
+    .route({
+      method: 'GET',
+      path: '/v1/tags/{resourceArn}',
+      description: 'Lists the tags for a resource.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        resourceArn: type('string')
+          .and(/^arn:aws:appsync:[A-Za-z0-9_\/.-]{0,63}:\d{12}:apis\/[0-9A-Za-z_-]{26}$/)
+          .narrow((data, ctx) => [...data].length >= 70 || ctx.mustBe('at least 70 characters'))
+          .narrow((data, ctx) => [...data].length <= 75 || ctx.mustBe('at most 75 characters')),
+      }),
+    )
+    .output(ListTagsForResourceResponseSchema),
+  postV1TagsResourceArn: oc
+    .route({
+      method: 'POST',
+      path: '/v1/tags/{resourceArn}',
+      description: 'Tags a resource with user-supplied tags.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        resourceArn: type('string')
+          .and(/^arn:aws:appsync:[A-Za-z0-9_\/.-]{0,63}:\d{12}:apis\/[0-9A-Za-z_-]{26}$/)
+          .narrow((data, ctx) => [...data].length >= 70 || ctx.mustBe('at least 70 characters'))
+          .narrow((data, ctx) => [...data].length <= 75 || ctx.mustBe('at most 75 characters')),
+        tags: type({ '[string]': TagValueSchema }).describe(
+          'A map with keys of <code>TagKey</code> objects and values of <code>TagValue</code> objects.',
+        ),
+      }),
+    )
+    .output(TagResourceResponseSchema),
+  getV1ApisApiIdTypesFormat: oc
+    .route({
+      method: 'GET',
+      path: '/v1/apis/{apiId}/types#format',
+      description: 'Lists the types for a given API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        format: type("'SDL' | 'JSON'"),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListTypesResponseSchema),
+  getV1MergedApisMergedApiIdentifierSourceApiAssociationsAssociationIdTypesFormat: oc
+    .route({
+      method: 'GET',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}/types#format',
+      description: 'Lists <code>Type</code> objects by the source API association ID.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        mergedApiIdentifier: type('string'),
+        associationId: type('string'),
+        format: type("'SDL' | 'JSON'"),
+        'nextToken?': type('string')
+          .and(/[\\S]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow(
+            (data, ctx) => [...data].length <= 65536 || ctx.mustBe('at most 65536 characters'),
+          ),
+        'maxResults?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 0 & number.integer <= 25'),
+      }),
+    )
+    .output(ListTypesByAssociationResponseSchema),
+  postV1MergedApisMergedApiIdentifierSourceApiAssociationsAssociationIdMerge: oc
+    .route({
+      method: 'POST',
+      path: '/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}/merge',
+      description:
+        'Initiates a merge operation. Returns a status that shows the result of the merge operation.',
+      successDescription: 'Success',
+    })
+    .input(type({ associationId: type('string'), mergedApiIdentifier: type('string') }))
+    .output(StartSchemaMergeResponseSchema),
+  deleteV1TagsResourceArnTagKeys: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/tags/{resourceArn}#tagKeys',
+      description: 'Untags a resource.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        resourceArn: type('string')
+          .and(/^arn:aws:appsync:[A-Za-z0-9_\/.-]{0,63}:\d{12}:apis\/[0-9A-Za-z_-]{26}$/)
+          .narrow((data, ctx) => [...data].length >= 70 || ctx.mustBe('at least 70 characters'))
+          .narrow((data, ctx) => [...data].length <= 75 || ctx.mustBe('at most 75 characters')),
+        tagKeys: type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(type(TagKeySchema).array()).and(type('1 <= unknown[] <= 50')),
+        ),
+      }),
+    )
+    .output(UntagResourceResponseSchema),
+  postV1ApisApiIdApiCachesUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/v1/apis/{apiId}/ApiCaches/update',
+      description: 'Updates the cache for the GraphQL API.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        apiId: type('string'),
+        ttl: type('number.integer').describe(
+          '<p>TTL in seconds for cache entries.</p> <p>Valid values are 1–3,600 seconds.</p>',
+        ),
+        apiCachingBehavior: type("'FULL_REQUEST_CACHING' | 'PER_RESOLVER_CACHING'").describe(
+          '<p>Caching behavior.</p> <ul> <li> <p> <b>FULL_REQUEST_CACHING</b>: All requests are fully cached.</p> </li> <li> <p> <b>PER_RESOLVER_CACHING</b>: Individual resolvers that you specify are cached.</p> </li> </ul>',
+        ),
+        type: type(
+          "'T2_SMALL' | 'T2_MEDIUM' | 'R4_LARGE' | 'R4_XLARGE' | 'R4_2XLARGE' | 'R4_4XLARGE' | 'R4_8XLARGE' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'XLARGE' | 'LARGE_2X' | 'LARGE_4X' | 'LARGE_8X' | 'LARGE_12X'",
+        ).describe(
+          '<p>The cache instance type. Valid values are </p> <ul> <li> <p> <code>SMALL</code> </p> </li> <li> <p> <code>MEDIUM</code> </p> </li> <li> <p> <code>LARGE</code> </p> </li> <li> <p> <code>XLARGE</code> </p> </li> <li> <p> <code>LARGE_2X</code> </p> </li> <li> <p> <code>LARGE_4X</code> </p> </li> <li> <p> <code>LARGE_8X</code> (not available in all regions)</p> </li> <li> <p> <code>LARGE_12X</code> </p> </li> </ul> <p>Historically, instance types were identified by an EC2-style value. As of July 2020, this is deprecated, and the generic identifiers above should be used.</p> <p>The following legacy instance types are available, but their use is discouraged:</p> <ul> <li> <p> <b>T2_SMALL</b>: A t2.small instance type.</p> </li> <li> <p> <b>T2_MEDIUM</b>: A t2.medium instance type.</p> </li> <li> <p> <b>R4_LARGE</b>: A r4.large instance type.</p> </li> <li> <p> <b>R4_XLARGE</b>: A r4.xlarge instance type.</p> </li> <li> <p> <b>R4_2XLARGE</b>: A r4.2xlarge instance type.</p> </li> <li> <p> <b>R4_4XLARGE</b>: A r4.4xlarge instance type.</p> </li> <li> <p> <b>R4_8XLARGE</b>: A r4.8xlarge instance type.</p> </li> </ul>',
+        ),
+      }),
+    )
+    .output(UpdateApiCacheResponseSchema),
+}

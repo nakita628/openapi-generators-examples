@@ -1,0 +1,139 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue, SchemaTransformation } from 'effect'
+import {
+  CategorySchema,
+  PetSchema,
+  StatusWrapperSchema,
+  TagDeprecatedSchema,
+  TagSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const anythingRouter = t.router({
+  postAnything: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          filter: Schema.optionalKey(Schema.Literals(['active', 'inactive'])),
+          filterLegacy: Schema.optionalKey(Schema.Literals(['active', 'inactive'])),
+          status: Schema.Array(
+            Schema.Literals(['available', 'pending', 'sold'])
+              .pipe(Schema.withDecodingDefault(Effect.succeed('available')))
+              .annotate({ jsonSchemaDeprecated: true }),
+          ),
+          id: Schema.Union([
+            Schema.BigInt,
+            Schema.Number.check(Schema.isInt()),
+            Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+          ])
+            .pipe(
+              Schema.decodeTo(
+                Schema.BigInt,
+                SchemaTransformation.transform({
+                  decode: (input) => BigInt(input),
+                  encode: (output) => output,
+                }),
+              ),
+            )
+            .check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            )
+            .pipe(Schema.withDecodingDefault(Effect.succeed(40n)))
+            .annotate({
+              description:
+                'This `requestBody` schema property is marked as deprecated.\n\nhttps://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.3.md#schema-object',
+              jsonSchemaExamples: [25],
+              jsonSchemaDeprecated: true,
+            }),
+          category: Schema.optionalKey(CategorySchema),
+          category_alt: Schema.optionalKey(
+            CategorySchema.annotate({
+              description:
+                'Though this loads a `$ref` to the `Category` schema, and that contains deprecated properties within itself, this `category_alt` parameter is also deprecated.',
+              jsonSchemaDeprecated: true,
+            }),
+          ),
+          name: Schema.String.annotate({
+            jsonSchemaExamples: ['doggie'],
+            jsonSchemaDeprecated: true,
+          }),
+          photoUrls: Schema.Array(
+            Schema.String.annotate({
+              jsonSchemaExamples: ['https://example.com/photo.png'],
+              jsonSchemaDeprecated: true,
+            }),
+          ).annotate({ jsonSchemaDeprecated: true }),
+          tags: Schema.optionalKey(
+            Schema.Array(TagSchema).annotate({ jsonSchemaDeprecated: true }),
+          ),
+          tags_alt: Schema.optionalKey(
+            Schema.Array(TagDeprecatedSchema).annotate({
+              description:
+                'Unlike the `tags` parameter, this is **not** deprecated, but the contents within itself are.',
+            }),
+          ),
+          polymorphism: Schema.optionalKey(
+            Schema.Struct({
+              oneOf: Schema.optionalKey(
+                Schema.Union([StatusWrapperSchema, StatusWrapperSchema]).annotate({
+                  description: "This is a `oneOf` that's marked as deprecated.",
+                  jsonSchemaDeprecated: true,
+                }),
+              ),
+              allOf: Schema.optionalKey(
+                (() => {
+                  const M0 = StatusWrapperSchema
+                  const M1 = StatusWrapperSchema
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })().annotate({
+                  description: "This is a `allOf` that's marked as deprecated.",
+                  jsonSchemaDeprecated: true,
+                }),
+              ),
+              anyOf: Schema.optionalKey(
+                Schema.Union([StatusWrapperSchema, StatusWrapperSchema]).annotate({
+                  description: "This is a `anyOf` that's marked as deprecated.",
+                  jsonSchemaDeprecated: true,
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(PetSchema)))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

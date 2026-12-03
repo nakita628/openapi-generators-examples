@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountIdSchema,
+  BudgetNameSchema,
+  ComparisonOperatorSchema,
+  DescribeSubscribersForNotificationRequestSchema,
+  DescribeSubscribersForNotificationResponseSchema,
+  ExpiredNextTokenExceptionSchema,
+  GenericStringSchema,
+  InternalErrorExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  MaxResultsSchema,
+  NotFoundExceptionSchema,
+  NotificationSchema,
+  NotificationStateSchema,
+  NotificationThresholdSchema,
+  NotificationTypeSchema,
+  SubscriberSchema,
+  SubscriberAddressSchema,
+  SubscribersSchema,
+  SubscriptionTypeSchema,
+  ThresholdTypeSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsbudgetservicegatewayDescribesubscribersfornotificationModel } from './model'
+
+export const xAmzTargetAwsbudgetservicegatewayDescribesubscribersfornotification = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountId: AccountIdSchema,
+    BudgetName: BudgetNameSchema,
+    ComparisonOperator: ComparisonOperatorSchema,
+    DescribeSubscribersForNotificationRequest: DescribeSubscribersForNotificationRequestSchema,
+    DescribeSubscribersForNotificationResponse: DescribeSubscribersForNotificationResponseSchema,
+    ExpiredNextTokenException: ExpiredNextTokenExceptionSchema,
+    GenericString: GenericStringSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    MaxResults: MaxResultsSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Notification: NotificationSchema,
+    NotificationState: NotificationStateSchema,
+    NotificationThreshold: NotificationThresholdSchema,
+    NotificationType: NotificationTypeSchema,
+    Subscriber: SubscriberSchema,
+    SubscriberAddress: SubscriberAddressSchema,
+    Subscribers: SubscribersSchema,
+    SubscriptionType: SubscriptionTypeSchema,
+    ThresholdType: ThresholdTypeSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSBudgetServiceGateway.DescribeSubscribersForNotification',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetAwsbudgetservicegatewayDescribesubscribersfornotificationModel.DescribeSubscribersForNotificationQuery,
+      headers:
+        XAmzTargetAwsbudgetservicegatewayDescribesubscribersfornotificationModel.DescribeSubscribersForNotificationHeaders,
+      body: 'DescribeSubscribersForNotificationRequest',
+      response: {
+        200: 'DescribeSubscribersForNotificationResponse',
+        480: 'InternalErrorException',
+        481: 'NotFoundException',
+        482: 'InvalidParameterException',
+        483: 'InvalidNextTokenException',
+        484: 'ExpiredNextTokenException',
+        485: 'AccessDeniedException',
+        486: 'ThrottlingException',
+      },
+      detail: {
+        tags: [],
+        description: 'Lists the subscribers that are associated with a notification.',
+        operationId: 'DescribeSubscribersForNotification',
+      },
+    },
+  )

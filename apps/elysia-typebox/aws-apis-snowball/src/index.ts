@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCancelcluster } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCancelcluster'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCanceljob } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCanceljob'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCreateaddress } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCreateaddress'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCreatecluster } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCreatecluster'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCreatejob } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCreatejob'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCreatelongtermpricing } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCreatelongtermpricing'
+import { xAmzTargetAwsiesnowballjobmanagementserviceCreatereturnshippinglabel } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceCreatereturnshippinglabel'
+import { xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddress } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddress'
+import { xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddresses } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddresses'
+import { xAmzTargetAwsiesnowballjobmanagementserviceDescribecluster } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceDescribecluster'
+import { xAmzTargetAwsiesnowballjobmanagementserviceDescribejob } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceDescribejob'
+import { xAmzTargetAwsiesnowballjobmanagementserviceDescribereturnshippinglabel } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceDescribereturnshippinglabel'
+import { xAmzTargetAwsiesnowballjobmanagementserviceGetjobmanifest } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceGetjobmanifest'
+import { xAmzTargetAwsiesnowballjobmanagementserviceGetjobunlockcode } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceGetjobunlockcode'
+import { xAmzTargetAwsiesnowballjobmanagementserviceGetsnowballusage } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceGetsnowballusage'
+import { xAmzTargetAwsiesnowballjobmanagementserviceGetsoftwareupdates } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceGetsoftwareupdates'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListclusterjobs } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListclusterjobs'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListclusters } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListclusters'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListcompatibleimages } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListcompatibleimages'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListjobs } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListjobs'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListlongtermpricing } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListlongtermpricing'
+import { xAmzTargetAwsiesnowballjobmanagementserviceListserviceversions } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceListserviceversions'
+import { xAmzTargetAwsiesnowballjobmanagementserviceUpdatecluster } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceUpdatecluster'
+import { xAmzTargetAwsiesnowballjobmanagementserviceUpdatejob } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceUpdatejob'
+import { xAmzTargetAwsiesnowballjobmanagementserviceUpdatejobshipmentstate } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceUpdatejobshipmentstate'
+import { xAmzTargetAwsiesnowballjobmanagementserviceUpdatelongtermpricing } from './modules/xAmzTargetAwsiesnowballjobmanagementserviceUpdatelongtermpricing'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCancelcluster)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCanceljob)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCreateaddress)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCreatecluster)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCreatejob)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCreatelongtermpricing)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceCreatereturnshippinglabel)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddress)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceDescribeaddresses)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceDescribecluster)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceDescribejob)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceDescribereturnshippinglabel)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceGetjobmanifest)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceGetjobunlockcode)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceGetsnowballusage)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceGetsoftwareupdates)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListclusterjobs)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListclusters)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListcompatibleimages)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListjobs)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListlongtermpricing)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceListserviceversions)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceUpdatecluster)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceUpdatejob)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceUpdatejobshipmentstate)
+  .use(xAmzTargetAwsiesnowballjobmanagementserviceUpdatelongtermpricing)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

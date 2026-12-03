@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// AWS WAFV2 2019-07-29, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/wafv2/2019-07-29/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/wafv2/2019-07-29/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })

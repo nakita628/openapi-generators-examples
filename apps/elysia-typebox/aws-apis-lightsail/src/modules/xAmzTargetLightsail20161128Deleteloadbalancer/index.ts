@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  DeleteLoadBalancerRequestSchema,
+  DeleteLoadBalancerResultSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationListSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128DeleteloadbalancerModel } from './model'
+
+export const xAmzTargetLightsail20161128Deleteloadbalancer = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    DeleteLoadBalancerRequest: DeleteLoadBalancerRequestSchema,
+    DeleteLoadBalancerResult: DeleteLoadBalancerResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationList: OperationListSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.DeleteLoadBalancer', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128DeleteloadbalancerModel.DeleteLoadBalancerHeaders,
+    body: 'DeleteLoadBalancerRequest',
+    response: {
+      200: 'DeleteLoadBalancerResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again.</p> <p>The <code>delete load balancer</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>',
+      operationId: 'DeleteLoadBalancer',
+    },
+  })

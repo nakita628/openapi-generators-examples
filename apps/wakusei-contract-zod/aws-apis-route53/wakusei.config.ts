@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Amazon Route 53 2013-04-01, official OpenAPI spec:
+// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/amazonaws.com/route53/2013-04-01/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/amazonaws.com/route53/2013-04-01/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

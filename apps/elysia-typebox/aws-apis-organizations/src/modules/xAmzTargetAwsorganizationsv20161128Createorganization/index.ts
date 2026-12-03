@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccessDeniedForDependencyExceptionSchema,
+  AccountArnSchema,
+  AccountIdSchema,
+  AlreadyInOrganizationExceptionSchema,
+  ConcurrentModificationExceptionSchema,
+  ConstraintViolationExceptionSchema,
+  CreateOrganizationRequestSchema,
+  CreateOrganizationResponseSchema,
+  EmailSchema,
+  InvalidInputExceptionSchema,
+  OrganizationSchema,
+  OrganizationArnSchema,
+  OrganizationFeatureSetSchema,
+  OrganizationIdSchema,
+  PolicyTypeSchema,
+  PolicyTypeStatusSchema,
+  PolicyTypeSummarySchema,
+  PolicyTypesSchema,
+  ServiceExceptionSchema,
+  TooManyRequestsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsorganizationsv20161128CreateorganizationModel } from './model'
+
+export const xAmzTargetAwsorganizationsv20161128Createorganization = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccessDeniedForDependencyException: AccessDeniedForDependencyExceptionSchema,
+    AccountArn: AccountArnSchema,
+    AccountId: AccountIdSchema,
+    AlreadyInOrganizationException: AlreadyInOrganizationExceptionSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    ConstraintViolationException: ConstraintViolationExceptionSchema,
+    CreateOrganizationRequest: CreateOrganizationRequestSchema,
+    CreateOrganizationResponse: CreateOrganizationResponseSchema,
+    Email: EmailSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    Organization: OrganizationSchema,
+    OrganizationArn: OrganizationArnSchema,
+    OrganizationFeatureSet: OrganizationFeatureSetSchema,
+    OrganizationId: OrganizationIdSchema,
+    PolicyType: PolicyTypeSchema,
+    PolicyTypeStatus: PolicyTypeStatusSchema,
+    PolicyTypeSummary: PolicyTypeSummarySchema,
+    PolicyTypes: PolicyTypesSchema,
+    ServiceException: ServiceExceptionSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSOrganizationsV20161128.CreateOrganization', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsorganizationsv20161128CreateorganizationModel.CreateOrganizationHeaders,
+    body: 'CreateOrganizationRequest',
+    response: {
+      200: 'CreateOrganizationResponse',
+      480: 'AccessDeniedException',
+      481: 'AlreadyInOrganizationException',
+      482: 'ConcurrentModificationException',
+      483: 'ConstraintViolationException',
+      484: 'InvalidInputException',
+      485: 'ServiceException',
+      486: 'TooManyRequestsException',
+      487: 'AccessDeniedForDependencyException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates an Amazon Web Services organization. The account whose user is calling the <code>CreateOrganization</code> operation automatically becomes the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">management account</a> of the new organization.</p> <p>This operation must be called using credentials from the account that is to become the new organization\'s management account. The principal must also have the relevant IAM permissions.</p> <p>By default (or if you set the <code>FeatureSet</code> parameter to <code>ALL</code>), the new organization is created with all features enabled and service control policies automatically enabled in the root. If you instead choose to create the organization supporting only the consolidated billing features by setting the <code>FeatureSet</code> parameter to <code>CONSOLIDATED_BILLING"</code>, no policy types are enabled by default, and you can\'t use organization policies</p>',
+      operationId: 'CreateOrganization',
+    },
+  })

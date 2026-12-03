@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationListSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StopRelationalDatabaseRequestSchema,
+  StopRelationalDatabaseResultSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128StoprelationaldatabaseModel } from './model'
+
+export const xAmzTargetLightsail20161128Stoprelationaldatabase = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationList: OperationListSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StopRelationalDatabaseRequest: StopRelationalDatabaseRequestSchema,
+    StopRelationalDatabaseResult: StopRelationalDatabaseResultSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.StopRelationalDatabase', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128StoprelationaldatabaseModel.StopRelationalDatabaseHeaders,
+    body: 'StopRelationalDatabaseRequest',
+    response: {
+      200: 'StopRelationalDatabaseResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Stops a specific database that is currently running in Amazon Lightsail.</p> <p>The <code>stop relational database</code> operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>',
+      operationId: 'StopRelationalDatabase',
+    },
+  })

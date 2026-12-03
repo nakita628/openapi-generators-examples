@@ -1,0 +1,78 @@
+import { Elysia } from 'elysia'
+import {
+  AWSOrganizationsNotInUseExceptionSchema,
+  AccessDeniedExceptionSchema,
+  ConcurrentModificationExceptionSchema,
+  ConstraintViolationExceptionSchema,
+  EnablePolicyTypeRequestSchema,
+  EnablePolicyTypeResponseSchema,
+  InvalidInputExceptionSchema,
+  PolicyChangesInProgressExceptionSchema,
+  PolicyTypeSchema,
+  PolicyTypeAlreadyEnabledExceptionSchema,
+  PolicyTypeNotAvailableForOrganizationExceptionSchema,
+  PolicyTypeStatusSchema,
+  PolicyTypeSummarySchema,
+  PolicyTypesSchema,
+  RootSchema,
+  RootArnSchema,
+  RootIdSchema,
+  RootNameSchema,
+  RootNotFoundExceptionSchema,
+  ServiceExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  UnsupportedAPIEndpointExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsorganizationsv20161128EnablepolicytypeModel } from './model'
+
+export const xAmzTargetAwsorganizationsv20161128Enablepolicytype = new Elysia()
+  .model({
+    AWSOrganizationsNotInUseException: AWSOrganizationsNotInUseExceptionSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    ConstraintViolationException: ConstraintViolationExceptionSchema,
+    EnablePolicyTypeRequest: EnablePolicyTypeRequestSchema,
+    EnablePolicyTypeResponse: EnablePolicyTypeResponseSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    PolicyChangesInProgressException: PolicyChangesInProgressExceptionSchema,
+    PolicyType: PolicyTypeSchema,
+    PolicyTypeAlreadyEnabledException: PolicyTypeAlreadyEnabledExceptionSchema,
+    PolicyTypeNotAvailableForOrganizationException:
+      PolicyTypeNotAvailableForOrganizationExceptionSchema,
+    PolicyTypeStatus: PolicyTypeStatusSchema,
+    PolicyTypeSummary: PolicyTypeSummarySchema,
+    PolicyTypes: PolicyTypesSchema,
+    Root: RootSchema,
+    RootArn: RootArnSchema,
+    RootId: RootIdSchema,
+    RootName: RootNameSchema,
+    RootNotFoundException: RootNotFoundExceptionSchema,
+    ServiceException: ServiceExceptionSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UnsupportedAPIEndpointException: UnsupportedAPIEndpointExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSOrganizationsV20161128.EnablePolicyType', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsorganizationsv20161128EnablepolicytypeModel.EnablePolicyTypeHeaders,
+    body: 'EnablePolicyTypeRequest',
+    response: {
+      200: 'EnablePolicyTypeResponse',
+      480: 'AccessDeniedException',
+      481: 'AWSOrganizationsNotInUseException',
+      482: 'ConcurrentModificationException',
+      483: 'ConstraintViolationException',
+      484: 'InvalidInputException',
+      485: 'PolicyTypeAlreadyEnabledException',
+      486: 'RootNotFoundException',
+      487: 'ServiceException',
+      488: 'TooManyRequestsException',
+      489: 'PolicyTypeNotAvailableForOrganizationException',
+      490: 'UnsupportedAPIEndpointException',
+      491: 'PolicyChangesInProgressException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the <a>DisablePolicyType</a> operation.</p> <p>This is an asynchronous request that Amazon Web Services performs in the background. Amazon Web Services recommends that you first use <a>ListRoots</a> to see the status of policy types for a specified root, and then use this operation.</p> <p>This operation can be called only from the organization's management account.</p> <p>You can enable a policy type in a root only if that policy type is available in the organization. To view the status of available policy types in the organization, use <a>DescribeOrganization</a>.</p>",
+      operationId: 'EnablePolicyType',
+    },
+  })

@@ -1,0 +1,110 @@
+import { Elysia } from 'elysia'
+import {
+  AutoScalingPolicyDescriptionSchema,
+  AutoScalingPolicyDescriptionListSchema,
+  AutoScalingPolicyNameSchema,
+  AutoScalingPolicyUpdateSchema,
+  AutoScalingRoleArnSchema,
+  AutoScalingSettingsDescriptionSchema,
+  AutoScalingSettingsUpdateSchema,
+  AutoScalingTargetTrackingScalingPolicyConfigurationDescriptionSchema,
+  AutoScalingTargetTrackingScalingPolicyConfigurationUpdateSchema,
+  BooleanObjectSchema,
+  DoubleObjectSchema,
+  GlobalSecondaryIndexAutoScalingUpdateSchema,
+  GlobalSecondaryIndexAutoScalingUpdateListSchema,
+  IndexNameSchema,
+  IndexStatusSchema,
+  IntegerObjectSchema,
+  InternalServerErrorSchema,
+  LimitExceededExceptionSchema,
+  PositiveLongObjectSchema,
+  RegionNameSchema,
+  ReplicaAutoScalingDescriptionSchema,
+  ReplicaAutoScalingDescriptionListSchema,
+  ReplicaAutoScalingUpdateSchema,
+  ReplicaAutoScalingUpdateListSchema,
+  ReplicaGlobalSecondaryIndexAutoScalingDescriptionSchema,
+  ReplicaGlobalSecondaryIndexAutoScalingDescriptionListSchema,
+  ReplicaGlobalSecondaryIndexAutoScalingUpdateSchema,
+  ReplicaGlobalSecondaryIndexAutoScalingUpdateListSchema,
+  ReplicaStatusSchema,
+  ResourceInUseExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  StringSchema,
+  TableAutoScalingDescriptionSchema,
+  TableNameSchema,
+  TableStatusSchema,
+  UpdateTableReplicaAutoScalingInputSchema,
+  UpdateTableReplicaAutoScalingOutputSchema,
+} from '../../components/schemas'
+import { XAmzTargetDynamodb20120810UpdatetablereplicaautoscalingModel } from './model'
+
+export const xAmzTargetDynamodb20120810Updatetablereplicaautoscaling = new Elysia()
+  .model({
+    AutoScalingPolicyDescription: AutoScalingPolicyDescriptionSchema,
+    AutoScalingPolicyDescriptionList: AutoScalingPolicyDescriptionListSchema,
+    AutoScalingPolicyName: AutoScalingPolicyNameSchema,
+    AutoScalingPolicyUpdate: AutoScalingPolicyUpdateSchema,
+    AutoScalingRoleArn: AutoScalingRoleArnSchema,
+    AutoScalingSettingsDescription: AutoScalingSettingsDescriptionSchema,
+    AutoScalingSettingsUpdate: AutoScalingSettingsUpdateSchema,
+    AutoScalingTargetTrackingScalingPolicyConfigurationDescription:
+      AutoScalingTargetTrackingScalingPolicyConfigurationDescriptionSchema,
+    AutoScalingTargetTrackingScalingPolicyConfigurationUpdate:
+      AutoScalingTargetTrackingScalingPolicyConfigurationUpdateSchema,
+    BooleanObject: BooleanObjectSchema,
+    DoubleObject: DoubleObjectSchema,
+    GlobalSecondaryIndexAutoScalingUpdate: GlobalSecondaryIndexAutoScalingUpdateSchema,
+    GlobalSecondaryIndexAutoScalingUpdateList: GlobalSecondaryIndexAutoScalingUpdateListSchema,
+    IndexName: IndexNameSchema,
+    IndexStatus: IndexStatusSchema,
+    IntegerObject: IntegerObjectSchema,
+    InternalServerError: InternalServerErrorSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    PositiveLongObject: PositiveLongObjectSchema,
+    RegionName: RegionNameSchema,
+    ReplicaAutoScalingDescription: ReplicaAutoScalingDescriptionSchema,
+    ReplicaAutoScalingDescriptionList: ReplicaAutoScalingDescriptionListSchema,
+    ReplicaAutoScalingUpdate: ReplicaAutoScalingUpdateSchema,
+    ReplicaAutoScalingUpdateList: ReplicaAutoScalingUpdateListSchema,
+    ReplicaGlobalSecondaryIndexAutoScalingDescription:
+      ReplicaGlobalSecondaryIndexAutoScalingDescriptionSchema,
+    ReplicaGlobalSecondaryIndexAutoScalingDescriptionList:
+      ReplicaGlobalSecondaryIndexAutoScalingDescriptionListSchema,
+    ReplicaGlobalSecondaryIndexAutoScalingUpdate:
+      ReplicaGlobalSecondaryIndexAutoScalingUpdateSchema,
+    ReplicaGlobalSecondaryIndexAutoScalingUpdateList:
+      ReplicaGlobalSecondaryIndexAutoScalingUpdateListSchema,
+    ReplicaStatus: ReplicaStatusSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    String: StringSchema,
+    TableAutoScalingDescription: TableAutoScalingDescriptionSchema,
+    TableName: TableNameSchema,
+    TableStatus: TableStatusSchema,
+    UpdateTableReplicaAutoScalingInput: UpdateTableReplicaAutoScalingInputSchema,
+    UpdateTableReplicaAutoScalingOutput: UpdateTableReplicaAutoScalingOutputSchema,
+  })
+  .post(
+    '/#X-Amz-Target=DynamoDB_20120810.UpdateTableReplicaAutoScaling',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetDynamodb20120810UpdatetablereplicaautoscalingModel.UpdateTableReplicaAutoScalingHeaders,
+      body: 'UpdateTableReplicaAutoScalingInput',
+      response: {
+        200: 'UpdateTableReplicaAutoScalingOutput',
+        480: 'ResourceNotFoundException',
+        481: 'ResourceInUseException',
+        482: 'LimitExceededException',
+        483: 'InternalServerError',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Updates auto scaling settings on your global tables at once.</p> <important> <p>This operation only applies to <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.V2.html">Version 2019.11.21 (Current)</a> of global tables. </p> </important>',
+        operationId: 'UpdateTableReplicaAutoScaling',
+      },
+    },
+  )

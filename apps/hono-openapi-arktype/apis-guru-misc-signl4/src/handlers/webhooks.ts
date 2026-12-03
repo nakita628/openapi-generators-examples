@@ -1,0 +1,296 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { ErrorResponseContentSchema, WebhookBaseInfoSchema, WebhookInfoSchema } from '../components'
+
+export const webhooksHandler = new Hono()
+  .get(
+    '/webhooks',
+    describeRoute({
+      description: 'Returns a collection of defined outbound webhooks in the system.',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(WebhookInfoSchema).array()) },
+            'text/json': { schema: resolver(type(WebhookInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(WebhookInfoSchema).array()) },
+          },
+          description:
+            'Request was successful and response body contains information about all outbound webhooks in the subscription.',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'The subscription does not have any outbound webhooks.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Get Webhooks',
+      tags: ['Webhooks'],
+    }),
+    validator('query', type({ 'teamId?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/webhooks',
+    describeRoute({
+      description:
+        'Creates a new outbound webhook that will be notified when certain events occur.',
+      responses: {
+        '201': {
+          content: {
+            'application/json': { schema: resolver(type('string')) },
+            'text/json': { schema: resolver(type('string')) },
+            'text/plain': { schema: resolver(type('string')) },
+          },
+          description:
+            'Action was successful and response contains the id of the newly created webhook.',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Either the webhook object or a necessary property was invalid or empty.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Create Webhook',
+      tags: ['Webhooks'],
+    }),
+    validator('json', WebhookBaseInfoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/webhooks/:webhookId',
+    describeRoute({
+      description: 'Returns information of the webhook specified by the passed id.',
+      operationId: 'GetWebhookById',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type('string')) },
+            'text/json': { schema: resolver(type('string')) },
+            'text/plain': { schema: resolver(type('string')) },
+          },
+          description:
+            'Request was successful and response body contains information about the requested webhook.',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'The passed webhook id was either empty or null.',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'The webhook was not found.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Get Webhook by Id',
+      tags: ['Webhooks'],
+    }),
+    validator('param', type({ webhookId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/webhooks/:webhookId',
+    describeRoute({
+      description: 'Updates the specified webhook.',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(WebhookInfoSchema) },
+            'text/json': { schema: resolver(WebhookInfoSchema) },
+            'text/plain': { schema: resolver(WebhookInfoSchema) },
+          },
+          description:
+            'Update was successful and response body contains the updated webhook details.',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'A passed parameter was either empty or null.',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Webhook with specified id was not found.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Update Webhook by Id',
+      tags: ['Webhooks'],
+    }),
+    validator('param', type({ webhookId: 'string' })),
+    validator('json', WebhookBaseInfoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/webhooks/:webhookId',
+    describeRoute({
+      description: 'Deletes the specified webhook so that it will no longer be notified.',
+      responses: {
+        '200': { description: 'Webhook was successfully deleted.' },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'The passed webhook id was invalid or empty.',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Webhook with specified id was not found.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Delete Webhook by Id',
+      tags: ['Webhooks'],
+    }),
+    validator('param', type({ webhookId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/webhooks/:webhookId/disable',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(WebhookInfoSchema) },
+            'text/json': { schema: resolver(WebhookInfoSchema) },
+            'text/plain': { schema: resolver(WebhookInfoSchema) },
+          },
+          description: 'Disable was successful and response body contains the webhook details.',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'A passed parameter was either empty or null.',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Webhook with specified id was not found.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Internal has occured. The response body may contain more information.',
+        },
+      },
+      summary: 'Ability to enable a webHook.',
+      tags: ['Webhooks'],
+    }),
+    validator('param', type({ webhookId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/webhooks/:webhookId/enable',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(WebhookInfoSchema) },
+            'text/json': { schema: resolver(WebhookInfoSchema) },
+            'text/plain': { schema: resolver(WebhookInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Ability to disable a webHook.',
+      tags: ['Webhooks'],
+    }),
+    validator('param', type({ webhookId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )

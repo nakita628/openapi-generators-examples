@@ -1,0 +1,1117 @@
+import { Elysia } from 'elysia'
+import {
+  AbTestSchema,
+  AliasSchema,
+  AnthropicSchema,
+  AppendValuesSchema,
+  AskAssistantSchema,
+  AskModelSchema,
+  AudioSchema,
+  BlinkSchema,
+  BookEventSchema,
+  CalComSchema,
+  CaptureSchema,
+  CardsSchema,
+  ChatNodeSchema,
+  ChatwootSchema,
+  ChoiceInputSchema,
+  CodeSchema,
+  ConditionSchema,
+  ConvertTextToSpeechSchema,
+  CreateChatCompletionSchema,
+  CreateChatMessageSchema,
+  CreateImageSchema,
+  CreateRecordSchema,
+  CreateSpeechSchema,
+  CreateTranscriptionSchema,
+  CustomSchema,
+  DateInputSchema,
+  DeepseekSchema,
+  DifyAiSchema,
+  ElevenlabsSchema,
+  EmailSchema,
+  EmailInputSchema,
+  EmbedSchema,
+  EmployeeIdSchema,
+  FileInputSchema,
+  GenerateAQrCodeSchema,
+  GenerateVariablesSchema,
+  GetDataFromSheetSchema,
+  GetUsersSchema,
+  GmailSchema,
+  GoogleSchema,
+  GoogleAnalyticsSchema,
+  GoogleSheetsSchema,
+  GroqSchema,
+  IdentifyGroupSchema,
+  IdentifyUserSchema,
+  ImageSchema,
+  InsertARowSchema,
+  JumpSchema,
+  LeadSchema,
+  MakeComSchema,
+  MapItemWithSameIndexSchema,
+  MistralSchema,
+  NocodbSchema,
+  NowSchema,
+  NumberInputSchema,
+  OpenRouterSchema,
+  OpenWebWidgetSchema,
+  OpenaiSchema,
+  PabblySchema,
+  PageSchema,
+  PaymentInputSchema,
+  PerplexitySchema,
+  PhoneNumberInputSchema,
+  PictureChoiceInputSchema,
+  PixelSchema,
+  PopSchema,
+  PosthogSchema,
+  QrCodeSchema,
+  QueryKnowledgeBaseSchema,
+  RatingInputSchema,
+  RedirectSchema,
+  ReturnSchema,
+  SearchRecordsSchema,
+  SegmentSchema,
+  SendChatMessageSchema,
+  SendEmailSchema,
+  SendFeedEventSchema,
+  SendMessageSchema,
+  SetVariableSchema,
+  StartSchema,
+  TextSchema,
+  TextInputSchema,
+  TimeInputSchema,
+  TodaySchema,
+  TogetherAiSchema,
+  TrackSchema,
+  TypebotLinkSchema,
+  UpdateARowSchema,
+  UpdateExistingRecordSchema,
+  UrlInputSchema,
+  VideoSchema,
+  WaitSchema,
+  WebhookSchema,
+  ZapierSchema,
+  ZendeskSchema,
+} from '../../components/schemas'
+import { V1Model } from './model'
+
+export const v1 = new Elysia()
+  .model({
+    AbTest: AbTestSchema,
+    Alias: AliasSchema,
+    Anthropic: AnthropicSchema,
+    AppendValues: AppendValuesSchema,
+    AskAssistant: AskAssistantSchema,
+    AskModel: AskModelSchema,
+    Audio: AudioSchema,
+    Blink: BlinkSchema,
+    BookEvent: BookEventSchema,
+    CalCom: CalComSchema,
+    Capture: CaptureSchema,
+    Cards: CardsSchema,
+    ChatNode: ChatNodeSchema,
+    Chatwoot: ChatwootSchema,
+    ChoiceInput: ChoiceInputSchema,
+    Code: CodeSchema,
+    Condition: ConditionSchema,
+    ConvertTextToSpeech: ConvertTextToSpeechSchema,
+    CreateChatCompletion: CreateChatCompletionSchema,
+    CreateChatMessage: CreateChatMessageSchema,
+    CreateImage: CreateImageSchema,
+    CreateRecord: CreateRecordSchema,
+    CreateSpeech: CreateSpeechSchema,
+    CreateTranscription: CreateTranscriptionSchema,
+    Custom: CustomSchema,
+    DateInput: DateInputSchema,
+    Deepseek: DeepseekSchema,
+    DifyAi: DifyAiSchema,
+    Elevenlabs: ElevenlabsSchema,
+    Email: EmailSchema,
+    EmailInput: EmailInputSchema,
+    Embed: EmbedSchema,
+    EmployeeId: EmployeeIdSchema,
+    FileInput: FileInputSchema,
+    GenerateAQrCode: GenerateAQrCodeSchema,
+    GenerateVariables: GenerateVariablesSchema,
+    GetDataFromSheet: GetDataFromSheetSchema,
+    GetUsers: GetUsersSchema,
+    Gmail: GmailSchema,
+    Google: GoogleSchema,
+    GoogleAnalytics: GoogleAnalyticsSchema,
+    GoogleSheets: GoogleSheetsSchema,
+    Groq: GroqSchema,
+    IdentifyGroup: IdentifyGroupSchema,
+    IdentifyUser: IdentifyUserSchema,
+    Image: ImageSchema,
+    InsertARow: InsertARowSchema,
+    Jump: JumpSchema,
+    Lead: LeadSchema,
+    MakeCom: MakeComSchema,
+    MapItemWithSameIndex: MapItemWithSameIndexSchema,
+    Mistral: MistralSchema,
+    Nocodb: NocodbSchema,
+    Now: NowSchema,
+    NumberInput: NumberInputSchema,
+    OpenRouter: OpenRouterSchema,
+    OpenWebWidget: OpenWebWidgetSchema,
+    Openai: OpenaiSchema,
+    Pabbly: PabblySchema,
+    Page: PageSchema,
+    PaymentInput: PaymentInputSchema,
+    Perplexity: PerplexitySchema,
+    PhoneNumberInput: PhoneNumberInputSchema,
+    PictureChoiceInput: PictureChoiceInputSchema,
+    Pixel: PixelSchema,
+    Pop: PopSchema,
+    Posthog: PosthogSchema,
+    QrCode: QrCodeSchema,
+    QueryKnowledgeBase: QueryKnowledgeBaseSchema,
+    RatingInput: RatingInputSchema,
+    Redirect: RedirectSchema,
+    Return: ReturnSchema,
+    SearchRecords: SearchRecordsSchema,
+    Segment: SegmentSchema,
+    SendChatMessage: SendChatMessageSchema,
+    SendEmail: SendEmailSchema,
+    SendFeedEvent: SendFeedEventSchema,
+    SendMessage: SendMessageSchema,
+    SetVariable: SetVariableSchema,
+    Start: StartSchema,
+    Text: TextSchema,
+    TextInput: TextInputSchema,
+    TimeInput: TimeInputSchema,
+    Today: TodaySchema,
+    TogetherAi: TogetherAiSchema,
+    Track: TrackSchema,
+    TypebotLink: TypebotLinkSchema,
+    UpdateARow: UpdateARowSchema,
+    UpdateExistingRecord: UpdateExistingRecordSchema,
+    UrlInput: UrlInputSchema,
+    Video: VideoSchema,
+    Wait: WaitSchema,
+    Webhook: WebhookSchema,
+    Zapier: ZapierSchema,
+    Zendesk: ZendeskSchema,
+  })
+  .get('/v1/typebots/:typebotId/linkedTypebots', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getLinkedTypebotsParams,
+    response: {
+      200: V1Model.getLinkedTypebotsResponse200,
+      400: V1Model.getLinkedTypebotsResponse400,
+      401: V1Model.getLinkedTypebotsResponse401,
+      403: V1Model.getLinkedTypebotsResponse403,
+      404: V1Model.getLinkedTypebotsResponse404,
+      500: V1Model.getLinkedTypebotsResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Get linked typebots',
+      operationId: 'getLinkedTypebots',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/analytics/inDepthData', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.analyticsGetInDepthAnalyticsDataParams,
+    query: V1Model.analyticsGetInDepthAnalyticsDataQuery,
+    response: {
+      200: V1Model.analyticsGetInDepthAnalyticsDataResponse200,
+      400: V1Model.analyticsGetInDepthAnalyticsDataResponse400,
+      401: V1Model.analyticsGetInDepthAnalyticsDataResponse401,
+      403: V1Model.analyticsGetInDepthAnalyticsDataResponse403,
+      404: V1Model.analyticsGetInDepthAnalyticsDataResponse404,
+      500: V1Model.analyticsGetInDepthAnalyticsDataResponse500,
+    },
+    detail: {
+      tags: ['Analytics'],
+      summary: 'List total answers in blocks and off-default paths visited edges',
+      operationId: 'analytics-getInDepthAnalyticsData',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/analytics/stats', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.analyticsGetStatsParams,
+    query: V1Model.analyticsGetStatsQuery,
+    response: {
+      200: V1Model.analyticsGetStatsResponse200,
+      400: V1Model.analyticsGetStatsResponse400,
+      401: V1Model.analyticsGetStatsResponse401,
+      403: V1Model.analyticsGetStatsResponse403,
+      404: V1Model.analyticsGetStatsResponse404,
+      500: V1Model.analyticsGetStatsResponse500,
+    },
+    detail: {
+      tags: ['Analytics'],
+      summary: 'Get results stats',
+      operationId: 'analytics-getStats',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .patch('/v1/workspaces/:workspaceId/spaces/:spaceId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.spacesPatchParams,
+    body: V1Model.spacesPatchBody,
+    response: {
+      200: V1Model.spacesPatchResponse200,
+      400: V1Model.spacesPatchResponse400,
+      401: V1Model.spacesPatchResponse401,
+      403: V1Model.spacesPatchResponse403,
+      404: V1Model.spacesPatchResponse404,
+      500: V1Model.spacesPatchResponse500,
+    },
+    detail: {
+      tags: ['Space'],
+      summary: 'Update a space',
+      operationId: 'spaces.patch',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/workspaces', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.workspaceListWorkspacesResponse200,
+      400: V1Model.workspaceListWorkspacesResponse400,
+      401: V1Model.workspaceListWorkspacesResponse401,
+      403: V1Model.workspaceListWorkspacesResponse403,
+      404: V1Model.workspaceListWorkspacesResponse404,
+      500: V1Model.workspaceListWorkspacesResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'List workspaces',
+      operationId: 'workspace-listWorkspaces',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/workspaces', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.workspaceCreateWorkspaceBody,
+    response: {
+      200: V1Model.workspaceCreateWorkspaceResponse200,
+      400: V1Model.workspaceCreateWorkspaceResponse400,
+      401: V1Model.workspaceCreateWorkspaceResponse401,
+      403: V1Model.workspaceCreateWorkspaceResponse403,
+      404: V1Model.workspaceCreateWorkspaceResponse404,
+      500: V1Model.workspaceCreateWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'Create workspace',
+      operationId: 'workspace-createWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/workspaces/:workspaceId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.workspaceGetWorkspaceParams,
+    response: {
+      200: V1Model.workspaceGetWorkspaceResponse200,
+      400: V1Model.workspaceGetWorkspaceResponse400,
+      401: V1Model.workspaceGetWorkspaceResponse401,
+      403: V1Model.workspaceGetWorkspaceResponse403,
+      404: V1Model.workspaceGetWorkspaceResponse404,
+      500: V1Model.workspaceGetWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'Get workspace',
+      operationId: 'workspace-getWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/workspaces/:workspaceId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.workspaceDeleteWorkspaceParams,
+    response: {
+      200: V1Model.workspaceDeleteWorkspaceResponse200,
+      400: V1Model.workspaceDeleteWorkspaceResponse400,
+      401: V1Model.workspaceDeleteWorkspaceResponse401,
+      403: V1Model.workspaceDeleteWorkspaceResponse403,
+      404: V1Model.workspaceDeleteWorkspaceResponse404,
+      500: V1Model.workspaceDeleteWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'Delete workspace',
+      operationId: 'workspace-deleteWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .patch('/v1/workspaces/:workspaceId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.workspaceUpdateWorkspaceParams,
+    body: V1Model.workspaceUpdateWorkspaceBody,
+    response: {
+      200: V1Model.workspaceUpdateWorkspaceResponse200,
+      400: V1Model.workspaceUpdateWorkspaceResponse400,
+      401: V1Model.workspaceUpdateWorkspaceResponse401,
+      403: V1Model.workspaceUpdateWorkspaceResponse403,
+      404: V1Model.workspaceUpdateWorkspaceResponse404,
+      500: V1Model.workspaceUpdateWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'Update workspace',
+      operationId: 'workspace-updateWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/workspaces/:workspaceId/members', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.workspaceListMembersInWorkspaceParams,
+    response: {
+      200: V1Model.workspaceListMembersInWorkspaceResponse200,
+      400: V1Model.workspaceListMembersInWorkspaceResponse400,
+      401: V1Model.workspaceListMembersInWorkspaceResponse401,
+      403: V1Model.workspaceListMembersInWorkspaceResponse403,
+      404: V1Model.workspaceListMembersInWorkspaceResponse404,
+      500: V1Model.workspaceListMembersInWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'List members in workspace',
+      operationId: 'workspace-listMembersInWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/workspaces/:workspaceId/invitations', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.workspaceListInvitationsInWorkspaceParams,
+    response: {
+      200: V1Model.workspaceListInvitationsInWorkspaceResponse200,
+      400: V1Model.workspaceListInvitationsInWorkspaceResponse400,
+      401: V1Model.workspaceListInvitationsInWorkspaceResponse401,
+      403: V1Model.workspaceListInvitationsInWorkspaceResponse403,
+      404: V1Model.workspaceListInvitationsInWorkspaceResponse404,
+      500: V1Model.workspaceListInvitationsInWorkspaceResponse500,
+    },
+    detail: {
+      tags: ['Workspace'],
+      summary: 'List invitations in workspace',
+      operationId: 'workspace.listInvitationsInWorkspace',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.typebotListTypebotsQuery,
+    response: {
+      200: V1Model.typebotListTypebotsResponse200,
+      400: V1Model.typebotListTypebotsResponse400,
+      401: V1Model.typebotListTypebotsResponse401,
+      403: V1Model.typebotListTypebotsResponse403,
+      404: V1Model.typebotListTypebotsResponse404,
+      500: V1Model.typebotListTypebotsResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'List typebots',
+      operationId: 'typebot-listTypebots',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.typebotCreateTypebotBody,
+    response: {
+      200: V1Model.typebotCreateTypebotResponse200,
+      400: V1Model.typebotCreateTypebotResponse400,
+      401: V1Model.typebotCreateTypebotResponse401,
+      403: V1Model.typebotCreateTypebotResponse403,
+      404: V1Model.typebotCreateTypebotResponse404,
+      500: V1Model.typebotCreateTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Create a typebot',
+      operationId: 'typebot-createTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotGetTypebotParams,
+    query: V1Model.typebotGetTypebotQuery,
+    response: {
+      200: V1Model.typebotGetTypebotResponse200,
+      400: V1Model.typebotGetTypebotResponse400,
+      401: V1Model.typebotGetTypebotResponse401,
+      403: V1Model.typebotGetTypebotResponse403,
+      404: V1Model.typebotGetTypebotResponse404,
+      500: V1Model.typebotGetTypebotResponse500,
+    },
+    detail: { tags: ['Typebot'], summary: 'Get a typebot', operationId: 'typebot-getTypebot' },
+  })
+  .delete('/v1/typebots/:typebotId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotDeleteTypebotParams,
+    response: {
+      200: V1Model.typebotDeleteTypebotResponse200,
+      400: V1Model.typebotDeleteTypebotResponse400,
+      401: V1Model.typebotDeleteTypebotResponse401,
+      403: V1Model.typebotDeleteTypebotResponse403,
+      404: V1Model.typebotDeleteTypebotResponse404,
+      500: V1Model.typebotDeleteTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Delete a typebot',
+      operationId: 'typebot-deleteTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .patch('/v1/typebots/:typebotId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotUpdateTypebotParams,
+    body: V1Model.typebotUpdateTypebotBody,
+    response: {
+      200: V1Model.typebotUpdateTypebotResponse200,
+      400: V1Model.typebotUpdateTypebotResponse400,
+      401: V1Model.typebotUpdateTypebotResponse401,
+      403: V1Model.typebotUpdateTypebotResponse403,
+      404: V1Model.typebotUpdateTypebotResponse404,
+      500: V1Model.typebotUpdateTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Update a typebot',
+      operationId: 'typebot-updateTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/:typebotId/publish', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotPublishTypebotParams,
+    response: {
+      200: V1Model.typebotPublishTypebotResponse200,
+      400: V1Model.typebotPublishTypebotResponse400,
+      401: V1Model.typebotPublishTypebotResponse401,
+      403: V1Model.typebotPublishTypebotResponse403,
+      404: V1Model.typebotPublishTypebotResponse404,
+      500: V1Model.typebotPublishTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Publish a typebot',
+      operationId: 'typebot-publishTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/:typebotId/unpublish', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotUnpublishTypebotParams,
+    response: {
+      200: V1Model.typebotUnpublishTypebotResponse200,
+      400: V1Model.typebotUnpublishTypebotResponse400,
+      401: V1Model.typebotUnpublishTypebotResponse401,
+      403: V1Model.typebotUnpublishTypebotResponse403,
+      404: V1Model.typebotUnpublishTypebotResponse404,
+      500: V1Model.typebotUnpublishTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Unpublish a typebot',
+      operationId: 'typebot-unpublishTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/publishedTypebot', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.typebotGetPublishedTypebotParams,
+    query: V1Model.typebotGetPublishedTypebotQuery,
+    response: {
+      200: V1Model.typebotGetPublishedTypebotResponse200,
+      400: V1Model.typebotGetPublishedTypebotResponse400,
+      401: V1Model.typebotGetPublishedTypebotResponse401,
+      403: V1Model.typebotGetPublishedTypebotResponse403,
+      404: V1Model.typebotGetPublishedTypebotResponse404,
+      500: V1Model.typebotGetPublishedTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Get published typebot',
+      operationId: 'typebot-getPublishedTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/import', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.typebotImportTypebotBody,
+    response: {
+      200: V1Model.typebotImportTypebotResponse200,
+      400: V1Model.typebotImportTypebotResponse400,
+      401: V1Model.typebotImportTypebotResponse401,
+      403: V1Model.typebotImportTypebotResponse403,
+      404: V1Model.typebotImportTypebotResponse404,
+      500: V1Model.typebotImportTypebotResponse500,
+    },
+    detail: {
+      tags: ['Typebot'],
+      summary: 'Import a typebot',
+      operationId: 'typebot-importTypebot',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/webhookBlocks', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.httpRequestListHttpRequestBlocksParams,
+    response: {
+      200: V1Model.httpRequestListHttpRequestBlocksResponse200,
+      400: V1Model.httpRequestListHttpRequestBlocksResponse400,
+      401: V1Model.httpRequestListHttpRequestBlocksResponse401,
+      403: V1Model.httpRequestListHttpRequestBlocksResponse403,
+      404: V1Model.httpRequestListHttpRequestBlocksResponse404,
+      500: V1Model.httpRequestListHttpRequestBlocksResponse500,
+    },
+    detail: {
+      tags: ['HTTP request'],
+      summary: 'List HTTP request blocks',
+      description: 'Returns a list of all the HTTP request blocks that you can subscribe to.',
+      operationId: 'httpRequest-listHttpRequestBlocks',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/webhookBlocks/:blockId/getResultExample', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.httpRequestGetResultExampleParams,
+    response: {
+      200: V1Model.httpRequestGetResultExampleResponse200,
+      400: V1Model.httpRequestGetResultExampleResponse400,
+      401: V1Model.httpRequestGetResultExampleResponse401,
+      403: V1Model.httpRequestGetResultExampleResponse403,
+      404: V1Model.httpRequestGetResultExampleResponse404,
+      500: V1Model.httpRequestGetResultExampleResponse500,
+    },
+    detail: {
+      tags: ['HTTP request'],
+      summary: 'Get result example',
+      description:
+        'Returns "fake" result for http request block to help you anticipate how the webhook will behave.',
+      operationId: 'httpRequest-getResultExample',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/:typebotId/webhookBlocks/:blockId/subscribe', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.httpRequestSubscribeHttpRequestParams,
+    body: V1Model.httpRequestSubscribeHttpRequestBody,
+    response: {
+      200: V1Model.httpRequestSubscribeHttpRequestResponse200,
+      400: V1Model.httpRequestSubscribeHttpRequestResponse400,
+      401: V1Model.httpRequestSubscribeHttpRequestResponse401,
+      403: V1Model.httpRequestSubscribeHttpRequestResponse403,
+      404: V1Model.httpRequestSubscribeHttpRequestResponse404,
+      500: V1Model.httpRequestSubscribeHttpRequestResponse500,
+    },
+    detail: {
+      tags: ['HTTP request'],
+      summary: 'Subscribe to HTTP request block',
+      operationId: 'httpRequest-subscribeHttpRequest',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/:typebotId/webhookBlocks/:blockId/unsubscribe', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.httpRequestUnsubscribeHttpRequestParams,
+    response: {
+      200: V1Model.httpRequestUnsubscribeHttpRequestResponse200,
+      400: V1Model.httpRequestUnsubscribeHttpRequestResponse400,
+      401: V1Model.httpRequestUnsubscribeHttpRequestResponse401,
+      403: V1Model.httpRequestUnsubscribeHttpRequestResponse403,
+      404: V1Model.httpRequestUnsubscribeHttpRequestResponse404,
+      500: V1Model.httpRequestUnsubscribeHttpRequestResponse500,
+    },
+    detail: {
+      tags: ['HTTP request'],
+      summary: 'Unsubscribe from HTTP request block',
+      operationId: 'httpRequest-unsubscribeHttpRequest',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/results', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.resultsGetResultsParams,
+    query: V1Model.resultsGetResultsQuery,
+    response: {
+      200: V1Model.resultsGetResultsResponse200,
+      400: V1Model.resultsGetResultsResponse400,
+      401: V1Model.resultsGetResultsResponse401,
+      403: V1Model.resultsGetResultsResponse403,
+      404: V1Model.resultsGetResultsResponse404,
+      500: V1Model.resultsGetResultsResponse500,
+    },
+    detail: {
+      tags: ['Results'],
+      summary: 'List results ordered by descending creation date',
+      operationId: 'results-getResults',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/typebots/:typebotId/results', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.resultsDeleteResultsParams,
+    body: V1Model.resultsDeleteResultsBody,
+    response: {
+      200: V1Model.resultsDeleteResultsResponse200,
+      400: V1Model.resultsDeleteResultsResponse400,
+      401: V1Model.resultsDeleteResultsResponse401,
+      403: V1Model.resultsDeleteResultsResponse403,
+      404: V1Model.resultsDeleteResultsResponse404,
+      500: V1Model.resultsDeleteResultsResponse500,
+    },
+    detail: {
+      tags: ['Results'],
+      summary: 'Delete results',
+      operationId: 'results-deleteResults',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/results/:resultId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.resultsGetResultParams,
+    response: {
+      200: V1Model.resultsGetResultResponse200,
+      400: V1Model.resultsGetResultResponse400,
+      401: V1Model.resultsGetResultResponse401,
+      403: V1Model.resultsGetResultResponse403,
+      404: V1Model.resultsGetResultResponse404,
+      500: V1Model.resultsGetResultResponse500,
+    },
+    detail: {
+      tags: ['Results'],
+      summary: 'Get result by id',
+      operationId: 'results-getResult',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/results/:resultId/transcript', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.resultsGetResultTranscriptParams,
+    response: {
+      200: V1Model.resultsGetResultTranscriptResponse200,
+      400: V1Model.resultsGetResultTranscriptResponse400,
+      401: V1Model.resultsGetResultTranscriptResponse401,
+      403: V1Model.resultsGetResultTranscriptResponse403,
+      404: V1Model.resultsGetResultTranscriptResponse404,
+      500: V1Model.resultsGetResultTranscriptResponse500,
+    },
+    detail: {
+      tags: ['Results'],
+      summary: 'Get result transcript',
+      operationId: 'results-getResultTranscript',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/results/:resultId/logs', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.resultsGetResultLogsParams,
+    response: {
+      200: V1Model.resultsGetResultLogsResponse200,
+      400: V1Model.resultsGetResultLogsResponse400,
+      401: V1Model.resultsGetResultLogsResponse401,
+      403: V1Model.resultsGetResultLogsResponse403,
+      404: V1Model.resultsGetResultLogsResponse404,
+      500: V1Model.resultsGetResultLogsResponse500,
+    },
+    detail: {
+      tags: ['Results'],
+      summary: 'List result logs',
+      operationId: 'results-getResultLogs',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/themeTemplates', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.themeListThemeTemplatesQuery,
+    response: {
+      200: V1Model.themeListThemeTemplatesResponse200,
+      400: V1Model.themeListThemeTemplatesResponse400,
+      401: V1Model.themeListThemeTemplatesResponse401,
+      403: V1Model.themeListThemeTemplatesResponse403,
+      404: V1Model.themeListThemeTemplatesResponse404,
+      500: V1Model.themeListThemeTemplatesResponse500,
+    },
+    detail: {
+      tags: ['Theme template'],
+      summary: 'List theme templates',
+      operationId: 'theme-listThemeTemplates',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .put('/v1/themeTemplates/:themeTemplateId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.themeSaveThemeTemplateParams,
+    body: V1Model.themeSaveThemeTemplateBody,
+    response: {
+      200: V1Model.themeSaveThemeTemplateResponse200,
+      400: V1Model.themeSaveThemeTemplateResponse400,
+      401: V1Model.themeSaveThemeTemplateResponse401,
+      403: V1Model.themeSaveThemeTemplateResponse403,
+      404: V1Model.themeSaveThemeTemplateResponse404,
+      500: V1Model.themeSaveThemeTemplateResponse500,
+    },
+    detail: {
+      tags: ['Theme template'],
+      summary: 'Save theme template',
+      operationId: 'theme-saveThemeTemplate',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/themeTemplates/:themeTemplateId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.themeDeleteThemeTemplateParams,
+    body: V1Model.themeDeleteThemeTemplateBody,
+    response: {
+      200: V1Model.themeDeleteThemeTemplateResponse200,
+      400: V1Model.themeDeleteThemeTemplateResponse400,
+      401: V1Model.themeDeleteThemeTemplateResponse401,
+      403: V1Model.themeDeleteThemeTemplateResponse403,
+      404: V1Model.themeDeleteThemeTemplateResponse404,
+      500: V1Model.themeDeleteThemeTemplateResponse500,
+    },
+    detail: {
+      tags: ['Theme template'],
+      summary: 'Delete a theme template',
+      operationId: 'theme-deleteThemeTemplate',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/typebots/:typebotId/collaborators', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.collaboratorsGetCollaboratorsParams,
+    response: {
+      200: V1Model.collaboratorsGetCollaboratorsResponse200,
+      400: V1Model.collaboratorsGetCollaboratorsResponse400,
+      401: V1Model.collaboratorsGetCollaboratorsResponse401,
+      403: V1Model.collaboratorsGetCollaboratorsResponse403,
+      404: V1Model.collaboratorsGetCollaboratorsResponse404,
+      500: V1Model.collaboratorsGetCollaboratorsResponse500,
+    },
+    detail: {
+      tags: ['Collaborators'],
+      summary: 'Get collaborators',
+      operationId: 'collaborators-getCollaborators',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/custom-domains', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customDomainsListCustomDomainsQuery,
+    response: {
+      200: V1Model.customDomainsListCustomDomainsResponse200,
+      400: V1Model.customDomainsListCustomDomainsResponse400,
+      401: V1Model.customDomainsListCustomDomainsResponse401,
+      403: V1Model.customDomainsListCustomDomainsResponse403,
+      404: V1Model.customDomainsListCustomDomainsResponse404,
+      500: V1Model.customDomainsListCustomDomainsResponse500,
+    },
+    detail: {
+      tags: ['Custom domains'],
+      summary: 'List custom domains',
+      operationId: 'customDomains-listCustomDomains',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/custom-domains', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customDomainsCreateCustomDomainBody,
+    response: {
+      200: V1Model.customDomainsCreateCustomDomainResponse200,
+      400: V1Model.customDomainsCreateCustomDomainResponse400,
+      401: V1Model.customDomainsCreateCustomDomainResponse401,
+      403: V1Model.customDomainsCreateCustomDomainResponse403,
+      404: V1Model.customDomainsCreateCustomDomainResponse404,
+      500: V1Model.customDomainsCreateCustomDomainResponse500,
+    },
+    detail: {
+      tags: ['Custom domains'],
+      summary: 'Create custom domain',
+      operationId: 'customDomains-createCustomDomain',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/custom-domains/:name', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customDomainsDeleteCustomDomainParams,
+    body: V1Model.customDomainsDeleteCustomDomainBody,
+    response: {
+      200: V1Model.customDomainsDeleteCustomDomainResponse200,
+      400: V1Model.customDomainsDeleteCustomDomainResponse400,
+      401: V1Model.customDomainsDeleteCustomDomainResponse401,
+      403: V1Model.customDomainsDeleteCustomDomainResponse403,
+      404: V1Model.customDomainsDeleteCustomDomainResponse404,
+      500: V1Model.customDomainsDeleteCustomDomainResponse500,
+    },
+    detail: {
+      tags: ['Custom domains'],
+      summary: 'Delete custom domain',
+      operationId: 'customDomains-deleteCustomDomain',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/custom-domains/:name/verify', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customDomainsVerifyCustomDomainParams,
+    query: V1Model.customDomainsVerifyCustomDomainQuery,
+    response: {
+      200: V1Model.customDomainsVerifyCustomDomainResponse200,
+      400: V1Model.customDomainsVerifyCustomDomainResponse400,
+      401: V1Model.customDomainsVerifyCustomDomainResponse401,
+      403: V1Model.customDomainsVerifyCustomDomainResponse403,
+      404: V1Model.customDomainsVerifyCustomDomainResponse404,
+      500: V1Model.customDomainsVerifyCustomDomainResponse500,
+    },
+    detail: {
+      tags: ['Custom domains'],
+      summary: 'Verify domain config',
+      operationId: 'customDomains-verifyCustomDomain',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/whatsapp/preview/webhook', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.whatsAppSubscribePreviewWebhookQuery,
+    response: {
+      200: V1Model.whatsAppSubscribePreviewWebhookResponse200,
+      400: V1Model.whatsAppSubscribePreviewWebhookResponse400,
+      401: V1Model.whatsAppSubscribePreviewWebhookResponse401,
+      403: V1Model.whatsAppSubscribePreviewWebhookResponse403,
+      404: V1Model.whatsAppSubscribePreviewWebhookResponse404,
+      500: V1Model.whatsAppSubscribePreviewWebhookResponse500,
+    },
+    detail: {
+      tags: ['WhatsApp'],
+      summary: 'Subscribe webhook',
+      operationId: 'whatsApp-subscribePreviewWebhook',
+    },
+  })
+  .post('/v1/whatsapp/preview/webhook', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.whatsAppPreviewWebhookProcedureHeaders,
+    body: V1Model.whatsAppPreviewWebhookProcedureBody,
+    response: {
+      200: V1Model.whatsAppPreviewWebhookProcedureResponse200,
+      400: V1Model.whatsAppPreviewWebhookProcedureResponse400,
+      401: V1Model.whatsAppPreviewWebhookProcedureResponse401,
+      403: V1Model.whatsAppPreviewWebhookProcedureResponse403,
+      404: V1Model.whatsAppPreviewWebhookProcedureResponse404,
+      500: V1Model.whatsAppPreviewWebhookProcedureResponse500,
+    },
+    detail: { tags: ['WhatsApp'], operationId: 'whatsApp.previewWebhookProcedure' },
+  })
+  .post('/v1/typebots/:typebotId/whatsapp/start-preview', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.whatsAppStartWhatsAppPreviewParams,
+    body: V1Model.whatsAppStartWhatsAppPreviewBody,
+    response: {
+      200: V1Model.whatsAppStartWhatsAppPreviewResponse200,
+      400: V1Model.whatsAppStartWhatsAppPreviewResponse400,
+      401: V1Model.whatsAppStartWhatsAppPreviewResponse401,
+      403: V1Model.whatsAppStartWhatsAppPreviewResponse403,
+      404: V1Model.whatsAppStartWhatsAppPreviewResponse404,
+      500: V1Model.whatsAppStartWhatsAppPreviewResponse500,
+    },
+    detail: {
+      tags: ['WhatsApp'],
+      summary: 'Start preview',
+      operationId: 'whatsApp-startWhatsAppPreview',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/folders/:folderId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.foldersGetFolderParams,
+    query: V1Model.foldersGetFolderQuery,
+    response: {
+      200: V1Model.foldersGetFolderResponse200,
+      400: V1Model.foldersGetFolderResponse400,
+      401: V1Model.foldersGetFolderResponse401,
+      403: V1Model.foldersGetFolderResponse403,
+      404: V1Model.foldersGetFolderResponse404,
+      500: V1Model.foldersGetFolderResponse500,
+    },
+    detail: {
+      tags: ['Folder'],
+      summary: 'Get folder',
+      operationId: 'folders-getFolder',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/folders/:folderId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.foldersDeleteFolderParams,
+    body: V1Model.foldersDeleteFolderBody,
+    response: {
+      200: V1Model.foldersDeleteFolderResponse200,
+      400: V1Model.foldersDeleteFolderResponse400,
+      401: V1Model.foldersDeleteFolderResponse401,
+      403: V1Model.foldersDeleteFolderResponse403,
+      404: V1Model.foldersDeleteFolderResponse404,
+      500: V1Model.foldersDeleteFolderResponse500,
+    },
+    detail: {
+      tags: ['Folder'],
+      summary: 'Delete a folder',
+      operationId: 'folders-deleteFolder',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .patch('/v1/folders/:folderId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.foldersUpdateFolderParams,
+    body: V1Model.foldersUpdateFolderBody,
+    response: {
+      200: V1Model.foldersUpdateFolderResponse200,
+      400: V1Model.foldersUpdateFolderResponse400,
+      401: V1Model.foldersUpdateFolderResponse401,
+      403: V1Model.foldersUpdateFolderResponse403,
+      404: V1Model.foldersUpdateFolderResponse404,
+      500: V1Model.foldersUpdateFolderResponse500,
+    },
+    detail: {
+      tags: ['Folder'],
+      summary: 'Update a folder',
+      operationId: 'folders-updateFolder',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/folders', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.foldersListFoldersQuery,
+    response: {
+      200: V1Model.foldersListFoldersResponse200,
+      400: V1Model.foldersListFoldersResponse400,
+      401: V1Model.foldersListFoldersResponse401,
+      403: V1Model.foldersListFoldersResponse403,
+      404: V1Model.foldersListFoldersResponse404,
+      500: V1Model.foldersListFoldersResponse500,
+    },
+    detail: {
+      tags: ['Folder'],
+      summary: 'List folders',
+      operationId: 'folders-listFolders',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/folders', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.foldersCreateFolderBody,
+    response: {
+      200: V1Model.foldersCreateFolderResponse200,
+      400: V1Model.foldersCreateFolderResponse400,
+      401: V1Model.foldersCreateFolderResponse401,
+      403: V1Model.foldersCreateFolderResponse403,
+      404: V1Model.foldersCreateFolderResponse404,
+      500: V1Model.foldersCreateFolderResponse500,
+    },
+    detail: {
+      tags: ['Folder'],
+      summary: 'Create a folder',
+      operationId: 'folders-createFolder',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .patch('/v1/users/me', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.userUpdateBody,
+    response: {
+      200: V1Model.userUpdateResponse200,
+      400: V1Model.userUpdateResponse400,
+      401: V1Model.userUpdateResponse401,
+      403: V1Model.userUpdateResponse403,
+      404: V1Model.userUpdateResponse404,
+      500: V1Model.userUpdateResponse500,
+    },
+    detail: { tags: ['User'], operationId: 'user-update', security: [{ Authorization: [] }] },
+  })
+  .get('/v1/users/me/api-tokens', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.userListApiTokensResponse200,
+      400: V1Model.userListApiTokensResponse400,
+      401: V1Model.userListApiTokensResponse401,
+      403: V1Model.userListApiTokensResponse403,
+      404: V1Model.userListApiTokensResponse404,
+      500: V1Model.userListApiTokensResponse500,
+    },
+    detail: {
+      tags: ['User'],
+      operationId: 'user-listApiTokens',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/users/me/api-tokens', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.userCreateApiTokenBody,
+    response: {
+      200: V1Model.userCreateApiTokenResponse200,
+      400: V1Model.userCreateApiTokenResponse400,
+      401: V1Model.userCreateApiTokenResponse401,
+      403: V1Model.userCreateApiTokenResponse403,
+      404: V1Model.userCreateApiTokenResponse404,
+      500: V1Model.userCreateApiTokenResponse500,
+    },
+    detail: {
+      tags: ['User'],
+      operationId: 'user-createApiToken',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .delete('/v1/users/me/api-tokens/:tokenId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.userDeleteApiTokenParams,
+    response: {
+      200: V1Model.userDeleteApiTokenResponse200,
+      400: V1Model.userDeleteApiTokenResponse400,
+      401: V1Model.userDeleteApiTokenResponse401,
+      403: V1Model.userDeleteApiTokenResponse403,
+      404: V1Model.userDeleteApiTokenResponse404,
+      500: V1Model.userDeleteApiTokenResponse500,
+    },
+    detail: {
+      tags: ['User'],
+      operationId: 'user-deleteApiToken',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/sessions/:sessionId/continueChat', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.chatContinueChatProcedureParams,
+    body: V1Model.chatContinueChatProcedureBody,
+    response: {
+      200: V1Model.chatContinueChatProcedureResponse200,
+      400: V1Model.chatContinueChatProcedureResponse400,
+      401: V1Model.chatContinueChatProcedureResponse401,
+      403: V1Model.chatContinueChatProcedureResponse403,
+      404: V1Model.chatContinueChatProcedureResponse404,
+      500: V1Model.chatContinueChatProcedureResponse500,
+    },
+    detail: {
+      tags: [],
+      operationId: 'chat.continueChatProcedure',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/typebots/:typebotId/preview/startChat', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.chatStartChatPreviewProcedureParams,
+    body: V1Model.chatStartChatPreviewProcedureBody,
+    response: {
+      200: V1Model.chatStartChatPreviewProcedureResponse200,
+      400: V1Model.chatStartChatPreviewProcedureResponse400,
+      401: V1Model.chatStartChatPreviewProcedureResponse401,
+      403: V1Model.chatStartChatPreviewProcedureResponse403,
+      404: V1Model.chatStartChatPreviewProcedureResponse404,
+      500: V1Model.chatStartChatPreviewProcedureResponse500,
+    },
+    detail: {
+      tags: [],
+      operationId: 'chat.startChatPreviewProcedure',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .post('/v1/templates/:templateSlug/preview/startChat', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.chatStartTemplatePreviewChatProcedureParams,
+    body: V1Model.chatStartTemplatePreviewChatProcedureBody,
+    response: {
+      200: V1Model.chatStartTemplatePreviewChatProcedureResponse200,
+      400: V1Model.chatStartTemplatePreviewChatProcedureResponse400,
+      401: V1Model.chatStartTemplatePreviewChatProcedureResponse401,
+      403: V1Model.chatStartTemplatePreviewChatProcedureResponse403,
+      404: V1Model.chatStartTemplatePreviewChatProcedureResponse404,
+      500: V1Model.chatStartTemplatePreviewChatProcedureResponse500,
+    },
+    detail: {
+      tags: [],
+      operationId: 'chat.startTemplatePreviewChatProcedure',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/billing/usage', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.billingGetUsageQuery,
+    response: {
+      200: V1Model.billingGetUsageResponse200,
+      400: V1Model.billingGetUsageResponse400,
+      401: V1Model.billingGetUsageResponse401,
+      403: V1Model.billingGetUsageResponse403,
+      404: V1Model.billingGetUsageResponse404,
+      500: V1Model.billingGetUsageResponse500,
+    },
+    detail: {
+      tags: ['Billing'],
+      summary: 'Get current plan usage',
+      operationId: 'billing-getUsage',
+      security: [{ Authorization: [] }],
+    },
+  })
+  .get('/v1/billing/invoices', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.billingListInvoicesQuery,
+    response: {
+      200: V1Model.billingListInvoicesResponse200,
+      400: V1Model.billingListInvoicesResponse400,
+      401: V1Model.billingListInvoicesResponse401,
+      403: V1Model.billingListInvoicesResponse403,
+      404: V1Model.billingListInvoicesResponse404,
+      500: V1Model.billingListInvoicesResponse500,
+    },
+    detail: {
+      tags: ['Billing'],
+      summary: 'List invoices',
+      operationId: 'billing-listInvoices',
+      security: [{ Authorization: [] }],
+    },
+  })

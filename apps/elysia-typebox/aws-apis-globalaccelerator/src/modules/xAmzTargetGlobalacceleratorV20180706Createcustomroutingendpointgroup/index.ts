@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import {
+  AcceleratorNotFoundExceptionSchema,
+  AccessDeniedExceptionSchema,
+  CreateCustomRoutingEndpointGroupRequestSchema,
+  CreateCustomRoutingEndpointGroupResponseSchema,
+  CustomRoutingDestinationConfigurationSchema,
+  CustomRoutingDestinationConfigurationsSchema,
+  CustomRoutingDestinationDescriptionSchema,
+  CustomRoutingDestinationDescriptionsSchema,
+  CustomRoutingEndpointDescriptionSchema,
+  CustomRoutingEndpointDescriptionsSchema,
+  CustomRoutingEndpointGroupSchema,
+  CustomRoutingProtocolSchema,
+  CustomRoutingProtocolsSchema,
+  EndpointGroupAlreadyExistsExceptionSchema,
+  GenericStringSchema,
+  IdempotencyTokenSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidArgumentExceptionSchema,
+  InvalidPortRangeExceptionSchema,
+  LimitExceededExceptionSchema,
+  ListenerNotFoundExceptionSchema,
+  PortNumberSchema,
+  ProtocolSchema,
+  ProtocolsSchema,
+} from '../../components/schemas'
+import { XAmzTargetGlobalacceleratorV20180706CreatecustomroutingendpointgroupModel } from './model'
+
+export const xAmzTargetGlobalacceleratorV20180706Createcustomroutingendpointgroup = new Elysia()
+  .model({
+    AcceleratorNotFoundException: AcceleratorNotFoundExceptionSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    CreateCustomRoutingEndpointGroupRequest: CreateCustomRoutingEndpointGroupRequestSchema,
+    CreateCustomRoutingEndpointGroupResponse: CreateCustomRoutingEndpointGroupResponseSchema,
+    CustomRoutingDestinationConfiguration: CustomRoutingDestinationConfigurationSchema,
+    CustomRoutingDestinationConfigurations: CustomRoutingDestinationConfigurationsSchema,
+    CustomRoutingDestinationDescription: CustomRoutingDestinationDescriptionSchema,
+    CustomRoutingDestinationDescriptions: CustomRoutingDestinationDescriptionsSchema,
+    CustomRoutingEndpointDescription: CustomRoutingEndpointDescriptionSchema,
+    CustomRoutingEndpointDescriptions: CustomRoutingEndpointDescriptionsSchema,
+    CustomRoutingEndpointGroup: CustomRoutingEndpointGroupSchema,
+    CustomRoutingProtocol: CustomRoutingProtocolSchema,
+    CustomRoutingProtocols: CustomRoutingProtocolsSchema,
+    EndpointGroupAlreadyExistsException: EndpointGroupAlreadyExistsExceptionSchema,
+    GenericString: GenericStringSchema,
+    IdempotencyToken: IdempotencyTokenSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    InvalidPortRangeException: InvalidPortRangeExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListenerNotFoundException: ListenerNotFoundExceptionSchema,
+    PortNumber: PortNumberSchema,
+    Protocol: ProtocolSchema,
+    Protocols: ProtocolsSchema,
+  })
+  .post(
+    '/#X-Amz-Target=GlobalAccelerator_V20180706.CreateCustomRoutingEndpointGroup',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetGlobalacceleratorV20180706CreatecustomroutingendpointgroupModel.CreateCustomRoutingEndpointGroupHeaders,
+      body: 'CreateCustomRoutingEndpointGroupRequest',
+      response: {
+        200: 'CreateCustomRoutingEndpointGroupResponse',
+        480: 'AcceleratorNotFoundException',
+        481: 'EndpointGroupAlreadyExistsException',
+        482: 'ListenerNotFoundException',
+        483: 'InternalServiceErrorException',
+        484: 'InvalidArgumentException',
+        485: 'InvalidPortRangeException',
+        486: 'LimitExceededException',
+        487: 'AccessDeniedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Create an endpoint group for the specified listener for a custom routing accelerator. An endpoint group is a collection of endpoints in one Amazon Web Services Region. ',
+        operationId: 'CreateCustomRoutingEndpointGroup',
+      },
+    },
+  )

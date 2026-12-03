@@ -1,0 +1,123 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  AutoAcceptSharedAttachmentsValueSchema,
+  DefaultRouteTableAssociationValueSchema,
+  DefaultRouteTablePropagationValueSchema,
+  DnsSupportValueSchema,
+  LongSchema,
+  TransitGatewayCidrBlockStringListSchema,
+  TransitGatewayRouteTableIdSchema,
+  VpnEcmpSupportValueSchema,
+} from '../components'
+
+export const getActionModifyTransitGateway = os
+  .route({
+    method: 'GET',
+    path: '/#Action=ModifyTransitGateway',
+    description:
+      'Modifies the specified transit gateway. When you modify a transit gateway, the modified options are applied to new transit gateway attachments only. Your existing transit gateway attachments are not modified.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      TransitGatewayId: v.string(),
+      Description: v.optional(v.string()),
+      Options: v.optional(
+        v.pipe(
+          v.partial(
+            v.object({
+              AddTransitGatewayCidrBlocks: v.intersect([
+                TransitGatewayCidrBlockStringListSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'Adds IPv4 or IPv6 CIDR blocks for the transit gateway. Must be a size /24 CIDR block or larger for IPv4, or a size /64 CIDR block or larger for IPv6.',
+                  ),
+                ),
+              ]),
+              RemoveTransitGatewayCidrBlocks: v.intersect([
+                TransitGatewayCidrBlockStringListSchema,
+                v.pipe(v.any(), v.description('Removes CIDR blocks for the transit gateway.')),
+              ]),
+              VpnEcmpSupport: v.intersect([
+                VpnEcmpSupportValueSchema,
+                v.pipe(
+                  v.any(),
+                  v.description('Enable or disable Equal Cost Multipath Protocol support.'),
+                ),
+              ]),
+              DnsSupport: v.intersect([
+                DnsSupportValueSchema,
+                v.pipe(v.any(), v.description('Enable or disable DNS support.')),
+              ]),
+              AutoAcceptSharedAttachments: v.intersect([
+                AutoAcceptSharedAttachmentsValueSchema,
+                v.pipe(
+                  v.any(),
+                  v.description('Enable or disable automatic acceptance of attachment requests.'),
+                ),
+              ]),
+              DefaultRouteTableAssociation: v.intersect([
+                DefaultRouteTableAssociationValueSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'Enable or disable automatic association with the default association route table.',
+                  ),
+                ),
+              ]),
+              AssociationDefaultRouteTableId: v.intersect([
+                TransitGatewayRouteTableIdSchema,
+                v.pipe(v.any(), v.description('The ID of the default association route table.')),
+              ]),
+              DefaultRouteTablePropagation: v.intersect([
+                DefaultRouteTablePropagationValueSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'Enable or disable automatic propagation of routes to the default propagation route table.',
+                  ),
+                ),
+              ]),
+              PropagationDefaultRouteTableId: v.intersect([
+                TransitGatewayRouteTableIdSchema,
+                v.pipe(v.any(), v.description('The ID of the default propagation route table.')),
+              ]),
+              AmazonSideAsn: v.intersect([
+                LongSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    '<p>A private Autonomous System Number (ASN) for the Amazon side of a BGP session. The range is 64512 to 65534 for 16-bit ASNs and 4200000000 to 4294967294 for 32-bit ASNs.</p> <p>The modify ASN operation is not allowed on a transit gateway with active BGP sessions. You must first delete all transit gateway attachments that have BGP configured prior to modifying the ASN on the transit gateway.</p>',
+                  ),
+                ),
+              ]),
+            }),
+          ),
+          v.description('The transit gateway options.'),
+        ),
+      ),
+      DryRun: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      Action: v.literal('ModifyTransitGateway'),
+      Version: v.literal('2016-11-15'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionModifyTransitGateway = os
+  .route({
+    method: 'POST',
+    path: '/#Action=ModifyTransitGateway',
+    description:
+      'Modifies the specified transit gateway. When you modify a transit gateway, the modified options are applied to new transit gateway attachments only. Your existing transit gateway attachments are not modified.',
+    successDescription: 'Success',
+  })
+  .input(v.object({ Action: v.literal('ModifyTransitGateway'), Version: v.literal('2016-11-15') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

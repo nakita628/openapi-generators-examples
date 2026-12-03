@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Travel Impact Model API v1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/travelimpactmodel/v1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/travelimpactmodel/v1/openapi.yaml', schema: 'valibot', openapi: true })

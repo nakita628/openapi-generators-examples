@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  CidrSchema,
+  CidrsSchema,
+  ClientIdSchema,
+  CognitoConfigSchema,
+  CognitoUserPoolSchema,
+  DescribeWorkforceRequestSchema,
+  DescribeWorkforceResponseSchema,
+  OidcConfigForResponseSchema,
+  OidcEndpointSchema,
+  SourceIpConfigSchema,
+  StringSchema,
+  TimestampSchema,
+  WorkforceSchema,
+  WorkforceArnSchema,
+  WorkforceFailureReasonSchema,
+  WorkforceNameSchema,
+  WorkforceSecurityGroupIdSchema,
+  WorkforceSecurityGroupIdsSchema,
+  WorkforceStatusSchema,
+  WorkforceSubnetIdSchema,
+  WorkforceSubnetsSchema,
+  WorkforceVpcConfigResponseSchema,
+  WorkforceVpcEndpointIdSchema,
+  WorkforceVpcIdSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerDescribeworkforceModel } from './model'
+
+export const xAmzTargetSagemakerDescribeworkforce = new Elysia()
+  .model({
+    Cidr: CidrSchema,
+    Cidrs: CidrsSchema,
+    ClientId: ClientIdSchema,
+    CognitoConfig: CognitoConfigSchema,
+    CognitoUserPool: CognitoUserPoolSchema,
+    DescribeWorkforceRequest: DescribeWorkforceRequestSchema,
+    DescribeWorkforceResponse: DescribeWorkforceResponseSchema,
+    OidcConfigForResponse: OidcConfigForResponseSchema,
+    OidcEndpoint: OidcEndpointSchema,
+    SourceIpConfig: SourceIpConfigSchema,
+    String: StringSchema,
+    Timestamp: TimestampSchema,
+    Workforce: WorkforceSchema,
+    WorkforceArn: WorkforceArnSchema,
+    WorkforceFailureReason: WorkforceFailureReasonSchema,
+    WorkforceName: WorkforceNameSchema,
+    WorkforceSecurityGroupId: WorkforceSecurityGroupIdSchema,
+    WorkforceSecurityGroupIds: WorkforceSecurityGroupIdsSchema,
+    WorkforceStatus: WorkforceStatusSchema,
+    WorkforceSubnetId: WorkforceSubnetIdSchema,
+    WorkforceSubnets: WorkforceSubnetsSchema,
+    WorkforceVpcConfigResponse: WorkforceVpcConfigResponseSchema,
+    WorkforceVpcEndpointId: WorkforceVpcEndpointIdSchema,
+    WorkforceVpcId: WorkforceVpcIdSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.DescribeWorkforce', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerDescribeworkforceModel.DescribeWorkforceHeaders,
+    body: 'DescribeWorkforceRequest',
+    response: { 200: 'DescribeWorkforceResponse' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Lists private workforce information, including workforce name, Amazon Resource Name (ARN), and, if applicable, allowed IP address ranges (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html">CIDRs</a>). Allowable IP address ranges are the IP addresses that workers can use to access tasks. </p> <important> <p>This operation applies only to private workforces.</p> </important>',
+      operationId: 'DescribeWorkforce',
+    },
+  })

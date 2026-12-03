@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  AssociationEdgeTypeSchema,
+  AssociationEntityArnSchema,
+  BooleanSchema,
+  DirectionSchema,
+  EdgeSchema,
+  EdgesSchema,
+  LineageTypeSchema,
+  QueryFiltersSchema,
+  QueryLineageMaxDepthSchema,
+  QueryLineageMaxResultsSchema,
+  QueryLineageRequestSchema,
+  QueryLineageResponseSchema,
+  QueryLineageStartArnsSchema,
+  QueryLineageTypesSchema,
+  QueryPropertiesSchema,
+  QueryTypesSchema,
+  ResourceNotFoundSchema,
+  String256Schema,
+  String40Schema,
+  String8192Schema,
+  TimestampSchema,
+  VertexSchema,
+  VerticesSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerQuerylineageModel } from './model'
+
+export const xAmzTargetSagemakerQuerylineage = new Elysia()
+  .model({
+    AssociationEdgeType: AssociationEdgeTypeSchema,
+    AssociationEntityArn: AssociationEntityArnSchema,
+    Boolean: BooleanSchema,
+    Direction: DirectionSchema,
+    Edge: EdgeSchema,
+    Edges: EdgesSchema,
+    LineageType: LineageTypeSchema,
+    QueryFilters: QueryFiltersSchema,
+    QueryLineageMaxDepth: QueryLineageMaxDepthSchema,
+    QueryLineageMaxResults: QueryLineageMaxResultsSchema,
+    QueryLineageRequest: QueryLineageRequestSchema,
+    QueryLineageResponse: QueryLineageResponseSchema,
+    QueryLineageStartArns: QueryLineageStartArnsSchema,
+    QueryLineageTypes: QueryLineageTypesSchema,
+    QueryProperties: QueryPropertiesSchema,
+    QueryTypes: QueryTypesSchema,
+    ResourceNotFound: ResourceNotFoundSchema,
+    String256: String256Schema,
+    String40: String40Schema,
+    String8192: String8192Schema,
+    Timestamp: TimestampSchema,
+    Vertex: VertexSchema,
+    Vertices: VerticesSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.QueryLineage', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetSagemakerQuerylineageModel.QueryLineageQuery,
+    headers: XAmzTargetSagemakerQuerylineageModel.QueryLineageHeaders,
+    body: 'QueryLineageRequest',
+    response: { 200: 'QueryLineageResponse', 480: 'ResourceNotFound' },
+    detail: {
+      tags: [],
+      description:
+        'Use this action to inspect your lineage and discover relationships between entities. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/querying-lineage-entities.html"> Querying Lineage Entities</a> in the <i>Amazon SageMaker Developer Guide</i>.',
+      operationId: 'QueryLineage',
+    },
+  })

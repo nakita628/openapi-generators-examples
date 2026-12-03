@@ -1,0 +1,51 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InvalidRequestExceptionSchema,
+  InternalServerExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  DeleteResourcePolicyResponseSchema,
+  DeleteResourcePolicyRequestSchema,
+} from '../components'
+
+export const xAmzTargetComprehend20171127DeleteResourcePolicyHandler = new Hono().post(
+  '/#X-Amz-Target=Comprehend_20171127.DeleteResourcePolicy',
+  describeRoute({
+    operationId: 'DeleteResourcePolicy',
+    description: 'Deletes a resource-based policy that is attached to a custom model.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(DeleteResourcePolicyResponseSchema) } },
+      },
+      '480': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '482': {
+        description: 'InternalServerException',
+        content: { 'application/json': { schema: resolver(InternalServerExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('Comprehend_20171127.DeleteResourcePolicy'),
+    }),
+  ),
+  validator('json', DeleteResourcePolicyRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

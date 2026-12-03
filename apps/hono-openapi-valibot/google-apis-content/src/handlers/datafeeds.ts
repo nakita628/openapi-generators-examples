@@ -1,0 +1,53 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  DatafeedsCustomBatchRequestSchema,
+  DatafeedsCustomBatchResponseSchema,
+} from '../components'
+
+export const datafeedsHandler = new Hono().post(
+  '/datafeeds/batch',
+  describeRoute({
+    description:
+      'Deletes, fetches, gets, inserts and updates multiple datafeeds in a single request.',
+    operationId: 'content.datafeeds.custombatch',
+    responses: {
+      '200': {
+        content: { 'application/json': { schema: resolver(DatafeedsCustomBatchResponseSchema) } },
+        description: 'Successful response',
+      },
+    },
+    security: [
+      {
+        Oauth2: ['https://www.googleapis.com/auth/content'],
+        Oauth2c: ['https://www.googleapis.com/auth/content'],
+      },
+    ],
+    tags: ['datafeeds'],
+  }),
+  validator(
+    'query',
+    v.partial(
+      v.object({
+        '$.xgafv': v.picklist(['1', '2']),
+        access_token: v.string(),
+        alt: v.picklist(['json', 'media', 'proto']),
+        callback: v.string(),
+        fields: v.string(),
+        key: v.string(),
+        oauth_token: v.string(),
+        prettyPrint: v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+        quotaUser: v.string(),
+        upload_protocol: v.string(),
+        uploadType: v.string(),
+      }),
+    ),
+  ),
+  validator('json', DatafeedsCustomBatchRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

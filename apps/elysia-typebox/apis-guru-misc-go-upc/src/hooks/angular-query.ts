@@ -1,0 +1,68 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getCodeKey() {
+  return ['code'] as const
+}
+
+export function getCodeCodeQueryKey(params: Parameters<typeof client.code>[0]) {
+  return ['code', '/code/{code}', params] as const
+}
+
+export function getCodeCodeQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.code>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.code>['get']>>['error'], null>,
+>(
+  params: Parameters<typeof client.code>[0],
+  options?: Parameters<ReturnType<typeof client.code>['get']>[0],
+) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<ReturnType<typeof client.code>['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCodeCodeQueryKey>
+  >({
+    queryKey: getCodeCodeQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client
+        .code(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectCodeCode<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.code>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.code>['get']>>['error'], null>,
+>(
+  params: () => Parameters<typeof client.code>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.code>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCodeCodeQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.code>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getCodeCodeQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// settings.v1 v1.0.0, official OpenAPI spec:
+// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/settings/v1/setting.openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/settings/v1/setting.openapi.yaml', schema: 'effect', openapi: true })

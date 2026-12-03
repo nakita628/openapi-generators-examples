@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  ClientRequestTokenStringSchema,
+  ComprehendEndpointArnSchema,
+  ComprehendEndpointNameSchema,
+  ComprehendFlywheelArnSchema,
+  ComprehendModelArnSchema,
+  CreateEndpointRequestSchema,
+  CreateEndpointResponseSchema,
+  IamRoleArnSchema,
+  InferenceUnitsIntegerSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  ResourceInUseExceptionSchema,
+  ResourceLimitExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceUnavailableExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TooManyRequestsExceptionSchema,
+  TooManyTagsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehend20171127CreateendpointModel } from './model'
+
+export const xAmzTargetComprehend20171127Createendpoint = new Elysia()
+  .model({
+    ClientRequestTokenString: ClientRequestTokenStringSchema,
+    ComprehendEndpointArn: ComprehendEndpointArnSchema,
+    ComprehendEndpointName: ComprehendEndpointNameSchema,
+    ComprehendFlywheelArn: ComprehendFlywheelArnSchema,
+    ComprehendModelArn: ComprehendModelArnSchema,
+    CreateEndpointRequest: CreateEndpointRequestSchema,
+    CreateEndpointResponse: CreateEndpointResponseSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InferenceUnitsInteger: InferenceUnitsIntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ResourceLimitExceededException: ResourceLimitExceededExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceUnavailableException: ResourceUnavailableExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    TooManyTagsException: TooManyTagsExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Comprehend_20171127.CreateEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetComprehend20171127CreateendpointModel.CreateEndpointHeaders,
+    body: 'CreateEndpointRequest',
+    response: {
+      200: 'CreateEndpointResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceInUseException',
+      482: 'ResourceLimitExceededException',
+      483: 'ResourceNotFoundException',
+      484: 'ResourceUnavailableException',
+      485: 'TooManyRequestsException',
+      486: 'TooManyTagsException',
+      487: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a model-specific endpoint for synchronous inference for a previously trained custom model For information about endpoints, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html">Managing endpoints</a>.',
+      operationId: 'CreateEndpoint',
+    },
+  })

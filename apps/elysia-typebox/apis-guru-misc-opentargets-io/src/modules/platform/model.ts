@@ -1,0 +1,81 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const PlatformModel = {
+  getAutocompleteQuery: t.Object({ q: t.String(), size: t.Optional(t.String()) }),
+  postBestHitSearchBody: t.String(),
+  postDiseaseByIdBody: t.String({
+    example: '{"disease":["disease1", "disease2"],\n"facets" = "true"}\n',
+  }),
+  getDiseaseByIdParams: t.Object({ disease: t.String() }),
+  getDrugByIDParams: t.Object({ DRUG_ID: t.String() }),
+  getDrugByIDQuery: t.Object({ drug_id: t.String() }),
+  getECObyIDParams: t.Object({ ECO_ID: t.String() }),
+  postEnrichmentTargetBody: t.String({
+    example: '{"target" : ["ENSG00000001", "ENSG00000002"],\n "pvalue" : 0.001,\n "size" : 20}\n',
+  }),
+  getQuickSearchQuery: t.Object({ q: t.String(), size: t.Optional(t.String()) }),
+  postRelationBody: t.String({ example: '{"subject":["gene1", "gene2"]}\n' }),
+  getRelationByEFOIDParams: t.Object({ disease: t.String() }),
+  getRelationByENSGIDParams: t.Object({ target: t.String() }),
+  postTargetByENSGIDBody: t.String({
+    example: '{"target":["target1", "target2"],\n"facets" = "true"}\n',
+  }),
+  getTargetExpressionByENSGIDQuery: t.Object({ gene: t.String() }),
+  postTargetExpressionByENSGIDBody: t.String({ example: '{"gene":["gene1", "gene2"]}\n' }),
+  getTargetByENSGIDParams: t.Object({ target: t.String() }),
+  getAssociationByIdQuery: t.Object({ id: t.String() }),
+  getAssociationFilterQuery: t.Object({
+    target: t.Optional(t.String()),
+    disease: t.Optional(t.String()),
+    therapeutic_area: t.Optional(t.String()),
+    datasource: t.Optional(t.String()),
+    datatype: t.Optional(t.String()),
+    pathway: t.Optional(t.String()),
+    target_class: t.Optional(t.String()),
+    uniprotkw: t.Optional(t.String()),
+    direct: t.Optional(t.Boolean()),
+    datastructure: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    facets: t.Optional(t.Boolean({ default: false })),
+    scorevalue_min: t.Optional(t.Number({ format: 'float', default: 0 })),
+    scorevalue_max: t.Optional(t.Number({ format: 'float' })),
+    scorevalue_types: t.Optional(t.String()),
+    size: t.Optional(t.Number({ format: 'integer' })),
+    from: t.Optional(t.Number({ format: 'integer' })),
+    format: t.Optional(t.String()),
+    sort: t.Optional(t.String()),
+    search: t.Optional(t.String()),
+  }),
+  postAssociationFilterBody: t.String({ example: '{"target":["target1", "target2"]}\n' }),
+  getEvidenceByIdQuery: t.Object({ id: t.String() }),
+  postEvidenceByIdBody: t.String({ example: '{"id":["id1", "id2"]}\n' }),
+  getEvidenceFilterQuery: t.Object({
+    target: t.Optional(t.String()),
+    disease: t.Optional(t.String()),
+    'data source': t.Optional(t.String()),
+    datatype: t.Optional(t.String()),
+    pathway: t.Optional(t.String()),
+    uniprotkw: t.Optional(t.String()),
+    datastructure: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    scorevalue_min: t.Optional(t.Number({ format: 'float', default: 0 })),
+    scorevalue_max: t.Optional(t.Number({ format: 'float' })),
+    sort: t.Optional(t.String()),
+    size: t.Optional(t.Number({ format: 'integer' })),
+    from: t.Optional(t.Number({ format: 'integer' })),
+    format: t.Optional(t.String()),
+  }),
+  postEvidenceFilterBody: t.String({
+    example: '{"target":["ENSG00000094755", "ENSG00000167207"], "disease":["EFO_0003767"]}\n',
+  }),
+  getSearchQuery: t.Object({
+    q: t.String(),
+    size: t.Optional(t.String()),
+    from: t.Optional(t.String()),
+    filter: t.Optional(t.String()),
+  }),
+} as const
+
+export type PlatformModel = {
+  [k in keyof typeof PlatformModel]: UnwrapSchema<(typeof PlatformModel)[k]>
+}

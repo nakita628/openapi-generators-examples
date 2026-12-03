@@ -1,0 +1,47 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const SystemModel = {
+  postBundleParams: t.Object({ name: t.String() }),
+  postBundleQuery: t.Object({ action: t.String() }),
+  postSamlConfigurationQuery: t.Object({
+    post: t.Optional(t.Boolean()),
+    apply: t.Optional(t.Boolean()),
+    delete: t.Optional(t.Boolean()),
+    action: t.Optional(t.String()),
+    $location: t.Optional(t.String()),
+    path: t.Optional(t.Array(t.String())),
+    'service.ranking': t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    idpUrl: t.Optional(t.String()),
+    idpCertAlias: t.Optional(t.String()),
+    idpHttpRedirect: t.Optional(t.Boolean()),
+    serviceProviderEntityId: t.Optional(t.String()),
+    assertionConsumerServiceURL: t.Optional(t.String()),
+    spPrivateKeyAlias: t.Optional(t.String()),
+    keyStorePassword: t.Optional(t.String()),
+    defaultRedirectUrl: t.Optional(t.String()),
+    userIDAttribute: t.Optional(t.String()),
+    useEncryption: t.Optional(t.Boolean()),
+    createUser: t.Optional(t.Boolean()),
+    addGroupMemberships: t.Optional(t.Boolean()),
+    groupMembershipAttribute: t.Optional(t.String()),
+    defaultGroups: t.Optional(t.Array(t.String())),
+    nameIdFormat: t.Optional(t.String()),
+    synchronizeAttributes: t.Optional(t.Array(t.String())),
+    handleLogout: t.Optional(t.Boolean()),
+    logoutUrl: t.Optional(t.String()),
+    clockTolerance: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    digestMethod: t.Optional(t.String()),
+    signatureMethod: t.Optional(t.String()),
+    userIntermediatePath: t.Optional(t.String()),
+    propertylist: t.Optional(t.Array(t.String())),
+  }),
+  postJmxRepositoryParams: t.Object({ action: t.String() }),
+  getAemProductInfoResponsedefault: t.Array(t.String()),
+  getAemHealthCheckQuery: t.Object({
+    tags: t.Optional(t.String()),
+    combineTagsOr: t.Optional(t.Boolean()),
+  }),
+  getAemHealthCheckResponsedefault: t.String(),
+} as const
+
+export type SystemModel = { [k in keyof typeof SystemModel]: UnwrapSchema<(typeof SystemModel)[k]> }

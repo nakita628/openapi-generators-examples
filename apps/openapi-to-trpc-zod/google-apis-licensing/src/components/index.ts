@@ -1,0 +1,81 @@
+import * as z from 'zod'
+
+export const EmptySchema = z
+  .object({})
+  .meta({
+    description:
+      'A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }',
+  })
+
+export type EmptySchema = z.infer<typeof EmptySchema>
+
+export const LicenseAssignmentSchema = z
+  .object({
+    etags: z.string().meta({ description: 'ETag of the resource.' }).exactOptional(),
+    kind: z
+      .string()
+      .default('licensing#licenseAssignment')
+      .meta({
+        description:
+          'Identifies the resource as a LicenseAssignment, which is `licensing#licenseAssignment`.',
+      })
+      .exactOptional(),
+    productId: z
+      .string()
+      .meta({
+        description:
+          "A product's unique identifier. For more information about products in this version of the API, see Product and SKU IDs.",
+      })
+      .exactOptional(),
+    productName: z.string().meta({ description: 'Display Name of the product.' }).exactOptional(),
+    selfLink: z.string().meta({ description: 'Link to this page.' }).exactOptional(),
+    skuId: z
+      .string()
+      .meta({
+        description:
+          "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+      })
+      .exactOptional(),
+    skuName: z
+      .string()
+      .meta({ description: 'Display Name of the sku of the product.' })
+      .exactOptional(),
+    userId: z
+      .string()
+      .meta({
+        description:
+          "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Representation of a license assignment.' })
+
+export type LicenseAssignmentSchema = z.infer<typeof LicenseAssignmentSchema>
+
+export const LicenseAssignmentInsertSchema = z
+  .object({ userId: z.string().meta({ description: 'Email id of the user' }).exactOptional() })
+  .meta({ description: 'Representation of a license assignment.' })
+
+export type LicenseAssignmentInsertSchema = z.infer<typeof LicenseAssignmentInsertSchema>
+
+export const LicenseAssignmentListSchema = z.object({
+  etag: z.string().meta({ description: 'ETag of the resource.' }).exactOptional(),
+  items: z
+    .array(LicenseAssignmentSchema)
+    .meta({ description: 'The LicenseAssignments in this page of results.' })
+    .exactOptional(),
+  kind: z
+    .string()
+    .default('licensing#licenseAssignmentList')
+    .meta({ description: 'Identifies the resource as a collection of LicenseAssignments.' })
+    .exactOptional(),
+  nextPageToken: z
+    .string()
+    .meta({
+      description:
+        'The token that you must submit in a subsequent request to retrieve additional license results matching your query parameters. The `maxResults` query string is related to the `nextPageToken` since `maxResults` determines how many entries are returned on each next page.',
+    })
+    .exactOptional(),
+})
+
+export type LicenseAssignmentListSchema = z.infer<typeof LicenseAssignmentListSchema>

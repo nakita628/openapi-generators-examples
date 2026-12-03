@@ -1,0 +1,33 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type } from 'typebox'
+import { ConsentArtifactSchemaSchema } from '../components'
+
+export const sscerHandler = new Hono().post(
+  '/sscer/certificate',
+  tbValidator(
+    'json',
+    Type.Object({
+      certificateParameters: Type.Optional(
+        Type.Object({
+          FullName: Type.String({ description: 'Full name', examples: ['Sunil Kumar'] }),
+          rollcode: Type.String({ description: 'Roll Code', examples: ['11001'] }),
+          rollno: Type.String({ description: 'Roll No', examples: ['X00X'] }),
+          year: Type.String({
+            description: 'Year',
+            examples: ['2009,2010,2011,2012,2013,2014,2015,2016,2017'],
+          }),
+        }),
+      ),
+      consentArtifact: Type.Optional(ConsentArtifactSchemaSchema),
+      format: Type.Literal('pdf', { description: 'The format of the certificate in response.' }),
+      txnId: Type.String({
+        format: 'uuid',
+        description:
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        examples: ['f7f1469c-29b0-4325-9dfc-c567200a70f7'],
+      }),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

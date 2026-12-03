@@ -1,7 +1,9 @@
 import { defineConfig } from 'asphodelos'
 
+// LINE Messaging API 0.0.1, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/manage-audience.yml
 export default defineConfig({
-  input: '../../../openapi/line-manage-audience.yaml',
+  input: 'https://raw.githubusercontent.com/line/line-openapi/main/manage-audience.yml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },
   'tanstack-query': { output: 'src/hooks/tanstack-query.ts' },

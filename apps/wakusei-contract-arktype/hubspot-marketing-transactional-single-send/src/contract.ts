@@ -1,0 +1,94 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  CollectionResponseSmtpApiTokenViewForwardPagingSchema,
+  EmailSendStatusViewSchema,
+  PublicSingleSendRequestEggSchema,
+  SmtpApiTokenRequestEggSchema,
+  SmtpApiTokenViewSchema,
+} from './components'
+
+export const contract = {
+  postMarketingTransactional202609SingleEmailSend: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/transactional/2026-09/single-email/send',
+      tags: ['Send transactional email'],
+      summary: 'Send a single send transactional email asynchronously.',
+      description:
+        'Asynchronously send a transactional email. Returns the status of the email send with a statusId that can be used to continuously query for the status using the Email Send Status API.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicSingleSendRequestEggSchema)
+    .output(EmailSendStatusViewSchema),
+  getMarketingTransactional202609SmtpTokens: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/transactional/2026-09/smtp-tokens',
+      tags: ['SMTP Tokens'],
+      summary: 'Query SMTP API tokens by campaign name or an emailCampaignId.',
+      description:
+        'Query multiple SMTP API tokens by campaign name or a single token by emailCampaignId.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        'after?': type('string'),
+        'campaignName?': type('string'),
+        'emailCampaignId?': type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    )
+    .output(CollectionResponseSmtpApiTokenViewForwardPagingSchema),
+  postMarketingTransactional202609SmtpTokens: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/transactional/2026-09/smtp-tokens',
+      tags: ['SMTP Tokens'],
+      summary: 'Create a SMTP API token.',
+      description: 'Create a SMTP API token.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(SmtpApiTokenRequestEggSchema)
+    .output(SmtpApiTokenViewSchema),
+  getMarketingTransactional202609SmtpTokensTokenId: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/transactional/2026-09/smtp-tokens/{tokenId}',
+      tags: ['SMTP Tokens'],
+      summary: 'Query a single token by ID.',
+      description: 'Query a single token by ID.',
+      successDescription: 'successful operation',
+    })
+    .input(type({ tokenId: type('string') }))
+    .output(SmtpApiTokenViewSchema),
+  deleteMarketingTransactional202609SmtpTokensTokenId: oc
+    .route({
+      method: 'DELETE',
+      path: '/marketing/transactional/2026-09/smtp-tokens/{tokenId}',
+      tags: ['SMTP Tokens'],
+      summary: 'Delete a single token by ID.',
+      description: 'Delete a single token by ID.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(type({ tokenId: type('string') })),
+  postMarketingTransactional202609SmtpTokensTokenIdPasswordReset: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/transactional/2026-09/smtp-tokens/{tokenId}/password-reset',
+      tags: ['SMTP Tokens'],
+      summary: 'Reset the password of an existing token.',
+      description:
+        'Allows the creation of a replacement password for a given token. Once the password is successfully reset, the old password for the token will be invalid.',
+      successDescription: 'successful operation',
+    })
+    .input(type({ tokenId: type('string') }))
+    .output(SmtpApiTokenViewSchema),
+}

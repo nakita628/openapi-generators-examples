@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  DescriptionSchema,
+  DirectionalitySchema,
+  EncryptionKeySchema,
+  EncryptionKeyIDSchema,
+  EncryptionKeyTypeSchema,
+  GetTerminologyRequestSchema,
+  GetTerminologyResponseSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  LanguageCodeStringSchema,
+  LanguageCodeStringListSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  StringSchema,
+  TerminologyArnSchema,
+  TerminologyDataFormatSchema,
+  TerminologyDataLocationSchema,
+  TerminologyPropertiesSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+  UnboundedLengthStringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsshinefrontendservice20170701GetterminologyModel } from './model'
+
+export const xAmzTargetAwsshinefrontendservice20170701Getterminology = new Elysia()
+  .model({
+    Description: DescriptionSchema,
+    Directionality: DirectionalitySchema,
+    EncryptionKey: EncryptionKeySchema,
+    EncryptionKeyID: EncryptionKeyIDSchema,
+    EncryptionKeyType: EncryptionKeyTypeSchema,
+    GetTerminologyRequest: GetTerminologyRequestSchema,
+    GetTerminologyResponse: GetTerminologyResponseSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    LanguageCodeString: LanguageCodeStringSchema,
+    LanguageCodeStringList: LanguageCodeStringListSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    String: StringSchema,
+    TerminologyArn: TerminologyArnSchema,
+    TerminologyDataFormat: TerminologyDataFormatSchema,
+    TerminologyDataLocation: TerminologyDataLocationSchema,
+    TerminologyProperties: TerminologyPropertiesSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UnboundedLengthString: UnboundedLengthStringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSShineFrontendService_20170701.GetTerminology',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers: XAmzTargetAwsshinefrontendservice20170701GetterminologyModel.GetTerminologyHeaders,
+      body: 'GetTerminologyRequest',
+      response: {
+        200: 'GetTerminologyResponse',
+        480: 'ResourceNotFoundException',
+        481: 'InvalidParameterValueException',
+        482: 'TooManyRequestsException',
+        483: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description: 'Retrieves a custom terminology.',
+        operationId: 'GetTerminology',
+      },
+    },
+  )

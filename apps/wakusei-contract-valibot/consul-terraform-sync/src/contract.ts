@@ -1,0 +1,79 @@
+import { oc } from '@orpc/contract'
+import * as v from 'valibot'
+import {
+  ClusterStatusResponseSchema,
+  HealthCheckResponseSchema,
+  TaskDeleteResponseSchema,
+  TaskResponseSchema,
+  TaskSchema,
+  TasksResponseSchema,
+} from './components'
+
+export const contract = {
+  getV1StatusCluster: oc
+    .route({
+      method: 'GET',
+      path: '/v1/status/cluster',
+      tags: ['status', 'enterprise'],
+      summary: 'Gets cluster status when CTS is configured with high availability',
+      description:
+        'CTS Enterprise Only. Checks the current status of the CTS cluster and returns a list of cluster members and their associated metadata',
+      successDescription: 'Status of cluster members',
+    })
+    .output(ClusterStatusResponseSchema),
+  getV1Health: oc
+    .route({
+      method: 'GET',
+      path: '/v1/health',
+      tags: ['health'],
+      summary: 'Gets health status',
+      description: 'Checks the health of CTS',
+      successDescription: 'CTS is healthy',
+    })
+    .output(HealthCheckResponseSchema),
+  getV1Tasks: oc
+    .route({
+      method: 'GET',
+      path: '/v1/tasks',
+      tags: ['tasks'],
+      summary: 'Gets all tasks',
+      description: 'Retrieves information for all tasks',
+      successDescription: 'Tasks retrieved',
+    })
+    .output(TasksResponseSchema),
+  postV1Tasks: oc
+    .route({
+      method: 'POST',
+      path: '/v1/tasks',
+      tags: ['tasks'],
+      summary: 'Creates a new task',
+      description: 'Creates a new task\n',
+      successDescription: 'Task response with inspection, task not created',
+    })
+    .input(v.object({ run: v.optional(v.picklist(['now', 'inspect'])), task: TaskSchema }))
+    .output(TaskResponseSchema),
+  getV1TasksName: oc
+    .route({
+      method: 'GET',
+      path: '/v1/tasks/{name}',
+      tags: ['tasks'],
+      summary: 'Gets a task by name',
+      description: 'Retrieves information for a single task based on the name provided',
+      successDescription: 'Task retrieved',
+    })
+    .input(v.object({ name: v.pipe(v.string(), v.metadata({ examples: ['taskA'] })) }))
+    .output(TaskResponseSchema),
+  deleteV1TasksName: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/tasks/{name}',
+      tags: ['tasks'],
+      summary: 'Marks a task for deletion',
+      description:
+        'Marks a single task for deletion based on the name provided. The task will be\ndeleted once it is not running.\n',
+      successStatus: 202,
+      successDescription: 'Task marked for deletion',
+    })
+    .input(v.object({ name: v.pipe(v.string(), v.metadata({ examples: ['taskA'] })) }))
+    .output(TaskDeleteResponseSchema),
+}

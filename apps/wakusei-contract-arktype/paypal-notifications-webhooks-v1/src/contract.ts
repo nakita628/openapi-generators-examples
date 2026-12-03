@@ -1,0 +1,241 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  EventListSchema,
+  EventSchema,
+  EventTypeListSchema,
+  SimulateEventSchema,
+  VerifyWebhookSignatureResponseSchema,
+  VerifyWebhookSignatureSchema,
+  WebhookIdsListSchema,
+  WebhookListSchema,
+  WebhookLookupListSchema,
+  WebhookSchema,
+  WebhooksLookupSchema,
+} from './components'
+
+export const contract = {
+  getV1NotificationsWebhooks: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks',
+      tags: ['webhooks'],
+      summary: 'List webhooks',
+      description: 'Lists webhooks for an app.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that lists webhooks with webhook details.',
+    })
+    .input(type({ 'anchor_type?': type("'APPLICATION' | 'ACCOUNT'") }))
+    .output(WebhookListSchema),
+  postV1NotificationsWebhooks: oc
+    .route({
+      method: 'POST',
+      path: '/v1/notifications/webhooks',
+      tags: ['webhooks'],
+      summary: 'Create webhook',
+      description: 'Subscribes your webhook listener to events.',
+      successStatus: 201,
+      successDescription:
+        'A successful request returns the HTTP `201 Created` status code and a JSON response body with a [`webhook`](/docs/api/webhooks/v1/#definition-webhook) object that includes the webhook ID for later use.',
+    })
+    .input(WebhookSchema)
+    .output(WebhookSchema),
+  getV1NotificationsWebhooksWebhookId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks/{webhook_id}',
+      tags: ['webhooks'],
+      summary: 'Show webhook details',
+      description: 'Shows details for a webhook, by ID.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows webhook details.',
+    })
+    .input(type({ webhook_id: type('string') }))
+    .output(WebhookSchema),
+  deleteV1NotificationsWebhooksWebhookId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/notifications/webhooks/{webhook_id}',
+      tags: ['webhooks'],
+      summary: 'Delete webhook',
+      description: 'Deletes a webhook, by ID.',
+      successStatus: 204,
+      successDescription:
+        'A successful request returns the HTTP `204 No Content` status code with no JSON response body.',
+    })
+    .input(type({ webhook_id: type('string') })),
+  patchV1NotificationsWebhooksWebhookId: oc
+    .route({
+      method: 'PATCH',
+      path: '/v1/notifications/webhooks/{webhook_id}',
+      tags: ['webhooks'],
+      summary: 'Update webhook',
+      description:
+        'Updates a webhook to replace webhook fields with new values. Supports only the `replace` operation. Pass a `json_patch` object with `replace` operation and `path`, which is `/url` for a URL or `/event_types` for events. The `value` is either the URL or a list of events.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows webhook details.',
+    })
+    .input(type({ webhook_id: type('string') }))
+    .output(WebhookSchema),
+  getV1NotificationsWebhooksWebhookIdEventTypes: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks/{webhook_id}/event-types',
+      tags: ['webhooks'],
+      summary: 'List event subscriptions for webhook',
+      description: 'Lists event subscriptions for a webhook, by ID.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that lists event subscriptions for a webhook.',
+    })
+    .input(type({ webhook_id: type('string') }))
+    .output(EventTypeListSchema),
+  getV1NotificationsWebhooksLookup: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks-lookup',
+      tags: ['webhooks-lookup'],
+      summary: 'List webhook lookups',
+      description: 'Lists webhook lookups.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that lists webhook lookups with webhook lookup details.',
+    })
+    .output(WebhookLookupListSchema),
+  postV1NotificationsWebhooksLookup: oc
+    .route({
+      method: 'POST',
+      path: '/v1/notifications/webhooks-lookup',
+      tags: ['webhooks-lookup'],
+      summary: 'Create webhook lookup',
+      description:
+        "Creates a webhook lookup. A webhook lookup ties the API caller's REST API app to the subject account (or, if no subject is specified, to the API caller's account). If a webhook event is generated for an event that is tied to the account but not to a particular REST API app (for example, payments initiated with the NVP/SOAP APIs or through the user interface on PayPal.com), those webhook events will treated as if they were intended for the REST API app registered in the webhook lookup instead. Webhook events will then be delivered to any webhooks registered to that REST API app.",
+      successStatus: 201,
+      successDescription:
+        'A successful request returns the HTTP `201 Created` status code and a JSON response body that shows webhook lookup details.',
+    })
+    .output(WebhooksLookupSchema),
+  getV1NotificationsWebhooksLookupWebhookLookupId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks-lookup/{webhook_lookup_id}',
+      tags: ['webhooks-lookup'],
+      summary: 'Show webhook lookup details',
+      description: 'Shows details for a webhook lookup, by ID.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows webhook lookup details.',
+    })
+    .input(type({ webhook_lookup_id: type('string') }))
+    .output(WebhooksLookupSchema),
+  deleteV1NotificationsWebhooksLookupWebhookLookupId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/notifications/webhooks-lookup/{webhook_lookup_id}',
+      tags: ['webhooks-lookup'],
+      summary: 'Delete webhook lookup',
+      description: 'Deletes a webhook lookup, by ID.',
+      successStatus: 204,
+      successDescription:
+        'A successful request returns the HTTP `204 No Content` status code with no JSON response body.',
+    })
+    .input(type({ webhook_lookup_id: type('string') })),
+  postV1NotificationsVerifyWebhookSignature: oc
+    .route({
+      method: 'POST',
+      path: '/v1/notifications/verify-webhook-signature',
+      tags: ['verify-webhook-signature'],
+      summary: 'Verify webhook signature',
+      description: 'Verifies a webhook signature.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows the verification status.',
+    })
+    .input(VerifyWebhookSignatureSchema)
+    .output(VerifyWebhookSignatureResponseSchema),
+  getV1NotificationsWebhooksEventTypes: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks-event-types',
+      tags: ['webhooks-event-types'],
+      summary: 'List available events',
+      description:
+        'Lists available events to which any webhook can subscribe. For a list of supported events, see [Webhook event names](/docs/api/notifications/webhooks/event-names/).',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that lists available events to which any webhook can subscribe.',
+    })
+    .output(EventTypeListSchema),
+  getV1NotificationsWebhooksEvents: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks-events',
+      tags: ['webhooks-events'],
+      summary: 'List event notifications',
+      description:
+        'Lists webhooks event notifications. Use query parameters to filter the response.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that lists webhooks event notifications.',
+    })
+    .input(
+      type({
+        'page_size?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'start_time?': type('string'),
+        'end_time?': type('string'),
+        'transaction_id?': type('string'),
+        'event_type?': type('string'),
+      }),
+    )
+    .output(EventListSchema),
+  getV1NotificationsWebhooksEventsEventId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/notifications/webhooks-events/{event_id}',
+      tags: ['webhooks-events'],
+      summary: 'Show event notification details',
+      description: 'Shows details for a webhooks event notification, by ID.',
+      successDescription:
+        'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows webhooks event notification details.',
+    })
+    .input(
+      type({
+        event_id: type('string')
+          .and(/^[a-zA-Z0-9]+$/)
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters')),
+      }),
+    )
+    .output(EventSchema),
+  postV1NotificationsWebhooksEventsEventIdResend: oc
+    .route({
+      method: 'POST',
+      path: '/v1/notifications/webhooks-events/{event_id}/resend',
+      tags: ['webhooks-events'],
+      summary: 'Resend event notification',
+      description:
+        'Resends a webhook event notification, by ID. Any pending notifications are not resent.',
+      successStatus: 202,
+      successDescription:
+        'A successful request returns the HTTP `202 Accepted` status code and a JSON response body that shows webhook event notification details.',
+    })
+    .input(
+      type({
+        event_id: type('string')
+          .and(/^[a-zA-Z0-9]+$/)
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters')),
+        'webhook_ids?': WebhookIdsListSchema,
+      }),
+    )
+    .output(EventSchema),
+  postV1NotificationsSimulateEvent: oc
+    .route({
+      method: 'POST',
+      path: '/v1/notifications/simulate-event',
+      tags: ['simulate-event'],
+      summary: 'Simulate webhook event',
+      description:
+        'Simulates a webhook event. In the JSON request body, specify a sample payload.<br>You need to subscribe to the following webhook events for Pay upon Invoice:<br><table><thead><tr><th>Event</th><th>Trigger</th></tr></thead><tbody><tr><td><code>PAYMENT.CAPTURE.COMPLETED</code></td><td>A payment capture completes.</td></tr><tr><td><code>PAYMENT.CAPTURE.DENIED</code></td><td>A payment capture is denied.</td></tr><tr><td><code>CHECKOUT.PAYMENT-APPROVAL.REVERSED</code></td><td>PayPal reverses a payment capture.</td></tr></tbody></table>',
+      successStatus: 202,
+      successDescription:
+        'A successful request returns the HTTP `202 Accepted` status code and a JSON response body that shows details for the mock event.',
+    })
+    .input(SimulateEventSchema)
+    .output(EventSchema),
+}

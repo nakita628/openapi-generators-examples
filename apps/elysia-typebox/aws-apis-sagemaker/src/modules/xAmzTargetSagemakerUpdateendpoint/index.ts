@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AlarmSchema,
+  AlarmListSchema,
+  AlarmNameSchema,
+  AutoRollbackConfigSchema,
+  BlueGreenUpdatePolicySchema,
+  BooleanSchema,
+  CapacitySizeSchema,
+  CapacitySizeTypeSchema,
+  CapacitySizeValueSchema,
+  DeploymentConfigSchema,
+  EndpointArnSchema,
+  EndpointConfigNameSchema,
+  EndpointNameSchema,
+  MaximumExecutionTimeoutInSecondsSchema,
+  ResourceLimitExceededSchema,
+  TerminationWaitInSecondsSchema,
+  TrafficRoutingConfigSchema,
+  TrafficRoutingConfigTypeSchema,
+  UpdateEndpointInputSchema,
+  UpdateEndpointOutputSchema,
+  VariantPropertySchema,
+  VariantPropertyListSchema,
+  VariantPropertyTypeSchema,
+  WaitIntervalInSecondsSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerUpdateendpointModel } from './model'
+
+export const xAmzTargetSagemakerUpdateendpoint = new Elysia()
+  .model({
+    Alarm: AlarmSchema,
+    AlarmList: AlarmListSchema,
+    AlarmName: AlarmNameSchema,
+    AutoRollbackConfig: AutoRollbackConfigSchema,
+    BlueGreenUpdatePolicy: BlueGreenUpdatePolicySchema,
+    Boolean: BooleanSchema,
+    CapacitySize: CapacitySizeSchema,
+    CapacitySizeType: CapacitySizeTypeSchema,
+    CapacitySizeValue: CapacitySizeValueSchema,
+    DeploymentConfig: DeploymentConfigSchema,
+    EndpointArn: EndpointArnSchema,
+    EndpointConfigName: EndpointConfigNameSchema,
+    EndpointName: EndpointNameSchema,
+    MaximumExecutionTimeoutInSeconds: MaximumExecutionTimeoutInSecondsSchema,
+    ResourceLimitExceeded: ResourceLimitExceededSchema,
+    TerminationWaitInSeconds: TerminationWaitInSecondsSchema,
+    TrafficRoutingConfig: TrafficRoutingConfigSchema,
+    TrafficRoutingConfigType: TrafficRoutingConfigTypeSchema,
+    UpdateEndpointInput: UpdateEndpointInputSchema,
+    UpdateEndpointOutput: UpdateEndpointOutputSchema,
+    VariantProperty: VariantPropertySchema,
+    VariantPropertyList: VariantPropertyListSchema,
+    VariantPropertyType: VariantPropertyTypeSchema,
+    WaitIntervalInSeconds: WaitIntervalInSecondsSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.UpdateEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerUpdateendpointModel.UpdateEndpointHeaders,
+    body: 'UpdateEndpointInput',
+    response: { 200: 'UpdateEndpointOutput', 480: 'ResourceLimitExceeded' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Deploys the new <code>EndpointConfig</code> specified in the request, switches to using newly created endpoint, and then deletes resources provisioned for the endpoint using the previous <code>EndpointConfig</code> (there is no availability loss). </p> <p>When SageMaker receives the request, it sets the endpoint status to <code>Updating</code>. After updating the endpoint, it sets the status to <code>InService</code>. To check the status of an endpoint, use the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpoint.html">DescribeEndpoint</a> API. </p> <note> <p>You must not delete an <code>EndpointConfig</code> in use by an endpoint that is live or while the <code>UpdateEndpoint</code> or <code>CreateEndpoint</code> operations are being performed on the endpoint. To update an endpoint, you must create a new <code>EndpointConfig</code>.</p> <p>If you delete the <code>EndpointConfig</code> of an endpoint that is active or being created or updated you may lose visibility into the instance type the endpoint is using. The endpoint must be deleted in order to stop incurring charges.</p> </note>',
+      operationId: 'UpdateEndpoint',
+    },
+  })

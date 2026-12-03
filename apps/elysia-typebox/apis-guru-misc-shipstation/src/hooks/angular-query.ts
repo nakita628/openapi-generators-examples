@@ -1,0 +1,112 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getQuestionsKey() {
+  return ['questions'] as const
+}
+
+export function getQuestionsQueryKey() {
+  return ['questions', '/questions'] as const
+}
+
+export function getQuestionsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.questions.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.questions.get>>['error'], null>,
+>(options?: Parameters<typeof client.questions.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.questions.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getQuestionsQueryKey>
+  >({
+    queryKey: getQuestionsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.questions.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectQuestions<
+  TData = Extract<Awaited<ReturnType<typeof client.questions.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.questions.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.questions.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getQuestionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.questions.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getQuestionsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostQuestionsMutationKey() {
+  return ['questions', '/questions', 'POST'] as const
+}
+
+export function getPostQuestionsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.questions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.questions.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.questions.post>[0]
+      options?: Parameters<typeof client.questions.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostQuestionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.questions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostQuestions<
+  TError = Exclude<Awaited<ReturnType<typeof client.questions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.questions.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.questions.post>[0]
+          options?: Parameters<typeof client.questions.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostQuestionsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

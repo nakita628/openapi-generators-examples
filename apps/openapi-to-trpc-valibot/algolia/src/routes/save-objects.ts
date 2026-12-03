@@ -1,0 +1,22 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { BatchResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const saveObjectsRouter = t.router({
+  getSaveObjects: t.procedure
+    .input(
+      v.object({
+        indexName: v.string(),
+        objects: v.array(v.object({})),
+        waitForTasks: v.optional(v.boolean(), false),
+        batchSize: v.optional(v.pipe(v.number(), v.integer()), 1000),
+        requestOptions: v.optional(v.object({})),
+      }),
+    )
+    .output(v.array(BatchResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

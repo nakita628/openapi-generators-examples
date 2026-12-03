@@ -1,0 +1,35 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+
+export const getActionDisassociateEnvironmentOperationsRole = os
+  .route({
+    method: 'GET',
+    path: '/#Action=DisassociateEnvironmentOperationsRole',
+    description:
+      'Disassociate the operations role from an environment. After this call is made, Elastic Beanstalk uses the caller\'s permissions for permissions to downstream services during subsequent calls acting on this environment. For more information, see <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html">Operations roles</a> in the <i>AWS Elastic Beanstalk Developer Guide</i>.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      EnvironmentName: v.pipe(v.string(), v.minCodePoints(4), v.maxCodePoints(40)),
+      Action: v.literal('DisassociateEnvironmentOperationsRole'),
+      Version: v.literal('2010-12-01'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionDisassociateEnvironmentOperationsRole = os
+  .route({
+    method: 'POST',
+    path: '/#Action=DisassociateEnvironmentOperationsRole',
+    description:
+      'Disassociate the operations role from an environment. After this call is made, Elastic Beanstalk uses the caller\'s permissions for permissions to downstream services during subsequent calls acting on this environment. For more information, see <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html">Operations roles</a> in the <i>AWS Elastic Beanstalk Developer Guide</i>.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      Action: v.literal('DisassociateEnvironmentOperationsRole'),
+      Version: v.literal('2010-12-01'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

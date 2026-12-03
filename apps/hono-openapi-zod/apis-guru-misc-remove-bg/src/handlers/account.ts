@@ -1,0 +1,76 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver } from 'hono-openapi'
+import * as z from 'zod'
+import { AuthFailedSchema, RateLimitSchema } from '../components'
+
+export const accountHandler = new Hono().get(
+  '/account',
+  describeRoute({
+    description:
+      'Get the current credit balance and number of free API calls.\n\nNotes:\n\n* Balance changes may be delayed by several seconds. To locally keep track of your credit balance, you should therefore only call this endpoint initially (or e.g. when the user manually triggers a refresh), then use the `X-Credits-Charged` response header returned with each image processing response to adjust the local balance.\n\n* The "*sizes*" field is always "all", is deprecated and will soon be removed.\n',
+    responses: {
+      '200': {
+        content: {
+          '*/*': {
+            schema: resolver(
+              z.object({
+                data: z
+                  .object({
+                    attributes: z
+                      .object({
+                        api: z
+                          .object({
+                            free_calls: z
+                              .int()
+                              .meta({ examples: [50] })
+                              .exactOptional(),
+                            sizes: z
+                              .string()
+                              .meta({ examples: ['all'] })
+                              .exactOptional(),
+                          })
+                          .exactOptional(),
+                        credits: z
+                          .object({
+                            enterprise: z
+                              .float32()
+                              .meta({ examples: [0] })
+                              .exactOptional(),
+                            payg: z
+                              .float32()
+                              .meta({ examples: [50] })
+                              .exactOptional(),
+                            subscription: z
+                              .float32()
+                              .meta({ examples: [150] })
+                              .exactOptional(),
+                            total: z
+                              .float32()
+                              .meta({ examples: [200] })
+                              .exactOptional(),
+                          })
+                          .exactOptional(),
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+              }),
+            ),
+          },
+        },
+        description: '',
+      },
+      '403': {
+        content: { '*/*': { schema: resolver(AuthFailedSchema) } },
+        description: 'Error: Authentication failed',
+      },
+      '429': {
+        content: { '*/*': { schema: resolver(RateLimitSchema) } },
+        description: 'Error: Rate limit exceeded',
+      },
+    },
+    summary: 'Fetch credit balance and free API calls.',
+    tags: ['Fetch account info'],
+  }),
+  (c) => { throw new Error('Not implemented') },
+)

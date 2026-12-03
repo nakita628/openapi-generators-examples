@@ -1,0 +1,49 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { ListGroupResourcesOutputSchema, ResourceFilterSchema } from '../components'
+
+export const postListGroupResources = os
+  .route({
+    method: 'POST',
+    path: '/list-group-resources',
+    description:
+      '<p>Returns a list of ARNs of the resources that are members of a specified resource group.</p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:ListGroupResources</code> </p> </li> <li> <p> <code>cloudformation:DescribeStacks</code> </p> </li> <li> <p> <code>cloudformation:ListStackResources</code> </p> </li> <li> <p> <code>tag:GetResources</code> </p> </li> </ul>',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      MaxResults: v.optional(v.string()),
+      NextToken: v.optional(v.string()),
+      GroupName: v.optional(
+        v.pipe(
+          v.pipe(v.string(), v.regex(/[a-zA-Z0-9_\.-]+/), v.minCodePoints(1), v.maxCodePoints(300)),
+          v.description(
+            "<important> <p> <i> <b>Deprecated - don't use this parameter. Use the <code>Group</code> request field instead.</b> </i> </p> </important>",
+          ),
+        ),
+      ),
+      Group: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /(arn:aws(-[a-z]+)*:resource-groups:[a-z]{2}(-[a-z]+)+-\d{1}:[0-9]{12}:group\/)?[a-zA-Z0-9_\.-]{1,300}/,
+            ),
+            v.minCodePoints(1),
+            v.maxCodePoints(1600),
+          ),
+          v.description('The name or the ARN of the resource group'),
+        ),
+      ),
+      Filters: v.optional(
+        v.pipe(
+          v.array(ResourceFilterSchema),
+          v.description(
+            "<p>Filters, formatted as <a>ResourceFilter</a> objects, that you want to apply to a <code>ListGroupResources</code> operation. Filters the results to include only those of the specified resource types.</p> <ul> <li> <p> <code>resource-type</code> - Filter resources by their type. Specify up to five resource types in the format <code>AWS::ServiceCode::ResourceType</code>. For example, <code>AWS::EC2::Instance</code>, or <code>AWS::S3::Bucket</code>. </p> </li> </ul> <p>When you specify a <code>resource-type</code> filter for <code>ListGroupResources</code>, Resource Groups validates your filter resource types against the types that are defined in the query associated with the group. For example, if a group contains only S3 buckets because its query specifies only that resource type, but your <code>resource-type</code> filter includes EC2 instances, AWS Resource Groups does not filter for EC2 instances. In this case, a <code>ListGroupResources</code> request returns a <code>BadRequestException</code> error with a message similar to the following:</p> <p> <code>The resource types specified as filters in the request are not valid.</code> </p> <p>The error includes a list of resource types that failed the validation because they are not part of the query associated with the group. This validation doesn't occur when the group query specifies <code>AWS::AllSupported</code>, because a group based on such a query can contain any of the allowed resource types for the query type (tag-based or Amazon CloudFront stack-based queries).</p>",
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(ListGroupResourcesOutputSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

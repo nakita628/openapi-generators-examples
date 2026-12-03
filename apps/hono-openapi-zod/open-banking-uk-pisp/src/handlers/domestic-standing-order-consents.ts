@@ -1,0 +1,109 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  OBWriteDomesticStandingOrderConsent5Schema,
+  _201DomesticStandingOrderConsentsCreatedResponse,
+  _200DomesticStandingOrderConsentsConsentIdReadResponse,
+  _400ErrorResponse,
+  _401ErrorResponse,
+  _403ErrorResponse,
+  _404ErrorResponse,
+  _405ErrorResponse,
+  _406ErrorResponse,
+  _409ErrorResponse,
+  _415ErrorResponse,
+  _422ErrorResponse,
+  _429ErrorResponse,
+  _500ErrorResponse,
+} from '../components'
+
+export const domesticStandingOrderConsentsHandler = new Hono()
+  .post(
+    '/domestic-standing-order-consents',
+    describeRoute({
+      tags: ['Domestic Standing Order Consents'],
+      summary: 'Create a Domestic Standing Order Consent',
+      description:
+        'Enables a PISP to register an intent to initiate a Domestic Standing Order arrangement.',
+      operationId: 'CreateDomesticStandingOrderConsents',
+      responses: {
+        '201': _201DomesticStandingOrderConsentsCreatedResponse,
+        '400': _400ErrorResponse,
+        '401': _401ErrorResponse,
+        '403': _403ErrorResponse,
+        '404': _404ErrorResponse,
+        '405': _405ErrorResponse,
+        '406': _406ErrorResponse,
+        '409': _409ErrorResponse,
+        '415': _415ErrorResponse,
+        '422': _422ErrorResponse,
+        '429': _429ErrorResponse,
+        '500': _500ErrorResponse,
+      },
+      security: [{ TPPOAuth2Security: ['payments'] }],
+    }),
+    validator(
+      'header',
+      z.object({
+        'x-fapi-auth-date': z
+          .string()
+          .regex(
+            /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} (GMT|UTC)$/,
+          )
+          .exactOptional(),
+        'x-fapi-customer-ip-address': z.string().exactOptional(),
+        'x-fapi-interaction-id': z.string().exactOptional(),
+        authorization: z.string(),
+        'x-idempotency-key': z
+          .string()
+          .regex(/^(?!\s)(.*)(\S)$/)
+          .max(40),
+        'x-jws-signature': z.string(),
+        'x-customer-user-agent': z.string().exactOptional(),
+        'x-client-id': z.string().exactOptional(),
+      }),
+    ),
+    validator('json', OBWriteDomesticStandingOrderConsent5Schema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/domestic-standing-order-consents/:ConsentId',
+    describeRoute({
+      tags: ['Domestic Standing Order Consents'],
+      summary: 'Get a Domestic Standing Order Consent',
+      description:
+        'Enables a PISP to retrieve the status of an intent to initiate a Domestic Standing Order arrangement.',
+      operationId: 'GetDomesticStandingOrderConsentsConsentId',
+      responses: {
+        '200': _200DomesticStandingOrderConsentsConsentIdReadResponse,
+        '400': _400ErrorResponse,
+        '401': _401ErrorResponse,
+        '403': _403ErrorResponse,
+        '404': _404ErrorResponse,
+        '405': _405ErrorResponse,
+        '406': _406ErrorResponse,
+        '429': _429ErrorResponse,
+        '500': _500ErrorResponse,
+      },
+      security: [{ TPPOAuth2Security: ['payments'] }],
+    }),
+    validator('param', z.object({ ConsentId: z.string() })),
+    validator(
+      'header',
+      z.object({
+        'x-fapi-auth-date': z
+          .string()
+          .regex(
+            /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} (GMT|UTC)$/,
+          )
+          .exactOptional(),
+        'x-fapi-customer-ip-address': z.string().exactOptional(),
+        'x-fapi-interaction-id': z.string().exactOptional(),
+        authorization: z.string(),
+        'x-customer-user-agent': z.string().exactOptional(),
+        'x-client-id': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

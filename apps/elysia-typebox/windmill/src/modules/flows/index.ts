@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AiAgentSchema,
+  AiDecisionSchema,
+  AiTransformSchema,
+  BranchAllSchema,
+  BranchOneSchema,
+  FlowModuleSchema,
+  FlowModuleValueSchema,
+  FlowNoteSchema,
+  FlowValueSchema,
+  ForloopFlowSchema,
+  IdentitySchema,
+  InputTransformSchema,
+  JavascriptTransformSchema,
+  MemoryConfigSchema,
+  OpenFlowSchema,
+  PathFlowSchema,
+  PathScriptSchema,
+  ProviderConfigSchema,
+  ProviderTransformSchema,
+  RawScriptSchema,
+  RetrySchema,
+  StaticTransformSchema,
+  StopAfterIfSchema,
+  WhileloopFlowSchema,
+} from '../../components/schemas'
+import { FlowsModel } from './model'
+
+export const flows = new Elysia()
+  .model({
+    AiAgent: AiAgentSchema,
+    AiDecision: AiDecisionSchema,
+    AiTransform: AiTransformSchema,
+    BranchAll: BranchAllSchema,
+    BranchOne: BranchOneSchema,
+    FlowModule: FlowModuleSchema,
+    FlowModuleValue: FlowModuleValueSchema,
+    FlowNote: FlowNoteSchema,
+    FlowValue: FlowValueSchema,
+    ForloopFlow: ForloopFlowSchema,
+    Identity: IdentitySchema,
+    InputTransform: InputTransformSchema,
+    JavascriptTransform: JavascriptTransformSchema,
+    MemoryConfig: MemoryConfigSchema,
+    OpenFlow: OpenFlowSchema,
+    PathFlow: PathFlowSchema,
+    PathScript: PathScriptSchema,
+    ProviderConfig: ProviderConfigSchema,
+    ProviderTransform: ProviderTransformSchema,
+    RawScript: RawScriptSchema,
+    Retry: RetrySchema,
+    StaticTransform: StaticTransformSchema,
+    StopAfterIf: StopAfterIfSchema,
+    WhileloopFlow: WhileloopFlowSchema,
+  })
+  .get('/flows/hub/list', () => { throw new Error('Not implemented') }, {
+    response: { 200: FlowsModel.listHubFlowsResponse200 },
+    detail: { tags: ['flow'], summary: 'list all hub flows', operationId: 'listHubFlows' },
+  })
+  .get('/flows/hub/get/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: FlowsModel.getHubFlowByIdParams,
+    response: { 200: FlowsModel.getHubFlowByIdResponse200 },
+    detail: { tags: ['flow'], summary: 'get hub flow by id', operationId: 'getHubFlowById' },
+  })

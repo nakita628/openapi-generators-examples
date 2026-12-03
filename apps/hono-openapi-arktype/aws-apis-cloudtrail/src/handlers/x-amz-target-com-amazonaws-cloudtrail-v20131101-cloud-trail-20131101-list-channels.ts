@@ -1,0 +1,57 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  UnsupportedOperationExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  ListChannelsResponseSchema,
+  ListChannelsRequestSchema,
+} from '../components'
+
+export const xAmzTargetComAmazonawsCloudtrailV20131101CloudTrail20131101ListChannelsHandler =
+  new Hono().post(
+    '/#X-Amz-Target=com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.ListChannels',
+    describeRoute({
+      operationId: 'ListChannels',
+      description: ' Lists the channels in the current account, and their source names. ',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(ListChannelsResponseSchema) } },
+        },
+        '480': {
+          description: 'InvalidNextTokenException',
+          content: { 'application/json': { schema: resolver(InvalidNextTokenExceptionSchema) } },
+        },
+        '481': {
+          description: 'OperationNotPermittedException',
+          content: {
+            'application/json': { schema: resolver(OperationNotPermittedExceptionSchema) },
+          },
+        },
+        '482': {
+          description: 'UnsupportedOperationException',
+          content: {
+            'application/json': { schema: resolver(UnsupportedOperationExceptionSchema) },
+          },
+        },
+      },
+    }),
+    validator('query', type({ 'MaxResults?': 'string', 'NextToken?': 'string' })),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+        'x-amz-target': "'com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.ListChannels'",
+      }),
+    ),
+    validator('json', ListChannelsRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

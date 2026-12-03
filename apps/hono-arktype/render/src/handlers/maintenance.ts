@@ -1,0 +1,51 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const maintenanceHandler = new Hono()
+  .get(
+    '/maintenance',
+    sValidator(
+      'query',
+      type({
+        'resourceId?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            type('string').describe(
+              'The Id of a resource that can undergo maintenance (Id of a service, a Postgres instance, or a Redis instance)',
+            ),
+          ).array(),
+        ),
+        'ownerId?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'state?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            "'scheduled' | 'in_progress' | 'user_fix_required' | 'cancelled' | 'succeeded' | 'failed'",
+          ).array(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/maintenance/:maintenanceRunID',
+    sValidator('param', type({ maintenanceRunID: type('string').and(/^mrn-[0-9a-z]{20}$/) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/maintenance/:maintenanceRunID',
+    sValidator(
+      'json',
+      type({
+        'scheduledAt?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe(
+          'The date-time at which the maintenance is scheduled to start. This must be before the pendingMaintenanceBy date-time.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/maintenance/:maintenanceRunID/trigger', (c) => { throw new Error('Not implemented') })

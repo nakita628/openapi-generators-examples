@@ -1,0 +1,129 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Type, Codec, type StaticDecode, type StaticEncode, type TSchema } from 'typebox'
+import { Compile } from 'typebox/compile'
+import {
+  ApiResponseListPublishedWrittenQuestionSchema,
+  ApiResponseObjectSchema,
+} from '../components'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const oralquestiontimesHandler = new Hono().get(
+  '/oralquestiontimes/list',
+  describeRoute({
+    description: 'A list of oral question times meeting the specified criteria.',
+    operationId: 'PublishedOralQuestionTime_Get',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiResponseListPublishedWrittenQuestionSchema)),
+          },
+          'application/xml': {
+            schema: resolver(toStandardSchemaV1(ApiResponseListPublishedWrittenQuestionSchema)),
+          },
+          'text/json': {
+            schema: resolver(toStandardSchemaV1(ApiResponseListPublishedWrittenQuestionSchema)),
+          },
+          'text/xml': {
+            schema: resolver(toStandardSchemaV1(ApiResponseListPublishedWrittenQuestionSchema)),
+          },
+        },
+        description: 'OK',
+      },
+      '400': {
+        content: {
+          'application/json': { schema: resolver(toStandardSchemaV1(ApiResponseObjectSchema)) },
+          'application/xml': { schema: resolver(toStandardSchemaV1(ApiResponseObjectSchema)) },
+          'text/json': { schema: resolver(toStandardSchemaV1(ApiResponseObjectSchema)) },
+          'text/xml': { schema: resolver(toStandardSchemaV1(ApiResponseObjectSchema)) },
+        },
+        description: 'BadRequest',
+      },
+    },
+    summary: 'Returns a list of oral question times',
+    tags: ['Oral Question Times'],
+  }),
+  validator(
+    'query',
+    toStandardSchemaV1(
+      Type.Object({
+        'parameters.answeringDateStart': Type.Optional(Type.String({ format: 'date-time' })),
+        'parameters.answeringDateEnd': Type.Optional(Type.String({ format: 'date-time' })),
+        'parameters.deadlineDateStart': Type.Optional(Type.String({ format: 'date-time' })),
+        'parameters.deadlineDateEnd': Type.Optional(Type.String({ format: 'date-time' })),
+        'parameters.oralQuestionTimeId': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'parameters.answeringBodyIds': Type.Optional(
+          Type.Array(
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+          ),
+        ),
+        'parameters.skip': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        'parameters.take': Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

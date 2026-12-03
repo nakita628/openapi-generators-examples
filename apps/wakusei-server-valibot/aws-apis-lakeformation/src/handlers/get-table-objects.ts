@@ -1,0 +1,70 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { GetTableObjectsResponseSchema } from '../components'
+
+export const postGetTableObjects = os
+  .route({
+    method: 'POST',
+    path: '/GetTableObjects',
+    description:
+      'Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      MaxResults: v.optional(v.string()),
+      NextToken: v.optional(v.string()),
+      CatalogId: v.optional(
+        v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255)),
+          v.description(
+            'The catalog containing the governed table. Defaults to the caller’s account.',
+          ),
+        ),
+      ),
+      DatabaseName: v.pipe(
+        v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255)),
+        v.description('The database containing the governed table.'),
+      ),
+      TableName: v.pipe(
+        v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255)),
+        v.description('The governed table for which to retrieve objects.'),
+      ),
+      TransactionId: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/[\p{L}\p{N}\p{P}]*/u),
+            v.minCodePoints(1),
+            v.maxCodePoints(255),
+          ),
+          v.description(
+            'The transaction ID at which to read the governed table contents. If this transaction has aborted, an error is returned. If not set, defaults to the most recent committed transaction. Cannot be specified along with <code>QueryAsOfTime</code>.',
+          ),
+        ),
+      ),
+      QueryAsOfTime: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+          v.description(
+            'The time as of when to read the governed table contents. If not set, the most recent transaction commit time is used. Cannot be specified along with <code>TransactionId</code>.',
+          ),
+        ),
+      ),
+      PartitionPredicate: v.optional(
+        v.pipe(
+          v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(2048)),
+          v.description(
+            '<p>A predicate to filter the objects returned based on the partition keys defined in the governed table.</p> <ul> <li> <p>The comparison operators supported are: =, &gt;, &lt;, &gt;=, &lt;=</p> </li> <li> <p>The logical operators supported are: AND</p> </li> <li> <p>The data types supported are integer, long, date(yyyy-MM-dd), timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and decimal.</p> </li> </ul>',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(GetTableObjectsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

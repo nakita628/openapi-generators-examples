@@ -1,0 +1,211 @@
+import * as z from 'zod'
+
+export const RequestIdSchema = z.string()
+
+export type RequestIdSchema = z.infer<typeof RequestIdSchema>
+
+export const SuccessSchema = z.boolean()
+
+export type SuccessSchema = z.infer<typeof SuccessSchema>
+
+export const SendSSHPublicKeyResponseSchema = z
+  .object({
+    RequestId: z
+      .intersection(
+        RequestIdSchema,
+        z
+          .any()
+          .meta({
+            description:
+              'The ID of the request. Please provide this ID when contacting AWS Support for assistance.',
+          }),
+      )
+      .exactOptional(),
+    Success: z
+      .intersection(
+        SuccessSchema,
+        z.any().meta({ description: 'Is true if the request succeeds and an error otherwise.' }),
+      )
+      .exactOptional(),
+  })
+  .meta({ examples: [{ RequestId: 'abcd1234-abcd-1234-abcd-1234abcd1234', Success: true }] })
+
+export type SendSSHPublicKeyResponseSchema = z.infer<typeof SendSSHPublicKeyResponseSchema>
+
+export const InstanceIdSchema = z
+  .string()
+  .regex(/^i-[a-f0-9]+$/)
+  .min(10)
+  .max(32)
+
+export type InstanceIdSchema = z.infer<typeof InstanceIdSchema>
+
+export const InstanceOSUserSchema = z
+  .string()
+  .regex(/^[A-Za-z_][A-Za-z0-9\@\._-]{0,30}[A-Za-z0-9\$_-]?$/)
+  .min(1)
+  .max(32)
+
+export type InstanceOSUserSchema = z.infer<typeof InstanceOSUserSchema>
+
+export const SSHPublicKeySchema = z.string().min(80).max(4096)
+
+export type SSHPublicKeySchema = z.infer<typeof SSHPublicKeySchema>
+
+export const AvailabilityZoneSchema = z
+  .string()
+  .regex(/^(\w+-){2,3}\d+\w+$/)
+  .min(6)
+  .max(32)
+
+export type AvailabilityZoneSchema = z.infer<typeof AvailabilityZoneSchema>
+
+export const SendSSHPublicKeyRequestSchema = z.object({
+  InstanceId: z.intersection(
+    InstanceIdSchema,
+    z.any().meta({ description: 'The ID of the EC2 instance.' }),
+  ),
+  InstanceOSUser: z.intersection(
+    InstanceOSUserSchema,
+    z
+      .any()
+      .meta({
+        description:
+          'The OS user on the EC2 instance for whom the key can be used to authenticate.',
+      }),
+  ),
+  SSHPublicKey: z.intersection(
+    SSHPublicKeySchema,
+    z
+      .any()
+      .meta({
+        description:
+          'The public key material. To use the public key, you must have the matching private key.',
+      }),
+  ),
+  AvailabilityZone: z
+    .intersection(
+      AvailabilityZoneSchema,
+      z
+        .any()
+        .meta({ description: 'The Availability Zone in which the EC2 instance was launched.' }),
+    )
+    .exactOptional(),
+})
+
+export type SendSSHPublicKeyRequestSchema = z.infer<typeof SendSSHPublicKeyRequestSchema>
+
+export const AuthExceptionSchema = z.any()
+
+export type AuthExceptionSchema = z.infer<typeof AuthExceptionSchema>
+
+export const InvalidArgsExceptionSchema = z.any()
+
+export type InvalidArgsExceptionSchema = z.infer<typeof InvalidArgsExceptionSchema>
+
+export const ServiceExceptionSchema = z.any()
+
+export type ServiceExceptionSchema = z.infer<typeof ServiceExceptionSchema>
+
+export const ThrottlingExceptionSchema = z.any()
+
+export type ThrottlingExceptionSchema = z.infer<typeof ThrottlingExceptionSchema>
+
+export const EC2InstanceNotFoundExceptionSchema = z.any()
+
+export type EC2InstanceNotFoundExceptionSchema = z.infer<typeof EC2InstanceNotFoundExceptionSchema>
+
+export const EC2InstanceStateInvalidExceptionSchema = z.any()
+
+export type EC2InstanceStateInvalidExceptionSchema = z.infer<
+  typeof EC2InstanceStateInvalidExceptionSchema
+>
+
+export const EC2InstanceUnavailableExceptionSchema = z.any()
+
+export type EC2InstanceUnavailableExceptionSchema = z.infer<
+  typeof EC2InstanceUnavailableExceptionSchema
+>
+
+export const SendSerialConsoleSSHPublicKeyResponseSchema = z.object({
+  RequestId: z
+    .intersection(
+      RequestIdSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The ID of the request. Please provide this ID when contacting AWS Support for assistance.',
+        }),
+    )
+    .exactOptional(),
+  Success: z
+    .intersection(
+      SuccessSchema,
+      z.any().meta({ description: 'Is true if the request succeeds and an error otherwise.' }),
+    )
+    .exactOptional(),
+})
+
+export type SendSerialConsoleSSHPublicKeyResponseSchema = z.infer<
+  typeof SendSerialConsoleSSHPublicKeyResponseSchema
+>
+
+export const SerialPortSchema = z.int().min(0).max(0)
+
+export type SerialPortSchema = z.infer<typeof SerialPortSchema>
+
+export const SendSerialConsoleSSHPublicKeyRequestSchema = z.object({
+  InstanceId: z.intersection(
+    InstanceIdSchema,
+    z.any().meta({ description: 'The ID of the EC2 instance.' }),
+  ),
+  SerialPort: z
+    .intersection(
+      SerialPortSchema,
+      z
+        .any()
+        .meta({
+          description:
+            '<p>The serial port of the EC2 instance. Currently only port 0 is supported.</p> <p>Default: 0</p>',
+        }),
+    )
+    .exactOptional(),
+  SSHPublicKey: z.intersection(
+    SSHPublicKeySchema,
+    z
+      .any()
+      .meta({
+        description:
+          'The public key material. To use the public key, you must have the matching private key. For information about the supported key formats and lengths, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws">Requirements for key pairs</a> in the <i>Amazon EC2 User Guide</i>.',
+      }),
+  ),
+})
+
+export type SendSerialConsoleSSHPublicKeyRequestSchema = z.infer<
+  typeof SendSerialConsoleSSHPublicKeyRequestSchema
+>
+
+export const SerialConsoleAccessDisabledExceptionSchema = z.any()
+
+export type SerialConsoleAccessDisabledExceptionSchema = z.infer<
+  typeof SerialConsoleAccessDisabledExceptionSchema
+>
+
+export const EC2InstanceTypeInvalidExceptionSchema = z.any()
+
+export type EC2InstanceTypeInvalidExceptionSchema = z.infer<
+  typeof EC2InstanceTypeInvalidExceptionSchema
+>
+
+export const SerialConsoleSessionLimitExceededExceptionSchema = z.any()
+
+export type SerialConsoleSessionLimitExceededExceptionSchema = z.infer<
+  typeof SerialConsoleSessionLimitExceededExceptionSchema
+>
+
+export const SerialConsoleSessionUnavailableExceptionSchema = z.any()
+
+export type SerialConsoleSessionUnavailableExceptionSchema = z.infer<
+  typeof SerialConsoleSessionUnavailableExceptionSchema
+>

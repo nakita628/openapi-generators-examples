@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// AWS Backup 2018-11-15, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/backup/2018-11-15/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/backup/2018-11-15/openapi.yaml', schema: 'effect' })

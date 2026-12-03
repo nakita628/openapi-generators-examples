@@ -1,0 +1,106 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { NgramsResultSchema, StatsWordResultListSchema, StatsWordResultSchema } from '../components'
+
+export const getStatsFrequencyNgramsSourceLangCorpusNgramSize = os
+  .route({
+    method: 'GET',
+    path: '/stats/frequency/ngrams/{source_lang}/{corpus}/{ngram-size}/',
+    tags: ['LexiStats'],
+    summary: 'Retrieve the frequency of ngrams (1-4) derived from a corpus',
+    description:
+      'This endpoint returns frequencies of ngrams of size 1-4. That is the number of times a word (ngram size = 1) or words (ngram size > 1) appear in the corpus. Ngrams are case sensitive ("I AM" and "I am" will have different frequency) and frequencies are calculated per word (true case) so "the book" and "the books" are two different ngrams. The results can be filtered based on query parameters. <br> <br> Parameters can be provided in PATH, GET or POST (form or json). The parameters in PATH are overridden by parameters in GET, POST and json (in that order). In PATH, individual options are separated by semicolon and values are separated by commas (where multiple values can be used). <br> <br> Example for bigrams (ngram of size 2):\n* PATH: /tokens=a word,another word\n* GET: /?tokens=a word&tokens=another word\n* POST (json):\n\n  ```javascript\n    {\n        "tokens": ["a word", "another word"]\n    }\n  ```\n\nEither "tokens" or "contains" has to be provided. <br> <br> Some queries with "contains" or "sort" can exceed the 30s timeout, in which case the API will return an error message with status code 503. You mitigate this by providing additional restrictions such as "minFrequency" and "maxFrequency". <br> <br> You can use the parameters "offset" and "limit" to paginate through large result sets. For convenience, the HTTP header "Link" is set on the response to provide links to "first", "self", "next", "prev" and "last" pages of results (depending on the context). For example, if the result set contains 50 results and the parameter "limit" is set to 25, the Links header will contain an URL for the first 25 results and the next 25 results. <br> <br> Some libraries such as python\'s `requests` can parse the header automatically and offer a convenient way of iterating through the results. For example:\n```python def get_all_results(url):\n    while url:\n        r = requests.get(url)\n        r.raise_for_status()\n        for item in r.json()[\'results\']:\n          yield item\n        url = r.links.get(\'next\', {}).get(\'url\')\n```\n',
+    successDescription: 'Successful response.',
+  })
+  .input(
+    z.object({
+      source_lang: z.string().default('en'),
+      corpus: z.string().default('nmc'),
+      'ngram-size': z.string().default('2'),
+      tokens: z.string().default('a word').exactOptional(),
+      contains: z.string().exactOptional(),
+      punctuation: z.string().exactOptional(),
+      format: z.string().default('oup').exactOptional(),
+      minFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      maxFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      minDocumentFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      maxDocumentFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      collate: z.string().exactOptional(),
+      sort: z.string().exactOptional(),
+      offset: z.coerce.bigint().pipe(z.int64()).default(0n).exactOptional(),
+      limit: z.coerce.bigint().pipe(z.int64()).default(100n).exactOptional(),
+    }),
+  )
+  .output(NgramsResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getStatsFrequencyWordSourceLang = os
+  .route({
+    method: 'GET',
+    path: '/stats/frequency/word/{source_lang}/',
+    tags: ['LexiStats'],
+    summary: 'Retrieve the frequency of a word derived from a corpus.',
+    description:
+      'This endpoint provides the frequency of a given word. When multiple database records match the query parameters, the returned frequency is the sum of the individual frequencies. For example, if the query parameters are lemma=test, the returned frequency will include the verb "test", the noun "test" and the adjective "test" in all forms (Test, tested, testing, etc.) <br> <br> If you are interested in the frequency of the word "test" but want to exclude other forms (e.g., tested) use the option trueCase=test. Normally, the word "test" will be spelt with a capital letter at the beginning of a sentence. The option trueCase will ignore this and it will count "Test" and "test" as the same token. If you are interested in frequencies of "Test" and "test", use the option wordform=test or wordform=Test. Note that trueCase is not just a lower case of the word as some words are genuinely spelt with a capital letter such as the word "press" in Oxford University Press. <br> <br> Parameters can be provided in PATH, GET or POST (form or json). The parameters in PATH are overriden by parameters in GET, POST and json (in that order). In PATH, individual options are separated by semicolon and values are separated by commas (where multiple values can be used). Examples:\n* PATH: /lemma=test;lexicalCategory=noun\n* GET: /?lemma=test&lexicalCategory=noun\n* POST (json):\n\n  ```javascript\n    {\n      "lemma": "test",\n      "lexicalCategory": "noun"\n    }\n  ```\n\n<br> One of the options wordform/trueCase/lemma/lexicalCategory has to be provided.\n',
+    successDescription: 'Successful response.',
+  })
+  .input(
+    z.object({
+      source_lang: z.string().default('en'),
+      corpus: z.string().default('nmc').exactOptional(),
+      wordform: z.string().exactOptional(),
+      trueCase: z.string().exactOptional(),
+      lemma: z.string().default('test').exactOptional(),
+      lexicalCategory: z.string().exactOptional(),
+    }),
+  )
+  .output(StatsWordResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getStatsFrequencyWordsSourceLang = os
+  .route({
+    method: 'GET',
+    path: '/stats/frequency/words/{source_lang}/',
+    tags: ['LexiStats'],
+    summary: 'Retrieve a list of frequencies of a word/words derived from a corpus.',
+    description:
+      'This endpoint provides a list of frequencies for a given word or words. Unlike the /word/ endpoint, the results are split into the smallest units. <br> <br> To exclude a specific value, prepend it with the minus sign (\'-\'). For example, to get frequencies of the lemma \'happy\' but exclude superlative forms (i.e., happiest) you could use options \'lemma=happy;grammaticalFeatures=-degreeType:superlative\'. <br> <br> Parameters can be provided in PATH, GET or POST (form or json). The parameters in PATH are overridden by parameters in GET, POST and json (in that order). In PATH, individual options are separated by semicolon and values are separated by commas (where multiple values can be used). <br> <br> The parameters wordform/trueCase/lemma/lexicalCategory also exist in a plural form, taking a lists of items. Examples:\n* PATH: /wordforms=happy,happier,happiest\n* GET: /?wordforms=happy&wordforms=happier&wordforms=happiest\n* POST (json):\n```javascript\n  {\n    "wordforms": ["happy", "happier", "happiest"]\n  }\n```\nA mor complex example of retrieving frequencies of multiple lemmas:\n```\n  {\n      "lemmas": ["happy", "content", "cheerful", "cheery", "merry", "joyful", "ecstatic"],\n      "grammaticalFeatures": {\n          "adjectiveFunctionType": "predicative"\n      },\n      "lexicalCategory": "adjective",\n      "sort": ["lemma", "-frequency"]\n  }\n```\nSome queries with "collate" or "sort" can exceed the 30s timeout, in which case the API will return an error message with status code 503. You mitigate this by providing additional restrictions such as "minFrequency" and "maxFrequency". <br> <br> You can use the parameters "offset" and "limit" to paginate through large result sets. For convenience, the HTTP header "Link" is set on the response to provide links to "first", "self", "next", "prev" and "last" pages of results (depending on the context). For example, if the result set contains 50 results and the parameter "limit" is set to 25, the Links header will contain an URL for the first 25 results and the next 25 results. <br> <br> Some libraries such as python\'s `requests` can parse the header automatically and offer a convenient way of iterating through the results. For example:\n```python def get_all_results(url):\n    while url:\n        r = requests.get(url)\n        r.raise_for_status()\n        for item in r.json()[\'results\']:\n          yield item\n        url = r.links.get(\'next\', {}).get(\'url\')\n```\n',
+    successDescription: 'Successful response.',
+  })
+  .input(
+    z.object({
+      source_lang: z.string().default('en'),
+      corpus: z.string().default('nmc').exactOptional(),
+      wordform: z.string().exactOptional(),
+      trueCase: z.string().exactOptional(),
+      lemma: z.string().default('test').exactOptional(),
+      lexicalCategory: z.string().exactOptional(),
+      grammaticalFeatures: z.string().exactOptional(),
+      sort: z.string().exactOptional(),
+      collate: z.string().exactOptional(),
+      minFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      maxFrequency: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      minNormalizedFrequency: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.float32(),
+        )
+        .exactOptional(),
+      maxNormalizedFrequency: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.float32(),
+        )
+        .exactOptional(),
+      offset: z.coerce.bigint().pipe(z.int64()).default(0n).exactOptional(),
+      limit: z.coerce.bigint().pipe(z.int64()).default(100n).exactOptional(),
+    }),
+  )
+  .output(StatsWordResultListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountIdSchema,
+  BudgetNameSchema,
+  ComparisonOperatorSchema,
+  DuplicateRecordExceptionSchema,
+  InternalErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  NotFoundExceptionSchema,
+  NotificationSchema,
+  NotificationStateSchema,
+  NotificationThresholdSchema,
+  NotificationTypeSchema,
+  SubscriberSchema,
+  SubscriberAddressSchema,
+  SubscriptionTypeSchema,
+  ThresholdTypeSchema,
+  ThrottlingExceptionSchema,
+  UpdateSubscriberRequestSchema,
+  UpdateSubscriberResponseSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsbudgetservicegatewayUpdatesubscriberModel } from './model'
+
+export const xAmzTargetAwsbudgetservicegatewayUpdatesubscriber = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountId: AccountIdSchema,
+    BudgetName: BudgetNameSchema,
+    ComparisonOperator: ComparisonOperatorSchema,
+    DuplicateRecordException: DuplicateRecordExceptionSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Notification: NotificationSchema,
+    NotificationState: NotificationStateSchema,
+    NotificationThreshold: NotificationThresholdSchema,
+    NotificationType: NotificationTypeSchema,
+    Subscriber: SubscriberSchema,
+    SubscriberAddress: SubscriberAddressSchema,
+    SubscriptionType: SubscriptionTypeSchema,
+    ThresholdType: ThresholdTypeSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateSubscriberRequest: UpdateSubscriberRequestSchema,
+    UpdateSubscriberResponse: UpdateSubscriberResponseSchema,
+  })
+  .post('/#X-Amz-Target=AWSBudgetServiceGateway.UpdateSubscriber', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsbudgetservicegatewayUpdatesubscriberModel.UpdateSubscriberHeaders,
+    body: 'UpdateSubscriberRequest',
+    response: {
+      200: 'UpdateSubscriberResponse',
+      480: 'InternalErrorException',
+      481: 'InvalidParameterException',
+      482: 'NotFoundException',
+      483: 'DuplicateRecordException',
+      484: 'AccessDeniedException',
+      485: 'ThrottlingException',
+    },
+    detail: { tags: [], description: 'Updates a subscriber.', operationId: 'UpdateSubscriber' },
+  })

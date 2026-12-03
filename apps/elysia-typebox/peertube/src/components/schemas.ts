@@ -1,0 +1,3544 @@
+import { t } from 'elysia'
+
+export const IdSchema = t.Integer({ minimum: 1, maximum: 9007199254740991, example: 42 })
+
+export const UUIDv4Schema = t.String({
+  format: 'uuid',
+  pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+  minLength: 36,
+  maxLength: 36,
+  example: '9c9de5e8-0a1e-484a-b099-e80766180a6d',
+})
+
+export const ShortUUIDSchema = t.String({
+  example: '2y84q2MQUMWPbiEcxNXMgC',
+  description: 'translation of a uuid v4 with a bigger alphabet to have a shorter uuid',
+})
+
+export const UsernameSchema = t.String({
+  pattern: '/^[a-z0-9._]+$/',
+  minLength: 1,
+  maxLength: 50,
+  example: 'chocobozzz',
+  description: 'immutable name of the user, used to find or mention its actor',
+})
+
+export const UsernameChannelSchema = t.String({
+  pattern: '/^[a-zA-Z0-9\\\\-_.:]+$/',
+  minLength: 1,
+  maxLength: 50,
+  example: 'framasoft_videos',
+  description: 'immutable name of the channel, used to interact with its actor',
+})
+
+export const PasswordSchema = t.String({ minLength: 6, maxLength: 50 })
+
+export const CurrentPasswordSchema = t.String({
+  description:
+    'Password of the authenticated user, required if [password confirmation](https://docs.joinpeertube.org/api-rest-reference/api.html#password-confirmation) is enabled',
+})
+
+export const VideoCategorySetSchema = t.Integer({
+  maximum: 9007199254740991,
+  example: 15,
+  description:
+    'category id of the video (see [/videos/categories](https://docs.joinpeertube.org/api-rest-reference/api/operations/getcategories.html))',
+})
+
+export const VideoConstantNumberCategorySchema = t.Object({
+  id: t.Optional(VideoCategorySetSchema),
+  label: t.Optional(t.String({ example: 'Science & Technology' })),
+})
+
+export const VideoLicenceSetSchema = t.Integer({
+  maximum: 9007199254740991,
+  example: 2,
+  description:
+    'licence id of the video (see [/videos/licences](https://docs.joinpeertube.org/api-rest-reference/api/operations/getlicences.html))',
+})
+
+export const VideoConstantNumberLicenceSchema = t.Object({
+  id: t.Optional(VideoLicenceSetSchema),
+  label: t.Optional(t.String({ example: 'Attribution - Share Alike' })),
+})
+
+export const VideoLanguageSetSchema = t.String({
+  example: 'en',
+  description:
+    'language id of the video (see [/videos/languages](https://docs.joinpeertube.org/api-rest-reference/api/operations/getlanguages.html))',
+})
+
+export const VideoConstantStringLanguageSchema = t.Object({
+  id: t.Optional(VideoLanguageSetSchema),
+  label: t.Optional(t.String({ example: 'English' })),
+})
+
+export const VideoPlaylistPrivacySetSchema = t.UnionEnum([1, 2, 3], {
+  description:
+    'Video playlist privacy policy (see [/video-playlists/privacies](https://docs.joinpeertube.org/api-rest-reference/api/operations/getplaylistprivacypolicies.html))',
+  default: undefined,
+})
+
+export const VideoPlaylistPrivacyConstantSchema = t.Object({
+  id: t.Optional(VideoPlaylistPrivacySetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoPlaylistTypeSetSchema = t.UnionEnum([1, 2], {
+  description: 'The video playlist type (Regular = `1`, Watch Later = `2`)',
+  default: undefined,
+})
+
+export const VideoPlaylistTypeConstantSchema = t.Object({
+  id: t.Optional(VideoPlaylistTypeSetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoPrivacySetSchema = t.UnionEnum([1, 2, 3, 4, 5], {
+  description:
+    'privacy id of the video (see [/videos/privacies](https://docs.joinpeertube.org/api-rest-reference/api/operations/getvideoprivacypolicies.html))',
+  default: undefined,
+})
+
+export const VideoPrivacyConstantSchema = t.Object({
+  id: t.Optional(VideoPrivacySetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoCommentsPolicySetSchema = t.UnionEnum([1, 2, 3], {
+  description:
+    'Comments policy of the video (Enabled = `1`, Disabled = `2`, Requires Approval = `3`)',
+  default: undefined,
+})
+
+export const VideoCommentsPolicyConstantSchema = t.Object({
+  id: t.Optional(VideoCommentsPolicySetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoRecommendationScopeSetSchema = t.UnionEnum([1, 2, 3, 4], {
+  description:
+    'Videos that can be recommended next to a video:\n  - `1` All videos\n  - `2` Only videos of the platform that owns the reference video (or of the current platform if no video is given)\n  - `3` Only videos of the account that owns the reference video\n  - `4` Only videos of the channel of the reference video\n\nThis is a preference of the video owner: applications displaying recommendations may not apply it\n',
+  default: undefined,
+})
+
+export const VideoRecommendationScopeConstantSchema = t.Object({
+  id: t.Optional(VideoRecommendationScopeSetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoAIUsageSetSchema = t.UnionEnum([1, 2, 3, 4], {
+  description:
+    '**PeerTube >= 9.0** Use of AI in the video, declared by the video creator:\n  - `1` Not specified\n  - `2` No AI-generated content: nothing seen or heard in the video has been generated by AI\n  - `3` Contains AI-generated content: some parts of the video have been generated by AI\n  - `4` AI-generated: the whole video, or most of it, has been generated by AI\n',
+  default: undefined,
+})
+
+export const VideoAIUsageConstantSchema = t.Object({
+  id: t.Optional(VideoAIUsageSetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const VideoCommercialContentSetSchema = t.UnionEnum([1, 2, 3], {
+  description:
+    '**PeerTube >= 9.0** Commercial content in the video, declared by the video creator:\n  - `1` None\n  - `2` Promotional content: the creator promotes their own products, services or business\n  - `3` Paid partnership: a third party paid, or provided goods or services, in exchange for the promotion\n',
+  default: undefined,
+})
+
+export const VideoCommercialContentConstantSchema = t.Object({
+  id: t.Optional(VideoCommercialContentSetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const BlockStatusSchema = t.Object({
+  accounts: t.Optional(
+    t.Record(
+      t.String(),
+      t.Object({
+        blockedByServer: t.Optional(t.Boolean()),
+        blockedByServerSubscription: t.Optional(t.String()),
+        blockedByUser: t.Optional(t.Boolean()),
+      }),
+    ),
+  ),
+  hosts: t.Optional(
+    t.Record(
+      t.String(),
+      t.Object({
+        blockedByServer: t.Optional(t.Boolean()),
+        blockedByServerSubscription: t.Optional(t.String()),
+        blockedByUser: t.Optional(t.Boolean()),
+      }),
+    ),
+  ),
+})
+
+export const NSFWPolicySchema = t.UnionEnum(['display', 'warn', 'do_not_list'], {
+  default: undefined,
+})
+
+export const NSFWFlagSchema = t.UnionEnum([0, 1, 2, 4], {
+  description:
+    '\nNSFW flags (can be combined using bitwise or operator)\n- `0` NONE\n- `1` VIOLENT\n- `2` EXPLICIT_SEX\n',
+  default: undefined,
+})
+
+export const UserRoleSchema = t.UnionEnum([0, 1, 2], {
+  example: 2,
+  description: 'The user role (Admin = `0`, Moderator = `1`, User = `2`)',
+  default: undefined,
+})
+
+export const UserAdminFlagsSchema = t.UnionEnum([0, 1], {
+  example: 1,
+  description: 'Admin flags for the user (None = `0`, Bypass video blocklist = `1`)',
+  default: undefined,
+})
+
+export const LiveVideoLatencyModeSchema = t.UnionEnum([1, 2, 3], {
+  description: 'The live latency mode (Default = `1`, High latency = `2`, Small Latency = `3`)',
+  default: undefined,
+})
+
+export const LiveVideoReplaySettingsSchema = t.Object({
+  privacy: t.Optional(VideoPrivacySetSchema),
+})
+
+export const VideoChannelActivityActionSchema = t.UnionEnum([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], {
+  description:
+    'The activity action:\n  - CREATE: 1\n  - UPDATE: 2\n  - DELETE: 3\n  - UPDATE_CAPTIONS: 4\n  - UPDATE_CHAPTERS: 5\n  - UPDATE_PASSWORDS: 6\n  - CREATE_STUDIO_TASKS: 7\n  - UPDATE_SOURCE_FILE: 8\n  - UPDATE_ELEMENTS: 9\n  - REMOVE_CHANNEL_OWNERSHIP: 10\n  - CREATE_CHANNEL_OWNERSHIP: 11\n',
+  default: undefined,
+})
+
+export const VideoChannelActivityTargetSchema = t.UnionEnum([1, 2, 3, 4, 5], {
+  description:
+    'The activity target:\n  - VIDEO: 1,\n  - PLAYLIST: 2,\n  - CHANNEL: 3,\n  - CHANNEL_SYNC: 4,\n  - VIDEO_IMPORT: 5\n',
+  default: undefined,
+})
+
+export const VideoStateConstantSchema = t.Object({
+  id: t.Optional(
+    t.UnionEnum([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], {
+      description:
+        'The video state:\n- `1`: Published\n- `2`: To transcode\n- `3`: To import\n- `4`: Waiting for live stream\n- `5`: Live ended\n- `6`: To move to an external storage (object storage...)\n- `7`: Transcoding failed\n- `8`: Moving to an external storage failed\n- `9`: To edit using studio edition feature\n- `10`: To move to the file system\n- `11`: Moving to the file system failed\n- `12`: Import failed\n- `13`: To duplicate, the files of another video are being copied\n- `14`: Duplication failed, the files of the other video could not be copied\n- `15`: The studio edition of a video saved as a new video failed\n',
+      default: undefined,
+    }),
+  ),
+  label: t.Optional(t.String()),
+})
+
+export const UserExportStateSchema = t.UnionEnum([1, 2, 3, 4], {
+  description:
+    'The user export state:\n  - `1`: Pending\n  - `2`: Processing\n  - `3`: Completed\n  - `4`: Errored\n',
+  default: undefined,
+})
+
+export const UserImportStateSchema = t.UnionEnum([1, 2, 3, 4], {
+  description:
+    'The user import state:\n  - `1`: Pending\n  - `2`: Processing\n  - `3`: Completed\n  - `4`: Errored\n',
+  default: undefined,
+})
+
+export const AbuseStateSetSchema = t.UnionEnum([1, 2, 3], {
+  description: 'The abuse state (Pending = `1`, Rejected = `2`, Accepted = `3`)',
+  default: undefined,
+})
+
+export const AbuseStateConstantSchema = t.Object({
+  id: t.Optional(AbuseStateSetSchema),
+  label: t.Optional(t.String()),
+})
+
+export const AbusePredefinedReasonsSchema = t.Array(
+  t.UnionEnum(
+    [
+      'violentOrAbusive',
+      'hatefulOrAbusive',
+      'spamOrMisleading',
+      'privacy',
+      'rights',
+      'serverRules',
+      'thumbnails',
+      'captions',
+    ],
+    { default: undefined },
+  ),
+  { example: ['spamOrMisleading'] },
+)
+
+export const VideoResolutionSetSchema = t.Integer({
+  maximum: 9007199254740991,
+  example: 240,
+  description:
+    'Video resolution (`0`, `240`, `360`, `720`, `1080`, `1440` or `2160`)\n\n`0` is used as a special value for stillimage videos dedicated to audio, a.k.a. audio-only videos.\n',
+})
+
+export const VideoResolutionConstantSchema = t.Object(
+  { id: t.Optional(VideoResolutionSetSchema), label: t.Optional(t.String({ example: '240p' })) },
+  { description: 'resolutions and their labels for the video' },
+)
+
+export const VideoScheduledUpdateSchema = t.Object({
+  privacy: t.Optional(VideoPrivacySetSchema),
+  updateAt: t.Date({ description: 'When to update the video' }),
+})
+
+export const ActorImageSchema = t.Object({
+  path: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.0, use fileUrl instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  fileUrl: t.Optional(t.String({ description: '**PeerTube >= 7.1**' })),
+  width: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  height: t.Optional(t.Integer({ maximum: 9007199254740991, description: '**PeerTube >= 7.3**' })),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const AccountSummarySchema = t.Object({
+  id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  name: t.Optional(t.String()),
+  displayName: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+  host: t.Optional(t.String({ format: 'hostname' })),
+  avatars: t.Optional(t.Array(ActorImageSchema)),
+})
+
+export const ThumbnailSchema = t.Object({
+  fileUrl: t.Optional(t.String()),
+  width: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  height: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  aspectRatio: t.Optional(t.String({ example: '16:9' })),
+})
+
+export const VideoChannelSummarySchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  displayName: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+  host: t.Optional(t.String({ format: 'hostname' })),
+  avatars: t.Optional(t.Array(ActorImageSchema)),
+})
+
+export const VideoSummarySchema = t.Object({
+  id: t.Optional(IdSchema),
+  uuid: t.Optional(UUIDv4Schema),
+  shortUUID: t.Optional(ShortUUIDSchema),
+  name: t.Optional(t.String()),
+  isLive: t.Optional(t.Boolean()),
+  nsfw: t.Optional(t.Boolean()),
+  publishedAt: t.Optional(t.Date()),
+  thumbnails: t.Optional(
+    t.Array(ThumbnailSchema, {
+      description: '**PeerTube >= 8.1** Array of thumbnails for the video',
+    }),
+  ),
+  channel: t.Optional(VideoChannelSummarySchema),
+})
+
+export const LiveScheduleSchema = t.Object({
+  startAt: t.Optional(t.Date({ description: 'Date when the stream is scheduled to air at' })),
+})
+
+export const VideoSchema = t.Object({
+  id: t.Optional(IdSchema),
+  uuid: t.Optional(UUIDv4Schema),
+  shortUUID: t.Optional(ShortUUIDSchema),
+  isLive: t.Optional(t.Boolean()),
+  liveSchedules: t.Optional(t.Array(LiveScheduleSchema)),
+  createdAt: t.Optional(
+    t.Date({
+      example: '2017-10-01T10:52:46.396Z',
+      description: 'time at which the video object was first drafted',
+    }),
+  ),
+  publishedAt: t.Optional(
+    t.Date({
+      example: '2018-10-01T10:52:46.396Z',
+      description:
+        'time at which the video was marked as ready for playback (with restrictions depending on `privacy`). Usually set after a `state` evolution.',
+    }),
+  ),
+  updatedAt: t.Optional(
+    t.Date({
+      example: '2021-05-04T08:01:01.502Z',
+      description: "last time the video's metadata was modified",
+    }),
+  ),
+  originallyPublishedAt: t.Optional(
+    t.Union([
+      t.Date({
+        example: '2010-10-01T10:52:46.396Z',
+        description:
+          'used to represent a date of first publication, prior to the practical publication date of `publishedAt`',
+      }),
+      t.Null(),
+    ]),
+  ),
+  category: t.Optional(VideoConstantNumberCategorySchema),
+  licence: t.Optional(VideoConstantNumberLicenceSchema),
+  language: t.Optional(VideoConstantStringLanguageSchema),
+  privacy: t.Optional(VideoPrivacyConstantSchema),
+  truncatedDescription: t.Optional(
+    t.Union([
+      t.String({
+        minLength: 3,
+        maxLength: 250,
+        example:
+          '**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**\\r\\n\\r\\n\n**Take back the control of your videos! [#JoinPeertube](https://joinpeertube.org)**\\r\\n*A decentralized video hosting network, based on fr...\n',
+        description: 'truncated description of the video, written in Markdown.\n',
+      }),
+      t.Null(),
+    ]),
+  ),
+  duration: t.Optional(
+    t.Integer({
+      format: 'seconds',
+      maximum: 9007199254740991,
+      example: 1419,
+      description: 'duration of the video in seconds',
+    }),
+  ),
+  aspectRatio: t.Optional(
+    t.Union([
+      t.Number({
+        format: 'float',
+        example: 1.778,
+        description: '**PeerTube >= 6.1** Aspect ratio of the video stream',
+      }),
+      t.Null(),
+    ]),
+  ),
+  isLocal: t.Optional(t.Boolean()),
+  name: t.Optional(
+    t.String({
+      minLength: 3,
+      maxLength: 120,
+      example: 'What is PeerTube?',
+      description: 'title of the video',
+    }),
+  ),
+  thumbnailPath: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.1, use thumbnails instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  previewPath: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.1, use thumbnails instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  thumbnails: t.Optional(
+    t.Array(ThumbnailSchema, {
+      description: '**PeerTube >= 8.1** Array of thumbnails for the video',
+    }),
+  ),
+  embedPath: t.Optional(
+    t.String({ example: '/videos/embed/a65bc12f-9383-462e-81ae-8207e8b434ee' }),
+  ),
+  views: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1337 })),
+  likes: t.Optional(t.Integer({ maximum: 9007199254740991, example: 42 })),
+  dislikes: t.Optional(t.Integer({ maximum: 9007199254740991, example: 7 })),
+  comments: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: '**PeerTube >= 7.2** Number of comments on the video',
+    }),
+  ),
+  nsfw: t.Optional(t.Boolean()),
+  nsfwFlags: t.Optional(NSFWFlagSchema),
+  nsfwSummary: t.Optional(
+    t.String({
+      description: '**PeerTube >= 7.2** More information about the sensitive content of the video',
+    }),
+  ),
+  aiUsage: t.Optional(VideoAIUsageConstantSchema),
+  commercialContent: t.Optional(VideoCommercialContentConstantSchema),
+  recommendationScope: t.Optional(VideoRecommendationScopeConstantSchema),
+  waitTranscoding: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  state: t.Optional(VideoStateConstantSchema),
+  scheduledUpdate: t.Optional(t.Union([VideoScheduledUpdateSchema, t.Null()])),
+  blacklisted: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  blacklistedReason: t.Optional(t.Union([t.String(), t.Null()])),
+  account: t.Optional(AccountSummarySchema),
+  channel: t.Optional(VideoChannelSummarySchema),
+  userHistory: t.Optional(
+    t.Union([
+      t.Object({ currentTime: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+      t.Null(),
+    ]),
+  ),
+  captionLanguages: t.Optional(
+    t.Array(t.String({ example: 'fr' }), {
+      description:
+        '**PeerTube >= 9.0** Languages of the video captions. Only returned by video lists',
+    }),
+  ),
+})
+
+export const PlaylistElementSchema = t.Object({
+  position: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  startTimestamp: t.Optional(t.Integer({ format: 'seconds', maximum: 9007199254740991 })),
+  stopTimestamp: t.Optional(t.Integer({ format: 'seconds', maximum: 9007199254740991 })),
+  video: t.Optional(t.Union([VideoSchema, t.Null()])),
+})
+
+export const FileStorageSchema = t.UnionEnum([0, 1], {
+  description: 'The file storage type:\n  - `0` File system\n  - `1` Object storage\n',
+  default: undefined,
+})
+
+export const VideoFileSchema = t.Object({
+  id: t.Optional(IdSchema),
+  magnetUri: t.Optional(
+    t.String({
+      format: 'uri',
+      pattern: '/magnet:\\?xt=urn:[a-z0-9]+:[a-z0-9]{32}/i',
+      description:
+        'magnet URI allowing to resolve the video via BitTorrent without a metainfo file',
+    }),
+  ),
+  resolution: t.Optional(VideoResolutionConstantSchema),
+  size: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Video file size in bytes' }),
+  ),
+  torrentUrl: t.Optional(
+    t.String({ format: 'url', description: 'Direct URL of the torrent file' }),
+  ),
+  torrentDownloadUrl: t.Optional(
+    t.String({
+      format: 'url',
+      description:
+        'URL endpoint that transfers the torrent file as an attachment (so that the browser opens a download dialog)',
+    }),
+  ),
+  fileUrl: t.Optional(t.String({ format: 'url', description: 'Direct URL of the video' })),
+  playlistUrl: t.Optional(
+    t.String({
+      format: 'url',
+      description: 'Playlist URL of the file if it is owned by a playlist',
+    }),
+  ),
+  fileDownloadUrl: t.Optional(
+    t.String({
+      format: 'url',
+      description:
+        'URL endpoint that transfers the video file as an attachment (so that the browser opens a download dialog)',
+    }),
+  ),
+  fps: t.Optional(t.Number({ description: 'Frames per second of the video file' })),
+  width: t.Optional(t.Number({ description: '**PeerTube >= 6.1** Video stream width' })),
+  height: t.Optional(t.Number({ description: '**PeerTube >= 6.1** Video stream height' })),
+  metadataUrl: t.Optional(
+    t.String({ format: 'url', description: 'URL dereferencing the output of ffprobe on the file' }),
+  ),
+  hasAudio: t.Optional(
+    t.Boolean({ description: '**PeerTube >= 6.2** The file container has an audio stream' }),
+  ),
+  hasVideo: t.Optional(
+    t.Boolean({ description: '**PeerTube >= 6.2** The file container has a video stream' }),
+  ),
+  storage: t.Optional(FileStorageSchema),
+})
+
+export const VideoStreamingPlaylistsHLSSchema = t.Object({
+  playlistUrl: t.Optional(t.String({ format: 'url' })),
+  segmentsSha256Url: t.Optional(t.String({ format: 'url' })),
+  files: t.Optional(
+    t.Array(VideoFileSchema, {
+      description:
+        'Video files associated to this playlist.\n\nThe difference with the root `files` property is that these files are fragmented, so they can be used in this streaming playlist (HLS, etc.)\n',
+    }),
+  ),
+  redundancies: t.Optional(t.Array(t.Object({ baseUrl: t.Optional(t.String({ format: 'url' })) }))),
+})
+
+export const VideoStreamingPlaylistsSchema = t.Intersect([
+  t.Object({
+    id: t.Optional(IdSchema),
+    type: t.Optional(t.Literal(1, { description: 'Playlist type:\n- `1`: HLS\n' })),
+  }),
+  VideoStreamingPlaylistsHLSSchema,
+])
+
+export const VideoInfoSchema = t.Object({
+  id: t.Optional(t.Unknown()),
+  uuid: t.Optional(t.Unknown()),
+  name: t.Optional(t.Unknown()),
+  state: t.Optional(t.Unknown()),
+})
+
+export const ServerErrorSchema = t.Object({
+  type: t.Optional(
+    t.String({
+      format: 'uri-reference',
+      example: 'https://docs.joinpeertube.org/api-rest-reference/api.html#video-requires-password',
+      description:
+        'URI identifying the error type. `about:blank` when the error has no specific type. Otherwise it links to the corresponding section of the [Errors](https://docs.joinpeertube.org/api-rest-reference/api.html#errors) documentation; the type name itself is also available in `code`.\n',
+    }),
+  ),
+  detail: t.Optional(
+    t.String({ example: 'Please provide a password to access this password protected video' }),
+  ),
+  status: t.Optional(t.Integer({ maximum: 9007199254740991, example: 403 })),
+  code: t.Optional(t.String({ example: 'video_requires_password' })),
+})
+
+export const ActorSchema = t.Object({
+  id: t.Optional(IdSchema),
+  url: t.Optional(t.String({ format: 'url' })),
+  name: t.Optional(UsernameSchema),
+  avatars: t.Optional(t.Array(ActorImageSchema)),
+  host: t.Optional(
+    t.String({ format: 'hostname', description: 'server on which the actor is resident' }),
+  ),
+  hostRedundancyAllowed: t.Optional(
+    t.Union([
+      t.Boolean({ description: "whether this actor's host allows redundancy of its videos" }),
+      t.Null(),
+    ]),
+  ),
+  followingCount: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 9007199254740991,
+      description: 'number of actors subscribed to by this actor, as seen by this instance',
+    }),
+  ),
+  followersCount: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 9007199254740991,
+      description: 'number of followers of this actor, as seen by this instance',
+    }),
+  ),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const AccountSchema = t.Intersect([
+  ActorSchema,
+  t.Object({
+    userId: t.Optional(t.Union([IdSchema, t.Null()])),
+    displayName: t.Optional(
+      t.String({
+        minLength: 3,
+        maxLength: 120,
+        description: 'editable name of the account, displayed in its representations',
+      }),
+    ),
+    description: t.Optional(
+      t.Union([
+        t.String({ description: "text or bio displayed on the account's profile" }),
+        t.Null(),
+      ]),
+    ),
+  }),
+])
+
+export const VideoChannelSchema = t.Intersect([
+  ActorSchema,
+  t.Object({
+    displayName: t.Optional(
+      t.String({
+        minLength: 1,
+        maxLength: 120,
+        example: 'Videos of Framasoft',
+        description: 'editable name of the channel, displayed in its representations',
+      }),
+    ),
+    description: t.Optional(
+      t.Union([
+        t.String({ minLength: 3, maxLength: 1000, example: 'Videos made with <3 by Framasoft' }),
+        t.Null(),
+      ]),
+    ),
+    support: t.Optional(
+      t.Union([
+        t.String({
+          minLength: 3,
+          maxLength: 1000,
+          example: 'Please support our work on https://soutenir.framasoft.org/en/ <3',
+          description:
+            'text shown by default on all videos of this channel, to tell the audience how to support it',
+        }),
+        t.Null(),
+      ]),
+    ),
+    publicEmail: t.Optional(
+      t.Union([
+        t.String({ format: 'email', description: 'Public email visible in podcast RSS feeds' }),
+        t.Null(),
+      ]),
+    ),
+    isLocal: t.Optional(t.Boolean()),
+    updatedAt: t.Optional(t.Date()),
+    banners: t.Optional(t.Array(ActorImageSchema)),
+    ownerAccount: t.Optional(AccountSchema),
+    videosCount: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'only included when `withStats` is true',
+      }),
+    ),
+    viewsPerDay: t.Optional(
+      t.Array(
+        t.Object({
+          date: t.Optional(t.Date()),
+          views: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        }),
+        {
+          description:
+            'only included when `withStats` is true. Chronologically ordered, spans the whole `statsDays` range. Each point aggregates `viewsGroupInterval` worth of views, starting at `date`\n',
+        },
+      ),
+    ),
+    viewsGroupInterval: t.Optional(
+      t.UnionEnum(['day', 'week', 'month'], {
+        description: 'bucket size of `viewsPerDay`, only included when `withStats` is true',
+        default: undefined,
+      }),
+    ),
+    totalViews: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'lifetime views of all the channel videos, only included when `withStats` is true',
+      }),
+    ),
+  }),
+])
+
+export const VideoDetailsSchema = t.Intersect([
+  VideoSchema,
+  t.Object({
+    viewers: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'If the video is a live, you have the amount of current viewers',
+      }),
+    ),
+    description: t.Optional(
+      t.Union([
+        t.String({
+          minLength: 3,
+          maxLength: 1000,
+          example:
+            '"**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**\\r\\n\\r\\n\n**Take back the control of your videos! [#JoinPeertube](https://joinpeertube.org)**\\r\\n*A decentralized video hosting network,\nbased on free/libre software!*\\r\\n\\r\\n**Animation Produced by:** [LILA](https://libreart.info) - [ZeMarmot Team](https://film.zemarmot.net)\\r\\n\n*Directed by* Aryeom\\r\\n*Assistant* Jehan\\r\\n**Licence**: [CC-By-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\\r\\n\\r\\n\n**Sponsored by** [Framasoft](https://framasoft.org)\\r\\n\\r\\n**Music**: [Red Step Forward](http://play.dogmazic.net/song.php?song_id=52491) - CC-By Ken Bushima\\r\\n\\r\\n\n**Movie Clip**: [Caminades 3: Llamigos](http://www.caminandes.com/) CC-By Blender Institute\\r\\n\\r\\n**Video sources**: https://gitlab.gnome.org/Jehan/what-is-peertube/"\n',
+          description: 'full description of the video, written in Markdown.\n',
+        }),
+        t.Null(),
+      ]),
+    ),
+    support: t.Optional(
+      t.Union([
+        t.String({
+          minLength: 3,
+          maxLength: 1000,
+          example: 'Please support our work on https://soutenir.framasoft.org/en/ <3',
+          description: 'A text tell the audience how to support the video creator',
+        }),
+        t.Null(),
+      ]),
+    ),
+    channel: t.Optional(VideoChannelSchema),
+    account: t.Optional(AccountSchema),
+    tags: t.Optional(
+      t.Array(t.String({ minLength: 2, maxLength: 30 }), {
+        minItems: 1,
+        maxItems: 5,
+        example: ['flowers', 'gardening'],
+      }),
+    ),
+    commentsPolicy: t.Optional(VideoCommentsPolicyConstantSchema),
+    downloadEnabled: t.Optional(t.Boolean()),
+    inputFileUpdatedAt: t.Optional(
+      t.Union([
+        t.Date({
+          description:
+            'Latest input file update. Null if the file has never been replaced since the original upload',
+        }),
+        t.Null(),
+      ]),
+    ),
+    trackerUrls: t.Optional(
+      t.Array(t.String({ format: 'url' }), {
+        example: [
+          'https://peertube2.cpy.re/tracker/announce',
+          'wss://peertube2.cpy.re/tracker/socket',
+        ],
+        description:
+          'WebTorrent (`ws://` or `wss://`) and BitTorrent (`http://` or `https://`) trackers of the video\n',
+      }),
+    ),
+    files: t.Optional(
+      t.Array(VideoFileSchema, {
+        description:
+          'Web compatible video files. If Web Video is disabled on the server:\n\n- field will be empty\n- video files will be found in `streamingPlaylists[].files` field\n',
+      }),
+    ),
+    streamingPlaylists: t.Optional(
+      t.Array(VideoStreamingPlaylistsSchema, {
+        description:
+          'HLS playlists/manifest files. If HLS is disabled on the server:\n\n- field will be empty\n- video files will be found in `files` field\n',
+      }),
+    ),
+  }),
+])
+
+export const FileRedundancyInformationSchema = t.Object({
+  id: t.Optional(IdSchema),
+  fileUrl: t.Optional(t.String({ format: 'url' })),
+  strategy: t.Optional(
+    t.UnionEnum(['manual', 'most-views', 'trending', 'recently-added'], { default: undefined }),
+  ),
+  size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  expiresOn: t.Optional(t.Date()),
+})
+
+export const VideoRedundancySchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+  uuid: t.Optional(UUIDv4Schema),
+  redundancies: t.Optional(
+    t.Object({ streamingPlaylists: t.Optional(t.Array(FileRedundancyInformationSchema)) }),
+  ),
+})
+
+export const BlocklistSubscriptionSummarySchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+})
+
+export const AccountBlockSchema = t.Object({
+  byAccount: t.Optional(AccountSchema),
+  blockedAccount: t.Optional(AccountSchema),
+  blocklistSubscription: t.Optional(BlocklistSubscriptionSummarySchema),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const ServerBlockSchema = t.Object({
+  byAccount: t.Optional(AccountSchema),
+  blockedServer: t.Optional(t.Object({ host: t.Optional(t.String({ format: 'hostname' })) })),
+  blocklistSubscription: t.Optional(BlocklistSubscriptionSummarySchema),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const BlocklistSubscriptionSchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+  mutedAccountsCount: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  mutedServersCount: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  lastSyncAt: t.Optional(t.Date()),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const BlocklistLogSchema = t.Object({
+  id: t.Optional(IdSchema),
+  action: t.Optional(t.UnionEnum(['add', 'delete'], { default: undefined })),
+  target: t.Optional(t.String()),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const AutoMuteListSchema = t.Object({
+  name: t.Optional(t.String()),
+  actions: t.Optional(
+    t.Array(
+      t.Object({
+        type: t.Optional(t.UnionEnum(['block', 'unblock'], { default: undefined })),
+        target: t.Optional(t.String()),
+        createdAt: t.Optional(t.Date()),
+      }),
+    ),
+  ),
+})
+
+export const CommentAutoTagPoliciesSchema = t.Object({
+  review: t.Optional(
+    t.Array(t.String(), {
+      description: 'Auto tags that automatically set the comment in review state',
+    }),
+  ),
+})
+
+export const VideoAutoTagPoliciesSchema = t.Object({
+  autoBlock: t.Optional(
+    t.Array(t.String(), {
+      description: 'Auto tags that will automatically block videos matching these tags',
+    }),
+  ),
+})
+
+export const AutomaticTagAvailableSchema = t.Object({
+  available: t.Optional(
+    t.Array(
+      t.Object({
+        name: t.Optional(t.String({ description: 'tag name' })),
+        type: t.Optional(t.UnionEnum(['core', 'watched-words-list'], { default: undefined })),
+      }),
+      {
+        description:
+          'Available auto tags that can be used to filter objects or set a comment in review state',
+      },
+    ),
+  ),
+})
+
+export const VideoImportStateConstantSchema = t.Object({
+  id: t.Optional(
+    t.UnionEnum([1, 2, 3, 4, 5, 6], {
+      description:
+        'The video import state (Pending = `1`, Success = `2`, Failed = `3`, Rejected = `4`, Cancelled = `5`, Processing = `6`)\n',
+      default: undefined,
+    }),
+  ),
+  label: t.Optional(t.String({ example: 'Pending' })),
+})
+
+export const AddVideoPasswordsSchema = t.Array(t.Unknown(), { maxItems: 100, uniqueItems: true })
+
+export const VideoUploadRequestCommonSchema = t.Object({
+  name: t.String({
+    minLength: 3,
+    maxLength: 120,
+    example: 'What is PeerTube?',
+    description: 'Video name',
+  }),
+  channelId: t.Integer({
+    minimum: 1,
+    maximum: 9007199254740991,
+    example: 3,
+    description: 'Channel id that will contain this video',
+  }),
+  privacy: t.Optional(VideoPrivacySetSchema),
+  category: t.Optional(VideoCategorySetSchema),
+  licence: t.Optional(VideoLicenceSetSchema),
+  language: t.Optional(VideoLanguageSetSchema),
+  description: t.Optional(
+    t.String({
+      example:
+        '**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**\\r\\n\\r\\n**Take back the control of your videos! [#JoinPeertube](https://joinpeertube.org)**\n',
+      description: 'Video description',
+    }),
+  ),
+  waitTranscoding: t.Optional(
+    t.Boolean({ description: 'Whether or not we wait transcoding before publish the video' }),
+  ),
+  generateTranscription: t.Optional(
+    t.Boolean({
+      description:
+        '**PeerTube >= 6.2** If enabled by the admin, automatically generate a subtitle of the video',
+    }),
+  ),
+  support: t.Optional(
+    t.Union([
+      t.String({
+        minLength: 3,
+        maxLength: 1000,
+        example: 'Please support our work on https://soutenir.framasoft.org/en/ <3',
+        description: 'A text tell the audience how to support the video creator',
+      }),
+      t.Null(),
+    ]),
+  ),
+  nsfw: t.Optional(
+    t.Boolean({ description: 'Whether or not this video contains sensitive content' }),
+  ),
+  nsfwSummary: t.Optional(t.Unknown()),
+  nsfwFlags: t.Optional(NSFWFlagSchema),
+  tags: t.Optional(
+    t.Array(t.String({ minLength: 2, maxLength: 30 }), {
+      minItems: 1,
+      maxItems: 5,
+      uniqueItems: true,
+      example: ['framasoft', 'peertube'],
+      description: 'Video tags (maximum 5 tags each between 2 and 30 characters)',
+    }),
+  ),
+  commentsPolicy: t.Optional(VideoCommentsPolicySetSchema),
+  recommendationScope: t.Optional(VideoRecommendationScopeSetSchema),
+  aiUsage: t.Optional(VideoAIUsageSetSchema),
+  commercialContent: t.Optional(VideoCommercialContentSetSchema),
+  downloadEnabled: t.Optional(
+    t.Boolean({ description: 'Enable or disable downloading for this video' }),
+  ),
+  originallyPublishedAt: t.Optional(
+    t.Date({ description: 'Date when the content was originally published' }),
+  ),
+  scheduleUpdate: t.Optional(VideoScheduledUpdateSchema),
+  thumbnailfile: t.Optional(t.File({ description: 'Video thumbnail file' })),
+  previewfile: t.Optional(
+    t.File({
+      description: 'Deprecated in PeerTube v8.1, use thumbnailfile instead',
+      deprecated: true,
+    }),
+  ),
+  videoPasswords: t.Optional(AddVideoPasswordsSchema),
+})
+
+export const VideoCreateImportSchema = t.Intersect([
+  t.Union([
+    t.Object({ targetUrl: t.Unknown() }),
+    t.Object({ magnetUri: t.Unknown() }),
+    t.Object({ torrentfile: t.Unknown() }),
+  ]),
+  VideoUploadRequestCommonSchema,
+])
+
+export const VideoImportSchema = t.Object({
+  id: t.Optional(IdSchema),
+  targetUrl: t.Optional(
+    t.String({
+      format: 'url',
+      example: 'https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d',
+      description: "remote URL where to find the import's source video",
+    }),
+  ),
+  magnetUri: t.Optional(
+    t.String({
+      format: 'uri',
+      pattern: '/magnet:\\?xt=urn:[a-z0-9]+:[a-z0-9]{32}/i',
+      description: "magnet URI allowing to resolve the import's source video",
+    }),
+  ),
+  torrentfile: t.Optional(t.File({ description: 'Torrent file containing only the video file' })),
+  torrentName: t.Optional(t.String()),
+  state: t.Optional(VideoImportStateConstantSchema),
+  error: t.Optional(t.String()),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  video: t.Optional(t.Union([VideoSchema, t.Null()])),
+})
+
+export const VideoImportsListSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(VideoImportSchema, { maxItems: 100 })),
+})
+
+export const AbuseSchema = t.Object({
+  id: t.Optional(IdSchema),
+  reason: t.Optional(t.String({ minLength: 2, maxLength: 3000, example: 'The video is a spam' })),
+  predefinedReasons: t.Optional(AbusePredefinedReasonsSchema),
+  reporterAccount: t.Optional(AccountSchema),
+  state: t.Optional(AbuseStateConstantSchema),
+  moderationComment: t.Optional(
+    t.String({
+      minLength: 2,
+      maxLength: 3000,
+      example: 'Decided to ban the server since it spams us regularly',
+    }),
+  ),
+  video: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      uuid: t.Optional(UUIDv4Schema),
+      shortUUID: t.Optional(ShortUUIDSchema),
+      name: t.Optional(t.String()),
+      nsfw: t.Optional(t.Boolean()),
+      startAt: t.Optional(t.Date()),
+      endAt: t.Optional(t.Date()),
+      deleted: t.Optional(t.Boolean()),
+      blacklisted: t.Optional(t.Boolean()),
+      thumbnailPath: t.Optional(
+        t.Union([
+          t.String({
+            description:
+              'Deprecated in PeerTube v8.1, use thumbnails instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+            deprecated: true,
+          }),
+          t.Null(),
+        ]),
+      ),
+      thumbnails: t.Optional(
+        t.Array(ThumbnailSchema, {
+          description: '**PeerTube >= 8.1** Array of thumbnails for the video',
+        }),
+      ),
+      channel: t.Optional(VideoChannelSchema),
+    }),
+  ),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const AbuseMessageSchema = t.Object({
+  id: t.Optional(IdSchema),
+  message: t.Optional(t.String({ minLength: 2, maxLength: 3000 })),
+  byModerator: t.Optional(t.Boolean()),
+  createdAt: t.Optional(t.Date()),
+  account: t.Optional(AccountSummarySchema),
+})
+
+export const VideoBlacklistSchema = t.Object({
+  id: t.Optional(IdSchema),
+  reason: t.Optional(t.String({ description: 'Reason for the block (public)' })),
+  internalNote: t.Optional(t.String({ description: 'Internal note for moderators/admins' })),
+  unfederated: t.Optional(t.Boolean()),
+  type: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        '- `1`: manual block - `2`: automatic block by instance policy - `3`: automatic block by auto-tag policy\n',
+    }),
+  ),
+  video: t.Optional(VideoSchema),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const VideoBlacklistCreateSchema = t.Object({
+  reason: t.Optional(t.String({ description: 'Reason for the block (public)' })),
+  unfederate: t.Optional(t.Boolean({ description: 'Whether to unfederate the video' })),
+  internalNote: t.Optional(t.String({ description: 'Internal note for moderators/admins' })),
+})
+
+export const VideoBlacklistUpdateSchema = t.Object({
+  reason: t.Optional(t.String({ description: 'Reason for the block (displayed publicly)' })),
+  internalNote: t.Optional(t.String({ description: 'Internal note for moderators/admins' })),
+})
+
+export const ChangeOwnershipStateSchema = t.UnionEnum([1, 2, 3], {
+  description: 'The ownership change state (Pending = `1`, Rejected = `2`, Accepted = `3`)',
+  default: undefined,
+})
+
+export const ChangeOwnershipSchema = t.Object(
+  {
+    id: t.Optional(IdSchema),
+    state: t.Optional(
+      t.Object({ id: t.Optional(ChangeOwnershipStateSchema), label: t.Optional(t.String()) }),
+    ),
+    initiatorAccount: t.Optional(AccountSchema),
+    nextOwnerAccount: t.Optional(AccountSchema),
+    video: t.Optional(VideoSummarySchema),
+    videoChannel: t.Optional(VideoChannelSummarySchema),
+    createdAt: t.Optional(t.Date()),
+  },
+  { description: 'Representation of a ownership change' },
+)
+
+export const VideoPlaylistSchema = t.Object({
+  id: t.Optional(IdSchema),
+  uuid: t.Optional(UUIDv4Schema),
+  shortUUID: t.Optional(ShortUUIDSchema),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  description: t.Optional(t.String({ minLength: 3, maxLength: 1000 })),
+  displayName: t.Optional(t.String({ minLength: 1, maxLength: 120 })),
+  isLocal: t.Optional(t.Boolean()),
+  videosLength: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  thumbnailPath: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.1, use thumbnails instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  thumbnails: t.Optional(
+    t.Array(ThumbnailSchema, {
+      description: '**PeerTube >= 8.1** Array of thumbnails for the playlist',
+    }),
+  ),
+  privacy: t.Optional(VideoPlaylistPrivacyConstantSchema),
+  type: t.Optional(VideoPlaylistTypeConstantSchema),
+  ownerAccount: t.Optional(AccountSummarySchema),
+  videoChannel: t.Optional(VideoChannelSummarySchema),
+  videoChannelPosition: t.Optional(
+    t.Integer({
+      minimum: 1,
+      maximum: 9007199254740991,
+      description: 'Position of the playlist in the channel',
+    }),
+  ),
+})
+
+export const VideoCommentSchema = t.Object({
+  id: t.Optional(IdSchema),
+  url: t.Optional(t.String({ format: 'url' })),
+  text: t.Optional(
+    t.String({
+      minLength: 1,
+      example: 'This video is wonderful!',
+      description: 'Text of the comment',
+    }),
+  ),
+  threadId: t.Optional(IdSchema),
+  inReplyToCommentId: t.Optional(t.Union([IdSchema, t.Null()])),
+  videoId: t.Optional(t.Unknown()),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  deletedAt: t.Optional(t.Union([t.Date({ default: null }), t.Null()])),
+  isDeleted: t.Optional(t.Boolean({ default: false })),
+  heldForReview: t.Optional(t.Boolean()),
+  totalRepliesFromVideoAuthor: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  totalReplies: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  account: t.Optional(AccountSchema),
+})
+
+export const VideoCommentThreadTreeSchema = t.Recursive((Self) =>
+  t.Object({
+    comment: t.Optional(VideoCommentSchema),
+    children: t.Optional(
+      t.Array(Self, {
+        description:
+          'Direct replies of `comment`. The server truncates the tree in depth (see the `maxDepth` parameter) and in width, so this array may contain less elements than `totalChildren`. Missing replies can be fetched using `GET /api/v1/videos/{id}/comments/{commentId}/replies`\n',
+      }),
+    ),
+    totalChildren: t.Optional(
+      t.Integer({
+        minimum: 0,
+        maximum: 9007199254740991,
+        description: 'Total number of direct replies of `comment` the current user can see',
+      }),
+    ),
+  }),
+)
+
+export const VideoCommentForOwnerOrAdminSchema = t.Object({
+  id: t.Optional(IdSchema),
+  url: t.Optional(t.Unknown()),
+  text: t.Optional(t.Unknown()),
+  heldForReview: t.Optional(t.Unknown()),
+  threadId: t.Optional(IdSchema),
+  inReplyToCommentId: t.Optional(t.Unknown()),
+  createdAt: t.Optional(t.Unknown()),
+  updatedAt: t.Optional(t.Unknown()),
+  account: t.Optional(AccountSchema),
+  video: t.Optional(VideoInfoSchema),
+  automaticTags: t.Optional(t.Array(t.String())),
+})
+
+export const StoryboardSchema = t.Object({
+  storyboardPath: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.0, use fileUrl instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  fileUrl: t.Optional(t.String({ description: '**PeerTube >= 7.1**' })),
+  totalHeight: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  totalWidth: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  spriteHeight: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  spriteWidth: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  spriteDuration: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+})
+
+export const VideoCaptionSchema = t.Object({
+  language: t.Optional(VideoConstantStringLanguageSchema),
+  automaticallyGenerated: t.Optional(t.Boolean()),
+  captionPath: t.Optional(
+    t.Union([
+      t.String({
+        description:
+          'Deprecated in PeerTube v8.0, use fileUrl instead. Null if the file is stored in object storage: use the non-deprecated field instead.',
+        deprecated: true,
+      }),
+      t.Null(),
+    ]),
+  ),
+  fileUrl: t.Optional(t.String({ description: '**PeerTube >= 7.1**' })),
+  m3u8Url: t.Optional(t.String()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const VideoChaptersSchema = t.Object({
+  chapters: t.Optional(
+    t.Object({
+      title: t.Optional(t.String()),
+      timecode: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    }),
+  ),
+})
+
+export const PodcastChaptersSchema = t.Object(
+  {
+    version: t.Optional(t.String({ example: '1.2.0' })),
+    chapters: t.Optional(
+      t.Array(
+        t.Object({
+          startTime: t.Optional(
+            t.Integer({
+              maximum: 9007199254740991,
+              description: 'Start of the chapter, in seconds',
+            }),
+          ),
+          title: t.Optional(t.String()),
+        }),
+      ),
+    ),
+  },
+  {
+    description:
+      'Podcasting 2.0 JSON chapters, see https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/examples/chapters/jsonChapters.md',
+  },
+)
+
+export const VideoSourceSchema = t.Object({
+  inputFilename: t.Optional(t.String({ description: 'Uploaded/imported filename' })),
+  fileDownloadUrl: t.Optional(
+    t.String({
+      description:
+        '**PeerTube >= 6.1** If enabled by the admin, the video source file is kept on the server and can be downloaded by the owner',
+    }),
+  ),
+  resolution: t.Optional(VideoResolutionConstantSchema),
+  size: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: '**PeerTube >= 6.1** Video file size in bytes',
+    }),
+  ),
+  fps: t.Optional(
+    t.Number({ description: '**PeerTube >= 6.1** Frames per second of the video file' }),
+  ),
+  width: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: '**PeerTube >= 6.1** Video stream width' }),
+  ),
+  height: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: '**PeerTube >= 6.1** Video stream height',
+    }),
+  ),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const ActorInfoSchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  displayName: t.Optional(t.String()),
+  host: t.Optional(t.String({ format: 'hostname' })),
+  avatars: t.Optional(t.Array(ActorImageSchema)),
+})
+
+export const VideoStatsUserAgentDeviceSchema = t.UnionEnum(
+  ['console', 'embedded', 'mobile', 'smarttv', 'tablet', 'wearable', 'xr', 'desktop'],
+  { default: undefined },
+)
+
+export const UserViewingVideoSchema = t.Object({
+  currentTime: t.Integer({
+    format: 'seconds',
+    maximum: 9007199254740991,
+    example: 5,
+    description: 'timestamp within the video, in seconds',
+  }),
+  viewEvent: t.Optional(
+    t.Literal('seek', {
+      description: 'Event since last viewing call:\n * `seek` - If the user seeked the video\n',
+    }),
+  ),
+  sessionId: t.Optional(
+    t.String({
+      description:
+        'Optional param to represent the current viewer session. Used by the backend to properly count one view per session per video. PeerTube admin can configure the server to not trust this `sessionId` parameter but use the request IP address instead to identify a viewer.\n',
+    }),
+  ),
+  client: t.Optional(
+    t.String({
+      description:
+        'Client software used to watch the video. For example "Firefox", "PeerTube Approval Android", etc.\n',
+    }),
+  ),
+  device: t.Optional(VideoStatsUserAgentDeviceSchema),
+  operatingSystem: t.Optional(
+    t.String({
+      description:
+        'Operating system used to watch the video. For example "Windows", "Ubuntu", etc.\n',
+    }),
+  ),
+})
+
+export const VideoStatsOverallSchema = t.Object({
+  averageWatchTime: t.Optional(t.Number()),
+  totalWatchTime: t.Optional(t.Number()),
+  viewersPeak: t.Optional(t.Number()),
+  totalViewers: t.Optional(t.Number()),
+  viewersPeakDate: t.Optional(t.Date()),
+  countries: t.Optional(
+    t.Array(t.Object({ isoCode: t.Optional(t.String()), viewers: t.Optional(t.Number()) })),
+  ),
+  subdivisions: t.Optional(
+    t.Array(t.Object({ name: t.Optional(t.String()), viewers: t.Optional(t.Number()) })),
+  ),
+})
+
+export const VideoStatsUserAgentSchema = t.Object({
+  clients: t.Optional(
+    t.Array(t.Object({ name: t.Optional(t.String()), viewers: t.Optional(t.Number()) })),
+  ),
+  devices: t.Optional(
+    t.Array(
+      t.Object({
+        name: t.Optional(VideoStatsUserAgentDeviceSchema),
+        viewers: t.Optional(t.Number()),
+      }),
+    ),
+  ),
+  operatingSystem: t.Optional(
+    t.Array(t.Object({ name: t.Optional(t.String()), viewers: t.Optional(t.Number()) })),
+  ),
+})
+
+export const VideoStatsRetentionSchema = t.Object({
+  data: t.Optional(
+    t.Array(t.Object({ second: t.Optional(t.Number()), retentionPercent: t.Optional(t.Number()) })),
+  ),
+})
+
+export const VideoStatsTimeserieSchema = t.Object({
+  data: t.Optional(
+    t.Array(t.Object({ date: t.Optional(t.String()), value: t.Optional(t.Number()) })),
+  ),
+})
+
+export const ServerConfigSchema = t.Object({
+  instance: t.Optional(
+    t.Object({
+      name: t.Optional(t.String()),
+      shortDescription: t.Optional(t.String()),
+      defaultClientRoute: t.Optional(t.String()),
+      isNSFW: t.Optional(t.Boolean()),
+      defaultNSFWPolicy: t.Optional(t.String()),
+      serverCountry: t.Optional(t.String()),
+      defaultLanguage: t.Optional(t.String()),
+      support: t.Optional(t.Object({ text: t.Optional(t.String()) })),
+      social: t.Optional(
+        t.Object({
+          externalLink: t.Optional(t.String()),
+          mastodonLink: t.Optional(t.String()),
+          blueskyLink: t.Optional(t.String()),
+          xLink: t.Optional(t.String()),
+        }),
+      ),
+      customizations: t.Optional(
+        t.Object({ javascript: t.Optional(t.String()), css: t.Optional(t.String()) }),
+      ),
+      avatars: t.Optional(t.Array(ActorImageSchema)),
+      banners: t.Optional(t.Array(ActorImageSchema)),
+    }),
+  ),
+  search: t.Optional(
+    t.Object({
+      remoteUri: t.Optional(
+        t.Object({ users: t.Optional(t.Boolean()), anonymous: t.Optional(t.Boolean()) }),
+      ),
+    }),
+  ),
+  plugin: t.Optional(t.Object({ registered: t.Optional(t.Array(t.String())) })),
+  theme: t.Optional(t.Object({ registered: t.Optional(t.Array(t.String())) })),
+  email: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  contactForm: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  serverVersion: t.Optional(t.String()),
+  serverCommit: t.Optional(t.String()),
+  signup: t.Optional(
+    t.Object({
+      allowed: t.Optional(t.Boolean()),
+      allowedForCurrentIP: t.Optional(t.Boolean()),
+      requiresEmailVerification: t.Optional(t.Boolean()),
+    }),
+  ),
+  transcoding: t.Optional(
+    t.Object({
+      hls: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+      web_videos: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+      enabledResolutions: t.Optional(t.Array(VideoResolutionSetSchema)),
+    }),
+  ),
+  live: t.Optional(
+    t.Object({
+      enabled: t.Optional(t.Boolean()),
+      allowReplay: t.Optional(t.Boolean()),
+      dvr: t.Optional(
+        t.Object({
+          maxWindow: t.Optional(
+            t.Integer({
+              minimum: 0,
+              maximum: 9007199254740991,
+              description:
+                '**PeerTube >= 8.2** Max DVR window of a live, in seconds. `0` means DVR is disabled on the instance\n',
+            }),
+          ),
+        }),
+      ),
+      latencySetting: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+      maxDuration: t.Optional(
+        t.Integer({
+          maximum: 9007199254740991,
+          description: 'Max duration of a live, in milliseconds. `-1` means no limit',
+        }),
+      ),
+      maxInstanceLives: t.Optional(
+        t.Integer({
+          maximum: 9007199254740991,
+          description: 'Max number of concurrent lives on the instance. `-1` means no limit',
+        }),
+      ),
+      maxUserLives: t.Optional(
+        t.Integer({
+          maximum: 9007199254740991,
+          description: 'Max number of concurrent lives per user. `-1` means no limit',
+        }),
+      ),
+      transcoding: t.Optional(
+        t.Object({
+          enabled: t.Optional(t.Boolean()),
+          enabledResolutions: t.Optional(t.Array(VideoResolutionSetSchema)),
+        }),
+      ),
+      rtmp: t.Optional(t.Object({ port: t.Optional(t.Integer({ maximum: 9007199254740991 })) })),
+    }),
+  ),
+  import: t.Optional(
+    t.Object({
+      videos: t.Optional(
+        t.Object({
+          http: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+          torrent: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+        }),
+      ),
+      videoChannelSynchronization: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+      users: t.Optional(
+        t.Object({
+          enabled: t.Optional(t.Boolean()),
+          resumableUpload: t.Optional(
+            t.Object({
+              minChunkSize: t.Optional(
+                t.Number({
+                  description:
+                    'In bytes. Minimum size of a user archive import chunk (except the last one), `0` if there is no minimum',
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
+  export: t.Optional(
+    t.Object({
+      users: t.Optional(
+        t.Object({
+          enabled: t.Optional(t.Boolean()),
+          exportExpiration: t.Optional(t.Number({ description: 'In milliseconds' })),
+          maxUserVideoQuota: t.Optional(t.Number({ description: 'In bytes' })),
+        }),
+      ),
+    }),
+  ),
+  autoBlacklist: t.Optional(
+    t.Object({
+      videos: t.Optional(
+        t.Object({ ofUsers: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })) }),
+      ),
+    }),
+  ),
+  blocklist: t.Optional(
+    t.Object({ publicLog: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })) }),
+  ),
+  avatar: t.Optional(
+    t.Object({
+      file: t.Optional(
+        t.Object({
+          size: t.Optional(t.Object({ max: t.Optional(t.Integer({ maximum: 9007199254740991 })) })),
+        }),
+      ),
+      extensions: t.Optional(t.Array(t.String())),
+    }),
+  ),
+  video: t.Optional(
+    t.Object({
+      image: t.Optional(
+        t.Object({
+          extensions: t.Optional(t.Array(t.String())),
+          size: t.Optional(t.Object({ max: t.Optional(t.Integer({ maximum: 9007199254740991 })) })),
+        }),
+      ),
+      file: t.Optional(t.Object({ extensions: t.Optional(t.Array(t.String())) })),
+    }),
+  ),
+  videoCaption: t.Optional(
+    t.Object({
+      file: t.Optional(
+        t.Object({
+          size: t.Optional(t.Object({ max: t.Optional(t.Integer({ maximum: 9007199254740991 })) })),
+          extensions: t.Optional(t.Array(t.String())),
+        }),
+      ),
+    }),
+  ),
+  user: t.Optional(
+    t.Object({
+      videoQuota: t.Optional(
+        t.Integer({ maximum: 9007199254740991, example: 16810141515, description: 'In bytes' }),
+      ),
+      videoQuotaDaily: t.Optional(
+        t.Integer({ maximum: 9007199254740991, example: 1681014151, description: 'In bytes' }),
+      ),
+    }),
+  ),
+  trending: t.Optional(
+    t.Object({
+      videos: t.Optional(
+        t.Object({ intervalDays: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+      ),
+    }),
+  ),
+  tracker: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  followings: t.Optional(
+    t.Object({
+      instance: t.Optional(
+        t.Object({
+          autoFollowIndex: t.Optional(
+            t.Object({ indexUrl: t.Optional(t.String({ format: 'url' })) }),
+          ),
+        }),
+      ),
+    }),
+  ),
+  federation: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  homepage: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  openTelemetry: t.Optional(
+    t.Object(
+      {
+        metrics: t.Optional(
+          t.Object({
+            enabled: t.Optional(t.Boolean()),
+            playbackStatsInterval: t.Optional(t.Number({ description: 'Milliseconds' })),
+          }),
+        ),
+      },
+      { description: 'PeerTube >= 6.1' },
+    ),
+  ),
+  views: t.Optional(
+    t.Object(
+      {
+        videos: t.Optional(
+          t.Object({
+            countViewAfter: t.Optional(t.Number({ description: 'Milliseconds' })),
+            watchingInterval: t.Optional(
+              t.Object({
+                anonymous: t.Optional(t.Number({ description: 'Milliseconds' })),
+                users: t.Optional(t.Number({ description: 'Milliseconds' })),
+              }),
+            ),
+          }),
+        ),
+      },
+      { description: 'PeerTube >= 6.1' },
+    ),
+  ),
+})
+
+export const SendClientLogSchema = t.Object({
+  message: t.String(),
+  url: t.String({ description: 'URL of the current user page' }),
+  level: t.UnionEnum(['error', 'warn'], { default: undefined }),
+  stackTrace: t.Optional(t.String({ description: 'Stack trace of the error if there is one' })),
+  userAgent: t.Optional(
+    t.String({ description: 'User agent of the web browser that sends the message' }),
+  ),
+  meta: t.Optional(t.String({ description: 'Additional information regarding this log' })),
+})
+
+export const ServerStatsSchema = t.Object({
+  totalUsers: t.Optional(t.Number()),
+  totalDailyActiveUsers: t.Optional(t.Number()),
+  totalWeeklyActiveUsers: t.Optional(t.Number()),
+  totalMonthlyActiveUsers: t.Optional(t.Number()),
+  totalModerators: t.Optional(
+    t.Number({
+      description: '**PeerTube >= 6.1** Value is null if the admin disabled total moderators stats',
+    }),
+  ),
+  totalAdmins: t.Optional(
+    t.Number({
+      description: '**PeerTube >= 6.1** Value is null if the admin disabled total admins stats',
+    }),
+  ),
+  totalLocalVideos: t.Optional(t.Number()),
+  totalLocalVideoViews: t.Optional(
+    t.Number({ description: 'Total video views made on the instance' }),
+  ),
+  totalLocalVideoDownloads: t.Optional(
+    t.Number({ description: 'Total video downloads made on the instance' }),
+  ),
+  totalLocalVideoComments: t.Optional(
+    t.Number({ description: 'Total comments made by local users' }),
+  ),
+  totalLocalVideoFilesSize: t.Optional(t.Number()),
+  totalVideos: t.Optional(t.Number()),
+  totalVideoComments: t.Optional(t.Number()),
+  totalLocalVideoChannels: t.Optional(t.Number()),
+  totalLocalDailyActiveVideoChannels: t.Optional(t.Number()),
+  totalLocalWeeklyActiveVideoChannels: t.Optional(t.Number()),
+  totalLocalMonthlyActiveVideoChannels: t.Optional(t.Number()),
+  totalLocalPlaylists: t.Optional(t.Number()),
+  totalInstanceFollowers: t.Optional(t.Number()),
+  totalInstanceFollowing: t.Optional(t.Number()),
+  videosRedundancy: t.Optional(
+    t.Array(
+      t.Object({
+        strategy: t.Optional(t.String()),
+        totalSize: t.Optional(t.Number()),
+        totalUsed: t.Optional(t.Number()),
+        totalVideoFiles: t.Optional(t.Number()),
+        totalVideos: t.Optional(t.Number()),
+      }),
+    ),
+  ),
+  totalActivityPubMessagesProcessed: t.Optional(t.Number()),
+  totalActivityPubMessagesSuccesses: t.Optional(t.Number()),
+  totalActivityPubMessagesErrors: t.Optional(t.Number()),
+  activityPubMessagesProcessedPerSecond: t.Optional(t.Number()),
+  totalActivityPubMessagesWaiting: t.Optional(t.Number()),
+  averageRegistrationRequestResponseTimeMs: t.Optional(
+    t.Number({
+      description:
+        '**PeerTube >= 6.1** Value is null if the admin disabled registration requests stats',
+    }),
+  ),
+  totalRegistrationRequestsProcessed: t.Optional(
+    t.Number({
+      description:
+        '**PeerTube >= 6.1** Value is null if the admin disabled registration requests stats',
+    }),
+  ),
+  totalRegistrationRequests: t.Optional(
+    t.Number({
+      description:
+        '**PeerTube >= 6.1** Value is null if the admin disabled registration requests stats',
+    }),
+  ),
+  averageAbuseResponseTimeMs: t.Optional(
+    t.Number({
+      description: '**PeerTube >= 6.1** Value is null if the admin disabled abuses stats',
+    }),
+  ),
+  totalAbusesProcessed: t.Optional(
+    t.Number({
+      description: '**PeerTube >= 6.1** Value is null if the admin disabled abuses stats',
+    }),
+  ),
+  totalAbuses: t.Optional(
+    t.Number({
+      description: '**PeerTube >= 6.1** Value is null if the admin disabled abuses stats',
+    }),
+  ),
+})
+
+export const ServerConfigAboutSchema = t.Object({
+  instance: t.Optional(
+    t.Object({
+      name: t.Optional(t.String()),
+      shortDescription: t.Optional(t.String()),
+      description: t.Optional(t.String()),
+      terms: t.Optional(t.String()),
+      codeOfConduct: t.Optional(t.String()),
+      hardwareInformation: t.Optional(t.String()),
+      creationReason: t.Optional(t.String()),
+      moderationInformation: t.Optional(t.String()),
+      administrator: t.Optional(t.String()),
+      maintenanceLifetime: t.Optional(t.String()),
+      businessModel: t.Optional(t.String()),
+      support: t.Optional(t.Object({ text: t.Optional(t.String()) })),
+      languages: t.Optional(t.Array(t.String())),
+      categories: t.Optional(t.Array(t.Integer({ maximum: 9007199254740991 }))),
+      avatars: t.Optional(t.Array(ActorImageSchema)),
+      banners: t.Optional(t.Array(ActorImageSchema)),
+    }),
+  ),
+})
+
+export const InstanceTranslationSchema = t.Object({
+  language: t.Optional(t.String({ example: 'fr-FR', description: 'Locale of the web interface' })),
+  shortDescription: t.Optional(t.String()),
+  description: t.Optional(t.String()),
+  terms: t.Optional(t.String()),
+  codeOfConduct: t.Optional(t.String()),
+  moderationInformation: t.Optional(t.String()),
+  administrator: t.Optional(t.String()),
+  creationReason: t.Optional(t.String()),
+  maintenanceLifetime: t.Optional(t.String()),
+  businessModel: t.Optional(t.String()),
+  hardwareInformation: t.Optional(t.String()),
+  supportText: t.Optional(t.String()),
+})
+
+export const ServerConfigCustomSchema = t.Object({
+  instance: t.Optional(
+    t.Object({
+      name: t.Optional(t.String()),
+      shortDescription: t.Optional(t.String()),
+      description: t.Optional(t.String()),
+      terms: t.Optional(t.String()),
+      codeOfConduct: t.Optional(t.String()),
+      creationReason: t.Optional(t.String()),
+      moderationInformation: t.Optional(t.String()),
+      administrator: t.Optional(t.String()),
+      maintenanceLifetime: t.Optional(t.String()),
+      businessModel: t.Optional(t.String()),
+      hardwareInformation: t.Optional(t.String()),
+      translations: t.Optional(
+        t.Array(InstanceTranslationSchema, {
+          description:
+            'Translations of the instance information. Empty fields fall back to the default instance information',
+        }),
+      ),
+      languages: t.Optional(t.Array(t.String())),
+      categories: t.Optional(t.Array(t.Number())),
+      isNSFW: t.Optional(t.Boolean()),
+      defaultNSFWPolicy: t.Optional(t.String()),
+      serverCountry: t.Optional(t.String()),
+      support: t.Optional(t.Object({ text: t.Optional(t.String()) })),
+      social: t.Optional(
+        t.Object({
+          externalLink: t.Optional(t.String()),
+          mastodonLink: t.Optional(t.String()),
+          blueskyLink: t.Optional(t.String()),
+          xLink: t.Optional(t.String()),
+        }),
+      ),
+      defaultClientRoute: t.Optional(t.String()),
+      customizations: t.Optional(
+        t.Object({ javascript: t.Optional(t.String()), css: t.Optional(t.String()) }),
+      ),
+    }),
+  ),
+  theme: t.Optional(t.Object({ default: t.Optional(t.String()) })),
+  services: t.Optional(
+    t.Object({ twitter: t.Optional(t.Object({ username: t.Optional(t.String()) })) }),
+  ),
+  cache: t.Optional(
+    t.Object({
+      previews: t.Optional(
+        t.Object({ size: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+      ),
+      captions: t.Optional(
+        t.Object({ size: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+      ),
+    }),
+  ),
+  signup: t.Optional(
+    t.Object({
+      enabled: t.Optional(t.Boolean()),
+      limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      requiresEmailVerification: t.Optional(t.Boolean()),
+    }),
+  ),
+  admin: t.Optional(t.Object({ email: t.Optional(t.String({ format: 'email' })) })),
+  contactForm: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  user: t.Optional(
+    t.Object(
+      {
+        videoQuota: t.Optional(t.Integer({ maximum: 9007199254740991, example: 16810141515 })),
+        videoQuotaDaily: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1681014151 })),
+      },
+      { description: 'Settings that apply to new users, if registration is enabled' },
+    ),
+  ),
+  transcoding: t.Optional(
+    t.Object(
+      {
+        enabled: t.Optional(t.Boolean()),
+        originalFile: t.Optional(t.Object({ keep: t.Optional(t.Boolean()) })),
+        allowAdditionalExtensions: t.Optional(
+          t.Boolean({
+            description:
+              'Allow your users to upload .mkv, .mov, .avi, .wmv, .flv, .f4v, .3g2, .3gp, .mts, m2ts, .mxf, .nut videos',
+          }),
+        ),
+        allowAudioFiles: t.Optional(
+          t.Boolean({
+            description:
+              'If a user uploads an audio file, PeerTube will create a video by merging the preview file and the audio file',
+          }),
+        ),
+        threads: t.Optional(
+          t.Integer({
+            maximum: 9007199254740991,
+            description: 'Amount of threads used by ffmpeg for 1 transcoding job',
+          }),
+        ),
+        concurrency: t.Optional(
+          t.Number({ description: 'Amount of transcoding jobs to execute in parallel' }),
+        ),
+        profile: t.Optional(
+          t.Literal('default', {
+            description:
+              "New profiles can be added by plugins ; available in core PeerTube: 'default'.\n",
+          }),
+        ),
+        resolutions: t.Optional(
+          t.Object(
+            {
+              '0p': t.Optional(t.Boolean()),
+              '144p': t.Optional(t.Boolean()),
+              '240p': t.Optional(t.Boolean()),
+              '360p': t.Optional(t.Boolean()),
+              '480p': t.Optional(t.Boolean()),
+              '720p': t.Optional(t.Boolean()),
+              '1080p': t.Optional(t.Boolean()),
+              '1440p': t.Optional(t.Boolean()),
+              '2160p': t.Optional(t.Boolean()),
+            },
+            { description: 'Resolutions to transcode _new videos_ to' },
+          ),
+        ),
+        web_videos: t.Optional(
+          t.Object(
+            { enabled: t.Optional(t.Boolean()) },
+            { description: 'Web Video specific settings' },
+          ),
+        ),
+        hls: t.Optional(
+          t.Object(
+            { enabled: t.Optional(t.Boolean()), splitAudioAndVideo: t.Optional(t.Boolean()) },
+            { description: 'HLS specific settings' },
+          ),
+        ),
+      },
+      { description: 'Settings pertaining to transcoding jobs' },
+    ),
+  ),
+  import: t.Optional(
+    t.Object({
+      videos: t.Optional(
+        t.Object({
+          http: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+          torrent: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+        }),
+      ),
+      video_channel_synchronization: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+    }),
+  ),
+  autoBlacklist: t.Optional(
+    t.Object({
+      videos: t.Optional(
+        t.Object({ ofUsers: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })) }),
+      ),
+    }),
+  ),
+  blocklist: t.Optional(
+    t.Object({ publicLog: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })) }),
+  ),
+  followers: t.Optional(
+    t.Object({
+      instance: t.Optional(
+        t.Object({ enabled: t.Optional(t.Boolean()), manualApproval: t.Optional(t.Boolean()) }),
+      ),
+    }),
+  ),
+  storyboard: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+  defaults: t.Optional(
+    t.Object({
+      publish: t.Optional(
+        t.Object({
+          downloadEnabled: t.Optional(t.Boolean()),
+          commentsPolicy: t.Optional(VideoCommentsPolicySetSchema),
+          recommendationScope: t.Optional(VideoRecommendationScopeSetSchema),
+          privacy: t.Optional(VideoPrivacySetSchema),
+          licence: t.Optional(VideoLicenceSetSchema),
+        }),
+      ),
+      p2p: t.Optional(
+        t.Object({
+          webapp: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+          embed: t.Optional(t.Object({ enabled: t.Optional(t.Boolean()) })),
+        }),
+      ),
+      player: t.Optional(t.Object({ autoPlay: t.Optional(t.Boolean()) })),
+    }),
+  ),
+})
+
+export const CustomHomepageSchema = t.Object({ content: t.Optional(t.String()) })
+
+export const FollowSchema = t.Object({
+  id: t.Optional(IdSchema),
+  follower: t.Optional(ActorSchema),
+  following: t.Optional(ActorSchema),
+  score: t.Optional(
+    t.Number({
+      description:
+        'score reflecting the reachability of the actor, with steps of `10` and a base score of `1000`.',
+    }),
+  ),
+  state: t.Optional(t.UnionEnum(['pending', 'accepted'], { default: undefined })),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const PredefinedAbuseReasonsSchema = t.Array(
+  t.UnionEnum(
+    [
+      'violentOrAbusive',
+      'hatefulOrAbusive',
+      'spamOrMisleading',
+      'privacy',
+      'rights',
+      'serverRules',
+      'thumbnails',
+      'captions',
+    ],
+    { default: undefined },
+  ),
+  { maxItems: 8, description: 'Reason categories that help triage reports' },
+)
+
+export const JobTypeSchema = t.UnionEnum(
+  [
+    'activitypub-cleaner',
+    'activitypub-follow',
+    'activitypub-http-broadcast',
+    'activitypub-http-broadcast-parallel',
+    'activitypub-http-fetcher',
+    'activitypub-http-unicast',
+    'activitypub-refresher',
+    'actor-keys',
+    'after-video-channel-import',
+    'build-automatic-tags',
+    'build-object-automatic-tags',
+    'create-user-export',
+    'email',
+    'federate-video',
+    'generate-video-storyboard',
+    'import-user-archive',
+    'manage-video-torrent',
+    'move-to-file-system',
+    'move-to-object-storage',
+    'notify',
+    'transcoding-job-builder',
+    'video-channel-import',
+    'video-file-import',
+    'video-files-lifecycle',
+    'video-import',
+    'video-live-ending',
+    'video-redundancy',
+    'video-studio-edition',
+    'video-transcoding',
+    'video-transcription',
+    'videos-stats',
+  ],
+  { default: undefined },
+)
+
+export const JobSchema = t.Object({
+  id: t.Optional(IdSchema),
+  state: t.Optional(
+    t.UnionEnum(['active', 'completed', 'failed', 'waiting', 'delayed'], { default: undefined }),
+  ),
+  type: t.Optional(JobTypeSchema),
+  data: t.Optional(t.Object({})),
+  error: t.Optional(t.Object({})),
+  createdAt: t.Optional(t.Date()),
+  finishedOn: t.Optional(t.Date()),
+  processedOn: t.Optional(t.Date()),
+  canCancel: t.Optional(
+    t.Boolean({ description: 'Whether this job is currently running and supports cancellation' }),
+  ),
+})
+
+export const AddUserResponseSchema = t.Object({
+  user: t.Optional(
+    t.Object({
+      id: t.Optional(IdSchema),
+      account: t.Optional(t.Object({ id: t.Optional(IdSchema) })),
+    }),
+  ),
+})
+
+export const VideoUploadRequestLegacySchema = t.Intersect([
+  VideoUploadRequestCommonSchema,
+  t.Object({ videofile: t.File({ description: 'Video file' }) }),
+])
+
+export const VideoUploadRequestResumableSchema = t.Intersect([
+  VideoUploadRequestCommonSchema,
+  t.Object({
+    filename: t.String({
+      example: 'what_is_peertube.mp4',
+      description: 'Video filename including extension',
+    }),
+    thumbnailfile: t.Optional(t.File({ description: 'Video thumbnail file' })),
+    previewfile: t.Optional(
+      t.File({
+        description: 'Deprecated in PeerTube v8.1, use thumbnailfile instead',
+        deprecated: true,
+      }),
+    ),
+  }),
+])
+
+export const VideoUploadResponseSchema = t.Object({
+  video: t.Optional(
+    t.Object({
+      id: t.Optional(t.Unknown()),
+      uuid: t.Optional(t.Unknown()),
+      shortUUID: t.Optional(t.Unknown()),
+    }),
+  ),
+})
+
+export const VideoReplaceSourceRequestResumableSchema = t.Object({
+  filename: t.Optional(
+    t.String({
+      example: 'what_is_peertube.mp4',
+      description: 'Video filename including extension',
+    }),
+  ),
+})
+
+export const UserImportResumableSchema = t.Object({
+  filename: t.Optional(
+    t.String({
+      example: 'user-export-6-2024-02-09T10_12_11.682Z',
+      description: 'Archive filename including extension',
+    }),
+  ),
+})
+
+export const CommentThreadResponseSchema = t.Object({
+  total: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Total threads (included deleted ones) on this video',
+    }),
+  ),
+  totalNotDeletedComments: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Total not-deleted threads (included deleted ones) on this video',
+    }),
+  ),
+  data: t.Optional(t.Array(VideoCommentSchema, { maxItems: 100 })),
+})
+
+export const CommentThreadPostResponseSchema = t.Object({ comment: t.Optional(VideoCommentSchema) })
+
+export const VideoTokenResponseSchema = t.Object({
+  files: t.Optional(t.Object({ token: t.Optional(t.String()), expires: t.Optional(t.Date()) })),
+})
+
+export const VideoListResponseSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(VideoSchema, { maxItems: 100 })),
+})
+
+export const ChannelActivityListResponseSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(
+    t.Array(
+      t.Object({
+        id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        account: t.Optional(AccountSummarySchema),
+        action: t.Optional(
+          t.Object({
+            id: t.Optional(VideoChannelActivityActionSchema),
+            label: t.Optional(t.String()),
+          }),
+        ),
+        targetType: t.Optional(
+          t.Object({
+            id: t.Optional(VideoChannelActivityTargetSchema),
+            label: t.Optional(t.String()),
+          }),
+        ),
+        details: t.Optional(t.Object({})),
+        createdAt: t.Optional(t.Date()),
+        channel: t.Optional(
+          t.Object({
+            id: t.Optional(IdSchema),
+            name: t.Optional(t.String()),
+            displayName: t.Optional(t.String()),
+            url: t.Optional(t.String({ format: 'url' })),
+          }),
+        ),
+        video: t.Optional(
+          t.Union([
+            t.Object({
+              id: t.Optional(IdSchema),
+              name: t.Optional(t.String()),
+              uuid: t.Optional(UUIDv4Schema),
+              shortUUID: t.Optional(ShortUUIDSchema),
+              url: t.Optional(t.String({ format: 'url' })),
+              isLive: t.Optional(t.Boolean()),
+            }),
+            t.Null(),
+          ]),
+        ),
+        videoImport: t.Optional(
+          t.Union([
+            t.Object({
+              id: t.Optional(IdSchema),
+              name: t.Optional(t.String()),
+              uuid: t.Optional(UUIDv4Schema),
+              shortUUID: t.Optional(ShortUUIDSchema),
+              url: t.Optional(t.String({ format: 'url' })),
+              targetUrl: t.Optional(t.String({ format: 'uri' })),
+            }),
+            t.Null(),
+          ]),
+        ),
+        playlist: t.Optional(
+          t.Union([
+            t.Object({
+              id: t.Optional(IdSchema),
+              name: t.Optional(t.String()),
+              uuid: t.Optional(UUIDv4Schema),
+              shortUUID: t.Optional(ShortUUIDSchema),
+              url: t.Optional(t.String({ format: 'url' })),
+            }),
+            t.Null(),
+          ]),
+        ),
+        channelSync: t.Optional(
+          t.Union([
+            t.Object({
+              id: t.Optional(IdSchema),
+              externalChannelUrl: t.Optional(t.String({ format: 'uri' })),
+            }),
+            t.Null(),
+          ]),
+        ),
+      }),
+    ),
+  ),
+})
+
+export const NotificationSettingValueSchema = t.Integer({
+  maximum: 9007199254740991,
+  description:
+    'Notification type. One of the following values, or a sum of multiple values:\n- `0` NONE\n- `1` WEB\n- `2` EMAIL\n',
+})
+
+export const UserNotificationSettingsSchema = t.Object({
+  abuseAsModerator: t.Optional(NotificationSettingValueSchema),
+  videoAutoBlacklistAsModerator: t.Optional(NotificationSettingValueSchema),
+  newUserRegistration: t.Optional(NotificationSettingValueSchema),
+  newVideoFromSubscription: t.Optional(NotificationSettingValueSchema),
+  blacklistOnMyVideo: t.Optional(NotificationSettingValueSchema),
+  myVideoPublished: t.Optional(NotificationSettingValueSchema),
+  myVideoImportFinished: t.Optional(NotificationSettingValueSchema),
+  commentMention: t.Optional(NotificationSettingValueSchema),
+  newCommentOnMyVideo: t.Optional(NotificationSettingValueSchema),
+  newFollow: t.Optional(NotificationSettingValueSchema),
+  newInstanceFollower: t.Optional(NotificationSettingValueSchema),
+  autoInstanceFollowing: t.Optional(NotificationSettingValueSchema),
+  abuseStateChange: t.Optional(NotificationSettingValueSchema),
+  abuseNewMessage: t.Optional(NotificationSettingValueSchema),
+  newPeerTubeVersion: t.Optional(NotificationSettingValueSchema),
+  newPluginVersion: t.Optional(NotificationSettingValueSchema),
+  myVideoStudioEditionFinished: t.Optional(NotificationSettingValueSchema),
+  myVideoTranscriptionGenerated: t.Optional(NotificationSettingValueSchema),
+})
+
+export const UserSchema = t.Object({
+  id: t.Optional(IdSchema),
+  username: t.Optional(UsernameSchema),
+  email: t.Optional(t.String({ format: 'email', description: 'The user email' })),
+  emailVerified: t.Optional(
+    t.Boolean({ description: 'Has the user confirmed their email address?' }),
+  ),
+  nsfwPolicy: t.Optional(NSFWPolicySchema),
+  nsfwFlagsDisplayed: t.Optional(NSFWFlagSchema),
+  nsfwFlagsHidden: t.Optional(NSFWFlagSchema),
+  nsfwFlagsWarned: t.Optional(NSFWFlagSchema),
+  nsfwFlagsBlurred: t.Optional(NSFWFlagSchema),
+  aiUsagesHidden: t.Optional(
+    t.Array(VideoAIUsageSetSchema, {
+      description: '**PeerTube >= 9.0** Videos with these AI usages are hidden from video lists',
+    }),
+  ),
+  adminFlags: t.Optional(UserAdminFlagsSchema),
+  autoPlayNextVideo: t.Optional(
+    t.Boolean({
+      description:
+        'Automatically start playing the upcoming video after the currently playing video',
+    }),
+  ),
+  autoPlayNextVideoPlaylist: t.Optional(
+    t.Boolean({
+      description:
+        'Automatically start playing the video on the playlist after the currently playing video',
+    }),
+  ),
+  autoPlayVideo: t.Optional(
+    t.Boolean({ description: 'Automatically start playing the video on the watch page' }),
+  ),
+  p2pEnabled: t.Optional(t.Boolean({ description: 'whether to enable P2P in the player or not' })),
+  videosHistoryEnabled: t.Optional(
+    t.Boolean({ description: 'whether to keep track of watched history or not' }),
+  ),
+  videoLanguages: t.Optional(
+    t.Array(t.String(), { description: 'list of languages to filter videos down to' }),
+  ),
+  videoCategories: t.Optional(
+    t.Union([
+      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+        description: 'list of categories to filter videos down to (`null` means all categories)',
+      }),
+      t.Null(),
+    ]),
+  ),
+  videoLive: t.Optional(
+    t.UnionEnum(['true', 'false', 'both'], {
+      description: 'filter videos down to lives (`true`), VODs (`false`) or display both',
+      default: undefined,
+    }),
+  ),
+  language: t.Optional(t.String({ description: 'default language for this user' })),
+  videoQuota: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: -1,
+      description: 'The user video quota in bytes',
+    }),
+  ),
+  videoQuotaDaily: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: -1,
+      description: 'The user daily video quota in bytes',
+    }),
+  ),
+  role: t.Optional(
+    t.Object({
+      id: t.Optional(UserRoleSchema),
+      label: t.Optional(
+        t.UnionEnum(['User', 'Moderator', 'Administrator'], { default: undefined }),
+      ),
+    }),
+  ),
+  theme: t.Optional(t.String({ description: 'Theme enabled by this user' })),
+  account: t.Optional(AccountSchema),
+  notificationSettings: t.Optional(UserNotificationSettingsSchema),
+  videoChannels: t.Optional(t.Array(VideoChannelSchema)),
+  blocked: t.Optional(t.Boolean()),
+  blockedReason: t.Optional(t.String()),
+  noInstanceConfigWarningModal: t.Optional(t.Boolean()),
+  noAccountSetupWarningModal: t.Optional(t.Boolean()),
+  noWelcomeModal: t.Optional(t.Boolean()),
+  createdAt: t.Optional(t.String()),
+  pluginAuth: t.Optional(t.String({ description: 'Auth plugin to use to authenticate the user' })),
+  lastLoginDate: t.Optional(t.Date()),
+  twoFactorEnabled: t.Optional(
+    t.Boolean({ description: 'Whether the user has enabled two-factor authentication or not' }),
+  ),
+  newFeaturesInfoRead: t.Optional(
+    t.Number({ description: 'New features information the user has read' }),
+  ),
+})
+
+export const UserWithStatsSchema = t.Intersect([
+  UserSchema,
+  t.Object({
+    videosCount: t.Optional(
+      t.Integer({ maximum: 9007199254740991, description: 'Count of videos published' }),
+    ),
+    abusesCount: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'Count of reports/abuses of which the user is a target',
+      }),
+    ),
+    abusesAcceptedCount: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Count of reports/abuses created by the user and accepted/acted upon by the moderation team',
+      }),
+    ),
+    abusesCreatedCount: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'Count of reports/abuses created by the user',
+      }),
+    ),
+    videoCommentsCount: t.Optional(
+      t.Integer({ maximum: 9007199254740991, description: 'Count of comments published' }),
+    ),
+  }),
+])
+
+export const AddUserSchema = t.Object({
+  username: UsernameSchema,
+  password: PasswordSchema,
+  email: t.String({ format: 'email', description: 'The user email' }),
+  videoQuota: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: -1,
+      description: 'The user video quota in bytes',
+    }),
+  ),
+  videoQuotaDaily: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: -1,
+      description: 'The user daily video quota in bytes',
+    }),
+  ),
+  channelName: t.Optional(UsernameChannelSchema),
+  role: UserRoleSchema,
+  adminFlags: t.Optional(UserAdminFlagsSchema),
+  currentPassword: t.Optional(CurrentPasswordSchema),
+})
+
+export const UpdateUserSchema = t.Object({
+  email: t.Optional(t.Unknown()),
+  emailVerified: t.Optional(t.Boolean({ description: 'Set the email as verified' })),
+  videoQuota: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'The updated video quota of the user in bytes',
+    }),
+  ),
+  videoQuotaDaily: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'The updated daily video quota of the user in bytes',
+    }),
+  ),
+  pluginAuth: t.Optional(
+    t.Union([
+      t.String({
+        example: 'peertube-plugin-auth-saml2',
+        description: 'The auth plugin to use to authenticate the user',
+      }),
+      t.Null(),
+    ]),
+  ),
+  role: t.Optional(UserRoleSchema),
+  adminFlags: t.Optional(UserAdminFlagsSchema),
+  password: t.Optional(PasswordSchema),
+  currentPassword: t.Optional(CurrentPasswordSchema),
+})
+
+export const UpdateMeSchema = t.Object({
+  password: t.Optional(PasswordSchema),
+  currentPassword: t.Optional(PasswordSchema),
+  email: t.Optional(t.Unknown()),
+  displayName: t.Optional(
+    t.String({
+      minLength: 3,
+      maxLength: 120,
+      description: 'new name of the user in its representations',
+    }),
+  ),
+  nsfwPolicy: t.Optional(
+    t.UnionEnum(['true', 'false', 'both'], {
+      description: 'new NSFW display policy',
+      default: undefined,
+    }),
+  ),
+  nsfwFlagsDisplayed: t.Optional(NSFWFlagSchema),
+  nsfwFlagsHidden: t.Optional(NSFWFlagSchema),
+  nsfwFlagsWarned: t.Optional(NSFWFlagSchema),
+  nsfwFlagsBlurred: t.Optional(NSFWFlagSchema),
+  aiUsagesHidden: t.Optional(
+    t.Array(VideoAIUsageSetSchema, {
+      description: '**PeerTube >= 9.0** Videos with these AI usages are hidden from video lists',
+    }),
+  ),
+  p2pEnabled: t.Optional(t.Boolean({ description: 'whether to enable P2P in the player or not' })),
+  autoPlayVideo: t.Optional(
+    t.Boolean({ description: 'new preference regarding playing videos automatically' }),
+  ),
+  autoPlayNextVideo: t.Optional(
+    t.Boolean({ description: 'new preference regarding playing following videos automatically' }),
+  ),
+  autoPlayNextVideoPlaylist: t.Optional(
+    t.Boolean({
+      description: 'new preference regarding playing following playlist videos automatically',
+    }),
+  ),
+  videosHistoryEnabled: t.Optional(
+    t.Boolean({ description: 'whether to keep track of watched history or not' }),
+  ),
+  videoLanguages: t.Optional(
+    t.Array(t.String(), { description: 'list of languages to filter videos down to' }),
+  ),
+  videoCategories: t.Optional(
+    t.Union([
+      t.Array(t.Integer({ maximum: 9007199254740991 }), {
+        description: 'list of categories to filter videos down to (`null` means all categories)',
+      }),
+      t.Null(),
+    ]),
+  ),
+  videoLive: t.Optional(
+    t.UnionEnum(['true', 'false', 'both'], {
+      description: 'filter videos down to lives (`true`), VODs (`false`) or display both',
+      default: undefined,
+    }),
+  ),
+  language: t.Optional(t.String({ description: 'default language for this user' })),
+  theme: t.Optional(t.String()),
+  noInstanceConfigWarningModal: t.Optional(t.Boolean()),
+  noAccountSetupWarningModal: t.Optional(t.Boolean()),
+  noWelcomeModal: t.Optional(t.Boolean()),
+})
+
+export const GetMeVideoRatingSchema = t.Object({
+  id: IdSchema,
+  rating: t.UnionEnum(['like', 'dislike', 'none'], {
+    description: 'Rating of the video',
+    default: undefined,
+  }),
+})
+
+export const VideoRatingSchema = t.Object({
+  video: VideoSchema,
+  rating: t.UnionEnum(['like', 'dislike', 'none'], {
+    description: 'Rating of the video',
+    default: undefined,
+  }),
+})
+
+export const RegisterUserSchema = t.Object({
+  username: UsernameSchema,
+  password: PasswordSchema,
+  email: t.String({
+    format: 'email',
+    description: 'email of the user, used for login or service communications',
+  }),
+  displayName: t.Optional(
+    t.String({
+      minLength: 1,
+      maxLength: 120,
+      description: 'editable name of the user, displayed in its representations',
+    }),
+  ),
+  channel: t.Optional(
+    t.Object(
+      { name: t.Optional(UsernameChannelSchema), displayName: t.Optional(t.String()) },
+      { description: 'channel base information used to create the first channel of the user' },
+    ),
+  ),
+  signupClient: t.Optional(
+    t.Literal('peertube-app', {
+      description:
+        '**PeerTube >= 9.0** Client used to sign up. If set, links of the verification and registration accepted emails\nmake the web client propose to open this client\n',
+    }),
+  ),
+})
+
+export const UserRegistrationRequestSchema = t.Intersect([
+  RegisterUserSchema,
+  t.Object({
+    registrationReason: t.String({
+      description: 'reason for the user to register on the instance',
+    }),
+  }),
+])
+
+export const UserRegistrationAcceptOrRejectSchema = t.Object({
+  moderationResponse: t.String({ description: 'Moderation response to send to the user' }),
+  preventEmailDelivery: t.Optional(
+    t.Boolean({
+      description: "Set it to true if you don't want PeerTube to send an email to the user",
+    }),
+  ),
+})
+
+export const AuditLogActionSchema = t.UnionEnum(['create', 'update', 'delete'], {
+  default: undefined,
+})
+
+export const AuditLogEntityTypeSchema = t.UnionEnum(
+  [
+    'video',
+    'video-import',
+    'video-live',
+    'video-source',
+    'video-file',
+    'video-caption',
+    'video-chapters',
+    'video-password',
+    'video-embed-privacy',
+    'video-transcoding',
+    'video-transcription',
+    'video-studio-edition',
+    'video-player-settings',
+    'ownership-change',
+    'comment',
+    'channel',
+    'channel-sync',
+    'channel-videos-import',
+    'channel-collaborator',
+    'channel-player-settings',
+    'channel-playlists-order',
+    'playlist',
+    'playlist-element',
+    'playlist-elements-order',
+    'user',
+    'registration',
+    'password-reset',
+    'token-session',
+    'failed-login',
+    'scoped-token',
+    'user-export',
+    'user-import',
+    'abuse',
+    'abuse-message',
+    'video-block',
+    'account-block',
+    'server-block',
+    'blocklist-subscription',
+    'watched-words-list',
+    'watched-words-subscription',
+    'automatic-tag-policy',
+    'config',
+    'instance-image',
+    'instance-homepage',
+    'instance-host',
+    'plugin',
+    'follow',
+    'server-redundancy',
+    'video-redundancy',
+    'job-queue',
+    'job',
+    'runner',
+    'runner-registration-token',
+    'debug-command',
+    'storage-prune',
+  ],
+  { default: undefined },
+)
+
+export const AuditLogSchema = t.Object({
+  id: t.Optional(IdSchema),
+  action: t.Optional(AuditLogActionSchema),
+  entityType: t.Optional(AuditLogEntityTypeSchema),
+  entityId: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'Id of the audited entity, `null` for the instance configuration',
+      }),
+      t.Null(),
+    ]),
+  ),
+  user: t.Optional(
+    t.Object({
+      id: t.Optional(
+        t.Union([
+          t.Integer({
+            maximum: 9007199254740991,
+            description:
+              '`null` if the user has been deleted, for remote actors or for entries imported from the legacy audit log files',
+          }),
+          t.Null(),
+        ]),
+      ),
+      username: t.Optional(
+        t.String({
+          description: 'Username at the time of the action, or the actor handle for remote actors',
+        }),
+      ),
+    }),
+  ),
+  ip: t.Optional(
+    t.Union([
+      t.String({
+        description: 'IP address of the request, anonymized if `log.anonymize_ip` is enabled',
+      }),
+      t.Null(),
+    ]),
+  ),
+  entity: t.Optional(
+    t.Object(
+      {},
+      { description: 'Snapshot of the entity after the action (before the action for deletions)' },
+    ),
+  ),
+  changes: t.Optional(
+    t.Union([
+      t.Record(
+        t.String(),
+        t.Object({ old: t.Optional(t.Unknown()), new: t.Optional(t.Unknown()) }),
+        {
+          description:
+            'Only for updates. Keys are dot-separated paths of the changed entity attributes',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+  createdAt: t.Optional(t.Date()),
+  timestamp: t.Optional(
+    t.Date({
+      description:
+        'Same as `createdAt`. Field of the format used before audit logs were stored in the database',
+      deprecated: true,
+    }),
+  ),
+  level: t.Optional(
+    t.Literal('audit', {
+      description: 'Field of the format used before audit logs were stored in the database',
+      deprecated: true,
+    }),
+  ),
+  message: t.Optional(
+    t.String({
+      description:
+        'JSON string containing the `user`, `domain` (entity type), `action`, `entityId`, `ip` and `changes` of the entry, and the properties of the audited entity.\nField of the format used before audit logs were stored in the database\n',
+      deprecated: true,
+    }),
+  ),
+})
+
+export const UserRegistrationStateSchema = t.UnionEnum([1, 2, 3], {
+  description: 'The registration state (Pending = `1`, Rejected = `2`, Accepted = `3`)',
+  default: undefined,
+})
+
+export const UserRegistrationSchema = t.Object({
+  id: t.Optional(IdSchema),
+  state: t.Optional(
+    t.Object({ id: t.Optional(UserRegistrationStateSchema), label: t.Optional(t.String()) }),
+  ),
+  registrationReason: t.Optional(t.String()),
+  moderationResponse: t.Optional(t.Union([t.String(), t.Null()])),
+  username: t.Optional(t.String()),
+  email: t.Optional(t.String({ format: 'email' })),
+  emailVerified: t.Optional(t.Boolean()),
+  accountDisplayName: t.Optional(t.String()),
+  channelHandle: t.Optional(t.String()),
+  channelDisplayName: t.Optional(t.String()),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  user: t.Optional(
+    t.Union([
+      t.Object(
+        { id: t.Optional(IdSchema) },
+        {
+          description:
+            'If the registration has been accepted, this is a partial user object created by the registration',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const OAuthClientSchema = t.Object({
+  client_id: t.Optional(
+    t.String({
+      pattern: '/^[a-z0-9]$/',
+      minLength: 32,
+      maxLength: 32,
+      example: 'v1ikx5hnfop4mdpnci8nsqh93c45rldf',
+    }),
+  ),
+  client_secret: t.Optional(
+    t.String({
+      pattern: '/^[a-zA-Z0-9]$/',
+      minLength: 32,
+      maxLength: 32,
+      example: 'AjWiOapPltI6EnsWQwlFarRtLh4u8tDt',
+    }),
+  ),
+})
+
+export const OAuthTokenPasswordSchema = t.Intersect([
+  OAuthClientSchema,
+  t.Object({
+    grant_type: t.Optional(t.Literal('password')),
+    username: t.Optional(UsernameSchema),
+    password: t.Optional(PasswordSchema),
+    externalAuthToken: t.Optional(
+      t.String({
+        description:
+          'If you want to authenticate using an external authentication token you got from an auth plugin (like `peertube-plugin-auth-openid-connect` for example) instead of a password or a refresh token, provide it here.',
+      }),
+    ),
+  }),
+])
+
+export const OAuthTokenRefreshTokenSchema = t.Intersect([
+  OAuthClientSchema,
+  t.Object({
+    grant_type: t.Optional(t.Literal('refresh_token')),
+    refresh_token: t.Optional(t.String({ example: '2e0d675df9fc96d2e4ec8a3ebbbf45eca9137bb7' })),
+  }),
+])
+
+export const VideoChannelEditSchema = t.Object({
+  displayName: t.Optional(
+    t.String({ minLength: 1, maxLength: 120, description: 'Channel display name' }),
+  ),
+  description: t.Optional(
+    t.Union([
+      t.String({ minLength: 3, maxLength: 1000, description: 'Channel description' }),
+      t.Null(),
+    ]),
+  ),
+  support: t.Optional(
+    t.Union([
+      t.String({ minLength: 3, maxLength: 1000, description: 'How to support/fund the channel' }),
+      t.Null(),
+    ]),
+  ),
+  publicEmail: t.Optional(
+    t.Union([
+      t.String({ format: 'email', description: 'Public email visible in podcast RSS feeds' }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const VideoChannelCreateSchema = t.Intersect([
+  VideoChannelEditSchema,
+  t.Object({ name: t.Optional(UsernameChannelSchema) }),
+])
+
+export const VideoChannelUpdateSchema = t.Intersect([
+  VideoChannelEditSchema,
+  t.Object({
+    bulkVideosSupportUpdate: t.Optional(
+      t.Boolean({ description: 'Update the support field for all videos of this channel' }),
+    ),
+  }),
+])
+
+export const VideoChannelListSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(t.Intersect([VideoChannelSchema, ActorSchema]))),
+})
+
+export const ImportVideosInChannelCreateSchema = t.Object({
+  externalChannelUrl: t.String({ example: 'https://youtube.com/c/UC_myfancychannel' }),
+  videoChannelSyncId: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'If part of a channel sync process, specify its id to assign video imports to this channel synchronization',
+    }),
+  ),
+})
+
+export const VideoChannelSyncSchema = t.Object({
+  id: t.Optional(IdSchema),
+  state: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+      label: t.Optional(t.String({ example: 'PROCESSING' })),
+    }),
+  ),
+  externalChannelUrl: t.Optional(t.String({ example: 'https://youtube.com/c/UC_myfancychannel' })),
+  createdAt: t.Optional(t.Date()),
+  lastSyncAt: t.Optional(t.Union([t.Date(), t.Null()])),
+  channel: t.Optional(VideoChannelSchema),
+  videoPrivacy: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'Default privacy of videos imported by this synchronization',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const VideoChannelSyncListSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(VideoChannelSyncSchema)),
+})
+
+export const VideoChannelSyncCreateSchema = t.Object({
+  externalChannelUrl: t.Optional(t.String({ example: 'https://youtube.com/c/UC_myfancychannel' })),
+  videoChannelId: t.Optional(IdSchema),
+  videoPrivacy: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'Privacy of imported videos (1 = PUBLIC, 2 = UNLISTED, 3 = PRIVATE, 4 = INTERNAL).\nPassword protected privacy is not supported\n',
+    }),
+  ),
+})
+
+export const MRSSPeerLinkSchema = t.Object({
+  href: t.Optional(t.String()),
+  type: t.Optional(t.Literal('application/x-bittorrent')),
+})
+
+export const MRSSGroupContentSchema = t.Object({
+  url: t.Optional(t.String({ format: 'url' })),
+  fileSize: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  type: t.Optional(t.String()),
+  framerate: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  duration: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  height: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  lang: t.Optional(t.String()),
+})
+
+export const VideoCommentsForXMLSchema = t.Array(
+  t.Object({
+    link: t.Optional(t.String({ format: 'url' })),
+    guid: t.Optional(t.String()),
+    pubDate: t.Optional(t.Date()),
+    'content:encoded': t.Optional(t.String()),
+    'dc:creator': t.Optional(t.String()),
+  }),
+)
+
+export const VideosForXMLSchema = t.Array(
+  t.Object({
+    link: t.Optional(t.String({ format: 'url', description: 'video watch page URL' })),
+    guid: t.Optional(t.String({ description: 'video canonical URL' })),
+    pubDate: t.Optional(t.Date({ description: 'video publication date' })),
+    description: t.Optional(t.String({ description: 'video description' })),
+    'content:encoded': t.Optional(t.String({ description: 'video description' })),
+    'dc:creator': t.Optional(t.String({ description: 'publisher user name' })),
+    'media:category': t.Optional(
+      t.Integer({ maximum: 9007199254740991, description: 'video category (MRSS)' }),
+    ),
+    'media:community': t.Optional(
+      t.Object(
+        {
+          'media:statistics': t.Optional(
+            t.Object({ views: t.Optional(t.Integer({ maximum: 9007199254740991 })) }),
+          ),
+        },
+        {
+          description:
+            'see [media:community](https://www.rssboard.org/media-rss#media-community) (MRSS)',
+        },
+      ),
+    ),
+    'media:embed': t.Optional(
+      t.Object({
+        url: t.Optional(
+          t.String({
+            format: 'url',
+            description: 'video embed path, relative to the canonical URL domain (MRSS)',
+          }),
+        ),
+      }),
+    ),
+    'media:player': t.Optional(
+      t.Object({
+        url: t.Optional(
+          t.String({
+            format: 'url',
+            description: 'video watch path, relative to the canonical URL domain (MRSS)',
+          }),
+        ),
+      }),
+    ),
+    'media:thumbnail': t.Optional(
+      t.Object({
+        url: t.Optional(t.String({ format: 'url' })),
+        height: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        width: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      }),
+    ),
+    'media:title': t.Optional(
+      t.String({
+        description:
+          'see [media:title](https://www.rssboard.org/media-rss#media-title) (MRSS). We only use `plain` titles.',
+      }),
+    ),
+    'media:description': t.Optional(t.String()),
+    'media:rating': t.Optional(
+      t.UnionEnum(['nonadult', 'adult'], {
+        description: 'see [media:rating](https://www.rssboard.org/media-rss#media-rating) (MRSS)',
+        default: undefined,
+      }),
+    ),
+    enclosure: t.Optional(
+      t.Object(
+        {
+          url: t.Optional(t.String({ format: 'url' })),
+          type: t.Optional(t.Literal('application/x-bittorrent')),
+          length: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        },
+        { description: 'main streamable file for the video' },
+      ),
+    ),
+    'media:group': t.Optional(
+      t.Array(t.Union([MRSSPeerLinkSchema, MRSSGroupContentSchema]), {
+        description:
+          'list of streamable files for the video. see [media:peerLink](https://www.rssboard.org/media-rss#media-peerlink) and [media:content](https://www.rssboard.org/media-rss#media-content) or  (MRSS)',
+      }),
+    ),
+  }),
+)
+
+export const NotificationTypeSchema = t.UnionEnum(
+  [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27, 28, 29, 30, 31, 32, 33, 34,
+  ],
+  {
+    description:
+      'Notification type. One of the following values:\n\n  - `1` NEW_VIDEO_FROM_SUBSCRIPTION\n\n  - `2` NEW_COMMENT_ON_MY_VIDEO\n\n  - `3` NEW_ABUSE_FOR_MODERATORS\n\n  - `4` BLACKLIST_ON_MY_VIDEO\n\n  - `5` UNBLACKLIST_ON_MY_VIDEO\n\n  - `6` MY_VIDEO_PUBLISHED\n\n  - `7` MY_VIDEO_IMPORT_SUCCESS\n\n  - `8` MY_VIDEO_IMPORT_ERROR\n\n  - `9` NEW_USER_REGISTRATION\n\n  - `10` NEW_FOLLOW\n\n  - `11` COMMENT_MENTION\n\n  - `12` VIDEO_AUTO_BLACKLIST_FOR_MODERATORS\n\n  - `13` NEW_INSTANCE_FOLLOWER\n\n  - `14` AUTO_INSTANCE_FOLLOWING\n\n  - `15` ABUSE_STATE_CHANGE\n\n  - `16` ABUSE_NEW_MESSAGE\n\n  - `17` NEW_PLUGIN_VERSION\n\n  - `18` NEW_PEERTUBE_VERSION\n\n  - `19` MY_VIDEO_STUDIO_EDITION_FINISHED\n\n  - `20` NEW_USER_REGISTRATION_REQUEST\n\n  - `21` NEW_LIVE_FROM_SUBSCRIPTION\n\n  - `22` MY_VIDEO_TRANSCRIPTION_GENERATED\n\n  - `23` INVITED_TO_COLLABORATE_TO_CHANNEL\n\n  - `24` ACCEPTED_TO_COLLABORATE_TO_CHANNEL\n\n  - `25` REFUSED_TO_COLLABORATE_TO_CHANNEL\n\n  - `26` VIDEO_OWNERSHIP_CHANGED_REQUEST\n\n  - `27` VIDEO_OWNERSHIP_CHANGED_ACCEPTED\n\n  - `28` VIDEO_OWNERSHIP_CHANGED_REJECTED\n\n  - `29` CHANNEL_OWNERSHIP_CHANGED_REQUEST\n\n  - `30` CHANNEL_OWNERSHIP_CHANGED_ACCEPTED\n\n  - `31` CHANNEL_OWNERSHIP_CHANGED_REJECTED\n\n  - `32` AUTOMATIC_BLOCKLIST_UPDATE\n\n  - `33` MY_VIDEO_STUDIO_EDITION_ERROR\n\n  - `34` MY_VIDEO_DUPLICATION_ERROR\n',
+    default: undefined,
+  },
+)
+
+export const NewFeatureInfoTypeSchema = t.Literal(1, {
+  description:
+    'Represent a new feature that can be displayed to inform users. One of the following values:\n\n  - `1` CHANNEL_COLLABORATION\n',
+})
+
+export const NotificationSchema = t.Object({
+  id: t.Optional(IdSchema),
+  type: t.Optional(NotificationTypeSchema),
+  read: t.Optional(t.Boolean()),
+  video: t.Optional(
+    t.Union([
+      t.Intersect([VideoInfoSchema, t.Object({ channel: t.Optional(ActorInfoSchema) })]),
+      t.Null(),
+    ]),
+  ),
+  videoImport: t.Optional(
+    t.Union([
+      t.Object({
+        id: t.Optional(IdSchema),
+        video: t.Optional(t.Union([VideoInfoSchema, t.Null()])),
+        torrentName: t.Optional(t.Union([t.String(), t.Null()])),
+        magnetUri: t.Optional(t.Unknown()),
+        targetUri: t.Optional(t.Union([t.String({ format: 'uri' }), t.Null()])),
+      }),
+      t.Null(),
+    ]),
+  ),
+  comment: t.Optional(
+    t.Union([
+      t.Object({
+        id: t.Optional(IdSchema),
+        threadId: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        video: t.Optional(VideoInfoSchema),
+        account: t.Optional(ActorInfoSchema),
+        heldForReview: t.Optional(t.Boolean()),
+      }),
+      t.Null(),
+    ]),
+  ),
+  videoAbuse: t.Optional(
+    t.Union([t.Object({ id: t.Optional(IdSchema), video: t.Optional(VideoInfoSchema) }), t.Null()]),
+  ),
+  videoBlacklist: t.Optional(
+    t.Union([t.Object({ id: t.Optional(IdSchema), video: t.Optional(VideoInfoSchema) }), t.Null()]),
+  ),
+  account: t.Optional(t.Union([ActorInfoSchema, t.Null()])),
+  actorFollow: t.Optional(
+    t.Union([
+      t.Object({
+        id: t.Optional(IdSchema),
+        follower: t.Optional(ActorInfoSchema),
+        state: t.Optional(t.UnionEnum(['pending', 'accepted'], { default: undefined })),
+        following: t.Optional(
+          t.Object({
+            type: t.Optional(
+              t.UnionEnum(['account', 'channel', 'instance'], { default: undefined }),
+            ),
+            name: t.Optional(t.String()),
+            displayName: t.Optional(t.String()),
+            host: t.Optional(t.String({ format: 'hostname' })),
+          }),
+        ),
+      }),
+      t.Null(),
+    ]),
+  ),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const NotificationListResponseSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(NotificationSchema, { maxItems: 100 })),
+})
+
+export const PluginSchema = t.Object({
+  name: t.Optional(t.String({ example: 'peertube-plugin-auth-ldap' })),
+  type: t.Optional(
+    t.UnionEnum([1, 2], { description: '- `1`: PLUGIN\n- `2`: THEME\n', default: undefined }),
+  ),
+  latestVersion: t.Optional(t.String({ example: '0.0.3' })),
+  version: t.Optional(t.String({ example: '0.0.1' })),
+  enabled: t.Optional(t.Boolean()),
+  uninstalled: t.Optional(t.Boolean()),
+  peertubeEngine: t.Optional(t.String({ example: '2.2.0' })),
+  description: t.Optional(t.String()),
+  homepage: t.Optional(
+    t.String({
+      format: 'url',
+      example:
+        'https://framagit.org/framasoft/peertube/official-plugins/tree/master/peertube-plugin-auth-ldap',
+    }),
+  ),
+  settings: t.Optional(t.Object({})),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+})
+
+export const PluginResponseSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(PluginSchema, { maxItems: 100 })),
+})
+
+export const LiveVideoDVRWindowSchema = t.Integer({
+  minimum: 0,
+  maximum: 9007199254740991,
+  description:
+    '**PeerTube >= 8.2** How far back viewers can rewind the live, in seconds. `0` disables DVR. Cannot be higher than the max DVR window of the instance\n',
+})
+
+export const LiveVideoUpdateSchema = t.Object({
+  saveReplay: t.Optional(t.Boolean()),
+  replaySettings: t.Optional(LiveVideoReplaySettingsSchema),
+  permanentLive: t.Optional(
+    t.Boolean({ description: 'User can stream multiple times in a permanent live' }),
+  ),
+  latencyMode: t.Optional(LiveVideoLatencyModeSchema),
+  dvrWindow: t.Optional(LiveVideoDVRWindowSchema),
+  schedules: t.Optional(t.Array(LiveScheduleSchema, { maxItems: 10 })),
+})
+
+export const LiveVideoResponseSchema = t.Object({
+  rtmpUrl: t.Optional(
+    t.String({ description: 'Included in the response if an appropriate token is provided' }),
+  ),
+  rtmpsUrl: t.Optional(
+    t.String({ description: 'Included in the response if an appropriate token is provided' }),
+  ),
+  streamKey: t.Optional(
+    t.String({
+      description:
+        'RTMP stream key to use to stream into this live video. Included in the response if an appropriate token is provided',
+    }),
+  ),
+  saveReplay: t.Optional(t.Boolean()),
+  replaySettings: t.Optional(LiveVideoReplaySettingsSchema),
+  permanentLive: t.Optional(
+    t.Boolean({ description: 'User can stream multiple times in a permanent live' }),
+  ),
+  latencyMode: t.Optional(LiveVideoLatencyModeSchema),
+  dvrWindow: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 9007199254740991,
+      description:
+        '**PeerTube >= 8.2** How far back viewers can rewind the live, in seconds. `0` means DVR is disabled.\n',
+    }),
+  ),
+  schedules: t.Optional(t.Array(LiveScheduleSchema, { maxItems: 10 })),
+})
+
+export const TokenSessionSchema = t.Object({
+  id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  currentSession: t.Optional(t.Boolean({ description: 'Is this session the current one?' })),
+  loginDevice: t.Optional(t.String({ description: 'Device used to login' })),
+  loginIP: t.Optional(t.String({ format: 'ipv4', description: 'IP address used to login' })),
+  loginDate: t.Optional(t.Date({ description: 'Date of the login' })),
+  lastActivityDevice: t.Optional(t.String()),
+  lastActivityIP: t.Optional(t.String({ format: 'ipv4' })),
+  lastActivityDate: t.Optional(t.Date()),
+  createdAt: t.Optional(t.Date()),
+})
+
+export const RequestTwoFactorResponseSchema = t.Object({
+  otpRequest: t.Optional(
+    t.Object({
+      requestToken: t.Optional(
+        t.String({ description: 'The token to send to confirm this request' }),
+      ),
+      secret: t.Optional(t.String({ description: 'The OTP secret' })),
+      uri: t.Optional(t.String({ description: 'The OTP URI' })),
+    }),
+  ),
+})
+
+export const VideoStudioCreateTaskSchema = t.Array(
+  t.Union([
+    t.Object(
+      {
+        name: t.Optional(t.Literal('cut')),
+        options: t.Optional(
+          t.Object({
+            start: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+            end: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+          }),
+        ),
+      },
+      { title: 'cut' },
+    ),
+    t.Object(
+      {
+        name: t.Optional(t.Literal('add-intro')),
+        options: t.Optional(t.Object({ file: t.Optional(t.File()) })),
+      },
+      { title: 'add-intro' },
+    ),
+    t.Object(
+      {
+        name: t.Optional(t.Literal('add-outro')),
+        options: t.Optional(t.Object({ file: t.Optional(t.File()) })),
+      },
+      { title: 'add-outro' },
+    ),
+    t.Object(
+      {
+        name: t.Optional(t.Literal('add-watermark')),
+        options: t.Optional(t.Object({ file: t.Optional(t.File()) })),
+      },
+      { title: 'add-watermark' },
+    ),
+    t.Object(
+      {
+        name: t.Optional(t.Literal('remove-segments')),
+        options: t.Optional(
+          t.Object({
+            segments: t.Array(
+              t.Object({
+                start: t.Integer({ minimum: 0, maximum: 9007199254740991 }),
+                end: t.Integer({ minimum: 1, maximum: 9007199254740991 }),
+              }),
+              { minItems: 1 },
+            ),
+          }),
+        ),
+      },
+      { title: 'remove-segments' },
+    ),
+  ]),
+)
+
+export const LiveVideoSessionResponseSchema = t.Object({
+  id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  startDate: t.Optional(t.Date({ description: 'Start date of the live session' })),
+  endDate: t.Optional(t.Union([t.Date({ description: 'End date of the live session' }), t.Null()])),
+  error: t.Optional(
+    t.Union([
+      t.UnionEnum([1, 2, 3, 4, 5], {
+        description:
+          'Error type if an error occurred during the live session:\n  - `1`: Bad socket health (transcoding is too slow)\n  - `2`: Max duration exceeded\n  - `3`: Quota exceeded\n  - `4`: Quota FFmpeg error\n  - `5`: Video has been blacklisted during the live\n',
+        default: undefined,
+      }),
+      t.Null(),
+    ]),
+  ),
+  replayVideo: t.Optional(
+    t.Object(
+      {
+        id: t.Optional(t.Number()),
+        uuid: t.Optional(UUIDv4Schema),
+        shortUUID: t.Optional(ShortUUIDSchema),
+      },
+      { description: 'Video replay information' },
+    ),
+  ),
+})
+
+export const PlaybackMetricCreateSchema = t.Object({
+  playerMode: t.UnionEnum(['p2p-media-loader', 'web-video'], { default: undefined }),
+  resolution: t.Optional(t.Number({ description: 'Current player video resolution' })),
+  fps: t.Optional(t.Number({ description: 'Current player video fps' })),
+  p2pEnabled: t.Boolean(),
+  p2pPeers: t.Optional(
+    t.Number({ description: "P2P peers connected (doesn't include WebSeed peers)" }),
+  ),
+  resolutionChanges: t.Number({
+    description: 'How many resolution changes occurred since the last metric creation',
+  }),
+  bufferStalled: t.Optional(
+    t.Number({
+      description: 'How many times buffer has been stalled since the last metric creation',
+    }),
+  ),
+  errors: t.Number({ description: 'How many errors occurred since the last metric creation' }),
+  downloadedBytesP2P: t.Number({
+    description: 'How many bytes were downloaded with P2P since the last metric creation',
+  }),
+  downloadedBytesHTTP: t.Number({
+    description: 'How many bytes were downloaded with HTTP since the last metric creation',
+  }),
+  uploadedBytesP2P: t.Number({
+    description: 'How many bytes were uploaded with P2P since the last metric creation',
+  }),
+  videoId: t.Union([IdSchema, UUIDv4Schema, ShortUUIDSchema]),
+})
+
+export const RunnerRegistrationTokenSchema = t.Object({
+  id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  registrationToken: t.Optional(t.String()),
+  createdAt: t.Optional(t.Date()),
+  updatedAt: t.Optional(t.Date()),
+  registeredRunnersCount: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+})
+
+export const RunnerSchema = t.Object({
+  id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  name: t.Optional(t.String()),
+  description: t.Optional(t.String()),
+  ip: t.Optional(t.String()),
+  updatedAt: t.Optional(t.Date()),
+  createdAt: t.Optional(t.Date()),
+  lastContact: t.Optional(t.Date()),
+  version: t.Optional(
+    t.Union([
+      t.String({
+        example: '0.4.0',
+        description:
+          'Version of the runner, sent when it registers or requests jobs. `null` if the runner never sent its version',
+      }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const RunnerVersionSchema = t.String({
+  pattern: '^\\d+\\.\\d+\\.\\d+(-(rc|alpha|beta)\\.\\d+)?$',
+  example: '0.4.0',
+  description: 'Version of the runner, updated on the runner model if provided',
+})
+
+export const RunnerJobTypeSchema = t.UnionEnum(
+  [
+    'vod-web-video-transcoding',
+    'vod-hls-transcoding',
+    'vod-audio-merge-transcoding',
+    'live-rtmp-hls-transcoding',
+  ],
+  { default: undefined },
+)
+
+export const RunnerJobStateSchema = t.UnionEnum([1, 2, 3, 4, 5, 6, 7, 8], {
+  description:
+    'The runner job state:\n  - `1` Pending\n  - `2` Processing\n  - `3` Completed\n  - `4` Errored\n  - `5` Waiting for a parent job\n  - `6` Cancelled\n  - `7` Parent had an error\n  - `8` Parent has been cancelled\n',
+  default: undefined,
+})
+
+export const RunnerJobStateConstantSchema = t.Object({
+  id: t.Optional(RunnerJobStateSchema),
+  label: t.Optional(t.String({ example: 'Processing' })),
+})
+
+export const RunnerJobPayloadSchema = t.Union([
+  t.Object(
+    {
+      input: t.Optional(t.Object({ videoFileUrl: t.Optional(t.String()) })),
+      output: t.Optional(
+        t.Object({ resolution: t.Optional(t.Number()), fps: t.Optional(t.Number()) }),
+      ),
+    },
+    { title: 'VOD web video transcoding' },
+  ),
+  t.Object(
+    {
+      input: t.Optional(t.Object({ videoFileUrl: t.Optional(t.String()) })),
+      output: t.Optional(
+        t.Object({ resolution: t.Optional(t.Number()), fps: t.Optional(t.Number()) }),
+      ),
+    },
+    { title: 'VOD HLS transcoding' },
+  ),
+  t.Object(
+    {
+      input: t.Optional(
+        t.Object({ audioFileUrl: t.Optional(t.String()), previewFileUrl: t.Optional(t.String()) }),
+      ),
+      output: t.Optional(
+        t.Object({ resolution: t.Optional(t.Number()), fps: t.Optional(t.Number()) }),
+      ),
+    },
+    { title: 'VOD audio merge transcoding' },
+  ),
+])
+
+export const RunnerJobSchema = t.Object({
+  uuid: t.Optional(UUIDv4Schema),
+  type: t.Optional(RunnerJobTypeSchema),
+  state: t.Optional(RunnerJobStateConstantSchema),
+  payload: t.Optional(RunnerJobPayloadSchema),
+  failures: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'Number of times a remote runner failed to process this job. After too many failures, the job in "error" state',
+    }),
+  ),
+  error: t.Optional(
+    t.Union([t.String({ description: 'Error message if the job is errored' }), t.Null()]),
+  ),
+  progress: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Percentage progress' }),
+  ),
+  priority: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Job priority (less has more priority)' }),
+  ),
+  updatedAt: t.Optional(t.Date()),
+  createdAt: t.Optional(t.Date()),
+  startedAt: t.Optional(t.Date()),
+  finishedAt: t.Optional(t.Date()),
+  parent: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          type: t.Optional(RunnerJobTypeSchema),
+          state: t.Optional(RunnerJobStateConstantSchema),
+          uuid: t.Optional(UUIDv4Schema),
+        },
+        { description: 'If job has a parent job' },
+      ),
+      t.Null(),
+    ]),
+  ),
+  runner: t.Optional(
+    t.Union([
+      t.Object(
+        {
+          id: t.Optional(t.Number()),
+          name: t.Optional(t.String()),
+          description: t.Optional(t.String()),
+        },
+        { description: 'If job is associated to a runner' },
+      ),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const RunnerJobAdminSchema = t.Intersect([
+  RunnerJobSchema,
+  t.Object({ privatePayload: t.Optional(t.Object({})) }),
+])
+
+export const WatchedWordsListsSchema = t.Object({
+  id: t.Optional(IdSchema),
+  listName: t.Optional(t.String()),
+  words: t.Optional(t.Array(t.String())),
+  subscriptionUrl: t.Optional(t.Union([t.String({ format: 'url' }), t.Null()])),
+  updatedAt: t.Optional(t.Date({ example: '2021-05-04T08:01:01.502Z' })),
+  createdAt: t.Optional(t.Date({ example: '2021-05-04T08:01:01.502Z' })),
+})
+
+export const WatchedWordsSubscriptionSchema = t.Object({
+  id: t.Optional(IdSchema),
+  name: t.Optional(t.String()),
+  url: t.Optional(t.String({ format: 'url' })),
+  importedWordsCount: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+  lastSyncAt: t.Optional(t.Union([t.Date({ example: '2021-05-04T08:01:01.502Z' }), t.Null()])),
+  state: t.Optional(
+    t.Object({
+      id: t.Optional(t.UnionEnum([1, 2, 3, 4], { default: undefined })),
+      label: t.Optional(t.String()),
+    }),
+  ),
+  updatedAt: t.Optional(t.Date({ example: '2021-05-04T08:01:01.502Z' })),
+  createdAt: t.Optional(t.Date({ example: '2021-05-04T08:01:01.502Z' })),
+})
+
+export const VideoPasswordSchema = t.Object({
+  id: t.Optional(IdSchema),
+  password: t.Optional(t.String({ minLength: 2 })),
+  videoId: t.Optional(IdSchema),
+})
+
+export const VideoPasswordListSchema = t.Object({
+  total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  data: t.Optional(t.Array(VideoPasswordSchema)),
+})
+
+export const VideoEmbedPrivacySchema = t.UnionEnum([1, 2, 3, 4], {
+  description:
+    'The video embed privacy level:\n  - `1` All allowed: anyone can embed the video\n  - `2` Allowlist: only the domains in the allowlist can embed the video\n  - `3` Remote restrictions: the remote instance has restrictions on where the video can be embedded\n  - `4` Nobody can embed this video\n',
+  default: undefined,
+})
+
+export const PlayerThemeSchema = t.UnionEnum(['galaxy', 'lucide'], {
+  description: 'The player theme to use',
+  default: undefined,
+})
+
+export const PlayerThemeChannelSettingSchema = t.UnionEnum(
+  ['instance-default', 'galaxy', 'lucide'],
+  {
+    description:
+      'Player theme setting for a channel:\n  - `instance-default` Use the instance default theme\n  - `galaxy` Use the galaxy theme\n  - `lucide` Use the lucide theme\n',
+    default: undefined,
+  },
+)
+
+export const PlayerThemeVideoSettingSchema = t.UnionEnum(
+  ['channel-default', 'instance-default', 'galaxy', 'lucide'],
+  {
+    description:
+      'Player theme setting for a video:\n  - `channel-default` Use the channel default theme\n  - `instance-default` Use the instance default theme\n  - `galaxy` Use the galaxy theme\n  - `lucide` Use the lucide theme\n',
+    default: undefined,
+  },
+)
+
+export const PlayerVideoSettingsSchema = t.Object(
+  { theme: t.Optional(PlayerThemeVideoSettingSchema) },
+  { description: 'Player settings for a video' },
+)
+
+export const PlayerChannelSettingsSchema = t.Object(
+  { theme: t.Optional(PlayerThemeChannelSettingSchema) },
+  { description: 'Player settings for a channel' },
+)
+
+export const PlayerVideoSettingsUpdateSchema = t.Object(
+  { theme: PlayerThemeVideoSettingSchema },
+  { description: 'Player settings update for a video' },
+)
+
+export const PlayerChannelSettingsUpdateSchema = t.Object(
+  { theme: PlayerThemeChannelSettingSchema },
+  { description: 'Player settings update for a channel' },
+)
+
+export const VideoChannelCollaboratorStateSchema = t.UnionEnum([1, 2], {
+  description: 'The user import state:\n  - `1`: Pending\n  - `2`: Accepted\n',
+  default: undefined,
+})
+
+export const VideoChannelCollaboratorSchema = t.Object(
+  {
+    id: t.Optional(IdSchema),
+    account: t.Optional(AccountSummarySchema),
+    state: t.Optional(
+      t.Object({
+        id: t.Optional(VideoChannelCollaboratorStateSchema),
+        label: t.Optional(t.String()),
+      }),
+    ),
+    createdAt: t.Optional(t.Date()),
+    updatedAt: t.Optional(t.Date()),
+  },
+  { description: 'Representation of a channel collaboration' },
+)

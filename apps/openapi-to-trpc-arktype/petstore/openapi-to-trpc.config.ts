@@ -1,3 +1,5 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-export default defineConfig({ input: '../../../openapi/petstore.json', schema: 'arktype' })
+// Swagger Petstore - OpenAPI 3.0 1.0.27, official OpenAPI spec:
+// https://petstore3.swagger.io/api/v3/openapi.json
+export default defineConfig({ input: 'https://petstore3.swagger.io/api/v3/openapi.json', schema: 'arktype' })

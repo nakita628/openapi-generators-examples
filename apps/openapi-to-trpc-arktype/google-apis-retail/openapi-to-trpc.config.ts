@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Retail API v2alpha, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/retail/v2alpha/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/retail/v2alpha/openapi.yaml', schema: 'arktype' })

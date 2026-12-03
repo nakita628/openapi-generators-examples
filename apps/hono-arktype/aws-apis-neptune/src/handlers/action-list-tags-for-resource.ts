@@ -1,0 +1,65 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { StringSchema } from '../components'
+
+export const actionListTagsForResourceHandler = new Hono()
+  .get(
+    '/#Action=ListTagsForResource',
+    sValidator(
+      'query',
+      type({
+        ResourceName: 'string',
+        'Filters?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            type(
+              type({
+                Name: type(StringSchema).and(
+                  type('unknown').describe('This parameter is not currently supported.'),
+                ),
+                Values: type(
+                  type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(type(StringSchema).and('unknown')).array(),
+                  ),
+                ).and(type('unknown').describe('This parameter is not currently supported.')),
+              }).describe('This type is not currently supported.'),
+            ).and('unknown'),
+          ).array(),
+        ),
+        Action: "'ListTagsForResource'",
+        Version: "'2014-10-31'",
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=ListTagsForResource',
+    sValidator('query', type({ Action: "'ListTagsForResource'", Version: "'2014-10-31'" })),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

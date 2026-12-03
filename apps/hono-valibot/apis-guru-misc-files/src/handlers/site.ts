@@ -1,0 +1,1088 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const siteHandler = new Hono()
+  .get('/site', (c) => { throw new Error('Not implemented') })
+  .patch(
+    '/site',
+    sValidator(
+      'form',
+      v.partial(
+        v.object({
+          active_sftp_host_key_id: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Id of the currently selected custom SFTP Host Key'),
+          ),
+          allow_bundle_names: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Are manual Bundle names allowed?'),
+          ),
+          allowed_2fa_method_bypass_for_ftp_sftp_dav: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?',
+            ),
+          ),
+          allowed_2fa_method_sms: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is SMS two factor authentication allowed?'),
+          ),
+          allowed_2fa_method_totp: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is TOTP two factor authentication allowed?'),
+          ),
+          allowed_2fa_method_u2f: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is U2F two factor authentication allowed?'),
+          ),
+          allowed_2fa_method_webauthn: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is WebAuthn two factor authentication allowed?'),
+          ),
+          allowed_2fa_method_yubi: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is yubikey two factor authentication allowed?'),
+          ),
+          allowed_countries: v.pipe(
+            v.string(),
+            v.description('Comma seperated list of allowed Country codes'),
+          ),
+          allowed_ips: v.pipe(v.string(), v.description('List of allowed IP addresses')),
+          ask_about_overwrites: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If false, rename conflicting files instead of asking for overwrite confirmation.  Only applies to web interface.',
+            ),
+          ),
+          bundle_activity_notifications: v.pipe(
+            v.string(),
+            v.description('Do Bundle owners receive activity notifications?'),
+          ),
+          bundle_expiration: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Site-wide Bundle expiration in days'),
+          ),
+          bundle_password_required: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Do Bundles require password protection?'),
+          ),
+          bundle_registration_notifications: v.pipe(
+            v.string(),
+            v.description('Do Bundle owners receive registration notification?'),
+          ),
+          bundle_require_share_recipient: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Do Bundles require recipients for sharing?'),
+          ),
+          bundle_upload_receipt_notifications: v.pipe(
+            v.string(),
+            v.description('Do Bundle uploaders receive upload confirmation notifications?'),
+          ),
+          bundle_watermark_attachment_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in bundle_watermark_attachment'),
+          ),
+          bundle_watermark_attachment_file: v.file(),
+          bundle_watermark_value: v.pipe(
+            v.object({}),
+            v.description(
+              'Preview watermark settings applied to all bundle items. Uses the same keys as Behavior.value',
+            ),
+          ),
+          color2_left: v.pipe(v.string(), v.description('Page link and button color')),
+          color2_link: v.pipe(v.string(), v.description('Top bar link color')),
+          color2_text: v.pipe(v.string(), v.description('Page link and button color')),
+          color2_top: v.pipe(v.string(), v.description('Top bar background color')),
+          color2_top_text: v.pipe(v.string(), v.description('Top bar text color')),
+          custom_namespace: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is this site using a custom namespace for users?'),
+          ),
+          days_to_retain_backups: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Number of days to keep deleted files'),
+          ),
+          default_time_zone: v.pipe(v.string(), v.description('Site default time zone')),
+          desktop_app: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is the desktop app enabled?'),
+          ),
+          desktop_app_session_ip_pinning: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is desktop app session IP pinning enabled?'),
+          ),
+          desktop_app_session_lifetime: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Desktop app session lifetime (in hours)'),
+          ),
+          disable_2fa_with_delay: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If set to true, we will begin the process of disabling 2FA on this site.',
+            ),
+          ),
+          disable_files_certificate_generation: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If set, Files.com will not set the CAA records required to generate future SSL certificates for this domain.',
+            ),
+          ),
+          disable_password_reset: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is password reset disabled?'),
+          ),
+          disable_users_from_inactivity_period_days: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description(
+              'If greater than zero, users will unable to login if they do not show activity within this number of days.',
+            ),
+          ),
+          disallowed_countries: v.pipe(
+            v.string(),
+            v.description('Comma seperated list of disallowed Country codes'),
+          ),
+          domain: v.pipe(v.string(), v.description('Custom domain')),
+          domain_hsts_header: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'Send HSTS (HTTP Strict Transport Security) header when visitors access the site via a custom domain?',
+            ),
+          ),
+          domain_letsencrypt_chain: v.pipe(
+            v.string(),
+            v.description('Letsencrypt chain to use when registering SSL Certificate for domain.'),
+          ),
+          email: v.pipe(v.string(), v.description('Main email for this site')),
+          folder_permissions_groups_only: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If true, permissions for this site must be bound to a group (not a user). Otherwise, permissions must be bound to a user.',
+            ),
+          ),
+          ftp_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is FTP enabled?'),
+          ),
+          icon128_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in icon128'),
+          ),
+          icon128_file: v.file(),
+          icon16_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in icon16'),
+          ),
+          icon16_file: v.file(),
+          icon32_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in icon32'),
+          ),
+          icon32_file: v.file(),
+          icon48_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in icon48'),
+          ),
+          icon48_file: v.file(),
+          immutable_files: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Are files protected from modification?'),
+          ),
+          include_password_in_welcome_email: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Include password in emails to new users?'),
+          ),
+          language: v.pipe(v.string(), v.description('Site default language')),
+          ldap_base_dn: v.pipe(
+            v.string(),
+            v.description('Base DN for looking up users in LDAP server'),
+          ),
+          ldap_domain: v.pipe(
+            v.string(),
+            v.description('Domain name that will be appended to usernames'),
+          ),
+          ldap_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Main LDAP setting: is LDAP enabled?'),
+          ),
+          ldap_group_action: v.pipe(
+            v.string(),
+            v.description('Should we sync groups from LDAP server?'),
+          ),
+          ldap_group_exclusion: v.pipe(
+            v.string(),
+            v.description(
+              'Comma or newline separated list of group names (with optional wildcards) to exclude when syncing.',
+            ),
+          ),
+          ldap_group_inclusion: v.pipe(
+            v.string(),
+            v.description(
+              'Comma or newline separated list of group names (with optional wildcards) to include when syncing.',
+            ),
+          ),
+          ldap_host: v.pipe(v.string(), v.description('LDAP host')),
+          ldap_host_2: v.pipe(v.string(), v.description('LDAP backup host')),
+          ldap_host_3: v.pipe(v.string(), v.description('LDAP backup host')),
+          ldap_password_change: v.pipe(v.string(), v.description('New LDAP password.')),
+          ldap_password_change_confirmation: v.pipe(
+            v.string(),
+            v.description('Confirm new LDAP password.'),
+          ),
+          ldap_port: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('LDAP port'),
+          ),
+          ldap_secure: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Use secure LDAP?'),
+          ),
+          ldap_type: v.pipe(v.string(), v.description('LDAP type')),
+          ldap_user_action: v.pipe(
+            v.string(),
+            v.description('Should we sync users from LDAP server?'),
+          ),
+          ldap_user_include_groups: v.pipe(
+            v.string(),
+            v.description(
+              'Comma or newline separated list of group names (with optional wildcards) - if provided, only users in these groups will be added or synced.',
+            ),
+          ),
+          ldap_username: v.pipe(
+            v.string(),
+            v.description('Username for signing in to LDAP server.'),
+          ),
+          ldap_username_field: v.pipe(v.string(), v.description('LDAP username field')),
+          login_help_text: v.pipe(v.string(), v.description('Login help text')),
+          logo_delete: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('If true, will delete the file stored in logo'),
+          ),
+          logo_file: v.file(),
+          max_prior_passwords: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Number of prior passwords to disallow'),
+          ),
+          mobile_app: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is the mobile app enabled?'),
+          ),
+          mobile_app_session_ip_pinning: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is mobile app session IP pinning enabled?'),
+          ),
+          mobile_app_session_lifetime: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Mobile app session lifetime (in hours)'),
+          ),
+          motd_text: v.pipe(
+            v.string(),
+            v.description('A message to show users when they connect via FTP or SFTP.'),
+          ),
+          motd_use_for_ftp: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Show message to users connecting via FTP'),
+          ),
+          motd_use_for_sftp: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Show message to users connecting via SFTP'),
+          ),
+          name: v.pipe(v.string(), v.description('Site name')),
+          non_sso_groups_allowed: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If true, groups can be manually created / modified / deleted by Site Admins. Otherwise, groups can only be managed via your SSO provider.',
+            ),
+          ),
+          non_sso_users_allowed: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If true, users can be manually created / modified / deleted by Site Admins. Otherwise, users can only be managed via your SSO provider.',
+            ),
+          ),
+          office_integration_available: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Allow users to use Office for the web?'),
+          ),
+          office_integration_type: v.pipe(
+            v.string(),
+            v.description(
+              'Office integration application used to edit and view the MS Office documents',
+            ),
+          ),
+          opt_out_global: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Use servers in the USA only?'),
+          ),
+          overage_notify: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Notify site email of overages?'),
+          ),
+          password_min_length: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Shortest password length for users'),
+          ),
+          password_require_letter: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Require a letter in passwords?'),
+          ),
+          password_require_mixed: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Require lower and upper case letters in passwords?'),
+          ),
+          password_require_number: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Require a number in passwords?'),
+          ),
+          password_require_special: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Require special characters in password?'),
+          ),
+          password_require_unbreached: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'Require passwords that have not been previously breached? (see https://haveibeenpwned.com/)',
+            ),
+          ),
+          password_requirements_apply_to_bundles: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              "Require bundles' passwords, and passwords for other items (inboxes, public shares, etc.) to conform to the same requirements as users' passwords?",
+            ),
+          ),
+          password_validity_days: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Number of days password is valid'),
+          ),
+          pin_all_remote_servers_to_site_region: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'If true, we will ensure that all internal communications with any remote server are made through the primary region of the site. This setting overrides individual remote server settings.',
+            ),
+          ),
+          reply_to_email: v.pipe(v.string(), v.description('Reply-to email for this site')),
+          require_2fa: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Require two-factor authentication for all users?'),
+          ),
+          require_2fa_user_type: v.pipe(
+            v.string(),
+            v.description(
+              'What type of user is required to use two-factor authentication (when require_2fa is set to `true` for this site)?',
+            ),
+          ),
+          session_expiry: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.description('Session expiry in hours'),
+          ),
+          session_expiry_minutes: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Session expiry in minutes'),
+          ),
+          session_pinned_by_ip: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'Are sessions locked to the same IP? (i.e. do users need to log in again if they change IPs?)',
+            ),
+          ),
+          sftp_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is SFTP enabled?'),
+          ),
+          sftp_host_key_type: v.pipe(v.string(), v.description('Sftp Host Key Type')),
+          sftp_insecure_ciphers: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description(
+              'Are Insecure Ciphers allowed for SFTP?  Note:  Settting TLS Disabled -> True will always allow insecure ciphers for SFTP as well.  Enabling this is insecure.',
+            ),
+          ),
+          sftp_user_root_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Use user FTP roots also for SFTP?'),
+          ),
+          sharing_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Allow bundle creation'),
+          ),
+          show_request_access_link: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Show request access link for users without access?  Currently unused.'),
+          ),
+          site_footer: v.pipe(v.string(), v.description('Custom site footer text')),
+          site_header: v.pipe(v.string(), v.description('Custom site header text')),
+          smtp_address: v.pipe(v.string(), v.description('SMTP server hostname or IP')),
+          smtp_authentication: v.pipe(v.string(), v.description('SMTP server authentication type')),
+          smtp_from: v.pipe(
+            v.string(),
+            v.description('From address to use when mailing through custom SMTP'),
+          ),
+          smtp_password: v.pipe(v.string(), v.description('Password for SMTP server.')),
+          smtp_port: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('SMTP server port'),
+          ),
+          smtp_username: v.pipe(v.string(), v.description('SMTP server username')),
+          ssl_required: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Is SSL required?  Disabling this is insecure.'),
+          ),
+          subdomain: v.pipe(v.string(), v.description('Site subdomain')),
+          tls_disabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Are Insecure TLS and SFTP Ciphers allowed?  Enabling this is insecure.'),
+          ),
+          uploads_via_email_authentication: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Do incoming emails in the Inboxes require checking for SPF/DKIM/DMARC?'),
+          ),
+          use_provided_modified_at: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Allow uploaders to set `provided_modified_at` for uploaded files?'),
+          ),
+          user_lockout: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Will users be locked out after incorrect login attempts?'),
+          ),
+          user_lockout_lock_period: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('How many hours to lock user out for failed password?'),
+          ),
+          user_lockout_tries: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description(
+              'Number of login tries within `user_lockout_within` hours before users are locked out',
+            ),
+          ),
+          user_lockout_within: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description('Number of hours for user lockout window'),
+          ),
+          user_requests_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Enable User Requests feature'),
+          ),
+          user_requests_notify_admins: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Send email to site admins when a user request is received?'),
+          ),
+          welcome_custom_text: v.pipe(
+            v.string(),
+            v.description('Custom text send in user welcome email'),
+          ),
+          welcome_email_cc: v.pipe(
+            v.string(),
+            v.description('Include this email in welcome emails if enabled'),
+          ),
+          welcome_email_enabled: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Will the welcome email be sent to new users?'),
+          ),
+          welcome_email_subject: v.pipe(
+            v.string(),
+            v.description('Include this email subject in welcome emails if enabled'),
+          ),
+          welcome_screen: v.pipe(v.string(), v.description('Does the welcome screen appear?')),
+          windows_mode_ftp: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.description('Does FTP user Windows emulation mode?'),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/site/api_keys',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          user_id: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(-2147483648),
+            v.maxValue(2147483647),
+          ),
+          cursor: v.string(),
+          per_page: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(-2147483648),
+            v.maxValue(2147483647),
+          ),
+          sort_by: v.object({}),
+          filter: v.object({}),
+          filter_gt: v.object({}),
+          filter_gteq: v.object({}),
+          filter_like: v.object({}),
+          filter_lt: v.object({}),
+          filter_lteq: v.object({}),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/site/api_keys',
+    sValidator(
+      'form',
+      v.object({
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('User-supplied description of API key.'),
+            v.metadata({ examples: ['example'] }),
+          ),
+        ),
+        expires_at: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ),
+            v.description('API Key expiration date'),
+            v.metadata({ examples: ['2000-01-01T01:00:00Z'] }),
+          ),
+        ),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('Internal name for the API Key.  For your use.'),
+            v.metadata({ examples: ['My Main API Key'] }),
+          ),
+        ),
+        path: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('Folder path restriction for this api key.'),
+            v.metadata({ examples: ['shared/docs'] }),
+          ),
+        ),
+        permission_set: v.pipe(
+          v.optional(
+            v.picklist([
+              'none',
+              'full',
+              'desktop_app',
+              'sync_app',
+              'office_integration',
+              'mobile_app',
+            ]),
+            'full',
+          ),
+          v.description(
+            'Permissions for this API Key.  Keys with the `desktop_app` permission set only have the ability to do the functions provided in our Desktop App (File and Share Link operations).  Additional permission sets may become available in the future, such as for a Site Admin to give a key with no administrator privileges.  If you have ideas for permission sets, please let us know.',
+          ),
+          v.metadata({ examples: ['full'] }),
+        ),
+        user_id: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            v.description(
+              "User ID.  Provide a value of `0` to operate the current session's user.",
+            ),
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/site/dns_records',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          cursor: v.string(),
+          per_page: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(-2147483648),
+            v.maxValue(2147483647),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/site/ip_addresses',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          cursor: v.string(),
+          per_page: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(-2147483648),
+            v.maxValue(2147483647),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/site/test-webhook',
+    sValidator(
+      'form',
+      v.object({
+        action: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('action for test body'),
+            v.metadata({ examples: ['test'] }),
+          ),
+        ),
+        body: v.optional(
+          v.pipe(
+            v.object({}),
+            v.description('Additional body parameters.'),
+            v.metadata({ examples: [{ 'test-param': 'testvalue' }] }),
+          ),
+        ),
+        encoding: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('HTTP encoding method.  Can be JSON, XML, or RAW (form data).'),
+            v.metadata({ examples: ['RAW'] }),
+          ),
+        ),
+        headers: v.optional(
+          v.pipe(
+            v.object({}),
+            v.description('Additional request headers.'),
+            v.metadata({ examples: [{ 'x-test-header': 'testvalue' }] }),
+          ),
+        ),
+        method: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('HTTP method(GET or POST).'),
+            v.metadata({ examples: ['GET'] }),
+          ),
+        ),
+        url: v.pipe(
+          v.string(),
+          v.description('URL for testing the webhook.'),
+          v.metadata({ examples: ['https://www.site.com/...'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/site/usage', (c) => { throw new Error('Not implemented') })

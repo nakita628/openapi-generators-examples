@@ -1,0 +1,29 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { GoogleBytestreamMediaSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const mediaRouter = t.router({
+  postMediaResourceName: t.procedure
+    .input(
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+        resourceName: 'string',
+      }),
+    )
+    .output(GoogleBytestreamMediaSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

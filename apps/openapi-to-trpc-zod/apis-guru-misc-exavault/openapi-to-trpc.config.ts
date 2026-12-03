@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// ExaVault 2.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/exavault.com/2.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/exavault.com/2.0/openapi.yaml', schema: 'zod' })

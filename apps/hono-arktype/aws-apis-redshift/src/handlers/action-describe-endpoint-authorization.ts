@@ -1,0 +1,72 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const actionDescribeEndpointAuthorizationHandler = new Hono()
+  .get(
+    '/#Action=DescribeEndpointAuthorization',
+    sValidator(
+      'query',
+      type({
+        'ClusterIdentifier?': type('string').narrow(
+          (data, ctx) =>
+            [...data].length <= 2147483647 || ctx.mustBe('at most 2147483647 characters'),
+        ),
+        'Account?': type('string').narrow(
+          (data, ctx) =>
+            [...data].length <= 2147483647 || ctx.mustBe('at most 2147483647 characters'),
+        ),
+        'Grantee?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'MaxRecords?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'Marker?': type('string').narrow(
+          (data, ctx) =>
+            [...data].length <= 2147483647 || ctx.mustBe('at most 2147483647 characters'),
+        ),
+        Action: "'DescribeEndpointAuthorization'",
+        Version: "'2012-12-01'",
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DescribeEndpointAuthorization',
+    sValidator(
+      'query',
+      type({
+        'MaxRecords?': 'string',
+        'Marker?': 'string',
+        Action: "'DescribeEndpointAuthorization'",
+        Version: "'2012-12-01'",
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,154 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { QueryOutputBodySchema } from '../components'
+
+const t = initTRPC.create()
+
+export const queryRouter = t.router({
+  getQuery: t.procedure
+    .input(
+      v.object({
+        limit: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+        ),
+        time: v.optional(
+          v.pipe(
+            v.union([
+              v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ),
+                v.description('RFC3339 timestamp.'),
+              ),
+              v.pipe(v.number(), v.description('Unix timestamp in seconds.')),
+            ]),
+            v.description('Timestamp in RFC3339 format or Unix timestamp in seconds.'),
+          ),
+        ),
+        query: v.string(),
+        timeout: v.optional(
+          v.pipe(
+            v.union([
+              v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/,
+                  ),
+                ),
+                v.description(
+                  'Human-readable form such as 15s or 2m30s. Supported units are ms (milliseconds), s (seconds), m (minutes), h (hours), d (days), w (weeks) and y (years).',
+                ),
+              ),
+              v.pipe(
+                v.pipe(
+                  v.number(),
+                  v.minValue(-3.4028234663852886e38),
+                  v.maxValue(3.4028234663852886e38),
+                ),
+                v.description('Fractional number of seconds.'),
+              ),
+            ]),
+            v.description('Duration in human-readable or numeric format.'),
+          ),
+        ),
+        lookback_delta: v.optional(
+          v.pipe(
+            v.union([
+              v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/,
+                  ),
+                ),
+                v.description(
+                  'Human-readable form such as 15s or 2m30s. Supported units are ms (milliseconds), s (seconds), m (minutes), h (hours), d (days), w (weeks) and y (years).',
+                ),
+              ),
+              v.pipe(
+                v.pipe(
+                  v.number(),
+                  v.minValue(-3.4028234663852886e38),
+                  v.maxValue(3.4028234663852886e38),
+                ),
+                v.description('Fractional number of seconds.'),
+              ),
+            ]),
+            v.description('Duration in human-readable or numeric format.'),
+          ),
+        ),
+        stats: v.optional(v.string()),
+        cost: v.optional(v.boolean()),
+        max_series: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+        ),
+        max_samples_read: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+        ),
+        max_query_duration: v.optional(
+          v.pipe(
+            v.union([
+              v.pipe(
+                v.pipe(
+                  v.string(),
+                  v.regex(
+                    /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/,
+                  ),
+                ),
+                v.description(
+                  'Human-readable form such as 15s or 2m30s. Supported units are ms (milliseconds), s (seconds), m (minutes), h (hours), d (days), w (weeks) and y (years).',
+                ),
+              ),
+              v.pipe(
+                v.pipe(
+                  v.number(),
+                  v.minValue(-3.4028234663852886e38),
+                  v.maxValue(3.4028234663852886e38),
+                ),
+                v.description('Fractional number of seconds.'),
+              ),
+            ]),
+            v.description('Duration in human-readable or numeric format.'),
+          ),
+        ),
+      }),
+    )
+    .output(QueryOutputBodySchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postQuery: t.procedure.output(QueryOutputBodySchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+})

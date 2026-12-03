@@ -1,0 +1,28200 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getApiKey() {
+  return ['api'] as const
+}
+
+export function getWebcronKey() {
+  return ['webcron'] as const
+}
+
+export function getPostApiV1LoginMutationKey() {
+  return ['api', '/api/v1/login', 'POST'] as const
+}
+
+export function getPostApiV1LoginMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.login.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.login.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.login.post>[0]
+      options: Parameters<typeof client.api.v1.login.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LoginMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.login.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Login<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.login.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.login.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.login.post>[0]
+          options: Parameters<typeof client.api.v1.login.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LoginMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ActivitiesQueryKey(
+  options: Parameters<typeof client.api.v1.activities.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/activities', keyArgs] as const
+}
+
+export function getApiV1ActivitiesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.activities.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.activities.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.activities.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ActivitiesQueryKey>
+  >({
+    queryKey: getApiV1ActivitiesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.activities.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Activities<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.activities.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.activities.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ActivitiesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.activities.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ActivitiesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1ActivitiesDownloadEntityActivityIdQueryKey(
+  params: Parameters<typeof client.api.v1.activities.download_entity>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.activities.download_entity>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/activities/download_entity/{activity_id}', params, keyArgs] as const
+}
+
+export function getApiV1ActivitiesDownloadEntityActivityIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.activities.download_entity>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.activities.download_entity>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ActivitiesDownloadEntityActivityIdQueryKey>
+  >({
+    queryKey: getApiV1ActivitiesDownloadEntityActivityIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.activities
+        .download_entity(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ActivitiesDownloadEntityActivityId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.activities.download_entity>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.activities.download_entity>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ActivitiesDownloadEntityActivityIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.activities.download_entity>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ActivitiesDownloadEntityActivityIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1ActivitiesEntityMutationKey() {
+  return ['api', '/api/v1/activities/entity', 'POST'] as const
+}
+
+export function getPostApiV1ActivitiesEntityMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.entity.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.activities.entity.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.activities.entity.post>[0]
+      options: Parameters<typeof client.api.v1.activities.entity.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ActivitiesEntityMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.activities.entity.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ActivitiesEntity<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.entity.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.activities.entity.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.activities.entity.post>[0]
+          options: Parameters<typeof client.api.v1.activities.entity.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ActivitiesEntityMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ActivitiesNotesMutationKey() {
+  return ['api', '/api/v1/activities/notes', 'POST'] as const
+}
+
+export function getPostApiV1ActivitiesNotesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.notes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.activities.notes.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.activities.notes.post>[0]
+      options: Parameters<typeof client.api.v1.activities.notes.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ActivitiesNotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.activities.notes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ActivitiesNotes<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.activities.notes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.activities.notes.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.activities.notes.post>[0]
+          options: Parameters<typeof client.api.v1.activities.notes.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ActivitiesNotesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PasskeysLoginOptionsMutationKey() {
+  return ['api', '/api/v1/passkeys/login/options', 'POST'] as const
+}
+
+export function getPostApiV1PasskeysLoginOptionsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.passkeys.login.options.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.passkeys.login.options.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.passkeys.login.options.post>[0]
+      options?: Parameters<typeof client.api.v1.passkeys.login.options.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PasskeysLoginOptionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.passkeys.login.options.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PasskeysLoginOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.passkeys.login.options.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.passkeys.login.options.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.passkeys.login.options.post>[0]
+          options?: Parameters<typeof client.api.v1.passkeys.login.options.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PasskeysLoginOptionsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SettingsPasskeysQueryKey() {
+  return ['api', '/api/v1/settings/passkeys'] as const
+}
+
+export function getApiV1SettingsPasskeysQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.settings.passkeys.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SettingsPasskeysQueryKey>
+  >({
+    queryKey: getApiV1SettingsPasskeysQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.settings.passkeys.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SettingsPasskeys<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.settings.passkeys.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SettingsPasskeysQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.settings.passkeys.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SettingsPasskeysQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1SettingsPasskeysMutationKey() {
+  return ['api', '/api/v1/settings/passkeys', 'POST'] as const
+}
+
+export function getPostApiV1SettingsPasskeysMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.settings.passkeys.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.settings.passkeys.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.settings.passkeys.post>[0]
+      options: Parameters<typeof client.api.v1.settings.passkeys.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SettingsPasskeysMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.settings.passkeys.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SettingsPasskeys<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.settings.passkeys.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.settings.passkeys.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.settings.passkeys.post>[0]
+          options: Parameters<typeof client.api.v1.settings.passkeys.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SettingsPasskeysMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1SettingsPasskeysOptionsMutationKey() {
+  return ['api', '/api/v1/settings/passkeys/options', 'POST'] as const
+}
+
+export function getPostApiV1SettingsPasskeysOptionsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.settings.passkeys.options.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.settings.passkeys.options.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.settings.passkeys.options.post>[0]
+      options: Parameters<typeof client.api.v1.settings.passkeys.options.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SettingsPasskeysOptionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.settings.passkeys.options.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SettingsPasskeysOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.settings.passkeys.options.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.settings.passkeys.options.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.settings.passkeys.options.post>[0]
+          options: Parameters<typeof client.api.v1.settings.passkeys.options.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SettingsPasskeysOptionsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1SettingsPasskeysPasskeyMutationKey() {
+  return ['api', '/api/v1/settings/passkeys/{passkey}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1SettingsPasskeysPasskeyMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.settings.passkeys>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1SettingsPasskeysPasskeyMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.settings.passkeys(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1SettingsPasskeysPasskey<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.settings.passkeys>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.settings.passkeys>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1SettingsPasskeysPasskeyMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1RefreshMutationKey() {
+  return ['api', '/api/v1/refresh', 'POST'] as const
+}
+
+export function getPostApiV1RefreshMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.refresh.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.refresh.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.refresh.post>[0]
+      options: Parameters<typeof client.api.v1.refresh.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RefreshMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.refresh.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Refresh<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.refresh.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.refresh.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.refresh.post>[0]
+          options: Parameters<typeof client.api.v1.refresh.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RefreshMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1YodleeRefreshMutationKey() {
+  return ['api', '/api/v1/yodlee/refresh', 'POST'] as const
+}
+
+export function getPostApiV1YodleeRefreshMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.yodlee.refresh.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.yodlee.refresh.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.yodlee.refresh.post>[0]
+      options: Parameters<typeof client.api.v1.yodlee.refresh.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1YodleeRefreshMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.yodlee.refresh.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1YodleeRefresh<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.yodlee.refresh.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.yodlee.refresh.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.yodlee.refresh.post>[0]
+          options: Parameters<typeof client.api.v1.yodlee.refresh.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1YodleeRefreshMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankIntegrationsQueryKey(
+  options: Parameters<typeof client.api.v1.bank_integrations.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_integrations', keyArgs] as const
+}
+
+export function getApiV1BankIntegrationsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.bank_integrations.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankIntegrationsQueryKey>
+  >({
+    queryKey: getApiV1BankIntegrationsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_integrations.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankIntegrations<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_integrations.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankIntegrationsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_integrations.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1BankIntegrationsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1BankIntegrationsMutationKey() {
+  return ['api', '/api/v1/bank_integrations', 'POST'] as const
+}
+
+export function getPostApiV1BankIntegrationsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_integrations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_integrations.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_integrations.post>[0]
+      options: Parameters<typeof client.api.v1.bank_integrations.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankIntegrationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankIntegrations<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_integrations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_integrations.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_integrations.post>[0]
+          options: Parameters<typeof client.api.v1.bank_integrations.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankIntegrationsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankIntegrationsIdQueryKey(
+  params: Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_integrations/{id}', params, keyArgs] as const
+}
+
+export function getApiV1BankIntegrationsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankIntegrationsIdQueryKey>
+  >({
+    queryKey: getApiV1BankIntegrationsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_integrations(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankIntegrationsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankIntegrationsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankIntegrationsIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1BankIntegrationsIdMutationKey() {
+  return ['api', '/api/v1/bank_integrations/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1BankIntegrationsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_integrations>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1BankIntegrationsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1BankIntegrationsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1BankIntegrationsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1BankIntegrationsIdMutationKey() {
+  return ['api', '/api/v1/bank_integrations/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1BankIntegrationsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_integrations>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1BankIntegrationsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1BankIntegrationsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1BankIntegrationsIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankIntegrationsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_integrations/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1BankIntegrationsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankIntegrationsIdEditQueryKey>
+  >({
+    queryKey: getApiV1BankIntegrationsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_integrations(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankIntegrationsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankIntegrationsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_integrations>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankIntegrationsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1BankIntegrationsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.bank_integrations.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_integrations/create', keyArgs] as const
+}
+
+export function getApiV1BankIntegrationsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.bank_integrations.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankIntegrationsCreateQueryKey>
+  >({
+    queryKey: getApiV1BankIntegrationsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_integrations.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankIntegrationsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_integrations.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankIntegrationsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_integrations.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1BankIntegrationsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1BankIntegrationsBulkMutationKey() {
+  return ['api', '/api/v1/bank_integrations/bulk', 'POST'] as const
+}
+
+export function getPostApiV1BankIntegrationsBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_integrations.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_integrations.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.bank_integrations.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankIntegrationsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankIntegrationsBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_integrations.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_integrations.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.bank_integrations.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankIntegrationsBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1BankIntegrationsRefreshAccountsMutationKey() {
+  return ['api', '/api/v1/bank_integrations/refresh_accounts', 'POST'] as const
+}
+
+export function getPostApiV1BankIntegrationsRefreshAccountsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.refresh_accounts.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_integrations.refresh_accounts.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.bank_integrations.refresh_accounts.post>[0]
+      options: Parameters<typeof client.api.v1.bank_integrations.refresh_accounts.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankIntegrationsRefreshAccountsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations.refresh_accounts.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankIntegrationsRefreshAccounts<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_integrations.refresh_accounts.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_integrations.refresh_accounts.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.bank_integrations.refresh_accounts.post>[0]
+          options: Parameters<typeof client.api.v1.bank_integrations.refresh_accounts.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankIntegrationsRefreshAccountsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1BankIntegrationsRemoveAccountAccIdMutationKey() {
+  return ['api', '/api/v1/bank_integrations/remove_account/{acc_id}', 'POST'] as const
+}
+
+export function getPostApiV1BankIntegrationsRemoveAccountAccIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_integrations.remove_account>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']
+      >[0]
+      options: Parameters<
+        ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankIntegrationsRemoveAccountAccIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations
+        .remove_account(params)
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankIntegrationsRemoveAccountAccId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations.remove_account>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.bank_integrations.remove_account>['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankIntegrationsRemoveAccountAccIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1BankIntegrationsGetTransactionsAccIdMutationKey() {
+  return ['api', '/api/v1/bank_integrations/get_transactions/{acc_id}', 'POST'] as const
+}
+
+export function getPostApiV1BankIntegrationsGetTransactionsAccIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_integrations.get_transactions>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']
+      >[0]
+      options: Parameters<
+        ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankIntegrationsGetTransactionsAccIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_integrations
+        .get_transactions(params)
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankIntegrationsGetTransactionsAccId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_integrations.get_transactions>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.bank_integrations.get_transactions>['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankIntegrationsGetTransactionsAccIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionsQueryKey(
+  options: Parameters<typeof client.api.v1.bank_transactions.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transactions', keyArgs] as const
+}
+
+export function getApiV1BankTransactionsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.bank_transactions.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionsQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_transactions.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transactions.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_transactions.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1BankTransactionsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1BankTransactionsMutationKey() {
+  return ['api', '/api/v1/bank_transactions', 'POST'] as const
+}
+
+export function getPostApiV1BankTransactionsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_transactions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transactions.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_transactions.post>[0]
+      options: Parameters<typeof client.api.v1.bank_transactions.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankTransactionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transactions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankTransactions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.bank_transactions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transactions.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_transactions.post>[0]
+          options: Parameters<typeof client.api.v1.bank_transactions.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankTransactionsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionsIdQueryKey(
+  params: Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transactions/{id}', params, keyArgs] as const
+}
+
+export function getApiV1BankTransactionsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionsIdQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_transactions(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankTransactionsIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1BankTransactionsIdMutationKey() {
+  return ['api', '/api/v1/bank_transactions/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1BankTransactionsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_transactions>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1BankTransactionsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transactions(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1BankTransactionsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transactions>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1BankTransactionsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1BankTransactionsIdMutationKey() {
+  return ['api', '/api/v1/bank_transactions/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1BankTransactionsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_transactions>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1BankTransactionsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transactions(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1BankTransactionsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transactions>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1BankTransactionsIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transactions/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1BankTransactionsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionsIdEditQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_transactions(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transactions>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_transactions>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankTransactionsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1BankTransactionsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.bank_transactions.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transactions/create', keyArgs] as const
+}
+
+export function getApiV1BankTransactionsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.bank_transactions.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionsCreateQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_transactions.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transactions.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_transactions.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1BankTransactionsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1BankTransactionsBulkMutationKey() {
+  return ['api', '/api/v1/bank_transactions/bulk', 'POST'] as const
+}
+
+export function getPostApiV1BankTransactionsBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transactions.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_transactions.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.bank_transactions.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankTransactionsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transactions.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankTransactionsBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transactions.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_transactions.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.bank_transactions.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankTransactionsBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1BankTransactionsMatchMutationKey() {
+  return ['api', '/api/v1/bank_transactions/match', 'POST'] as const
+}
+
+export function getPostApiV1BankTransactionsMatchMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.match.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transactions.match.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_transactions.match.post>[0]
+      options: Parameters<typeof client.api.v1.bank_transactions.match.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankTransactionsMatchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transactions.match.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankTransactionsMatch<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transactions.match.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transactions.match.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_transactions.match.post>[0]
+          options: Parameters<typeof client.api.v1.bank_transactions.match.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankTransactionsMatchMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionRulesQueryKey(
+  options: Parameters<typeof client.api.v1.bank_transaction_rules.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transaction_rules', keyArgs] as const
+}
+
+export function getApiV1BankTransactionRulesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.bank_transaction_rules.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionRulesQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionRulesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_transaction_rules.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionRules<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionRulesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_transaction_rules.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1BankTransactionRulesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1BankTransactionRulesMutationKey() {
+  return ['api', '/api/v1/bank_transaction_rules', 'POST'] as const
+}
+
+export function getPostApiV1BankTransactionRulesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_transaction_rules.post>[0]
+      options: Parameters<typeof client.api.v1.bank_transaction_rules.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankTransactionRulesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transaction_rules.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankTransactionRules<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_transaction_rules.post>[0]
+          options: Parameters<typeof client.api.v1.bank_transaction_rules.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankTransactionRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionRulesIdQueryKey(
+  params: Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transaction_rules/{id}', params, keyArgs] as const
+}
+
+export function getApiV1BankTransactionRulesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionRulesIdQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionRulesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_transaction_rules(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionRulesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionRulesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankTransactionRulesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1BankTransactionRulesIdMutationKey() {
+  return ['api', '/api/v1/bank_transaction_rules/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1BankTransactionRulesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_transaction_rules>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1BankTransactionRulesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transaction_rules(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1BankTransactionRulesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1BankTransactionRulesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1BankTransactionRulesIdMutationKey() {
+  return ['api', '/api/v1/bank_transaction_rules/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1BankTransactionRulesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.bank_transaction_rules>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1BankTransactionRulesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .bank_transaction_rules(params)
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1BankTransactionRulesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1BankTransactionRulesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1BankTransactionRulesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transaction_rules/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1BankTransactionRulesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionRulesIdEditQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionRulesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .bank_transaction_rules(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionRulesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.bank_transaction_rules>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionRulesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.bank_transaction_rules>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankTransactionRulesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1BankTransactionRulesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.bank_transaction_rules.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/bank_transaction_rules/create', keyArgs] as const
+}
+
+export function getApiV1BankTransactionRulesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.bank_transaction_rules.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1BankTransactionRulesCreateQueryKey>
+  >({
+    queryKey: getApiV1BankTransactionRulesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.bank_transaction_rules.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1BankTransactionRulesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1BankTransactionRulesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.bank_transaction_rules.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1BankTransactionRulesCreateQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1BankTransactionRulesBulkMutationKey() {
+  return ['api', '/api/v1/bank_transaction_rules/bulk', 'POST'] as const
+}
+
+export function getPostApiV1BankTransactionRulesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.bank_transaction_rules.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.bank_transaction_rules.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1BankTransactionRulesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.bank_transaction_rules.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1BankTransactionRulesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.bank_transaction_rules.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.bank_transaction_rules.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.bank_transaction_rules.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1BankTransactionRulesBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsTotalsMutationKey() {
+  return ['api', '/api/v1/charts/totals', 'POST'] as const
+}
+
+export function getPostApiV1ChartsTotalsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.charts.totals.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.charts.totals.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.totals.post>[0]
+      options: Parameters<typeof client.api.v1.charts.totals.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsTotalsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.totals.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsTotals<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.charts.totals.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.totals.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.totals.post>[0]
+          options: Parameters<typeof client.api.v1.charts.totals.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsTotalsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsTotalsV2MutationKey() {
+  return ['api', '/api/v1/charts/totals_v2', 'POST'] as const
+}
+
+export function getPostApiV1ChartsTotalsV2MutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.charts.totals_v2.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.totals_v2.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.totals_v2.post>[0]
+      options: Parameters<typeof client.api.v1.charts.totals_v2.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsTotalsV2MutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.totals_v2.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsTotalsV2<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.charts.totals_v2.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.totals_v2.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.totals_v2.post>[0]
+          options: Parameters<typeof client.api.v1.charts.totals_v2.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsTotalsV2MutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsChartSummaryV2MutationKey() {
+  return ['api', '/api/v1/charts/chart_summary_v2', 'POST'] as const
+}
+
+export function getPostApiV1ChartsChartSummaryV2MutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.chart_summary_v2.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.chart_summary_v2.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.chart_summary_v2.post>[0]
+      options: Parameters<typeof client.api.v1.charts.chart_summary_v2.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsChartSummaryV2MutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.chart_summary_v2.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsChartSummaryV2<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.chart_summary_v2.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.chart_summary_v2.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.chart_summary_v2.post>[0]
+          options: Parameters<typeof client.api.v1.charts.chart_summary_v2.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsChartSummaryV2MutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsCalculatedFieldsMutationKey() {
+  return ['api', '/api/v1/charts/calculated_fields', 'POST'] as const
+}
+
+export function getPostApiV1ChartsCalculatedFieldsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.calculated_fields.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.calculated_fields.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.calculated_fields.post>[0]
+      options: Parameters<typeof client.api.v1.charts.calculated_fields.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsCalculatedFieldsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.calculated_fields.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsCalculatedFields<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.calculated_fields.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.calculated_fields.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.calculated_fields.post>[0]
+          options: Parameters<typeof client.api.v1.charts.calculated_fields.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsCalculatedFieldsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientGatewayTokensQueryKey(
+  options: Parameters<typeof client.api.v1.client_gateway_tokens.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/client_gateway_tokens', keyArgs] as const
+}
+
+export function getApiV1ClientGatewayTokensQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.client_gateway_tokens.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientGatewayTokensQueryKey>
+  >({
+    queryKey: getApiV1ClientGatewayTokensQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.client_gateway_tokens.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientGatewayTokens<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientGatewayTokensQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.client_gateway_tokens.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ClientGatewayTokensQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ClientGatewayTokensMutationKey() {
+  return ['api', '/api/v1/client_gateway_tokens', 'POST'] as const
+}
+
+export function getPostApiV1ClientGatewayTokensMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.client_gateway_tokens.post>[0]
+      options: Parameters<typeof client.api.v1.client_gateway_tokens.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientGatewayTokensMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.client_gateway_tokens.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientGatewayTokens<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.client_gateway_tokens.post>[0]
+          options: Parameters<typeof client.api.v1.client_gateway_tokens.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientGatewayTokensMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientGatewayTokensIdQueryKey(
+  params: Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/client_gateway_tokens/{id}', params, keyArgs] as const
+}
+
+export function getApiV1ClientGatewayTokensIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientGatewayTokensIdQueryKey>
+  >({
+    queryKey: getApiV1ClientGatewayTokensIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .client_gateway_tokens(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientGatewayTokensId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientGatewayTokensIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ClientGatewayTokensIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1ClientGatewayTokensIdMutationKey() {
+  return ['api', '/api/v1/client_gateway_tokens/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ClientGatewayTokensIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.client_gateway_tokens>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ClientGatewayTokensIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.client_gateway_tokens(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ClientGatewayTokensId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ClientGatewayTokensIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ClientGatewayTokensIdMutationKey() {
+  return ['api', '/api/v1/client_gateway_tokens/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ClientGatewayTokensIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.client_gateway_tokens>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ClientGatewayTokensIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .client_gateway_tokens(params)
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ClientGatewayTokensId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ClientGatewayTokensIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientGatewayTokensIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/client_gateway_tokens/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1ClientGatewayTokensIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientGatewayTokensIdEditQueryKey>
+  >({
+    queryKey: getApiV1ClientGatewayTokensIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .client_gateway_tokens(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientGatewayTokensIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.client_gateway_tokens>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientGatewayTokensIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.client_gateway_tokens>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ClientGatewayTokensIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ClientGatewayTokensCreateQueryKey(
+  options: Parameters<typeof client.api.v1.client_gateway_tokens.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/client_gateway_tokens/create', keyArgs] as const
+}
+
+export function getApiV1ClientGatewayTokensCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.client_gateway_tokens.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientGatewayTokensCreateQueryKey>
+  >({
+    queryKey: getApiV1ClientGatewayTokensCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.client_gateway_tokens.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientGatewayTokensCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.client_gateway_tokens.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientGatewayTokensCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.client_gateway_tokens.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ClientGatewayTokensCreateQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1CompaniesQueryKey(
+  options: Parameters<typeof client.api.v1.companies.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/companies', keyArgs] as const
+}
+
+export function getApiV1CompaniesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.companies.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.companies.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.companies.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompaniesQueryKey>
+  >({
+    queryKey: getApiV1CompaniesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.companies.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Companies<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.companies.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.companies.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompaniesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.companies.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompaniesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1CompaniesMutationKey() {
+  return ['api', '/api/v1/companies', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.companies.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.companies.post>[0]
+      options: Parameters<typeof client.api.v1.companies.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Companies<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.companies.post>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.companies.post>[0]
+          options: Parameters<typeof client.api.v1.companies.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompaniesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.companies.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/companies/create', keyArgs] as const
+}
+
+export function getApiV1CompaniesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.companies.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.companies.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.companies.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompaniesCreateQueryKey>
+  >({
+    queryKey: getApiV1CompaniesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.companies.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompaniesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.companies.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.companies.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompaniesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.companies.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompaniesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1CompaniesIdQueryKey(
+  params: Parameters<typeof client.api.v1.companies>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.companies>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/companies/{id}', params, keyArgs] as const
+}
+
+export function getApiV1CompaniesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.companies>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.companies>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompaniesIdQueryKey>
+  >({
+    queryKey: getApiV1CompaniesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .companies(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompaniesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompaniesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.companies>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompaniesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1CompaniesIdMutationKey() {
+  return ['api', '/api/v1/companies/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1CompaniesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.companies>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1CompaniesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1CompaniesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.companies>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.companies>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1CompaniesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1CompaniesIdMutationKey() {
+  return ['api', '/api/v1/companies/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1CompaniesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.companies>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1CompaniesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1CompaniesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.companies>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.companies>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1CompaniesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompaniesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.companies>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.companies>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/companies/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1CompaniesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.companies>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.companies>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompaniesIdEditQueryKey>
+  >({
+    queryKey: getApiV1CompaniesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .companies(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompaniesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompaniesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.companies>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CompaniesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1CompaniesIdUploadMutationKey() {
+  return ['api', '/api/v1/companies/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.companies>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompaniesIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.companies>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.companies>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1CompaniesCompanyDefaultMutationKey() {
+  return ['api', '/api/v1/companies/{company}/default', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesCompanyDefaultMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['default']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['default']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.companies>['default']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies>['default']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesCompanyDefaultMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies(params).default.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompaniesCompanyDefault<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['default']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['default']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.companies>['default']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.companies>['default']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesCompanyDefaultMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1CompaniesCurrentMutationKey() {
+  return ['api', '/api/v1/companies/current', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesCurrentMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.current.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.companies.current.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.companies.current.post>[0]
+      options: Parameters<typeof client.api.v1.companies.current.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesCurrentMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies.current.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompaniesCurrent<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.companies.current.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.companies.current.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.companies.current.post>[0]
+          options: Parameters<typeof client.api.v1.companies.current.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesCurrentMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompanyGatewaysQueryKey(
+  options: Parameters<typeof client.api.v1.company_gateways.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/company_gateways', keyArgs] as const
+}
+
+export function getApiV1CompanyGatewaysQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.company_gateways.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompanyGatewaysQueryKey>
+  >({
+    queryKey: getApiV1CompanyGatewaysQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.company_gateways.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompanyGateways<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.company_gateways.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompanyGatewaysQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.company_gateways.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompanyGatewaysQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1CompanyGatewaysMutationKey() {
+  return ['api', '/api/v1/company_gateways', 'POST'] as const
+}
+
+export function getPostApiV1CompanyGatewaysMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_gateways.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.company_gateways.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.company_gateways.post>[0]
+      options: Parameters<typeof client.api.v1.company_gateways.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompanyGatewaysMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_gateways.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompanyGateways<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_gateways.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.company_gateways.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.company_gateways.post>[0]
+          options: Parameters<typeof client.api.v1.company_gateways.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompanyGatewaysMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompanyGatewaysCreateQueryKey(
+  options: Parameters<typeof client.api.v1.company_gateways.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/company_gateways/create', keyArgs] as const
+}
+
+export function getApiV1CompanyGatewaysCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.company_gateways.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompanyGatewaysCreateQueryKey>
+  >({
+    queryKey: getApiV1CompanyGatewaysCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.company_gateways.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompanyGatewaysCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.company_gateways.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompanyGatewaysCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.company_gateways.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompanyGatewaysCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1CompanyGatewaysIdQueryKey(
+  params: Parameters<typeof client.api.v1.company_gateways>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/company_gateways/{id}', params, keyArgs] as const
+}
+
+export function getApiV1CompanyGatewaysIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.company_gateways>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompanyGatewaysIdQueryKey>
+  >({
+    queryKey: getApiV1CompanyGatewaysIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .company_gateways(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompanyGatewaysId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.company_gateways>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompanyGatewaysIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CompanyGatewaysIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1CompanyGatewaysIdMutationKey() {
+  return ['api', '/api/v1/company_gateways/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1CompanyGatewaysIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.company_gateways>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.company_gateways>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1CompanyGatewaysIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_gateways(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1CompanyGatewaysId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.company_gateways>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.company_gateways>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1CompanyGatewaysIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1CompanyGatewaysIdMutationKey() {
+  return ['api', '/api/v1/company_gateways/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1CompanyGatewaysIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.company_gateways>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.company_gateways>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1CompanyGatewaysIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_gateways(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1CompanyGatewaysId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.company_gateways>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.company_gateways>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1CompanyGatewaysIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompanyGatewaysIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.company_gateways>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/company_gateways/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1CompanyGatewaysIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.company_gateways>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompanyGatewaysIdEditQueryKey>
+  >({
+    queryKey: getApiV1CompanyGatewaysIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .company_gateways(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompanyGatewaysIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.company_gateways>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompanyGatewaysIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CompanyGatewaysIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1CompanyGatewaysBulkMutationKey() {
+  return ['api', '/api/v1/company_gateways/bulk', 'POST'] as const
+}
+
+export function getPostApiV1CompanyGatewaysBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.company_gateways.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.company_gateways.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.company_gateways.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompanyGatewaysBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_gateways.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompanyGatewaysBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.company_gateways.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.company_gateways.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.company_gateways.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.company_gateways.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompanyGatewaysBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompanyLedgerQueryKey(
+  options: Parameters<typeof client.api.v1.company_ledger.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/company_ledger', keyArgs] as const
+}
+
+export function getApiV1CompanyLedgerQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.company_ledger.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompanyLedgerQueryKey>
+  >({
+    queryKey: getApiV1CompanyLedgerQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.company_ledger.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompanyLedger<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.company_ledger.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompanyLedgerQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.company_ledger.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CompanyLedgerQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ConnectedAccountMutationKey() {
+  return ['api', '/api/v1/connected_account', 'POST'] as const
+}
+
+export function getPostApiV1ConnectedAccountMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.connected_account.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.connected_account.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.connected_account.post>[0]
+      options: Parameters<typeof client.api.v1.connected_account.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ConnectedAccountMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.connected_account.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ConnectedAccount<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.connected_account.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.connected_account.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.connected_account.post>[0]
+          options: Parameters<typeof client.api.v1.connected_account.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ConnectedAccountMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1DesignsQueryKey(options: Parameters<typeof client.api.v1.designs.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/designs', keyArgs] as const
+}
+
+export function getApiV1DesignsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.designs.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.designs.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.designs.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DesignsQueryKey>
+  >({
+    queryKey: getApiV1DesignsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.designs.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Designs<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.designs.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.designs.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DesignsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.designs.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1DesignsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1DesignsMutationKey() {
+  return ['api', '/api/v1/designs', 'POST'] as const
+}
+
+export function getPostApiV1DesignsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.designs.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.designs.post>[0]
+      options: Parameters<typeof client.api.v1.designs.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1DesignsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.designs.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Designs<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.designs.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.designs.post>[0]
+          options: Parameters<typeof client.api.v1.designs.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1DesignsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1DesignsIdQueryKey(
+  params: Parameters<typeof client.api.v1.designs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.designs>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/designs/{id}', params, keyArgs] as const
+}
+
+export function getApiV1DesignsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.designs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.designs>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DesignsIdQueryKey>
+  >({
+    queryKey: getApiV1DesignsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .designs(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DesignsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.designs>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DesignsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.designs>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1DesignsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1DesignsIdMutationKey() {
+  return ['api', '/api/v1/designs/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1DesignsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.designs>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.designs>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.designs>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1DesignsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.designs(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1DesignsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.designs>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.designs>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.designs>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1DesignsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1DesignsIdMutationKey() {
+  return ['api', '/api/v1/designs/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1DesignsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.designs>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.designs>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.designs>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1DesignsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.designs(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1DesignsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.designs>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.designs>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.designs>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1DesignsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1DesignsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.designs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.designs>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/designs/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1DesignsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.designs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.designs>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DesignsIdEditQueryKey>
+  >({
+    queryKey: getApiV1DesignsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .designs(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DesignsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.designs>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.designs>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DesignsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.designs>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1DesignsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1DesignsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.designs.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/designs/create', keyArgs] as const
+}
+
+export function getApiV1DesignsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.designs.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.designs.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.designs.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DesignsCreateQueryKey>
+  >({
+    queryKey: getApiV1DesignsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.designs.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DesignsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.designs.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.designs.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DesignsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.designs.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1DesignsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1DesignsBulkMutationKey() {
+  return ['api', '/api/v1/designs/bulk', 'POST'] as const
+}
+
+export function getPostApiV1DesignsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.designs.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.designs.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.designs.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1DesignsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.designs.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1DesignsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.designs.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.designs.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.designs.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.designs.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1DesignsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1DocumentsQueryKey(
+  options: Parameters<typeof client.api.v1.documents.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/documents', keyArgs] as const
+}
+
+export function getApiV1DocumentsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.documents.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.documents.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.documents.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.documents.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DocumentsQueryKey>
+  >({
+    queryKey: getApiV1DocumentsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.documents.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Documents<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.documents.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.documents.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.documents.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DocumentsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.documents.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1DocumentsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1EmailsMutationKey() {
+  return ['api', '/api/v1/emails', 'POST'] as const
+}
+
+export function getPostApiV1EmailsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.emails.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.emails.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.emails.post>[0]
+      options: Parameters<typeof client.api.v1.emails.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1EmailsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.emails.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Emails<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.emails.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.emails.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.emails.post>[0]
+          options: Parameters<typeof client.api.v1.emails.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1EmailsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpenseCategoriesQueryKey(
+  options?: Parameters<typeof client.api.v1.expense_categories.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/expense_categories', keyArgs] as const
+}
+
+export function getApiV1ExpenseCategoriesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>['error'], null>,
+>(options?: Parameters<typeof client.api.v1.expense_categories.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpenseCategoriesQueryKey>
+  >({
+    queryKey: getApiV1ExpenseCategoriesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.expense_categories.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpenseCategories<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expense_categories.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpenseCategoriesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.api.v1.expense_categories.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getApiV1ExpenseCategoriesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ExpenseCategoriesMutationKey() {
+  return ['api', '/api/v1/expense_categories', 'POST'] as const
+}
+
+export function getPostApiV1ExpenseCategoriesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.expense_categories.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.expense_categories.post>[0]
+      options: Parameters<typeof client.api.v1.expense_categories.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExpenseCategoriesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expense_categories.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ExpenseCategories<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expense_categories.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.expense_categories.post>[0]
+          options: Parameters<typeof client.api.v1.expense_categories.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExpenseCategoriesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpenseCategoriesCreateQueryKey() {
+  return ['api', '/api/v1/expense_categories/create'] as const
+}
+
+export function getApiV1ExpenseCategoriesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.expense_categories.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpenseCategoriesCreateQueryKey>
+  >({
+    queryKey: getApiV1ExpenseCategoriesCreateQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.expense_categories.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpenseCategoriesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expense_categories.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpenseCategoriesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.expense_categories.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ExpenseCategoriesCreateQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ExpenseCategoriesIdQueryKey(
+  params: Parameters<typeof client.api.v1.expense_categories>[0],
+) {
+  return ['api', '/api/v1/expense_categories/{id}', params] as const
+}
+
+export function getApiV1ExpenseCategoriesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.expense_categories>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpenseCategoriesIdQueryKey>
+  >({
+    queryKey: getApiV1ExpenseCategoriesIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .expense_categories(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpenseCategoriesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.expense_categories>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpenseCategoriesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ExpenseCategoriesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1ExpenseCategoriesIdMutationKey() {
+  return ['api', '/api/v1/expense_categories/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ExpenseCategoriesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.expense_categories>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.expense_categories>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ExpenseCategoriesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expense_categories(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ExpenseCategoriesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.expense_categories>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.expense_categories>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ExpenseCategoriesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ExpenseCategoriesIdMutationKey() {
+  return ['api', '/api/v1/expense_categories/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ExpenseCategoriesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.expense_categories>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.expense_categories>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ExpenseCategoriesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expense_categories(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ExpenseCategoriesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.expense_categories>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.expense_categories>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ExpenseCategoriesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpenseCategoriesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.expense_categories>[0],
+) {
+  return ['api', '/api/v1/expense_categories/{id}/edit', params] as const
+}
+
+export function getApiV1ExpenseCategoriesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.expense_categories>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpenseCategoriesIdEditQueryKey>
+  >({
+    queryKey: getApiV1ExpenseCategoriesIdEditQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .expense_categories(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpenseCategoriesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.expense_categories>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpenseCategoriesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.expense_categories>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ExpenseCategoriesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1ExpenseCategoriesBulkMutationKey() {
+  return ['api', '/api/v1/expense_categories/bulk', 'POST'] as const
+}
+
+export function getPostApiV1ExpenseCategoriesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.expense_categories.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.expense_categories.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.expense_categories.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExpenseCategoriesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expense_categories.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ExpenseCategoriesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.expense_categories.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expense_categories.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.expense_categories.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.expense_categories.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExpenseCategoriesBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpensesQueryKey(
+  options: Parameters<typeof client.api.v1.expenses.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/expenses', keyArgs] as const
+}
+
+export function getApiV1ExpensesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.expenses.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.expenses.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.expenses.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpensesQueryKey>
+  >({
+    queryKey: getApiV1ExpensesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.expenses.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Expenses<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.expenses.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.expenses.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpensesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.expenses.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ExpensesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ExpensesMutationKey() {
+  return ['api', '/api/v1/expenses', 'POST'] as const
+}
+
+export function getPostApiV1ExpensesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.expenses.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.expenses.post>[0]
+      options: Parameters<typeof client.api.v1.expenses.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExpensesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expenses.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Expenses<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.expenses.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.expenses.post>[0]
+          options: Parameters<typeof client.api.v1.expenses.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExpensesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpensesIdQueryKey(
+  params: Parameters<typeof client.api.v1.expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expenses>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/expenses/{id}', params, keyArgs] as const
+}
+
+export function getApiV1ExpensesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expenses>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpensesIdQueryKey>
+  >({
+    queryKey: getApiV1ExpensesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .expenses(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpensesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.expenses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpensesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.expenses>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ExpensesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1ExpensesIdMutationKey() {
+  return ['api', '/api/v1/expenses/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ExpensesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.expenses>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.expenses>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ExpensesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expenses(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ExpensesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.expenses>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.expenses>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ExpensesIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ExpensesIdMutationKey() {
+  return ['api', '/api/v1/expenses/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ExpensesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.expenses>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.expenses>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ExpensesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expenses(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ExpensesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.expenses>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.expenses>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ExpensesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ExpensesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expenses>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/expenses/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1ExpensesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.expenses>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpensesIdEditQueryKey>
+  >({
+    queryKey: getApiV1ExpensesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .expenses(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpensesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.expenses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpensesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.expenses>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ExpensesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ExpensesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.expenses.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/expenses/create', keyArgs] as const
+}
+
+export function getApiV1ExpensesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.expenses.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ExpensesCreateQueryKey>
+  >({
+    queryKey: getApiV1ExpensesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.expenses.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ExpensesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expenses.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ExpensesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.expenses.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ExpensesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ExpensesBulkMutationKey() {
+  return ['api', '/api/v1/expenses/bulk', 'POST'] as const
+}
+
+export function getPostApiV1ExpensesBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.expenses.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.expenses.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.expenses.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExpensesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expenses.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ExpensesBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.expenses.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.expenses.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.expenses.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.expenses.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExpensesBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ExpensesIdUploadMutationKey() {
+  return ['api', '/api/v1/expenses/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1ExpensesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.expenses>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.expenses>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExpensesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.expenses(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ExpensesIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.expenses>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.expenses>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.expenses>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExpensesIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ExportMutationKey() {
+  return ['api', '/api/v1/export', 'POST'] as const
+}
+
+export function getPostApiV1ExportMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.export.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.export.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.export.post>[0]
+      options: Parameters<typeof client.api.v1.export.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.export.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Export<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.export.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.export.post>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.export.post>[0]
+          options: Parameters<typeof client.api.v1.export.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExportMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1GroupSettingsQueryKey(
+  options: Parameters<typeof client.api.v1.group_settings.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/group_settings', keyArgs] as const
+}
+
+export function getApiV1GroupSettingsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.group_settings.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.group_settings.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.group_settings.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1GroupSettingsQueryKey>
+  >({
+    queryKey: getApiV1GroupSettingsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.group_settings.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1GroupSettings<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.group_settings.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.group_settings.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1GroupSettingsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.group_settings.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1GroupSettingsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1GroupSettingsMutationKey() {
+  return ['api', '/api/v1/group_settings', 'POST'] as const
+}
+
+export function getPostApiV1GroupSettingsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.group_settings.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.group_settings.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.group_settings.post>[0]
+      options: Parameters<typeof client.api.v1.group_settings.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1GroupSettingsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.group_settings.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1GroupSettings<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.group_settings.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.group_settings.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.group_settings.post>[0]
+          options: Parameters<typeof client.api.v1.group_settings.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1GroupSettingsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1GroupSettingsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.group_settings.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/group_settings/create', keyArgs] as const
+}
+
+export function getApiV1GroupSettingsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.group_settings.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1GroupSettingsCreateQueryKey>
+  >({
+    queryKey: getApiV1GroupSettingsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.group_settings.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1GroupSettingsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.group_settings.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1GroupSettingsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.group_settings.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1GroupSettingsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1GroupSettingsIdQueryKey(
+  params: Parameters<typeof client.api.v1.group_settings>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.group_settings>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/group_settings/{id}', params, keyArgs] as const
+}
+
+export function getApiV1GroupSettingsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.group_settings>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.group_settings>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1GroupSettingsIdQueryKey>
+  >({
+    queryKey: getApiV1GroupSettingsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .group_settings(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1GroupSettingsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.group_settings>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1GroupSettingsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.group_settings>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1GroupSettingsIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1GroupSettingsIdMutationKey() {
+  return ['api', '/api/v1/group_settings/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1GroupSettingsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.group_settings>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.group_settings>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.group_settings>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1GroupSettingsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.group_settings(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1GroupSettingsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.group_settings>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.group_settings>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.group_settings>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1GroupSettingsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1GroupSettingsIdMutationKey() {
+  return ['api', '/api/v1/group_settings/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1GroupSettingsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.group_settings>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.group_settings>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.group_settings>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1GroupSettingsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.group_settings(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1GroupSettingsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.group_settings>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.group_settings>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.group_settings>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1GroupSettingsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1GroupSettingsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.group_settings>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/group_settings/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1GroupSettingsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.group_settings>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1GroupSettingsIdEditQueryKey>
+  >({
+    queryKey: getApiV1GroupSettingsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .group_settings(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1GroupSettingsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.group_settings>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1GroupSettingsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.group_settings>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1GroupSettingsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1GroupSettingsBulkMutationKey() {
+  return ['api', '/api/v1/group_settings/bulk', 'POST'] as const
+}
+
+export function getPostApiV1GroupSettingsBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.group_settings.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.group_settings.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.group_settings.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1GroupSettingsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.group_settings.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1GroupSettingsBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.group_settings.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.group_settings.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.group_settings.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.group_settings.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1GroupSettingsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1GroupSettingsIdUploadMutationKey() {
+  return ['api', '/api/v1/group_settings/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1GroupSettingsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.group_settings>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1GroupSettingsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.group_settings(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1GroupSettingsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.group_settings>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.group_settings>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1GroupSettingsIdUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PreimportMutationKey() {
+  return ['api', '/api/v1/preimport', 'POST'] as const
+}
+
+export function getPostApiV1PreimportMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.preimport.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.preimport.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.preimport.post>[0]
+      options: Parameters<typeof client.api.v1.preimport.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PreimportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.preimport.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Preimport<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.preimport.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.preimport.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.preimport.post>[0]
+          options: Parameters<typeof client.api.v1.preimport.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PreimportMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ImportMutationKey() {
+  return ['api', '/api/v1/import', 'POST'] as const
+}
+
+export function getPostApiV1ImportMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.import.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.import.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.import.post>[0]
+      options: Parameters<typeof client.api.v1.import.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ImportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.import.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Import<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.import.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.import.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.import.post>[0]
+          options: Parameters<typeof client.api.v1.import.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ImportMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ImportJsonMutationKey() {
+  return ['api', '/api/v1/import_json', 'POST'] as const
+}
+
+export function getPostApiV1ImportJsonMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.import_json.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.import_json.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.import_json.post>[0]
+      options: Parameters<typeof client.api.v1.import_json.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ImportJsonMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.import_json.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ImportJson<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.import_json.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.import_json.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.import_json.post>[0]
+          options: Parameters<typeof client.api.v1.import_json.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ImportJsonMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ConfirmPurchaseMutationKey() {
+  return ['api', '/api/v1/confirm_purchase', 'POST'] as const
+}
+
+export function getPostApiV1ConfirmPurchaseMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.confirm_purchase.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.confirm_purchase.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.confirm_purchase.post>[0]
+      options: Parameters<typeof client.api.v1.confirm_purchase.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ConfirmPurchaseMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.confirm_purchase.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ConfirmPurchase<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.confirm_purchase.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.confirm_purchase.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.confirm_purchase.post>[0]
+          options: Parameters<typeof client.api.v1.confirm_purchase.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ConfirmPurchaseMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ProcessWebhookMutationKey() {
+  return ['api', '/api/v1/process_webhook', 'POST'] as const
+}
+
+export function getPostApiV1ProcessWebhookMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.process_webhook.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.process_webhook.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.process_webhook.post>[0]
+      options: Parameters<typeof client.api.v1.process_webhook.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProcessWebhookMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.process_webhook.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ProcessWebhook<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.process_webhook.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.process_webhook.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.process_webhook.post>[0]
+          options: Parameters<typeof client.api.v1.process_webhook.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProcessWebhookMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClaimLicenseMutationKey() {
+  return ['api', '/api/v1/claim_license', 'POST'] as const
+}
+
+export function getPostApiV1ClaimLicenseMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.claim_license.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.claim_license.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.claim_license.post>[0]
+      options: Parameters<typeof client.api.v1.claim_license.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClaimLicenseMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.claim_license.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClaimLicense<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.claim_license.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.claim_license.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.claim_license.post>[0]
+          options: Parameters<typeof client.api.v1.claim_license.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClaimLicenseMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1LogoutMutationKey() {
+  return ['api', '/api/v1/logout', 'POST'] as const
+}
+
+export function getPostApiV1LogoutMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.logout.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.logout.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.logout.post>[0]
+      options: Parameters<typeof client.api.v1.logout.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LogoutMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.logout.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Logout<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.logout.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.logout.post>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.logout.post>[0]
+          options: Parameters<typeof client.api.v1.logout.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LogoutMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1CompaniesPurgeCompanyMutationKey() {
+  return ['api', '/api/v1/companies/purge/{company}', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesPurgeCompanyMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies.purge>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies.purge>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies.purge>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.companies.purge>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies.purge>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesPurgeCompanyMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies.purge(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompaniesPurgeCompany<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies.purge>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies.purge>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies.purge>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.companies.purge>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.companies.purge>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesPurgeCompanyMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1CompaniesPurgeSaveSettingsCompanyMutationKey() {
+  return ['api', '/api/v1/companies/purge_save_settings/{company}', 'POST'] as const
+}
+
+export function getPostApiV1CompaniesPurgeSaveSettingsCompanyMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.companies.purge_save_settings>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompaniesPurgeSaveSettingsCompanyMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.companies
+        .purge_save_settings(params)
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompaniesPurgeSaveSettingsCompany<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.companies.purge_save_settings>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.companies.purge_save_settings>['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompaniesPurgeSaveSettingsCompanyMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1OneTimeTokenMutationKey() {
+  return ['api', '/api/v1/one_time_token', 'POST'] as const
+}
+
+export function getPostApiV1OneTimeTokenMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.one_time_token.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.one_time_token.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.one_time_token.post>[0]
+      options: Parameters<typeof client.api.v1.one_time_token.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1OneTimeTokenMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.one_time_token.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1OneTimeToken<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.one_time_token.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.one_time_token.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.one_time_token.post>[0]
+          options: Parameters<typeof client.api.v1.one_time_token.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1OneTimeTokenMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentTermsQueryKey(
+  options: Parameters<typeof client.api.v1.payment_terms.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payment_terms', keyArgs] as const
+}
+
+export function getApiV1PaymentTermsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.payment_terms.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentTermsQueryKey>
+  >({
+    queryKey: getApiV1PaymentTermsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.payment_terms.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentTerms<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payment_terms.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentTermsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.payment_terms.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PaymentTermsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PaymentTermsMutationKey() {
+  return ['api', '/api/v1/payment_terms', 'POST'] as const
+}
+
+export function getPostApiV1PaymentTermsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payment_terms.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payment_terms.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.payment_terms.post>[0]
+      options: Parameters<typeof client.api.v1.payment_terms.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentTermsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payment_terms.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PaymentTerms<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payment_terms.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payment_terms.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.payment_terms.post>[0]
+          options: Parameters<typeof client.api.v1.payment_terms.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentTermsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentTermsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.payment_terms.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payment_terms/create', keyArgs] as const
+}
+
+export function getApiV1PaymentTermsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.payment_terms.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentTermsCreateQueryKey>
+  >({
+    queryKey: getApiV1PaymentTermsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.payment_terms.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentTermsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payment_terms.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentTermsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.payment_terms.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PaymentTermsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1PaymentTermsIdQueryKey(
+  params: Parameters<typeof client.api.v1.payment_terms>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payment_terms/{id}', params, keyArgs] as const
+}
+
+export function getApiV1PaymentTermsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.payment_terms>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentTermsIdQueryKey>
+  >({
+    queryKey: getApiV1PaymentTermsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .payment_terms(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentTermsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.payment_terms>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentTermsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PaymentTermsIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1PaymentTermsIdMutationKey() {
+  return ['api', '/api/v1/payment_terms/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1PaymentTermsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.payment_terms>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.payment_terms>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1PaymentTermsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payment_terms(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1PaymentTermsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.payment_terms>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.payment_terms>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1PaymentTermsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1PaymentTermsIdMutationKey() {
+  return ['api', '/api/v1/payment_terms/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1PaymentTermsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.payment_terms>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.payment_terms>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1PaymentTermsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payment_terms(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1PaymentTermsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.payment_terms>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.payment_terms>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1PaymentTermsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentTermsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.payment_terms>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payment_terms/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1PaymentTermsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.payment_terms>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentTermsIdEditQueryKey>
+  >({
+    queryKey: getApiV1PaymentTermsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .payment_terms(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentTermsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.payment_terms>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentTermsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.payment_terms>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PaymentTermsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1PaymentTermsBulkMutationKey() {
+  return ['api', '/api/v1/payment_terms/bulk', 'POST'] as const
+}
+
+export function getPostApiV1PaymentTermsBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.payment_terms.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.payment_terms.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.payment_terms.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentTermsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payment_terms.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PaymentTermsBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.payment_terms.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payment_terms.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.payment_terms.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.payment_terms.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentTermsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PingQueryKey() {
+  return ['api', '/api/v1/ping'] as const
+}
+
+export function getApiV1PingQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.ping.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.ping.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.ping.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.ping.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PingQueryKey>
+  >({
+    queryKey: getApiV1PingQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.ping.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Ping<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.ping.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.ping.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.ping.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PingQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.ping.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PingQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1HealthCheckQueryKey() {
+  return ['api', '/api/v1/health_check'] as const
+}
+
+export function getApiV1HealthCheckQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.health_check.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.health_check.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.health_check.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.health_check.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1HealthCheckQueryKey>
+  >({
+    queryKey: getApiV1HealthCheckQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.health_check.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1HealthCheck<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.health_check.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.health_check.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.health_check.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1HealthCheckQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.health_check.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1HealthCheckQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1LastErrorQueryKey() {
+  return ['api', '/api/v1/last_error'] as const
+}
+
+export function getApiV1LastErrorQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.last_error.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.last_error.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.last_error.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.last_error.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1LastErrorQueryKey>
+  >({
+    queryKey: getApiV1LastErrorQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.last_error.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1LastError<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.last_error.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.last_error.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.last_error.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1LastErrorQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.last_error.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1LastErrorQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PostmarkWebhookMutationKey() {
+  return ['api', '/api/v1/postmark_webhook', 'POST'] as const
+}
+
+export function getPostApiV1PostmarkWebhookMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.postmark_webhook.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.postmark_webhook.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.postmark_webhook.post>[0]
+      options: Parameters<typeof client.api.v1.postmark_webhook.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PostmarkWebhookMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.postmark_webhook.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PostmarkWebhook<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.postmark_webhook.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.postmark_webhook.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.postmark_webhook.post>[0]
+          options: Parameters<typeof client.api.v1.postmark_webhook.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PostmarkWebhookMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PreviewMutationKey() {
+  return ['api', '/api/v1/preview', 'POST'] as const
+}
+
+export function getPostApiV1PreviewMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.preview.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.preview.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.preview.post>[0]
+      options: Parameters<typeof client.api.v1.preview.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PreviewMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.preview.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Preview<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.preview.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.preview.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.preview.post>[0]
+          options: Parameters<typeof client.api.v1.preview.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PreviewMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PreviewPurchaseOrderMutationKey() {
+  return ['api', '/api/v1/preview/purchase_order', 'POST'] as const
+}
+
+export function getPostApiV1PreviewPurchaseOrderMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.preview.purchase_order.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.preview.purchase_order.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.preview.purchase_order.post>[0]
+      options: Parameters<typeof client.api.v1.preview.purchase_order.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PreviewPurchaseOrderMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.preview.purchase_order.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PreviewPurchaseOrder<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.preview.purchase_order.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.preview.purchase_order.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.preview.purchase_order.post>[0]
+          options: Parameters<typeof client.api.v1.preview.purchase_order.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PreviewPurchaseOrderMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringExpensesQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_expenses.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_expenses', keyArgs] as const
+}
+
+export function getApiV1RecurringExpensesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.recurring_expenses.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringExpensesQueryKey>
+  >({
+    queryKey: getApiV1RecurringExpensesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_expenses.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringExpenses<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_expenses.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringExpensesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_expenses.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1RecurringExpensesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1RecurringExpensesMutationKey() {
+  return ['api', '/api/v1/recurring_expenses', 'POST'] as const
+}
+
+export function getPostApiV1RecurringExpensesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_expenses.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_expenses.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_expenses.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringExpensesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_expenses.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringExpenses<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_expenses.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_expenses.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_expenses.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringExpensesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringExpensesIdQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_expenses/{id}', params, keyArgs] as const
+}
+
+export function getApiV1RecurringExpensesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringExpensesIdQueryKey>
+  >({
+    queryKey: getApiV1RecurringExpensesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_expenses(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringExpensesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringExpensesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringExpensesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1RecurringExpensesIdMutationKey() {
+  return ['api', '/api/v1/recurring_expenses/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1RecurringExpensesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1RecurringExpensesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_expenses(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1RecurringExpensesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1RecurringExpensesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1RecurringExpensesIdMutationKey() {
+  return ['api', '/api/v1/recurring_expenses/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1RecurringExpensesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1RecurringExpensesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_expenses(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1RecurringExpensesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1RecurringExpensesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringExpensesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_expenses/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1RecurringExpensesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringExpensesIdEditQueryKey>
+  >({
+    queryKey: getApiV1RecurringExpensesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_expenses(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringExpensesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringExpensesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringExpensesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1RecurringExpensesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_expenses.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_expenses/create', keyArgs] as const
+}
+
+export function getApiV1RecurringExpensesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.recurring_expenses.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringExpensesCreateQueryKey>
+  >({
+    queryKey: getApiV1RecurringExpensesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_expenses.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringExpensesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_expenses.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringExpensesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_expenses.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringExpensesCreateQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1RecurringExpensesBulkMutationKey() {
+  return ['api', '/api/v1/recurring_expenses/bulk', 'POST'] as const
+}
+
+export function getPostApiV1RecurringExpensesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_expenses.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_expenses.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_expenses.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringExpensesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_expenses.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringExpensesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_expenses.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_expenses.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_expenses.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_expenses.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringExpensesBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1RecurringExpensesIdUploadMutationKey() {
+  return ['api', '/api/v1/recurring_expenses/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1RecurringExpensesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_expenses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringExpensesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .recurring_expenses(params)
+        .upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringExpensesIdUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_expenses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']>[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.recurring_expenses>['upload']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringExpensesIdUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringQuotesQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_quotes.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_quotes', keyArgs] as const
+}
+
+export function getApiV1RecurringQuotesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.recurring_quotes.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringQuotesQueryKey>
+  >({
+    queryKey: getApiV1RecurringQuotesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_quotes.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringQuotes<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_quotes.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringQuotesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_quotes.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1RecurringQuotesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1RecurringQuotesMutationKey() {
+  return ['api', '/api/v1/recurring_quotes', 'POST'] as const
+}
+
+export function getPostApiV1RecurringQuotesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_quotes.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_quotes.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_quotes.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringQuotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_quotes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringQuotes<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_quotes.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_quotes.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_quotes.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringQuotesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringQuotesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_quotes.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_quotes/create', keyArgs] as const
+}
+
+export function getApiV1RecurringQuotesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.recurring_quotes.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringQuotesCreateQueryKey>
+  >({
+    queryKey: getApiV1RecurringQuotesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_quotes.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringQuotesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_quotes.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringQuotesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_quotes.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1RecurringQuotesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1RecurringQuotesIdQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_quotes/{id}', params, keyArgs] as const
+}
+
+export function getApiV1RecurringQuotesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringQuotesIdQueryKey>
+  >({
+    queryKey: getApiV1RecurringQuotesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_quotes(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringQuotesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringQuotesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringQuotesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1RecurringQuotesIdMutationKey() {
+  return ['api', '/api/v1/recurring_quotes/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1RecurringQuotesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1RecurringQuotesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_quotes(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1RecurringQuotesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1RecurringQuotesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1RecurringQuotesIdMutationKey() {
+  return ['api', '/api/v1/recurring_quotes/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1RecurringQuotesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1RecurringQuotesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_quotes(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1RecurringQuotesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1RecurringQuotesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringQuotesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_quotes/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1RecurringQuotesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringQuotesIdEditQueryKey>
+  >({
+    queryKey: getApiV1RecurringQuotesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_quotes(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringQuotesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringQuotesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringQuotesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1RecurringQuotesIdUploadMutationKey() {
+  return ['api', '/api/v1/recurring_quotes/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1RecurringQuotesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringQuotesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .recurring_quotes(params)
+        .upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringQuotesIdUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']>[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.recurring_quotes>['upload']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringQuotesIdUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1RecurringQuotesBulkMutationKey() {
+  return ['api', '/api/v1/recurring_quotes/bulk', 'POST'] as const
+}
+
+export function getPostApiV1RecurringQuotesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_quotes.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_quotes.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_quotes.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringQuotesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_quotes.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringQuotesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_quotes.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_quotes.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_quotes.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_quotes.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringQuotesBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsContactsMutationKey() {
+  return ['api', '/api/v1/reports/contacts', 'POST'] as const
+}
+
+export function getPostApiV1ReportsContactsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.contacts.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.contacts.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.contacts.post>[0]
+      options: Parameters<typeof client.api.v1.reports.contacts.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsContactsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.contacts.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsContacts<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.contacts.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.contacts.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.contacts.post>[0]
+          options: Parameters<typeof client.api.v1.reports.contacts.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsContactsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsClientsMutationKey() {
+  return ['api', '/api/v1/reports/clients', 'POST'] as const
+}
+
+export function getPostApiV1ReportsClientsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.clients.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.clients.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.clients.post>[0]
+      options: Parameters<typeof client.api.v1.reports.clients.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsClientsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.clients.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsClients<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.clients.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.clients.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.clients.post>[0]
+          options: Parameters<typeof client.api.v1.reports.clients.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsClientsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsCreditsMutationKey() {
+  return ['api', '/api/v1/reports/credits', 'POST'] as const
+}
+
+export function getPostApiV1ReportsCreditsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.credits.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.credits.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.credits.post>[0]
+      options: Parameters<typeof client.api.v1.reports.credits.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsCreditsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.credits.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsCredits<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.credits.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.credits.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.credits.post>[0]
+          options: Parameters<typeof client.api.v1.reports.credits.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsCreditsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsDocumentsMutationKey() {
+  return ['api', '/api/v1/reports/documents', 'POST'] as const
+}
+
+export function getPostApiV1ReportsDocumentsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.documents.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.documents.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.documents.post>[0]
+      options: Parameters<typeof client.api.v1.reports.documents.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsDocumentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.documents.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsDocuments<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.documents.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.documents.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.documents.post>[0]
+          options: Parameters<typeof client.api.v1.reports.documents.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsDocumentsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsExpensesMutationKey() {
+  return ['api', '/api/v1/reports/expenses', 'POST'] as const
+}
+
+export function getPostApiV1ReportsExpensesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.expenses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.expenses.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.expenses.post>[0]
+      options: Parameters<typeof client.api.v1.reports.expenses.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsExpensesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.expenses.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsExpenses<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.expenses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.expenses.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.expenses.post>[0]
+          options: Parameters<typeof client.api.v1.reports.expenses.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsExpensesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsInvoiceItemsMutationKey() {
+  return ['api', '/api/v1/reports/invoice_items', 'POST'] as const
+}
+
+export function getPostApiV1ReportsInvoiceItemsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.invoice_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.invoice_items.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.invoice_items.post>[0]
+      options: Parameters<typeof client.api.v1.reports.invoice_items.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsInvoiceItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.invoice_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsInvoiceItems<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.invoice_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.invoice_items.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.invoice_items.post>[0]
+          options: Parameters<typeof client.api.v1.reports.invoice_items.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsInvoiceItemsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsInvoicesMutationKey() {
+  return ['api', '/api/v1/reports/invoices', 'POST'] as const
+}
+
+export function getPostApiV1ReportsInvoicesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.invoices.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.invoices.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.invoices.post>[0]
+      options: Parameters<typeof client.api.v1.reports.invoices.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsInvoicesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.invoices.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsInvoices<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.invoices.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.invoices.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.invoices.post>[0]
+          options: Parameters<typeof client.api.v1.reports.invoices.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsInvoicesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsPaymentsMutationKey() {
+  return ['api', '/api/v1/reports/payments', 'POST'] as const
+}
+
+export function getPostApiV1ReportsPaymentsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.payments.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.payments.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.payments.post>[0]
+      options: Parameters<typeof client.api.v1.reports.payments.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsPaymentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.payments.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsPayments<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.payments.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.payments.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.payments.post>[0]
+          options: Parameters<typeof client.api.v1.reports.payments.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsPaymentsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsProductsMutationKey() {
+  return ['api', '/api/v1/reports/products', 'POST'] as const
+}
+
+export function getPostApiV1ReportsProductsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.products.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.products.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.products.post>[0]
+      options: Parameters<typeof client.api.v1.reports.products.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsProductsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.products.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsProducts<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.products.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.products.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.products.post>[0]
+          options: Parameters<typeof client.api.v1.reports.products.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsProductsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsProductSalesMutationKey() {
+  return ['api', '/api/v1/reports/product_sales', 'POST'] as const
+}
+
+export function getPostApiV1ReportsProductSalesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.product_sales.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.product_sales.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.product_sales.post>[0]
+      options: Parameters<typeof client.api.v1.reports.product_sales.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsProductSalesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.product_sales.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsProductSales<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.product_sales.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.product_sales.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.product_sales.post>[0]
+          options: Parameters<typeof client.api.v1.reports.product_sales.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsProductSalesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsProfitlossMutationKey() {
+  return ['api', '/api/v1/reports/profitloss', 'POST'] as const
+}
+
+export function getPostApiV1ReportsProfitlossMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.profitloss.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.profitloss.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.profitloss.post>[0]
+      options: Parameters<typeof client.api.v1.reports.profitloss.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsProfitlossMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.profitloss.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsProfitloss<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.profitloss.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.profitloss.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.profitloss.post>[0]
+          options: Parameters<typeof client.api.v1.reports.profitloss.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsProfitlossMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsQuoteItemsMutationKey() {
+  return ['api', '/api/v1/reports/quote_items', 'POST'] as const
+}
+
+export function getPostApiV1ReportsQuoteItemsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.quote_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.quote_items.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.quote_items.post>[0]
+      options: Parameters<typeof client.api.v1.reports.quote_items.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsQuoteItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.quote_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsQuoteItems<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.quote_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.quote_items.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.quote_items.post>[0]
+          options: Parameters<typeof client.api.v1.reports.quote_items.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsQuoteItemsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsQuotesMutationKey() {
+  return ['api', '/api/v1/reports/quotes', 'POST'] as const
+}
+
+export function getPostApiV1ReportsQuotesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.reports.quotes.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.quotes.post>[0]
+      options: Parameters<typeof client.api.v1.reports.quotes.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsQuotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.quotes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsQuotes<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.quotes.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.quotes.post>[0]
+          options: Parameters<typeof client.api.v1.reports.quotes.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsQuotesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsRecurringInvoicesMutationKey() {
+  return ['api', '/api/v1/reports/recurring_invoices', 'POST'] as const
+}
+
+export function getPostApiV1ReportsRecurringInvoicesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoices.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoices.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.recurring_invoices.post>[0]
+      options: Parameters<typeof client.api.v1.reports.recurring_invoices.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsRecurringInvoicesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.recurring_invoices.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsRecurringInvoices<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoices.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoices.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.recurring_invoices.post>[0]
+          options: Parameters<typeof client.api.v1.reports.recurring_invoices.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsRecurringInvoicesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsTasksMutationKey() {
+  return ['api', '/api/v1/reports/tasks', 'POST'] as const
+}
+
+export function getPostApiV1ReportsTasksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.tasks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.reports.tasks.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.tasks.post>[0]
+      options: Parameters<typeof client.api.v1.reports.tasks.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsTasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.tasks.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsTasks<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.tasks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.tasks.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.tasks.post>[0]
+          options: Parameters<typeof client.api.v1.reports.tasks.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsTasksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsActivitiesMutationKey() {
+  return ['api', '/api/v1/reports/activities', 'POST'] as const
+}
+
+export function getPostApiV1ReportsActivitiesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.activities.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.activities.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.activities.post>[0]
+      options: Parameters<typeof client.api.v1.reports.activities.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsActivitiesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.activities.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsActivities<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.activities.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.activities.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.activities.post>[0]
+          options: Parameters<typeof client.api.v1.reports.activities.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsActivitiesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsClientContactsMutationKey() {
+  return ['api', '/api/v1/reports/client_contacts', 'POST'] as const
+}
+
+export function getPostApiV1ReportsClientContactsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_contacts.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.client_contacts.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.client_contacts.post>[0]
+      options: Parameters<typeof client.api.v1.reports.client_contacts.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsClientContactsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.client_contacts.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsClientContacts<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_contacts.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.client_contacts.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.client_contacts.post>[0]
+          options: Parameters<typeof client.api.v1.reports.client_contacts.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsClientContactsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsArDetailReportMutationKey() {
+  return ['api', '/api/v1/reports/ar_detail_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsArDetailReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.ar_detail_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.ar_detail_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.ar_detail_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.ar_detail_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsArDetailReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.ar_detail_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsArDetailReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.ar_detail_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.ar_detail_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.ar_detail_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.ar_detail_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsArDetailReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsArSummaryReportMutationKey() {
+  return ['api', '/api/v1/reports/ar_summary_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsArSummaryReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.ar_summary_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.ar_summary_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.ar_summary_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.ar_summary_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsArSummaryReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.ar_summary_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsArSummaryReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.ar_summary_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.ar_summary_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.ar_summary_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.ar_summary_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsArSummaryReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsClientBalanceReportMutationKey() {
+  return ['api', '/api/v1/reports/client_balance_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsClientBalanceReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_balance_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.client_balance_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.client_balance_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.client_balance_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsClientBalanceReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.client_balance_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsClientBalanceReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_balance_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.client_balance_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.client_balance_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.client_balance_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsClientBalanceReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsClientSalesReportMutationKey() {
+  return ['api', '/api/v1/reports/client_sales_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsClientSalesReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_sales_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.client_sales_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.client_sales_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.client_sales_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsClientSalesReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.client_sales_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsClientSalesReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_sales_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.client_sales_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.client_sales_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.client_sales_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsClientSalesReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsTaxSummaryReportMutationKey() {
+  return ['api', '/api/v1/reports/tax_summary_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsTaxSummaryReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.tax_summary_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.tax_summary_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.tax_summary_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.tax_summary_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsTaxSummaryReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.tax_summary_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsTaxSummaryReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.tax_summary_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.tax_summary_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.tax_summary_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.tax_summary_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsTaxSummaryReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsTaxPeriodReportMutationKey() {
+  return ['api', '/api/v1/reports/tax_period_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsTaxPeriodReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.tax_period_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.tax_period_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.tax_period_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.tax_period_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsTaxPeriodReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.tax_period_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsTaxPeriodReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.tax_period_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.tax_period_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.tax_period_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.tax_period_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsTaxPeriodReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsUserSalesReportMutationKey() {
+  return ['api', '/api/v1/reports/user_sales_report', 'POST'] as const
+}
+
+export function getPostApiV1ReportsUserSalesReportMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.user_sales_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.user_sales_report.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.user_sales_report.post>[0]
+      options: Parameters<typeof client.api.v1.reports.user_sales_report.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsUserSalesReportMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.user_sales_report.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsUserSalesReport<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.user_sales_report.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.user_sales_report.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.user_sales_report.post>[0]
+          options: Parameters<typeof client.api.v1.reports.user_sales_report.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsUserSalesReportMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsProjectsMutationKey() {
+  return ['api', '/api/v1/reports/projects', 'POST'] as const
+}
+
+export function getPostApiV1ReportsProjectsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.projects.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.projects.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.projects.post>[0]
+      options: Parameters<typeof client.api.v1.reports.projects.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsProjectsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.projects.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsProjects<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.projects.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.projects.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.projects.post>[0]
+          options: Parameters<typeof client.api.v1.reports.projects.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsProjectsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsPreviewHashMutationKey() {
+  return ['api', '/api/v1/reports/preview/{hash}', 'POST'] as const
+}
+
+export function getPostApiV1ReportsPreviewHashMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.reports.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.reports.preview>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.reports.preview>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.reports.preview>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.reports.preview>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsPreviewHashMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.preview(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsPreviewHash<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.reports.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.reports.preview>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.reports.preview>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.reports.preview>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.reports.preview>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsPreviewHashMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ExportsPreviewHashMutationKey() {
+  return ['api', '/api/v1/exports/preview/{hash}', 'POST'] as const
+}
+
+export function getPostApiV1ExportsPreviewHashMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.exports.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.exports.preview>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.exports.preview>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.exports.preview>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.exports.preview>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ExportsPreviewHashMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.exports.preview(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ExportsPreviewHash<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.exports.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.exports.preview>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.exports.preview>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.exports.preview>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.exports.preview>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ExportsPreviewHashMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1SelfUpdateMutationKey() {
+  return ['api', '/api/v1/self-update', 'POST'] as const
+}
+
+export function getPostApiV1SelfUpdateMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.api.v1)['self-update']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.api.v1)['self-update']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.api.v1)['self-update']['post']>[0]
+      options: Parameters<(typeof client.api.v1)['self-update']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SelfUpdateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1['self-update'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SelfUpdate<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.api.v1)['self-update']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.api.v1)['self-update']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<(typeof client.api.v1)['self-update']['post']>[0]
+          options: Parameters<(typeof client.api.v1)['self-update']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SelfUpdateMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1SelfUpdateCheckVersionMutationKey() {
+  return ['api', '/api/v1/self-update/check_version', 'POST'] as const
+}
+
+export function getPostApiV1SelfUpdateCheckVersionMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.api.v1)['self-update']['check_version']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.api.v1)['self-update']['check_version']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.api.v1)['self-update']['check_version']['post']>[0]
+      options: Parameters<(typeof client.api.v1)['self-update']['check_version']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SelfUpdateCheckVersionMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1['self-update'].check_version.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SelfUpdateCheckVersion<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.api.v1)['self-update']['check_version']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.api.v1)['self-update']['check_version']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<(typeof client.api.v1)['self-update']['check_version']['post']>[0]
+          options: Parameters<(typeof client.api.v1)['self-update']['check_version']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SelfUpdateCheckVersionMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1StaticsQueryKey(options: Parameters<typeof client.api.v1.statics.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/statics', keyArgs] as const
+}
+
+export function getApiV1StaticsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.statics.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.statics.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.statics.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.statics.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1StaticsQueryKey>
+  >({
+    queryKey: getApiV1StaticsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.statics.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Statics<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.statics.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.statics.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.statics.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1StaticsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.statics.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1StaticsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1SubscriptionsQueryKey(
+  options: Parameters<typeof client.api.v1.subscriptions.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/subscriptions', keyArgs] as const
+}
+
+export function getApiV1SubscriptionsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.subscriptions.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SubscriptionsQueryKey>
+  >({
+    queryKey: getApiV1SubscriptionsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.subscriptions.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Subscriptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.subscriptions.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SubscriptionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.subscriptions.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SubscriptionsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1SubscriptionsMutationKey() {
+  return ['api', '/api/v1/subscriptions', 'POST'] as const
+}
+
+export function getPostApiV1SubscriptionsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.subscriptions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.subscriptions.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.subscriptions.post>[0]
+      options: Parameters<typeof client.api.v1.subscriptions.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SubscriptionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.subscriptions.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Subscriptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.subscriptions.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.subscriptions.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.subscriptions.post>[0]
+          options: Parameters<typeof client.api.v1.subscriptions.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SubscriptionsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SubscriptionsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.subscriptions.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/subscriptions/create', keyArgs] as const
+}
+
+export function getApiV1SubscriptionsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.subscriptions.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SubscriptionsCreateQueryKey>
+  >({
+    queryKey: getApiV1SubscriptionsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.subscriptions.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SubscriptionsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.subscriptions.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SubscriptionsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.subscriptions.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SubscriptionsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1SubscriptionsIdQueryKey(
+  params: Parameters<typeof client.api.v1.subscriptions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/subscriptions/{id}', params, keyArgs] as const
+}
+
+export function getApiV1SubscriptionsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.subscriptions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SubscriptionsIdQueryKey>
+  >({
+    queryKey: getApiV1SubscriptionsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .subscriptions(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SubscriptionsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.subscriptions>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SubscriptionsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1SubscriptionsIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1SubscriptionsIdMutationKey() {
+  return ['api', '/api/v1/subscriptions/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1SubscriptionsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.subscriptions>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.subscriptions>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1SubscriptionsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.subscriptions(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1SubscriptionsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.subscriptions>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.subscriptions>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1SubscriptionsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1SubscriptionsIdMutationKey() {
+  return ['api', '/api/v1/subscriptions/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1SubscriptionsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.subscriptions>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.subscriptions>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1SubscriptionsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.subscriptions(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1SubscriptionsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.subscriptions>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.subscriptions>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1SubscriptionsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SubscriptionsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.subscriptions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/subscriptions/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1SubscriptionsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.subscriptions>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SubscriptionsIdEditQueryKey>
+  >({
+    queryKey: getApiV1SubscriptionsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .subscriptions(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SubscriptionsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.subscriptions>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SubscriptionsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.subscriptions>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1SubscriptionsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1SubscriptionsBulkMutationKey() {
+  return ['api', '/api/v1/subscriptions/bulk', 'POST'] as const
+}
+
+export function getPostApiV1SubscriptionsBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.subscriptions.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.subscriptions.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.subscriptions.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SubscriptionsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.subscriptions.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SubscriptionsBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.subscriptions.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.subscriptions.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.subscriptions.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SubscriptionsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SchedulerQueryKey() {
+  return ['api', '/api/v1/scheduler'] as const
+}
+
+export function getApiV1SchedulerQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.scheduler.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SchedulerQueryKey>
+  >({
+    queryKey: getApiV1SchedulerQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.scheduler.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Scheduler<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.scheduler.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SchedulerQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.scheduler.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SchedulerQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1SupportMessagesSendMutationKey() {
+  return ['api', '/api/v1/support/messages/send', 'POST'] as const
+}
+
+export function getPostApiV1SupportMessagesSendMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.support.messages.send.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.support.messages.send.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.support.messages.send.post>[0]
+      options: Parameters<typeof client.api.v1.support.messages.send.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SupportMessagesSendMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.support.messages.send.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1SupportMessagesSend<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.support.messages.send.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.support.messages.send.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.support.messages.send.post>[0]
+          options: Parameters<typeof client.api.v1.support.messages.send.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SupportMessagesSendMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SystemLogsQueryKey(
+  options: Parameters<typeof client.api.v1.system_logs.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/system_logs', keyArgs] as const
+}
+
+export function getApiV1SystemLogsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.system_logs.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.system_logs.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.system_logs.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.system_logs.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SystemLogsQueryKey>
+  >({
+    queryKey: getApiV1SystemLogsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.system_logs.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SystemLogs<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.system_logs.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.system_logs.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.system_logs.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SystemLogsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.system_logs.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SystemLogsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1SystemLogsIdQueryKey(
+  params: Parameters<typeof client.api.v1.system_logs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.system_logs>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/system_logs/{id}', params, keyArgs] as const
+}
+
+export function getApiV1SystemLogsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.system_logs>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.system_logs>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SystemLogsIdQueryKey>
+  >({
+    queryKey: getApiV1SystemLogsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .system_logs(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SystemLogsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.system_logs>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.system_logs>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SystemLogsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.system_logs>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SystemLogsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getApiV1TaskSchedulersQueryKey() {
+  return ['api', '/api/v1/task_schedulers'] as const
+}
+
+export function getApiV1TaskSchedulersQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.task_schedulers.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskSchedulersQueryKey>
+  >({
+    queryKey: getApiV1TaskSchedulersQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.task_schedulers.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskSchedulers<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_schedulers.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskSchedulersQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.task_schedulers.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaskSchedulersQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TaskSchedulersMutationKey() {
+  return ['api', '/api/v1/task_schedulers', 'POST'] as const
+}
+
+export function getPostApiV1TaskSchedulersMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_schedulers.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.task_schedulers.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.task_schedulers.post>[0]
+      options: Parameters<typeof client.api.v1.task_schedulers.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaskSchedulersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_schedulers.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaskSchedulers<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_schedulers.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_schedulers.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.task_schedulers.post>[0]
+          options: Parameters<typeof client.api.v1.task_schedulers.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaskSchedulersMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaskSchedulersCreateQueryKey(
+  options: Parameters<typeof client.api.v1.task_schedulers.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/task_schedulers/create', keyArgs] as const
+}
+
+export function getApiV1TaskSchedulersCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.task_schedulers.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskSchedulersCreateQueryKey>
+  >({
+    queryKey: getApiV1TaskSchedulersCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.task_schedulers.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskSchedulersCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_schedulers.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskSchedulersCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.task_schedulers.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaskSchedulersCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1TaskSchedulersIdQueryKey(
+  params: Parameters<typeof client.api.v1.task_schedulers>[0],
+) {
+  return ['api', '/api/v1/task_schedulers/{id}', params] as const
+}
+
+export function getApiV1TaskSchedulersIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.task_schedulers>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskSchedulersIdQueryKey>
+  >({
+    queryKey: getApiV1TaskSchedulersIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .task_schedulers(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskSchedulersId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.task_schedulers>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskSchedulersIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1TaskSchedulersIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1TaskSchedulersIdMutationKey() {
+  return ['api', '/api/v1/task_schedulers/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TaskSchedulersIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.task_schedulers>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TaskSchedulersIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_schedulers(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TaskSchedulersId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.task_schedulers>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TaskSchedulersIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TaskSchedulersIdMutationKey() {
+  return ['api', '/api/v1/task_schedulers/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TaskSchedulersIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.task_schedulers>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TaskSchedulersIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_schedulers(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TaskSchedulersId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.task_schedulers>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TaskSchedulersIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaskSchedulersIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.task_schedulers>[0],
+) {
+  return ['api', '/api/v1/task_schedulers/{id}/edit', params] as const
+}
+
+export function getApiV1TaskSchedulersIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.task_schedulers>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskSchedulersIdEditQueryKey>
+  >({
+    queryKey: getApiV1TaskSchedulersIdEditQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .task_schedulers(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskSchedulersIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.task_schedulers>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskSchedulersIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.task_schedulers>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1TaskSchedulersIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1TaskSchedulersBulkMutationKey() {
+  return ['api', '/api/v1/task_schedulers/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TaskSchedulersBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.task_schedulers.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.task_schedulers.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.task_schedulers.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaskSchedulersBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_schedulers.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaskSchedulersBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_schedulers.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_schedulers.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.task_schedulers.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.task_schedulers.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaskSchedulersBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaskStatusesQueryKey(
+  options: Parameters<typeof client.api.v1.task_statuses.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/task_statuses', keyArgs] as const
+}
+
+export function getApiV1TaskStatusesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.task_statuses.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskStatusesQueryKey>
+  >({
+    queryKey: getApiV1TaskStatusesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.task_statuses.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskStatuses<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_statuses.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskStatusesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.task_statuses.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaskStatusesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TaskStatusesMutationKey() {
+  return ['api', '/api/v1/task_statuses', 'POST'] as const
+}
+
+export function getPostApiV1TaskStatusesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_statuses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.task_statuses.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.task_statuses.post>[0]
+      options: Parameters<typeof client.api.v1.task_statuses.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaskStatusesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_statuses.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaskStatuses<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.task_statuses.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_statuses.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.task_statuses.post>[0]
+          options: Parameters<typeof client.api.v1.task_statuses.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaskStatusesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaskStatusesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.task_statuses.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/task_statuses/create', keyArgs] as const
+}
+
+export function getApiV1TaskStatusesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.task_statuses.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskStatusesCreateQueryKey>
+  >({
+    queryKey: getApiV1TaskStatusesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.task_statuses.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskStatusesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_statuses.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskStatusesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.task_statuses.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaskStatusesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1TaskStatusesIdQueryKey(
+  params: Parameters<typeof client.api.v1.task_statuses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/task_statuses/{id}', params, keyArgs] as const
+}
+
+export function getApiV1TaskStatusesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.task_statuses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskStatusesIdQueryKey>
+  >({
+    queryKey: getApiV1TaskStatusesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .task_statuses(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskStatusesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.task_statuses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskStatusesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1TaskStatusesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1TaskStatusesIdMutationKey() {
+  return ['api', '/api/v1/task_statuses/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TaskStatusesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.task_statuses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.task_statuses>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TaskStatusesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_statuses(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TaskStatusesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.task_statuses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.task_statuses>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TaskStatusesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TaskStatusesIdMutationKey() {
+  return ['api', '/api/v1/task_statuses/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TaskStatusesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.task_statuses>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.task_statuses>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TaskStatusesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_statuses(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TaskStatusesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.task_statuses>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.task_statuses>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TaskStatusesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaskStatusesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.task_statuses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/task_statuses/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1TaskStatusesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.task_statuses>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaskStatusesIdEditQueryKey>
+  >({
+    queryKey: getApiV1TaskStatusesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .task_statuses(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaskStatusesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.task_statuses>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaskStatusesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.task_statuses>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1TaskStatusesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1TaskStatusesBulkMutationKey() {
+  return ['api', '/api/v1/task_statuses/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TaskStatusesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.task_statuses.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.task_statuses.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.task_statuses.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaskStatusesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.task_statuses.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaskStatusesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.task_statuses.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.task_statuses.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.task_statuses.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.task_statuses.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaskStatusesBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaxRatesQueryKey(
+  options?: Parameters<typeof client.api.v1.tax_rates.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tax_rates', keyArgs] as const
+}
+
+export function getApiV1TaxRatesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>['error'], null>,
+>(options?: Parameters<typeof client.api.v1.tax_rates.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaxRatesQueryKey>
+  >({
+    queryKey: getApiV1TaxRatesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tax_rates.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaxRates<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaxRatesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.api.v1.tax_rates.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getApiV1TaxRatesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TaxRatesMutationKey() {
+  return ['api', '/api/v1/tax_rates', 'POST'] as const
+}
+
+export function getPostApiV1TaxRatesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tax_rates.post>[0]
+      options: Parameters<typeof client.api.v1.tax_rates.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaxRatesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tax_rates.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaxRates<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tax_rates.post>[0]
+          options: Parameters<typeof client.api.v1.tax_rates.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaxRatesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaxRatesCreateQueryKey() {
+  return ['api', '/api/v1/tax_rates/create'] as const
+}
+
+export function getApiV1TaxRatesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tax_rates.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaxRatesCreateQueryKey>
+  >({
+    queryKey: getApiV1TaxRatesCreateQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tax_rates.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaxRatesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.tax_rates.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaxRatesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tax_rates.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaxRatesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1TaxRatesIdQueryKey(params: Parameters<typeof client.api.v1.tax_rates>[0]) {
+  return ['api', '/api/v1/tax_rates/{id}', params] as const
+}
+
+export function getApiV1TaxRatesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tax_rates>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaxRatesIdQueryKey>
+  >({
+    queryKey: getApiV1TaxRatesIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tax_rates(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaxRatesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tax_rates>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaxRatesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TaxRatesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1TaxRatesIdMutationKey() {
+  return ['api', '/api/v1/tax_rates/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TaxRatesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tax_rates>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.tax_rates>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TaxRatesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tax_rates(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TaxRatesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tax_rates>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.tax_rates>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TaxRatesIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TaxRatesIdMutationKey() {
+  return ['api', '/api/v1/tax_rates/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TaxRatesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tax_rates>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.tax_rates>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TaxRatesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tax_rates(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TaxRatesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tax_rates>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.tax_rates>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TaxRatesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TaxRatesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.tax_rates>[0],
+) {
+  return ['api', '/api/v1/tax_rates/{id}/edit', params] as const
+}
+
+export function getApiV1TaxRatesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tax_rates>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TaxRatesIdEditQueryKey>
+  >({
+    queryKey: getApiV1TaxRatesIdEditQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tax_rates(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TaxRatesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tax_rates>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TaxRatesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tax_rates>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1TaxRatesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1TaxRatesBulkMutationKey() {
+  return ['api', '/api/v1/tax_rates/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TaxRatesBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tax_rates.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tax_rates.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.tax_rates.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TaxRatesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tax_rates.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TaxRatesBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tax_rates.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.tax_rates.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tax_rates.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.tax_rates.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TaxRatesBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1TemplatesMutationKey() {
+  return ['api', '/api/v1/templates', 'POST'] as const
+}
+
+export function getPostApiV1TemplatesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.templates.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.templates.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.templates.post>[0]
+      options: Parameters<typeof client.api.v1.templates.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TemplatesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.templates.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Templates<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.templates.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.templates.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.templates.post>[0]
+          options: Parameters<typeof client.api.v1.templates.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TemplatesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1TemplatesPreviewHashMutationKey() {
+  return ['api', '/api/v1/templates/preview/{hash}', 'POST'] as const
+}
+
+export function getPostApiV1TemplatesPreviewHashMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.templates.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.templates.preview>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.templates.preview>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.templates.preview>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.templates.preview>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TemplatesPreviewHashMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.templates.preview(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TemplatesPreviewHash<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.templates.preview>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.templates.preview>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.templates.preview>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.templates.preview>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.templates.preview>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TemplatesPreviewHashMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1SearchMutationKey() {
+  return ['api', '/api/v1/search', 'POST'] as const
+}
+
+export function getPostApiV1SearchMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.search.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.search.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.search.post>[0]
+      options: Parameters<typeof client.api.v1.search.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1SearchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.search.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Search<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.search.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.search.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.search.post>[0]
+          options: Parameters<typeof client.api.v1.search.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1SearchMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TokensQueryKey(options: Parameters<typeof client.api.v1.tokens.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tokens', keyArgs] as const
+}
+
+export function getApiV1TokensQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tokens.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tokens.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tokens.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TokensQueryKey>
+  >({
+    queryKey: getApiV1TokensQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tokens.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Tokens<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tokens.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tokens.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TokensQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tokens.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TokensQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TokensMutationKey() {
+  return ['api', '/api/v1/tokens', 'POST'] as const
+}
+
+export function getPostApiV1TokensMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tokens.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tokens.post>[0]
+      options: Parameters<typeof client.api.v1.tokens.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TokensMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tokens.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Tokens<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tokens.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tokens.post>[0]
+          options: Parameters<typeof client.api.v1.tokens.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TokensMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TokensIdQueryKey(
+  params: Parameters<typeof client.api.v1.tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tokens>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tokens/{id}', params, keyArgs] as const
+}
+
+export function getApiV1TokensIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tokens>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TokensIdQueryKey>
+  >({
+    queryKey: getApiV1TokensIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tokens(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TokensId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tokens>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TokensIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tokens>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TokensIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1TokensIdMutationKey() {
+  return ['api', '/api/v1/tokens/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TokensIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tokens>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.tokens>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tokens>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TokensIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tokens(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TokensId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tokens>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.tokens>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tokens>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TokensIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TokensIdMutationKey() {
+  return ['api', '/api/v1/tokens/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TokensIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tokens>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.tokens>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tokens>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TokensIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tokens(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TokensId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tokens>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.tokens>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tokens>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TokensIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TokensIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tokens>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tokens/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1TokensIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tokens>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tokens>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TokensIdEditQueryKey>
+  >({
+    queryKey: getApiV1TokensIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tokens(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TokensIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tokens>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tokens>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TokensIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tokens>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TokensIdEditQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getApiV1TokensCreateQueryKey(
+  options: Parameters<typeof client.api.v1.tokens.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tokens/create', keyArgs] as const
+}
+
+export function getApiV1TokensCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tokens.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TokensCreateQueryKey>
+  >({
+    queryKey: getApiV1TokensCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tokens.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TokensCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.tokens.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TokensCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tokens.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TokensCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TokensBulkMutationKey() {
+  return ['api', '/api/v1/tokens/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TokensBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tokens.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tokens.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.tokens.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TokensBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tokens.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TokensBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tokens.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.tokens.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tokens.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.tokens.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TokensBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1UsersQueryKey(options: Parameters<typeof client.api.v1.users.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/users', keyArgs] as const
+}
+
+export function getApiV1UsersQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.users.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.users.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.users.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1UsersQueryKey>
+  >({
+    queryKey: getApiV1UsersQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.users.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Users<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.users.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.users.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1UsersQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.users.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1UsersQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1UsersMutationKey() {
+  return ['api', '/api/v1/users', 'POST'] as const
+}
+
+export function getPostApiV1UsersMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.users.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.users.post>[0]
+      options: Parameters<typeof client.api.v1.users.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1UsersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.users.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Users<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.users.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.users.post>[0]
+          options: Parameters<typeof client.api.v1.users.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1UsersMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1UsersCreateQueryKey(
+  options: Parameters<typeof client.api.v1.users.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/users/create', keyArgs] as const
+}
+
+export function getApiV1UsersCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.users.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.users.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.users.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1UsersCreateQueryKey>
+  >({
+    queryKey: getApiV1UsersCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.users.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1UsersCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.users.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.users.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1UsersCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.users.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1UsersCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1UsersIdQueryKey(
+  params: Parameters<typeof client.api.v1.users>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.users>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/users/{id}', params, keyArgs] as const
+}
+
+export function getApiV1UsersIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.users>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.users>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1UsersIdQueryKey>
+  >({
+    queryKey: getApiV1UsersIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .users(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1UsersId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.users>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1UsersIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.users>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1UsersIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1UsersIdMutationKey() {
+  return ['api', '/api/v1/users/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1UsersIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.users>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.users>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1UsersIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.users(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1UsersId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.users>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.users>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.users>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1UsersIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1UsersBulkMutationKey() {
+  return ['api', '/api/v1/users/bulk', 'POST'] as const
+}
+
+export function getPostApiV1UsersBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.users.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.users.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.users.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1UsersBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.users.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1UsersBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.users.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.users.bulk.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.users.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.users.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1UsersBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1UsersUserDetachFromCompanyMutationKey() {
+  return ['api', '/api/v1/users/{user}/detach_from_company', 'DELETE'] as const
+}
+
+export function getDeleteApiV1UsersUserDetachFromCompanyMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']>[0]
+      options: Parameters<
+        ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1UsersUserDetachFromCompanyMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .users(params)
+        .detach_from_company.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1UsersUserDetachFromCompany<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.users>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.users>['detach_from_company']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1UsersUserDetachFromCompanyMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1UsersUserInviteMutationKey() {
+  return ['api', '/api/v1/users/{user}/invite', 'POST'] as const
+}
+
+export function getPostApiV1UsersUserInviteMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['invite']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['invite']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.users>['invite']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.users>['invite']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1UsersUserInviteMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.users(params).invite.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1UsersUserInvite<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['invite']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.users>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.users>['invite']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.users>['invite']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.users>['invite']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1UsersUserInviteMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1UserUserReconfirmMutationKey() {
+  return ['api', '/api/v1/user/{user}/reconfirm', 'POST'] as const
+}
+
+export function getPostApiV1UserUserReconfirmMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.user>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1UserUserReconfirmMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.user(params).reconfirm.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1UserUserReconfirm<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.user>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.user>['reconfirm']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1UserUserReconfirmMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getWebcronQueryKey() {
+  return ['webcron', '/webcron'] as const
+}
+
+export function getWebcronQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.webcron.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.webcron.get>>['error'], null>,
+>(options: Parameters<typeof client.webcron.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.webcron.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebcronQueryKey>
+  >({
+    queryKey: getWebcronQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.webcron.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectWebcron<
+  TData = Extract<Awaited<ReturnType<typeof client.webcron.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.webcron.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.webcron.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebcronQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.webcron.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getWebcronQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1WebhooksQueryKey(
+  options: Parameters<typeof client.api.v1.webhooks.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/webhooks', keyArgs] as const
+}
+
+export function getApiV1WebhooksQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.webhooks.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1WebhooksQueryKey>
+  >({
+    queryKey: getApiV1WebhooksQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.webhooks.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Webhooks<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1WebhooksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.webhooks.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1WebhooksQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1WebhooksMutationKey() {
+  return ['api', '/api/v1/webhooks', 'POST'] as const
+}
+
+export function getPostApiV1WebhooksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.webhooks.post>[0]
+      options: Parameters<typeof client.api.v1.webhooks.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1WebhooksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.webhooks.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Webhooks<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.webhooks.post>[0]
+          options: Parameters<typeof client.api.v1.webhooks.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1WebhooksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1WebhooksIdQueryKey(
+  params: Parameters<typeof client.api.v1.webhooks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.webhooks>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/webhooks/{id}', params, keyArgs] as const
+}
+
+export function getApiV1WebhooksIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.webhooks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.webhooks>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1WebhooksIdQueryKey>
+  >({
+    queryKey: getApiV1WebhooksIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .webhooks(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1WebhooksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.webhooks>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1WebhooksIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.webhooks>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1WebhooksIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1WebhooksIdMutationKey() {
+  return ['api', '/api/v1/webhooks/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1WebhooksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.webhooks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.webhooks>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.webhooks>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1WebhooksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.webhooks(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1WebhooksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.webhooks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.webhooks>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.webhooks>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1WebhooksIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1WebhooksIdMutationKey() {
+  return ['api', '/api/v1/webhooks/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1WebhooksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.webhooks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.webhooks>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.webhooks>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1WebhooksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.webhooks(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1WebhooksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.webhooks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.webhooks>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.webhooks>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1WebhooksIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1WebhooksIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.webhooks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/webhooks/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1WebhooksIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.webhooks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1WebhooksIdEditQueryKey>
+  >({
+    queryKey: getApiV1WebhooksIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .webhooks(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1WebhooksIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.webhooks>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1WebhooksIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.webhooks>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1WebhooksIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1WebhooksCreateQueryKey(
+  options: Parameters<typeof client.api.v1.webhooks.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/webhooks/create', keyArgs] as const
+}
+
+export function getApiV1WebhooksCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.webhooks.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1WebhooksCreateQueryKey>
+  >({
+    queryKey: getApiV1WebhooksCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.webhooks.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1WebhooksCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.webhooks.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1WebhooksCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.webhooks.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1WebhooksCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1WebhooksBulkMutationKey() {
+  return ['api', '/api/v1/webhooks/bulk', 'POST'] as const
+}
+
+export function getPostApiV1WebhooksBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.webhooks.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.webhooks.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.webhooks.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1WebhooksBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.webhooks.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1WebhooksBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.webhooks.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.webhooks.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.webhooks.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.webhooks.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1WebhooksBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsVendorsMutationKey() {
+  return ['api', '/api/v1/reports/vendors', 'POST'] as const
+}
+
+export function getPostApiV1ReportsVendorsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.vendors.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.vendors.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.vendors.post>[0]
+      options: Parameters<typeof client.api.v1.reports.vendors.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsVendorsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.vendors.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsVendors<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.vendors.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.vendors.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.vendors.post>[0]
+          options: Parameters<typeof client.api.v1.reports.vendors.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsVendorsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsPurchaseOrdersMutationKey() {
+  return ['api', '/api/v1/reports/purchase_orders', 'POST'] as const
+}
+
+export function getPostApiV1ReportsPurchaseOrdersMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.purchase_orders.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.purchase_orders.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.purchase_orders.post>[0]
+      options: Parameters<typeof client.api.v1.reports.purchase_orders.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsPurchaseOrdersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.purchase_orders.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsPurchaseOrders<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.purchase_orders.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.purchase_orders.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.purchase_orders.post>[0]
+          options: Parameters<typeof client.api.v1.reports.purchase_orders.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsPurchaseOrdersMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsPurchaseOrderItemsMutationKey() {
+  return ['api', '/api/v1/reports/purchase_order_items', 'POST'] as const
+}
+
+export function getPostApiV1ReportsPurchaseOrderItemsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.purchase_order_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.purchase_order_items.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.purchase_order_items.post>[0]
+      options: Parameters<typeof client.api.v1.reports.purchase_order_items.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsPurchaseOrderItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.purchase_order_items.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsPurchaseOrderItems<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.purchase_order_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.purchase_order_items.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.purchase_order_items.post>[0]
+          options: Parameters<typeof client.api.v1.reports.purchase_order_items.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsPurchaseOrderItemsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsRecurringInvoiceItemsMutationKey() {
+  return ['api', '/api/v1/reports/recurring_invoice_items', 'POST'] as const
+}
+
+export function getPostApiV1ReportsRecurringInvoiceItemsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoice_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoice_items.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.recurring_invoice_items.post>[0]
+      options: Parameters<typeof client.api.v1.reports.recurring_invoice_items.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsRecurringInvoiceItemsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.recurring_invoice_items.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsRecurringInvoiceItems<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoice_items.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.recurring_invoice_items.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.recurring_invoice_items.post>[0]
+          options: Parameters<typeof client.api.v1.reports.recurring_invoice_items.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsRecurringInvoiceItemsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsLocationsMutationKey() {
+  return ['api', '/api/v1/reports/locations', 'POST'] as const
+}
+
+export function getPostApiV1ReportsLocationsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.locations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.locations.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.locations.post>[0]
+      options: Parameters<typeof client.api.v1.reports.locations.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsLocationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.locations.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsLocations<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.reports.locations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.locations.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.locations.post>[0]
+          options: Parameters<typeof client.api.v1.reports.locations.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsLocationsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReportsClientLocationsMutationKey() {
+  return ['api', '/api/v1/reports/client_locations', 'POST'] as const
+}
+
+export function getPostApiV1ReportsClientLocationsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_locations.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.reports.client_locations.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.reports.client_locations.post>[0]
+      options: Parameters<typeof client.api.v1.reports.client_locations.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReportsClientLocationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reports.client_locations.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReportsClientLocations<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.reports.client_locations.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.reports.client_locations.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.reports.client_locations.post>[0]
+          options: Parameters<typeof client.api.v1.reports.client_locations.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReportsClientLocationsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1SubscriptionsStepsQueryKey() {
+  return ['api', '/api/v1/subscriptions/steps'] as const
+}
+
+export function getApiV1SubscriptionsStepsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.subscriptions.steps.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1SubscriptionsStepsQueryKey>
+  >({
+    queryKey: getApiV1SubscriptionsStepsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.subscriptions.steps.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1SubscriptionsSteps<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.subscriptions.steps.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1SubscriptionsStepsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.subscriptions.steps.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1SubscriptionsStepsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1RefreshReactMutationKey() {
+  return ['api', '/api/v1/refresh_react', 'POST'] as const
+}
+
+export function getPostApiV1RefreshReactMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.refresh_react.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.refresh_react.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.refresh_react.post>[0]
+      options: Parameters<typeof client.api.v1.refresh_react.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RefreshReactMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.refresh_react.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RefreshReact<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.refresh_react.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.refresh_react.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.refresh_react.post>[0]
+          options: Parameters<typeof client.api.v1.refresh_react.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RefreshReactMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1LoginPrecheckMutationKey() {
+  return ['api', '/api/v1/login/precheck', 'POST'] as const
+}
+
+export function getPostApiV1LoginPrecheckMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.login.precheck.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.login.precheck.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.login.precheck.post>[0]
+      options: Parameters<typeof client.api.v1.login.precheck.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LoginPrecheckMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.login.precheck.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1LoginPrecheck<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.login.precheck.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.login.precheck.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.login.precheck.post>[0]
+          options: Parameters<typeof client.api.v1.login.precheck.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LoginPrecheckMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1CompanyGatewaysCompanyGatewayCloneMutationKey() {
+  return ['api', '/api/v1/company_gateways/{company_gateway}/clone', 'POST'] as const
+}
+
+export function getPostApiV1CompanyGatewaysCompanyGatewayCloneMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.company_gateways>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CompanyGatewaysCompanyGatewayCloneMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_gateways(params).clone.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CompanyGatewaysCompanyGatewayClone<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.company_gateways>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.company_gateways>['clone']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CompanyGatewaysCompanyGatewayCloneMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1WebhooksWebhookRetryMutationKey() {
+  return ['api', '/api/v1/webhooks/{webhook}/retry', 'POST'] as const
+}
+
+export function getPostApiV1WebhooksWebhookRetryMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.webhooks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1WebhooksWebhookRetryMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.webhooks(params).retry.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1WebhooksWebhookRetry<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.webhooks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.webhooks>['retry']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1WebhooksWebhookRetryMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1FiltersEntityMutationKey() {
+  return ['api', '/api/v1/filters/{entity}', 'POST'] as const
+}
+
+export function getPostApiV1FiltersEntityMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.filters>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.filters>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.filters>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.filters>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.filters>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1FiltersEntityMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.filters(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1FiltersEntity<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.filters>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.filters>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.filters>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.filters>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.filters>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1FiltersEntityMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1LivePreviewMutationKey() {
+  return ['api', '/api/v1/live_preview', 'POST'] as const
+}
+
+export function getPostApiV1LivePreviewMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.live_preview.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.live_preview.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.live_preview.post>[0]
+      options: Parameters<typeof client.api.v1.live_preview.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LivePreviewMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.live_preview.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1LivePreview<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.live_preview.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.live_preview.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.live_preview.post>[0]
+          options: Parameters<typeof client.api.v1.live_preview.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LivePreviewMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CompaniesCompanyLogoQueryKey(
+  params: Parameters<typeof client.api.v1.companies>[0],
+) {
+  return ['api', '/api/v1/companies/{company}/logo', params] as const
+}
+
+export function getApiV1CompaniesCompanyLogoQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.companies>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.companies>['logo']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CompaniesCompanyLogoQueryKey>
+  >({
+    queryKey: getApiV1CompaniesCompanyLogoQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .companies(params)
+        .logo.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CompaniesCompanyLogo<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.companies>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.companies>['logo']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CompaniesCompanyLogoQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.companies>['logo']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CompaniesCompanyLogoQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1DocumentsDocumentDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.documents>[0],
+) {
+  return ['api', '/api/v1/documents/{document}/download', params] as const
+}
+
+export function getApiV1DocumentsDocumentDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.documents>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.documents>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DocumentsDocumentDownloadQueryKey>
+  >({
+    queryKey: getApiV1DocumentsDocumentDownloadQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .documents(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DocumentsDocumentDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.documents>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DocumentsDocumentDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.documents>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1DocumentsDocumentDownloadQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1CompanyUsersUserMutationKey() {
+  return ['api', '/api/v1/company_users/{user}', 'PUT'] as const
+}
+
+export function getPutApiV1CompanyUsersUserMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_users>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.company_users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.company_users>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.company_users>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.company_users>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1CompanyUsersUserMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.company_users(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1CompanyUsersUser<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.company_users>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.company_users>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.company_users>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.company_users>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.company_users>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1CompanyUsersUserMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPutApiV1CompanyUsersUserFlutterSettingsMutationKey() {
+  return ['api', '/api/v1/company_users/{user}/flutter_settings', 'PUT'] as const
+}
+
+export function getPutApiV1CompanyUsersUserFlutterSettingsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.company_users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']>[0]
+      options: Parameters<
+        ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1CompanyUsersUserFlutterSettingsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .company_users(params)
+        .flutter_settings.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1CompanyUsersUserFlutterSettings<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.company_users>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.company_users>['flutter_settings']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1CompanyUsersUserFlutterSettingsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CreditsQueryKey(options: Parameters<typeof client.api.v1.credits.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/credits', keyArgs] as const
+}
+
+export function getApiV1CreditsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.credits.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.credits.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.credits.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditsQueryKey>
+  >({
+    queryKey: getApiV1CreditsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.credits.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Credits<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.credits.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.credits.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.credits.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CreditsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1CreditsMutationKey() {
+  return ['api', '/api/v1/credits', 'POST'] as const
+}
+
+export function getPostApiV1CreditsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.credits.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.credits.post>[0]
+      options: Parameters<typeof client.api.v1.credits.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CreditsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.credits.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Credits<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.credits.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.credits.post>[0]
+          options: Parameters<typeof client.api.v1.credits.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CreditsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CreditsIdQueryKey(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credits>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/credits/{id}', params, keyArgs] as const
+}
+
+export function getApiV1CreditsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credits>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditsIdQueryKey>
+  >({
+    queryKey: getApiV1CreditsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .credits(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CreditsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.credits>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CreditsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1CreditsIdMutationKey() {
+  return ['api', '/api/v1/credits/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1CreditsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.credits>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.credits>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.credits>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1CreditsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.credits(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1CreditsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.credits>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.credits>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1CreditsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1CreditsIdMutationKey() {
+  return ['api', '/api/v1/credits/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1CreditsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.credits>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.credits>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.credits>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1CreditsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.credits(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1CreditsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.credits>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.credits>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1CreditsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CreditsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credits>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/credits/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1CreditsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credits>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditsIdEditQueryKey>
+  >({
+    queryKey: getApiV1CreditsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .credits(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CreditsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.credits>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CreditsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1CreditsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.credits.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/credits/create', keyArgs] as const
+}
+
+export function getApiV1CreditsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.credits.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.credits.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.credits.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditsCreateQueryKey>
+  >({
+    queryKey: getApiV1CreditsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.credits.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CreditsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.credits.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.credits.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.credits.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1CreditsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1CreditsBulkMutationKey() {
+  return ['api', '/api/v1/credits/bulk', 'POST'] as const
+}
+
+export function getPostApiV1CreditsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.credits.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.credits.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.credits.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CreditsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.credits.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CreditsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.credits.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.credits.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.credits.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.credits.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CreditsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CreditInvitationKeyDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.credit>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credit>['download']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/credit/{invitation_key}/download', params, keyArgs] as const
+}
+
+export function getApiV1CreditInvitationKeyDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.credit>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.credit>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditInvitationKeyDownloadQueryKey>
+  >({
+    queryKey: getApiV1CreditInvitationKeyDownloadQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .credit(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CreditInvitationKeyDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.credit>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credit>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditInvitationKeyDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.credit>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CreditInvitationKeyDownloadQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1CreditsIdUploadMutationKey() {
+  return ['api', '/api/v1/credits/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1CreditsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.credits>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.credits>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.credits>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1CreditsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.credits(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1CreditsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.credits>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.credits>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.credits>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1CreditsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1CreditsCreditActionQueryKey(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.credits>>[0],
+) {
+  return ['api', '/api/v1/credits/{credit}/{action}', params, params2] as const
+}
+
+export function getApiV1CreditsCreditActionQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.credits>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.credits>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1CreditsCreditActionQueryKey>
+  >({
+    queryKey: getApiV1CreditsCreditActionQueryKey(params, params2),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .credits(params)(params2)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1CreditsCreditAction<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.credits>[0],
+  params2: () => Parameters<ReturnType<typeof client.api.v1.credits>>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1CreditsCreditActionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<ReturnType<typeof client.api.v1.credits>>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1CreditsCreditActionQueryOptions<TData, TError>(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1DocumentsDocumentQueryKey(
+  params: Parameters<typeof client.api.v1.documents>[0],
+) {
+  return ['api', '/api/v1/documents/{document}', params] as const
+}
+
+export function getApiV1DocumentsDocumentQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.documents>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.documents>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DocumentsDocumentQueryKey>
+  >({
+    queryKey: getApiV1DocumentsDocumentQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .documents(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DocumentsDocument<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.documents>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DocumentsDocumentQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.documents>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1DocumentsDocumentQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1DocumentsDocumentMutationKey() {
+  return ['api', '/api/v1/documents/{document}', 'PUT'] as const
+}
+
+export function getPutApiV1DocumentsDocumentMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.documents>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.documents>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.documents>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1DocumentsDocumentMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.documents(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1DocumentsDocument<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.documents>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.documents>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.documents>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1DocumentsDocumentMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1DocumentsDocumentMutationKey() {
+  return ['api', '/api/v1/documents/{document}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1DocumentsDocumentMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.documents>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.documents>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.documents>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1DocumentsDocumentMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.documents(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1DocumentsDocument<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.documents>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.documents>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.documents>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1DocumentsDocumentMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1DocumentsDocumentEditQueryKey(
+  params: Parameters<typeof client.api.v1.documents>[0],
+) {
+  return ['api', '/api/v1/documents/{document}/edit', params] as const
+}
+
+export function getApiV1DocumentsDocumentEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.documents>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.documents>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1DocumentsDocumentEditQueryKey>
+  >({
+    queryKey: getApiV1DocumentsDocumentEditQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .documents(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1DocumentsDocumentEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.documents>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.documents>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1DocumentsDocumentEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.documents>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1DocumentsDocumentEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1DocumentsBulkMutationKey() {
+  return ['api', '/api/v1/documents/bulk', 'POST'] as const
+}
+
+export function getPostApiV1DocumentsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.documents.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.documents.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.documents.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.documents.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1DocumentsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.documents.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1DocumentsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.documents.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.documents.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.documents.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.documents.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1DocumentsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TagsQueryKey(options: Parameters<typeof client.api.v1.tags.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tags', keyArgs] as const
+}
+
+export function getApiV1TagsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tags.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tags.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tags.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TagsQueryKey>
+  >({
+    queryKey: getApiV1TagsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tags.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Tags<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tags.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tags.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TagsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tags.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TagsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TagsMutationKey() {
+  return ['api', '/api/v1/tags', 'POST'] as const
+}
+
+export function getPostApiV1TagsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tags.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tags.post>[0]
+      options: Parameters<typeof client.api.v1.tags.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TagsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tags.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Tags<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tags.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tags.post>[0]
+          options: Parameters<typeof client.api.v1.tags.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TagsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TagsCreateQueryKey() {
+  return ['api', '/api/v1/tags/create'] as const
+}
+
+export function getApiV1TagsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tags.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tags.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tags.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TagsCreateQueryKey>
+  >({
+    queryKey: getApiV1TagsCreateQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tags.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TagsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tags.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tags.create.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TagsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tags.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TagsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getApiV1TagsIdQueryKey(params: Parameters<typeof client.api.v1.tags>[0]) {
+  return ['api', '/api/v1/tags/{id}', params] as const
+}
+
+export function getApiV1TagsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tags>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tags>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TagsIdQueryKey>
+  >({
+    queryKey: getApiV1TagsIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tags(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TagsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tags>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TagsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tags>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TagsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1TagsIdMutationKey() {
+  return ['api', '/api/v1/tags/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TagsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tags>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.tags>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tags>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TagsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tags(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TagsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tags>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.tags>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tags>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TagsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TagsIdMutationKey() {
+  return ['api', '/api/v1/tags/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TagsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tags>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.tags>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tags>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TagsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tags(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TagsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tags>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.tags>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tags>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TagsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TagsIdEditQueryKey(params: Parameters<typeof client.api.v1.tags>[0]) {
+  return ['api', '/api/v1/tags/{id}/edit', params] as const
+}
+
+export function getApiV1TagsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tags>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tags>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TagsIdEditQueryKey>
+  >({
+    queryKey: getApiV1TagsIdEditQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tags(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TagsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tags>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tags>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TagsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tags>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TagsIdEditQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TagsBulkMutationKey() {
+  return ['api', '/api/v1/tags/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TagsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tags.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tags.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.tags.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TagsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tags.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TagsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tags.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tags.bulk.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tags.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.tags.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TagsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1LocationsQueryKey(
+  options: Parameters<typeof client.api.v1.locations.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/locations', keyArgs] as const
+}
+
+export function getApiV1LocationsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.locations.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.locations.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.locations.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1LocationsQueryKey>
+  >({
+    queryKey: getApiV1LocationsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.locations.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Locations<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.locations.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.locations.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1LocationsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.locations.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1LocationsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1LocationsMutationKey() {
+  return ['api', '/api/v1/locations', 'POST'] as const
+}
+
+export function getPostApiV1LocationsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.locations.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.locations.post>[0]
+      options: Parameters<typeof client.api.v1.locations.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LocationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.locations.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Locations<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.locations.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.locations.post>[0]
+          options: Parameters<typeof client.api.v1.locations.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LocationsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1LocationsIdQueryKey(
+  params: Parameters<typeof client.api.v1.locations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.locations>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/locations/{id}', params, keyArgs] as const
+}
+
+export function getApiV1LocationsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.locations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.locations>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1LocationsIdQueryKey>
+  >({
+    queryKey: getApiV1LocationsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .locations(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1LocationsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.locations>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1LocationsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.locations>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1LocationsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1LocationsIdMutationKey() {
+  return ['api', '/api/v1/locations/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1LocationsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.locations>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.locations>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.locations>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1LocationsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.locations(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1LocationsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.locations>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.locations>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.locations>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1LocationsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1LocationsIdMutationKey() {
+  return ['api', '/api/v1/locations/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1LocationsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.locations>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.locations>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.locations>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1LocationsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.locations(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1LocationsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.locations>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.locations>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.locations>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1LocationsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1LocationsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.locations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.locations>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/locations/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1LocationsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.locations>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.locations>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1LocationsIdEditQueryKey>
+  >({
+    queryKey: getApiV1LocationsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .locations(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1LocationsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.locations>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.locations>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1LocationsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.locations>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1LocationsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1LocationsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.locations.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/locations/create', keyArgs] as const
+}
+
+export function getApiV1LocationsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.locations.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.locations.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.locations.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1LocationsCreateQueryKey>
+  >({
+    queryKey: getApiV1LocationsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.locations.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1LocationsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.locations.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.locations.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1LocationsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.locations.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1LocationsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1LocationsBulkMutationKey() {
+  return ['api', '/api/v1/locations/bulk', 'POST'] as const
+}
+
+export function getPostApiV1LocationsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.locations.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.locations.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.locations.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1LocationsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.locations.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1LocationsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.locations.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.locations.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.locations.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.locations.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1LocationsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringInvoicesQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_invoices.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_invoices', keyArgs] as const
+}
+
+export function getApiV1RecurringInvoicesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.recurring_invoices.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringInvoicesQueryKey>
+  >({
+    queryKey: getApiV1RecurringInvoicesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_invoices.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringInvoices<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_invoices.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringInvoicesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_invoices.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1RecurringInvoicesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1RecurringInvoicesMutationKey() {
+  return ['api', '/api/v1/recurring_invoices', 'POST'] as const
+}
+
+export function getPostApiV1RecurringInvoicesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_invoices.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_invoices.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_invoices.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringInvoicesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_invoices.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringInvoices<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_invoices.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_invoices.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_invoices.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringInvoicesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringInvoicesIdQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_invoices/{id}', params, keyArgs] as const
+}
+
+export function getApiV1RecurringInvoicesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringInvoicesIdQueryKey>
+  >({
+    queryKey: getApiV1RecurringInvoicesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_invoices(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringInvoicesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringInvoicesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringInvoicesIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1RecurringInvoicesIdMutationKey() {
+  return ['api', '/api/v1/recurring_invoices/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1RecurringInvoicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1RecurringInvoicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_invoices(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1RecurringInvoicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1RecurringInvoicesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1RecurringInvoicesIdMutationKey() {
+  return ['api', '/api/v1/recurring_invoices/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1RecurringInvoicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1RecurringInvoicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_invoices(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1RecurringInvoicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1RecurringInvoicesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1RecurringInvoicesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_invoices/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1RecurringInvoicesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringInvoicesIdEditQueryKey>
+  >({
+    queryKey: getApiV1RecurringInvoicesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .recurring_invoices(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringInvoicesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringInvoicesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringInvoicesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1RecurringInvoicesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.recurring_invoices.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/recurring_invoices/create', keyArgs] as const
+}
+
+export function getApiV1RecurringInvoicesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.recurring_invoices.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1RecurringInvoicesCreateQueryKey>
+  >({
+    queryKey: getApiV1RecurringInvoicesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.recurring_invoices.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1RecurringInvoicesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_invoices.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1RecurringInvoicesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.recurring_invoices.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1RecurringInvoicesCreateQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1RecurringInvoicesBulkMutationKey() {
+  return ['api', '/api/v1/recurring_invoices/bulk', 'POST'] as const
+}
+
+export function getPostApiV1RecurringInvoicesBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.recurring_invoices.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.recurring_invoices.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.recurring_invoices.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringInvoicesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.recurring_invoices.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringInvoicesBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.recurring_invoices.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.recurring_invoices.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.recurring_invoices.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.recurring_invoices.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringInvoicesBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1RecurringInvoicesIdUploadMutationKey() {
+  return ['api', '/api/v1/recurring_invoices/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1RecurringInvoicesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.recurring_invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1RecurringInvoicesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .recurring_invoices(params)
+        .upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1RecurringInvoicesIdUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.recurring_invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']>[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.recurring_invoices>['upload']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1RecurringInvoicesIdUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TasksQueryKey(options: Parameters<typeof client.api.v1.tasks.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tasks', keyArgs] as const
+}
+
+export function getApiV1TasksQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tasks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tasks.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tasks.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TasksQueryKey>
+  >({
+    queryKey: getApiV1TasksQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tasks.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Tasks<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.tasks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tasks.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TasksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tasks.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TasksQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TasksMutationKey() {
+  return ['api', '/api/v1/tasks', 'POST'] as const
+}
+
+export function getPostApiV1TasksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tasks.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tasks.post>[0]
+      options: Parameters<typeof client.api.v1.tasks.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Tasks<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tasks.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tasks.post>[0]
+          options: Parameters<typeof client.api.v1.tasks.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TasksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TasksIdQueryKey(
+  params: Parameters<typeof client.api.v1.tasks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tasks>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tasks/{id}', params, keyArgs] as const
+}
+
+export function getApiV1TasksIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tasks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tasks>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TasksIdQueryKey>
+  >({
+    queryKey: getApiV1TasksIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tasks(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TasksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tasks>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TasksIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tasks>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TasksIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1TasksIdMutationKey() {
+  return ['api', '/api/v1/tasks/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1TasksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tasks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.tasks>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tasks>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1TasksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1TasksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tasks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.tasks>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tasks>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1TasksIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1TasksIdMutationKey() {
+  return ['api', '/api/v1/tasks/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1TasksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tasks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.tasks>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tasks>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1TasksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1TasksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tasks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.tasks>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tasks>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1TasksIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1TasksIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.tasks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tasks>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tasks/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1TasksIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.tasks>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.tasks>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TasksIdEditQueryKey>
+  >({
+    queryKey: getApiV1TasksIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .tasks(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TasksIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.tasks>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TasksIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.tasks>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TasksIdEditQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getApiV1TasksCreateQueryKey(
+  options: Parameters<typeof client.api.v1.tasks.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/tasks/create', keyArgs] as const
+}
+
+export function getApiV1TasksCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.tasks.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1TasksCreateQueryKey>
+  >({
+    queryKey: getApiV1TasksCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.tasks.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1TasksCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.tasks.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1TasksCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.tasks.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1TasksCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1TasksBulkMutationKey() {
+  return ['api', '/api/v1/tasks/bulk', 'POST'] as const
+}
+
+export function getPostApiV1TasksBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tasks.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tasks.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.tasks.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TasksBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TasksBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tasks.bulk.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tasks.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.tasks.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TasksBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1TasksIdUploadMutationKey() {
+  return ['api', '/api/v1/tasks/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1TasksIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.tasks>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.tasks>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.tasks>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TasksIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TasksIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.tasks>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.tasks>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.tasks>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.tasks>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TasksIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1TasksSortMutationKey() {
+  return ['api', '/api/v1/tasks/sort', 'POST'] as const
+}
+
+export function getPostApiV1TasksSortMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.sort.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.tasks.sort.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.tasks.sort.post>[0]
+      options: Parameters<typeof client.api.v1.tasks.sort.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1TasksSortMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.tasks.sort.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1TasksSort<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.tasks.sort.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.tasks.sort.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.tasks.sort.post>[0]
+          options: Parameters<typeof client.api.v1.tasks.sort.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1TasksSortMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1DesignsSetDefaultMutationKey() {
+  return ['api', '/api/v1/designs/set/default', 'POST'] as const
+}
+
+export function getPostApiV1DesignsSetDefaultMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.designs.set.default.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.designs.set.default.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.designs.set.default.post>[0]
+      options: Parameters<typeof client.api.v1.designs.set.default.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1DesignsSetDefaultMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.designs.set.default.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1DesignsSetDefault<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.designs.set.default.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.designs.set.default.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.designs.set.default.post>[0]
+          options: Parameters<typeof client.api.v1.designs.set.default.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1DesignsSetDefaultMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1QuotesQueryKey(options: Parameters<typeof client.api.v1.quotes.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quotes', keyArgs] as const
+}
+
+export function getApiV1QuotesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.quotes.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.quotes.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.quotes.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuotesQueryKey>
+  >({
+    queryKey: getApiV1QuotesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.quotes.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Quotes<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.quotes.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.quotes.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuotesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.quotes.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1QuotesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1QuotesMutationKey() {
+  return ['api', '/api/v1/quotes', 'POST'] as const
+}
+
+export function getPostApiV1QuotesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.quotes.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.quotes.post>[0]
+      options: Parameters<typeof client.api.v1.quotes.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1QuotesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.quotes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Quotes<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.quotes.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.quotes.post>[0]
+          options: Parameters<typeof client.api.v1.quotes.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1QuotesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1QuotesIdQueryKey(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quotes>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quotes/{id}', params, keyArgs] as const
+}
+
+export function getApiV1QuotesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quotes>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuotesIdQueryKey>
+  >({
+    queryKey: getApiV1QuotesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .quotes(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1QuotesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuotesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.quotes>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1QuotesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1QuotesIdMutationKey() {
+  return ['api', '/api/v1/quotes/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1QuotesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.quotes>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.quotes>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1QuotesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.quotes(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1QuotesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.quotes>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.quotes>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1QuotesIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1QuotesIdMutationKey() {
+  return ['api', '/api/v1/quotes/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1QuotesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.quotes>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.quotes>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1QuotesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.quotes(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1QuotesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.quotes>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.quotes>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1QuotesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1QuotesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quotes>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quotes/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1QuotesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quotes>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuotesIdEditQueryKey>
+  >({
+    queryKey: getApiV1QuotesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .quotes(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1QuotesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuotesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.quotes>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1QuotesIdEditQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getApiV1QuotesCreateQueryKey(
+  options: Parameters<typeof client.api.v1.quotes.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quotes/create', keyArgs] as const
+}
+
+export function getApiV1QuotesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.quotes.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuotesCreateQueryKey>
+  >({
+    queryKey: getApiV1QuotesCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.quotes.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1QuotesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.quotes.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuotesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.quotes.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1QuotesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1QuotesBulkMutationKey() {
+  return ['api', '/api/v1/quotes/bulk', 'POST'] as const
+}
+
+export function getPostApiV1QuotesBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.quotes.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.quotes.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.quotes.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1QuotesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.quotes.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1QuotesBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.quotes.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.quotes.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.quotes.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.quotes.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1QuotesBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1QuotesIdActionQueryKey(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.quotes>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quotes/{id}/{action}', params, params2, keyArgs] as const
+}
+
+export function getApiV1QuotesIdActionQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.quotes>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.quotes>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuotesIdActionQueryKey>
+  >({
+    queryKey: getApiV1QuotesIdActionQueryKey(params, params2, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .quotes(params)(params2)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1QuotesIdAction<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  params2: () => Parameters<ReturnType<typeof client.api.v1.quotes>>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuotesIdActionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<ReturnType<typeof client.api.v1.quotes>>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1QuotesIdActionQueryOptions<TData, TError>(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1QuoteInvitationKeyDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.quote>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quote>['download']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/quote/{invitation_key}/download', params, keyArgs] as const
+}
+
+export function getApiV1QuoteInvitationKeyDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.quote>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.quote>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1QuoteInvitationKeyDownloadQueryKey>
+  >({
+    queryKey: getApiV1QuoteInvitationKeyDownloadQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .quote(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1QuoteInvitationKeyDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.quote>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quote>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1QuoteInvitationKeyDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.quote>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1QuoteInvitationKeyDownloadQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1QuotesIdUploadMutationKey() {
+  return ['api', '/api/v1/quotes/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1QuotesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.quotes>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.quotes>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.quotes>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1QuotesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.quotes(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1QuotesIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.quotes>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.quotes>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.quotes>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.quotes>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1QuotesIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1InvoicesQueryKey(
+  options: Parameters<typeof client.api.v1.invoices.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoices', keyArgs] as const
+}
+
+export function getApiV1InvoicesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.invoices.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.invoices.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.invoices.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesQueryKey>
+  >({
+    queryKey: getApiV1InvoicesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.invoices.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Invoices<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.invoices.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.invoices.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.invoices.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1InvoicesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1InvoicesMutationKey() {
+  return ['api', '/api/v1/invoices', 'POST'] as const
+}
+
+export function getPostApiV1InvoicesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.invoices.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.invoices.post>[0]
+      options: Parameters<typeof client.api.v1.invoices.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1InvoicesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Invoices<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.invoices.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.invoices.post>[0]
+          options: Parameters<typeof client.api.v1.invoices.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1InvoicesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1InvoicesIdQueryKey(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoices/{id}', params, keyArgs] as const
+}
+
+export function getApiV1InvoicesIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesIdQueryKey>
+  >({
+    queryKey: getApiV1InvoicesIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.invoices>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1InvoicesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1InvoicesIdMutationKey() {
+  return ['api', '/api/v1/invoices/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1InvoicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.invoices>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.invoices>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1InvoicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1InvoicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.invoices>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.invoices>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1InvoicesIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1InvoicesIdMutationKey() {
+  return ['api', '/api/v1/invoices/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1InvoicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.invoices>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.invoices>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1InvoicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1InvoicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.invoices>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.invoices>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1InvoicesIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1InvoicesIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoices/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1InvoicesIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesIdEditQueryKey>
+  >({
+    queryKey: getApiV1InvoicesIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.invoices>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1InvoicesIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1InvoicesCreateQueryKey() {
+  return ['api', '/api/v1/invoices/create'] as const
+}
+
+export function getApiV1InvoicesCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>['error'], null>,
+>(options?: Parameters<typeof client.api.v1.invoices.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesCreateQueryKey>
+  >({
+    queryKey: getApiV1InvoicesCreateQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.invoices.create.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.invoices.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.api.v1.invoices.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getApiV1InvoicesCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1InvoicesBulkMutationKey() {
+  return ['api', '/api/v1/invoices/bulk', 'POST'] as const
+}
+
+export function getPostApiV1InvoicesBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.invoices.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.invoices.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.invoices.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1InvoicesBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1InvoicesBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.invoices.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.invoices.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.invoices.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.invoices.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1InvoicesBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1InvoicesIdActionQueryKey(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.invoices>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoices/{id}/{action}', params, params2, keyArgs] as const
+}
+
+export function getApiV1InvoicesIdActionQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.invoices>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesIdActionQueryKey>
+  >({
+    queryKey: getApiV1InvoicesIdActionQueryKey(params, params2, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)(params2)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesIdAction<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  params2: () => Parameters<ReturnType<typeof client.api.v1.invoices>>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesIdActionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<ReturnType<typeof client.api.v1.invoices>>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1InvoicesIdActionQueryOptions<TData, TError>(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1InvoiceInvitationKeyDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.invoice>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoice>['download']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoice/{invitation_key}/download', params, keyArgs] as const
+}
+
+export function getApiV1InvoiceInvitationKeyDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoice>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoice>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoiceInvitationKeyDownloadQueryKey>
+  >({
+    queryKey: getApiV1InvoiceInvitationKeyDownloadQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoice(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoiceInvitationKeyDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoice>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoice>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoiceInvitationKeyDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.invoice>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1InvoiceInvitationKeyDownloadQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1InvoicesIdDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+) {
+  return ['api', '/api/v1/invoices/{id}/download', params] as const
+}
+
+export function getApiV1InvoicesIdDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesIdDownloadQueryKey>
+  >({
+    queryKey: getApiV1InvoicesIdDownloadQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesIdDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesIdDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.invoices>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1InvoicesIdDownloadQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1InvoicesIdDeliveryNoteQueryKey(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/invoices/{id}/delivery_note', params, keyArgs] as const
+}
+
+export function getApiV1InvoicesIdDeliveryNoteQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.invoices>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1InvoicesIdDeliveryNoteQueryKey>
+  >({
+    queryKey: getApiV1InvoicesIdDeliveryNoteQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .delivery_note.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1InvoicesIdDeliveryNote<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1InvoicesIdDeliveryNoteQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.invoices>['delivery_note']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1InvoicesIdDeliveryNoteQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1InvoicesIdUploadMutationKey() {
+  return ['api', '/api/v1/invoices/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1InvoicesIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.invoices>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.invoices>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1InvoicesIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1InvoicesIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.invoices>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.invoices>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1InvoicesIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1InvoicesInvoicePaymentScheduleMutationKey() {
+  return ['api', '/api/v1/invoices/{invoice}/payment_schedule', 'POST'] as const
+}
+
+export function getPostApiV1InvoicesInvoicePaymentScheduleMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1InvoicesInvoicePaymentScheduleMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .payment_schedule.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1InvoicesInvoicePaymentSchedule<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']>[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.invoices>['payment_schedule']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1InvoicesInvoicePaymentScheduleMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1InvoicesInvoicePaymentScheduleMutationKey() {
+  return ['api', '/api/v1/invoices/{invoice}/payment_schedule', 'DELETE'] as const
+}
+
+export function getDeleteApiV1InvoicesInvoicePaymentScheduleMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.invoices>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']>[0]
+      options: Parameters<
+        ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1InvoicesInvoicePaymentScheduleMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1
+        .invoices(params)
+        .payment_schedule.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1InvoicesInvoicePaymentSchedule<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.invoices>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']
+          >[0]
+          options: Parameters<
+            ReturnType<typeof client.api.v1.invoices>['payment_schedule']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1InvoicesInvoicePaymentScheduleMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1InvoicesUpdateRemindersMutationKey() {
+  return ['api', '/api/v1/invoices/update_reminders', 'POST'] as const
+}
+
+export function getPostApiV1InvoicesUpdateRemindersMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.invoices.update_reminders.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.invoices.update_reminders.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.api.v1.invoices.update_reminders.post>[0]
+      options: Parameters<typeof client.api.v1.invoices.update_reminders.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1InvoicesUpdateRemindersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.invoices.update_reminders.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1InvoicesUpdateReminders<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.invoices.update_reminders.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.invoices.update_reminders.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.api.v1.invoices.update_reminders.post>[0]
+          options: Parameters<typeof client.api.v1.invoices.update_reminders.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1InvoicesUpdateRemindersMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProjectsQueryKey(
+  options: Parameters<typeof client.api.v1.projects.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/projects', keyArgs] as const
+}
+
+export function getApiV1ProjectsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.projects.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.projects.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.projects.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProjectsQueryKey>
+  >({
+    queryKey: getApiV1ProjectsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.projects.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Projects<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.projects.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.projects.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProjectsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.projects.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProjectsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ProjectsMutationKey() {
+  return ['api', '/api/v1/projects', 'POST'] as const
+}
+
+export function getPostApiV1ProjectsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.projects.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.projects.post>[0]
+      options: Parameters<typeof client.api.v1.projects.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProjectsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.projects.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Projects<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.projects.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.projects.post>[0]
+          options: Parameters<typeof client.api.v1.projects.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProjectsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProjectsIdQueryKey(
+  params: Parameters<typeof client.api.v1.projects>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.projects>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/projects/{id}', params, keyArgs] as const
+}
+
+export function getApiV1ProjectsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.projects>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.projects>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProjectsIdQueryKey>
+  >({
+    queryKey: getApiV1ProjectsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .projects(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProjectsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.projects>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProjectsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.projects>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProjectsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1ProjectsIdMutationKey() {
+  return ['api', '/api/v1/projects/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ProjectsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.projects>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.projects>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.projects>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ProjectsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.projects(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ProjectsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.projects>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.projects>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.projects>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ProjectsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ProjectsIdMutationKey() {
+  return ['api', '/api/v1/projects/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ProjectsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.projects>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.projects>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.projects>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ProjectsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.projects(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ProjectsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.projects>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.projects>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.projects>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ProjectsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProjectsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.projects>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.projects>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/projects/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1ProjectsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.projects>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.projects>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProjectsIdEditQueryKey>
+  >({
+    queryKey: getApiV1ProjectsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .projects(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProjectsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.projects>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProjectsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.projects>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ProjectsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ProjectsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.projects.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/projects/create', keyArgs] as const
+}
+
+export function getApiV1ProjectsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.projects.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.projects.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.projects.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProjectsCreateQueryKey>
+  >({
+    queryKey: getApiV1ProjectsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.projects.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProjectsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.projects.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.projects.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProjectsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.projects.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProjectsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ProjectsBulkMutationKey() {
+  return ['api', '/api/v1/projects/bulk', 'POST'] as const
+}
+
+export function getPostApiV1ProjectsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.projects.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.projects.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.projects.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProjectsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.projects.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ProjectsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.projects.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.projects.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.projects.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.projects.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProjectsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ProjectsIdUploadMutationKey() {
+  return ['api', '/api/v1/projects/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1ProjectsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.projects>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.projects>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.projects>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProjectsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.projects(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ProjectsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.projects>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.projects>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.projects>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.projects>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProjectsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1VendorsQueryKey(options: Parameters<typeof client.api.v1.vendors.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/vendors', keyArgs] as const
+}
+
+export function getApiV1VendorsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.vendors.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.vendors.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.vendors.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1VendorsQueryKey>
+  >({
+    queryKey: getApiV1VendorsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.vendors.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Vendors<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.vendors.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.vendors.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1VendorsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.vendors.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1VendorsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1VendorsMutationKey() {
+  return ['api', '/api/v1/vendors', 'POST'] as const
+}
+
+export function getPostApiV1VendorsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.vendors.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.vendors.post>[0]
+      options: Parameters<typeof client.api.v1.vendors.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1VendorsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.vendors.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Vendors<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.vendors.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.vendors.post>[0]
+          options: Parameters<typeof client.api.v1.vendors.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1VendorsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1VendorsIdQueryKey(
+  params: Parameters<typeof client.api.v1.vendors>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.vendors>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/vendors/{id}', params, keyArgs] as const
+}
+
+export function getApiV1VendorsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.vendors>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.vendors>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1VendorsIdQueryKey>
+  >({
+    queryKey: getApiV1VendorsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .vendors(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1VendorsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.vendors>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1VendorsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.vendors>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1VendorsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1VendorsIdMutationKey() {
+  return ['api', '/api/v1/vendors/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1VendorsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.vendors>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.vendors>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.vendors>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1VendorsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.vendors(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1VendorsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.vendors>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.vendors>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.vendors>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1VendorsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1VendorsIdMutationKey() {
+  return ['api', '/api/v1/vendors/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1VendorsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.vendors>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.vendors>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.vendors>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1VendorsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.vendors(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1VendorsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.vendors>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.vendors>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.vendors>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1VendorsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1VendorsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.vendors>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.vendors>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/vendors/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1VendorsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.vendors>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.vendors>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1VendorsIdEditQueryKey>
+  >({
+    queryKey: getApiV1VendorsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .vendors(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1VendorsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.vendors>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1VendorsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.vendors>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1VendorsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1VendorsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.vendors.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/vendors/create', keyArgs] as const
+}
+
+export function getApiV1VendorsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.vendors.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1VendorsCreateQueryKey>
+  >({
+    queryKey: getApiV1VendorsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.vendors.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1VendorsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.vendors.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1VendorsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.vendors.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1VendorsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1VendorsBulkMutationKey() {
+  return ['api', '/api/v1/vendors/bulk', 'POST'] as const
+}
+
+export function getPostApiV1VendorsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.vendors.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.vendors.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.vendors.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1VendorsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.vendors.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1VendorsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.vendors.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.vendors.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.vendors.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.vendors.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1VendorsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1VendorsIdUploadMutationKey() {
+  return ['api', '/api/v1/vendors/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1VendorsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.vendors>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.vendors>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.vendors>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1VendorsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.vendors(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1VendorsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.vendors>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.vendors>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.vendors>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.vendors>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1VendorsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentsQueryKey(
+  options: Parameters<typeof client.api.v1.payments.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payments', keyArgs] as const
+}
+
+export function getApiV1PaymentsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.payments.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.payments.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payments.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentsQueryKey>
+  >({
+    queryKey: getApiV1PaymentsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.payments.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Payments<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.payments.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.payments.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.payments.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PaymentsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PaymentsMutationKey() {
+  return ['api', '/api/v1/payments', 'POST'] as const
+}
+
+export function getPostApiV1PaymentsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payments.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.payments.post>[0]
+      options: Parameters<typeof client.api.v1.payments.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Payments<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.payments.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.payments.post>[0]
+          options: Parameters<typeof client.api.v1.payments.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentsIdQueryKey(
+  params: Parameters<typeof client.api.v1.payments>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payments>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payments/{id}', params, keyArgs] as const
+}
+
+export function getApiV1PaymentsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.payments>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payments>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentsIdQueryKey>
+  >({
+    queryKey: getApiV1PaymentsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .payments(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.payments>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.payments>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PaymentsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1PaymentsIdMutationKey() {
+  return ['api', '/api/v1/payments/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1PaymentsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.payments>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.payments>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.payments>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1PaymentsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1PaymentsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.payments>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.payments>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.payments>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1PaymentsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1PaymentsIdMutationKey() {
+  return ['api', '/api/v1/payments/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1PaymentsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.payments>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.payments>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.payments>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1PaymentsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1PaymentsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.payments>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.payments>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.payments>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1PaymentsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PaymentsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.payments>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payments>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payments/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1PaymentsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.payments>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.payments>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentsIdEditQueryKey>
+  >({
+    queryKey: getApiV1PaymentsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .payments(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.payments>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.payments>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PaymentsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1PaymentsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.payments.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/payments/create', keyArgs] as const
+}
+
+export function getApiV1PaymentsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payments.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.payments.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payments.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PaymentsCreateQueryKey>
+  >({
+    queryKey: getApiV1PaymentsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.payments.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PaymentsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.payments.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payments.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PaymentsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.payments.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PaymentsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PaymentsRefundMutationKey() {
+  return ['api', '/api/v1/payments/refund', 'POST'] as const
+}
+
+export function getPostApiV1PaymentsRefundMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.refund.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.payments.refund.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.payments.refund.post>[0]
+      options: Parameters<typeof client.api.v1.payments.refund.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentsRefundMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments.refund.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PaymentsRefund<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.refund.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payments.refund.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.payments.refund.post>[0]
+          options: Parameters<typeof client.api.v1.payments.refund.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentsRefundMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PaymentsBulkMutationKey() {
+  return ['api', '/api/v1/payments/bulk', 'POST'] as const
+}
+
+export function getPostApiV1PaymentsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.payments.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.payments.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.payments.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PaymentsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.payments.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.payments.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.payments.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.payments.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1PaymentsIdUploadMutationKey() {
+  return ['api', '/api/v1/payments/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1PaymentsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.payments>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.payments>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.payments>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PaymentsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.payments(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PaymentsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.payments>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.payments>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.payments>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.payments>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PaymentsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1EmailsClientHistoryClientMutationKey() {
+  return ['api', '/api/v1/emails/clientHistory/{client}', 'POST'] as const
+}
+
+export function getPostApiV1EmailsClientHistoryClientMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.emails.clientHistory>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1EmailsClientHistoryClientMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.emails.clientHistory(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1EmailsClientHistoryClient<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.emails.clientHistory>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.emails.clientHistory>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1EmailsClientHistoryClientMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1EmailsEntityHistoryMutationKey() {
+  return ['api', '/api/v1/emails/entityHistory', 'POST'] as const
+}
+
+export function getPostApiV1EmailsEntityHistoryMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.emails.entityHistory.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.emails.entityHistory.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.emails.entityHistory.post>[0]
+      options: Parameters<typeof client.api.v1.emails.entityHistory.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1EmailsEntityHistoryMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.emails.entityHistory.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1EmailsEntityHistory<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.emails.entityHistory.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.emails.entityHistory.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.emails.entityHistory.post>[0]
+          options: Parameters<typeof client.api.v1.emails.entityHistory.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1EmailsEntityHistoryMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientsQueryKey(options: Parameters<typeof client.api.v1.clients.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/clients', keyArgs] as const
+}
+
+export function getApiV1ClientsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.clients.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.clients.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.clients.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientsQueryKey>
+  >({
+    queryKey: getApiV1ClientsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.clients.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Clients<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.clients.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.clients.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.clients.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ClientsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ClientsMutationKey() {
+  return ['api', '/api/v1/clients', 'POST'] as const
+}
+
+export function getPostApiV1ClientsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.clients.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.clients.post>[0]
+      options: Parameters<typeof client.api.v1.clients.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Clients<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.clients.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.clients.post>[0]
+          options: Parameters<typeof client.api.v1.clients.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientsIdQueryKey(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.clients>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/clients/{id}', params, keyArgs] as const
+}
+
+export function getApiV1ClientsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.clients>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientsIdQueryKey>
+  >({
+    queryKey: getApiV1ClientsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .clients(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.clients>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ClientsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1ClientsIdMutationKey() {
+  return ['api', '/api/v1/clients/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ClientsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.clients>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ClientsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ClientsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.clients>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ClientsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ClientsIdMutationKey() {
+  return ['api', '/api/v1/clients/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ClientsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.clients>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ClientsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ClientsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.clients>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ClientsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.clients>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/clients/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1ClientsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.clients>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientsIdEditQueryKey>
+  >({
+    queryKey: getApiV1ClientsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .clients(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.clients>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ClientsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ClientsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.clients.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/clients/create', keyArgs] as const
+}
+
+export function getApiV1ClientsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.clients.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.clients.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.clients.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientsCreateQueryKey>
+  >({
+    queryKey: getApiV1ClientsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.clients.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.clients.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.clients.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.clients.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ClientsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ClientsBulkMutationKey() {
+  return ['api', '/api/v1/clients/bulk', 'POST'] as const
+}
+
+export function getPostApiV1ClientsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.clients.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.clients.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.clients.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.clients.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.clients.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.clients.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.clients.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsIdUploadMutationKey() {
+  return ['api', '/api/v1/clients/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1ClientsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.clients>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.clients>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsIdPurgeMutationKey() {
+  return ['api', '/api/v1/clients/{id}/purge', 'POST'] as const
+}
+
+export function getPostApiV1ClientsIdPurgeMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['purge']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['purge']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.clients>['purge']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['purge']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsIdPurgeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).purge.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsIdPurge<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['purge']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['purge']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.clients>['purge']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['purge']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsIdPurgeMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsIdMergeableClientHashedIdMergeMutationKey() {
+  return ['api', '/api/v1/clients/{id}/{mergeable_client_hashed_id}/merge', 'POST'] as const
+}
+
+export function getPostApiV1ClientsIdMergeableClientHashedIdMergeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.clients>>[0],
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>[0]
+      options: Parameters<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsIdMergeableClientHashedIdMergeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params)(params2).merge.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsIdMergeableClientHashedIdMerge<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  params2: () => Parameters<ReturnType<typeof client.api.v1.clients>>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']
+          >[0]
+          options: Parameters<
+            ReturnType<ReturnType<typeof client.api.v1.clients>>['merge']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsIdMergeableClientHashedIdMergeMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params(), params2())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientStatementMutationKey() {
+  return ['api', '/api/v1/client_statement', 'POST'] as const
+}
+
+export function getPostApiV1ClientStatementMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.client_statement.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.client_statement.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.client_statement.post>[0]
+      options: Parameters<typeof client.api.v1.client_statement.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientStatementMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.client_statement.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientStatement<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.client_statement.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.client_statement.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.client_statement.post>[0]
+          options: Parameters<typeof client.api.v1.client_statement.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientStatementMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ReactivateEmailBounceIdMutationKey() {
+  return ['api', '/api/v1/reactivate_email/{bounce_id}', 'POST'] as const
+}
+
+export function getPostApiV1ReactivateEmailBounceIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.reactivate_email>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.reactivate_email>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.reactivate_email>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.reactivate_email>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.reactivate_email>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ReactivateEmailBounceIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.reactivate_email(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ReactivateEmailBounceId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.reactivate_email>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.reactivate_email>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.reactivate_email>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.reactivate_email>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.reactivate_email>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ReactivateEmailBounceIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsClientUpdateTaxDataMutationKey() {
+  return ['api', '/api/v1/clients/{client}/updateTaxData', 'POST'] as const
+}
+
+export function getPostApiV1ClientsClientUpdateTaxDataMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsClientUpdateTaxDataMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).updateTaxData.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsClientUpdateTaxData<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['updateTaxData']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsClientUpdateTaxDataMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsClientDocumentsMutationKey() {
+  return ['api', '/api/v1/clients/{client}/documents', 'POST'] as const
+}
+
+export function getPostApiV1ClientsClientDocumentsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['documents']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['documents']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.clients>['documents']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['documents']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsClientDocumentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).documents.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsClientDocuments<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['documents']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['documents']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.clients>['documents']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['documents']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsClientDocumentsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ClientsClientShowSettingsMutationKey() {
+  return ['api', '/api/v1/clients/{client}/show_settings', 'POST'] as const
+}
+
+export function getPostApiV1ClientsClientShowSettingsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.clients>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ClientsClientShowSettingsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.clients(params).show_settings.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ClientsClientShowSettings<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.clients>['show_settings']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ClientsClientShowSettingsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ClientsClientVatStatusQueryKey(
+  params: Parameters<typeof client.api.v1.clients>[0],
+) {
+  return ['api', '/api/v1/clients/{client}/vat_status', params] as const
+}
+
+export function getApiV1ClientsClientVatStatusQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.clients>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ClientsClientVatStatusQueryKey>
+  >({
+    queryKey: getApiV1ClientsClientVatStatusQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .clients(params)
+        .vat_status.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ClientsClientVatStatus<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.clients>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ClientsClientVatStatusQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.clients>['vat_status']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ClientsClientVatStatusQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrdersQueryKey(
+  options: Parameters<typeof client.api.v1.purchase_orders.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_orders', keyArgs] as const
+}
+
+export function getApiV1PurchaseOrdersQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.purchase_orders.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrdersQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrdersQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.purchase_orders.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrders<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.purchase_orders.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrdersQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.purchase_orders.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PurchaseOrdersQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PurchaseOrdersMutationKey() {
+  return ['api', '/api/v1/purchase_orders', 'POST'] as const
+}
+
+export function getPostApiV1PurchaseOrdersMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.purchase_orders.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.purchase_orders.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.purchase_orders.post>[0]
+      options: Parameters<typeof client.api.v1.purchase_orders.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PurchaseOrdersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.purchase_orders.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PurchaseOrders<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.purchase_orders.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.purchase_orders.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.purchase_orders.post>[0]
+          options: Parameters<typeof client.api.v1.purchase_orders.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PurchaseOrdersMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrdersIdQueryKey(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_orders/{id}', params, keyArgs] as const
+}
+
+export function getApiV1PurchaseOrdersIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrdersIdQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrdersIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .purchase_orders(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrdersId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrdersIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PurchaseOrdersIdQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutApiV1PurchaseOrdersIdMutationKey() {
+  return ['api', '/api/v1/purchase_orders/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1PurchaseOrdersIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.purchase_orders>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1PurchaseOrdersIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.purchase_orders(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1PurchaseOrdersId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1PurchaseOrdersIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1PurchaseOrdersIdMutationKey() {
+  return ['api', '/api/v1/purchase_orders/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1PurchaseOrdersIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.purchase_orders>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1PurchaseOrdersIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.purchase_orders(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1PurchaseOrdersId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1PurchaseOrdersIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrdersIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_orders/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1PurchaseOrdersIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrdersIdEditQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrdersIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .purchase_orders(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrdersIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrdersIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PurchaseOrdersIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrdersCreateQueryKey(
+  options: Parameters<typeof client.api.v1.purchase_orders.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_orders/create', keyArgs] as const
+}
+
+export function getApiV1PurchaseOrdersCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>['error'],
+    null
+  >,
+>(options: Parameters<typeof client.api.v1.purchase_orders.create.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrdersCreateQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrdersCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.purchase_orders.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrdersCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>['error'],
+    null
+  >,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.purchase_orders.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrdersCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.purchase_orders.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1PurchaseOrdersCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1PurchaseOrdersBulkMutationKey() {
+  return ['api', '/api/v1/purchase_orders/bulk', 'POST'] as const
+}
+
+export function getPostApiV1PurchaseOrdersBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.purchase_orders.bulk.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.purchase_orders.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.purchase_orders.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PurchaseOrdersBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.purchase_orders.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PurchaseOrdersBulk<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.purchase_orders.bulk.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.purchase_orders.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.purchase_orders.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.purchase_orders.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PurchaseOrdersBulkMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrdersIdActionQueryKey(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.purchase_orders>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_orders/{id}/{action}', params, params2, keyArgs] as const
+}
+
+export function getApiV1PurchaseOrdersIdActionQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.purchase_orders>[0],
+  params2: Parameters<ReturnType<typeof client.api.v1.purchase_orders>>[0],
+  options: Parameters<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrdersIdActionQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrdersIdActionQueryKey(params, params2, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .purchase_orders(params)(params2)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrdersIdAction<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  params2: () => Parameters<ReturnType<typeof client.api.v1.purchase_orders>>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrdersIdActionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PurchaseOrdersIdActionQueryOptions<TData, TError>(
+        params(),
+        params2(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1PurchaseOrdersIdUploadMutationKey() {
+  return ['api', '/api/v1/purchase_orders/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1PurchaseOrdersIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.purchase_orders>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1PurchaseOrdersIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.purchase_orders(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1PurchaseOrdersIdUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_orders>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.purchase_orders>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1PurchaseOrdersIdUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1PurchaseOrderInvitationKeyDownloadQueryKey(
+  params: Parameters<typeof client.api.v1.purchase_order>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/purchase_order/{invitation_key}/download', params, keyArgs] as const
+}
+
+export function getApiV1PurchaseOrderInvitationKeyDownloadQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.purchase_order>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1PurchaseOrderInvitationKeyDownloadQueryKey>
+  >({
+    queryKey: getApiV1PurchaseOrderInvitationKeyDownloadQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .purchase_order(params)
+        .download.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1PurchaseOrderInvitationKeyDownload<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.purchase_order>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1PurchaseOrderInvitationKeyDownloadQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.purchase_order>['download']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1PurchaseOrderInvitationKeyDownloadQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostApiV1ChartsChartSummaryMutationKey() {
+  return ['api', '/api/v1/charts/chart_summary', 'POST'] as const
+}
+
+export function getPostApiV1ChartsChartSummaryMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.chart_summary.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.chart_summary.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.chart_summary.post>[0]
+      options: Parameters<typeof client.api.v1.charts.chart_summary.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsChartSummaryMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.chart_summary.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsChartSummary<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.chart_summary.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.chart_summary.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.chart_summary.post>[0]
+          options: Parameters<typeof client.api.v1.charts.chart_summary.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsChartSummaryMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsEntityTotalsMutationKey() {
+  return ['api', '/api/v1/charts/entity_totals', 'POST'] as const
+}
+
+export function getPostApiV1ChartsEntityTotalsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.entity_totals.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.entity_totals.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.entity_totals.post>[0]
+      options: Parameters<typeof client.api.v1.charts.entity_totals.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsEntityTotalsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.entity_totals.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsEntityTotals<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.entity_totals.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.entity_totals.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.entity_totals.post>[0]
+          options: Parameters<typeof client.api.v1.charts.entity_totals.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsEntityTotalsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsAnalyticsSummaryMutationKey() {
+  return ['api', '/api/v1/charts/analytics_summary', 'POST'] as const
+}
+
+export function getPostApiV1ChartsAnalyticsSummaryMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.analytics_summary.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.analytics_summary.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.analytics_summary.post>[0]
+      options: Parameters<typeof client.api.v1.charts.analytics_summary.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsAnalyticsSummaryMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.analytics_summary.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsAnalyticsSummary<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.analytics_summary.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.analytics_summary.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.analytics_summary.post>[0]
+          options: Parameters<typeof client.api.v1.charts.analytics_summary.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsAnalyticsSummaryMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsAnalyticsTotalsMutationKey() {
+  return ['api', '/api/v1/charts/analytics_totals', 'POST'] as const
+}
+
+export function getPostApiV1ChartsAnalyticsTotalsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.analytics_totals.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.analytics_totals.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.analytics_totals.post>[0]
+      options: Parameters<typeof client.api.v1.charts.analytics_totals.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsAnalyticsTotalsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.analytics_totals.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsAnalyticsTotals<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.analytics_totals.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.analytics_totals.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.analytics_totals.post>[0]
+          options: Parameters<typeof client.api.v1.charts.analytics_totals.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsAnalyticsTotalsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsCashflowForecastMutationKey() {
+  return ['api', '/api/v1/charts/cashflow_forecast', 'POST'] as const
+}
+
+export function getPostApiV1ChartsCashflowForecastMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.cashflow_forecast.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.cashflow_forecast.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.cashflow_forecast.post>[0]
+      options: Parameters<typeof client.api.v1.charts.cashflow_forecast.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsCashflowForecastMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.cashflow_forecast.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsCashflowForecast<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.cashflow_forecast.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.cashflow_forecast.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.cashflow_forecast.post>[0]
+          options: Parameters<typeof client.api.v1.charts.cashflow_forecast.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsCashflowForecastMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsClientPaymentAnalyticsMutationKey() {
+  return ['api', '/api/v1/charts/client_payment_analytics', 'POST'] as const
+}
+
+export function getPostApiV1ChartsClientPaymentAnalyticsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.client_payment_analytics.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.api.v1.charts.client_payment_analytics.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.charts.client_payment_analytics.post>[0]
+      options: Parameters<typeof client.api.v1.charts.client_payment_analytics.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsClientPaymentAnalyticsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.client_payment_analytics.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsClientPaymentAnalytics<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.api.v1.charts.client_payment_analytics.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.charts.client_payment_analytics.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.charts.client_payment_analytics.post>[0]
+          options: Parameters<typeof client.api.v1.charts.client_payment_analytics.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsClientPaymentAnalyticsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsProjectAnalyticsProjectMutationKey() {
+  return ['api', '/api/v1/charts/project_analytics/{project}', 'POST'] as const
+}
+
+export function getPostApiV1ChartsProjectAnalyticsProjectMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.charts.project_analytics>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsProjectAnalyticsProjectMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts
+        .project_analytics(params)
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsProjectAnalyticsProject<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.charts.project_analytics>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.charts.project_analytics>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsProjectAnalyticsProjectMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ChartsProjectBurnupProjectMutationKey() {
+  return ['api', '/api/v1/charts/project_burnup/{project}', 'POST'] as const
+}
+
+export function getPostApiV1ChartsProjectBurnupProjectMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.charts.project_burnup>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ChartsProjectBurnupProjectMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.charts.project_burnup(params).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ChartsProjectBurnupProject<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.charts.project_burnup>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.charts.project_burnup>['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ChartsProjectBurnupProjectMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProductsQueryKey(
+  options: Parameters<typeof client.api.v1.products.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/products', keyArgs] as const
+}
+
+export function getApiV1ProductsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.products.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.products.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.products.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProductsQueryKey>
+  >({
+    queryKey: getApiV1ProductsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.products.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1Products<
+  TData = Extract<Awaited<ReturnType<typeof client.api.v1.products.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.products.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProductsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.products.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProductsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ProductsMutationKey() {
+  return ['api', '/api/v1/products', 'POST'] as const
+}
+
+export function getPostApiV1ProductsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.products.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.products.post>[0]
+      options: Parameters<typeof client.api.v1.products.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProductsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.products.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1Products<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.api.v1.products.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.products.post>[0]
+          options: Parameters<typeof client.api.v1.products.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProductsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProductsIdQueryKey(
+  params: Parameters<typeof client.api.v1.products>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.products>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/products/{id}', params, keyArgs] as const
+}
+
+export function getApiV1ProductsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.products>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.products>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProductsIdQueryKey>
+  >({
+    queryKey: getApiV1ProductsIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .products(params)
+        .get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProductsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.products>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProductsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.products>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProductsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}
+
+export function getPutApiV1ProductsIdMutationKey() {
+  return ['api', '/api/v1/products/{id}', 'PUT'] as const
+}
+
+export function getPutApiV1ProductsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.products>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.products>['put']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.products>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV1ProductsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.products(params).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutApiV1ProductsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.products>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.products>['put']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.products>['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutApiV1ProductsIdMutationOptions<TError, TOnMutateResult>(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteApiV1ProductsIdMutationKey() {
+  return ['api', '/api/v1/products/{id}', 'DELETE'] as const
+}
+
+export function getDeleteApiV1ProductsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.products>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v1.products>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.products>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV1ProductsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.products(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteApiV1ProductsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.products>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v1.products>['delete']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.products>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteApiV1ProductsIdMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getApiV1ProductsIdEditQueryKey(
+  params: Parameters<typeof client.api.v1.products>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.products>['edit']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/products/{id}/edit', params, keyArgs] as const
+}
+
+export function getApiV1ProductsIdEditQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v1.products>[0],
+  options: Parameters<ReturnType<typeof client.api.v1.products>['edit']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProductsIdEditQueryKey>
+  >({
+    queryKey: getApiV1ProductsIdEditQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1
+        .products(params)
+        .edit.get({ ...options, fetch: { ...options.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProductsIdEdit<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client.api.v1.products>[0],
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['edit']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProductsIdEditQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<ReturnType<typeof client.api.v1.products>['edit']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return {
+      ...getApiV1ProductsIdEditQueryOptions<TData, TError>(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getApiV1ProductsCreateQueryKey(
+  options: Parameters<typeof client.api.v1.products.create.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v1/products/create', keyArgs] as const
+}
+
+export function getApiV1ProductsCreateQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.products.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.create.get>>['error'], null>,
+>(options: Parameters<typeof client.api.v1.products.create.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.products.create.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV1ProductsCreateQueryKey>
+  >({
+    queryKey: getApiV1ProductsCreateQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v1.products.create.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectApiV1ProductsCreate<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v1.products.create.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.create.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.products.create.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV1ProductsCreateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.api.v1.products.create.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getApiV1ProductsCreateQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostApiV1ProductsBulkMutationKey() {
+  return ['api', '/api/v1/products/bulk', 'POST'] as const
+}
+
+export function getPostApiV1ProductsBulkMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v1.products.bulk.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.api.v1.products.bulk.post>[0]
+      options: Parameters<typeof client.api.v1.products.bulk.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProductsBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.products.bulk.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ProductsBulk<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v1.products.bulk.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.api.v1.products.bulk.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.api.v1.products.bulk.post>[0]
+          options: Parameters<typeof client.api.v1.products.bulk.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProductsBulkMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostApiV1ProductsIdUploadMutationKey() {
+  return ['api', '/api/v1/products/{id}/upload', 'POST'] as const
+}
+
+export function getPostApiV1ProductsIdUploadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v1.products>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.api.v1.products>['upload']['post']>[0]
+      options: Parameters<ReturnType<typeof client.api.v1.products>['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV1ProductsIdUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v1.products(params).upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostApiV1ProductsIdUpload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['upload']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client.api.v1.products>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v1.products>['upload']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.api.v1.products>['upload']['post']>[0]
+          options: Parameters<ReturnType<typeof client.api.v1.products>['upload']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostApiV1ProductsIdUploadMutationOptions<TError, TOnMutateResult>(
+      params(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

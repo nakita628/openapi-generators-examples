@@ -1,0 +1,28 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import { FoundHtmlResponse, UnauthorizedResponse } from '../components'
+
+export const connectHandler = new Hono().get(
+  '/connect',
+  describeRoute({
+    description:
+      '<h3>Security Advice</h3>\n* Using the [implicit OAuth authorization flow](https://tools.ietf.org/html/draft-ietf-oauth-security-topics-16#section-2.1.2) (`response_type=token`)  is **not recommended**. It can suffer from access token leakage and access token replay attacks. Use `response_type=code` instead.\n* Use the `state` parameter for [CSRF protection](https://tools.ietf.org/html/draft-ietf-oauth-security-topics-16#section-4.7). Pass a sufficient  random nonce here and verify this nonce again after retrieving the token.\n',
+    responses: { '302': FoundHtmlResponse, '401': UnauthorizedResponse },
+    security: [{ AuthHeader: [], ClientId: [] }],
+    summary:
+      'The OAuth2 authorization endpoint. Your app redirects a user to this endpoint, allowing them to delegate access to their account.',
+    tags: ['oauth'],
+  }),
+  validator(
+    'query',
+    v.object({
+      client_id: v.string(),
+      redirect_uri: v.string(),
+      response_type: v.picklist(['code', 'token', 'code_and_token']),
+      scope: v.string(),
+      state: v.optional(v.string()),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

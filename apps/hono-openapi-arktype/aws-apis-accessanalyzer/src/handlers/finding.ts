@@ -1,0 +1,203 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ResourceNotFoundExceptionSchema,
+  ValidationExceptionSchema,
+  InternalServerExceptionSchema,
+  ThrottlingExceptionSchema,
+  AccessDeniedExceptionSchema,
+  StringSchema,
+  CriterionSchema,
+  GetFindingResponseSchema,
+  ListFindingsResponseSchema,
+  OrderBySchema,
+  FindingIdSchema,
+} from '../components'
+
+export const findingHandler = new Hono()
+  .get(
+    '/finding/:id#analyzerArn',
+    describeRoute({
+      operationId: 'GetFinding',
+      description: 'Retrieves information about the specified finding.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(GetFindingResponseSchema) } },
+        },
+        '480': {
+          description: 'ResourceNotFoundException',
+          content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+        '481': {
+          description: 'ValidationException',
+          content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+        },
+        '482': {
+          description: 'InternalServerException',
+          content: { 'application/json': { schema: resolver(InternalServerExceptionSchema) } },
+        },
+        '483': {
+          description: 'ThrottlingException',
+          content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+        },
+        '484': {
+          description: 'AccessDeniedException',
+          content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+        },
+      },
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({ analyzerArn: type('string').and(/[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer\/.{1,255}/) }),
+    ),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/finding',
+    describeRoute({
+      operationId: 'UpdateFindings',
+      description: 'Updates the status for the specified findings.',
+      responses: {
+        '200': { description: 'Success' },
+        '480': {
+          description: 'ResourceNotFoundException',
+          content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+        '481': {
+          description: 'ValidationException',
+          content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+        },
+        '482': {
+          description: 'InternalServerException',
+          content: { 'application/json': { schema: resolver(InternalServerExceptionSchema) } },
+        },
+        '483': {
+          description: 'ThrottlingException',
+          content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+        },
+        '484': {
+          description: 'AccessDeniedException',
+          content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+        },
+      },
+    }),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    validator(
+      'json',
+      type({
+        analyzerArn: type('string')
+          .and(/[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer\/.{1,255}/)
+          .describe(
+            'The <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources">ARN of the analyzer</a> that generated the findings to update.',
+          ),
+        status: type("'ACTIVE' | 'ARCHIVED'").describe(
+          'The state represents the action to take to update the finding Status. Use <code>ARCHIVE</code> to change an Active finding to an Archived finding. Use <code>ACTIVE</code> to change an Archived finding to an Active finding.',
+        ),
+        'ids?': type(FindingIdSchema).array().describe('The IDs of the findings to update.'),
+        'resourceArn?': type('string')
+          .and(/arn:[^:]*:[^:]*:[^:]*:[^:]*:.*/)
+          .describe('The ARN of the resource identified in the finding.'),
+        'clientToken?': type('string').describe('A client token.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/finding',
+    describeRoute({
+      operationId: 'ListFindings',
+      description:
+        '<p>Retrieves a list of findings generated by the specified analyzer.</p> <p>To learn about filter keys that you can use to retrieve a list of findings, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-filter-keys.html">IAM Access Analyzer filter keys</a> in the <b>IAM User Guide</b>.</p>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(ListFindingsResponseSchema) } },
+        },
+        '480': {
+          description: 'ResourceNotFoundException',
+          content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+        '481': {
+          description: 'ValidationException',
+          content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+        },
+        '482': {
+          description: 'InternalServerException',
+          content: { 'application/json': { schema: resolver(InternalServerExceptionSchema) } },
+        },
+        '483': {
+          description: 'ThrottlingException',
+          content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+        },
+        '484': {
+          description: 'AccessDeniedException',
+          content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+        },
+      },
+    }),
+    validator('query', type({ 'maxResults?': 'string', 'nextToken?': 'string' })),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    validator(
+      'json',
+      type({
+        analyzerArn: type('string')
+          .and(/[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer\/.{1,255}/)
+          .describe(
+            'The <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources">ARN of the analyzer</a> to retrieve findings from.',
+          ),
+        'filter?': type({ '[string]': CriterionSchema }).describe(
+          'A filter to match for the findings to return.',
+        ),
+        'sort?': type({
+          'attributeName?': type(StringSchema).and(
+            type('unknown').describe('The name of the attribute to sort on.'),
+          ),
+          'orderBy?': type(OrderBySchema).and(
+            type('unknown').describe('The sort order, ascending or descending.'),
+          ),
+        }).describe('The criteria used to sort.'),
+        'nextToken?': type('string').describe('A token used for pagination of results returned.'),
+        'maxResults?': type('number.integer').describe(
+          'The maximum number of results to return in the response.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

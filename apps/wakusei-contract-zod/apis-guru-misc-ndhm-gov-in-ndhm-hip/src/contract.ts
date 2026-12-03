@@ -1,0 +1,380 @@
+import { oc } from '@orpc/contract'
+import {
+  CertsSchema,
+  DataNotificationSchema,
+  HIPConsentNotificationResponseSchema,
+  HIPConsentNotificationSchema,
+  HIPHealthInformationRequestAcknowledgementSchema,
+  HIPHealthInformationRequestSchema,
+  HealthInformationNotificationSchema,
+  HeartbeatResponseSchema,
+  LinkConfirmationRequestSchema,
+  OpenIdConfigurationSchema,
+  PatientAuthConfirmRequestSchema,
+  PatientAuthConfirmResponseSchema,
+  PatientAuthInitRequestSchema,
+  PatientAuthInitResponseSchema,
+  PatientAuthModeQueryRequestSchema,
+  PatientAuthModeQueryResponseSchema,
+  PatientAuthNotificationAcknowledgementSchema,
+  PatientAuthNotificationSchema,
+  PatientCareContextLinkRequestSchema,
+  PatientCareContextLinkResponseSchema,
+  PatientDiscoveryRequestSchema,
+  PatientDiscoveryResultSchema,
+  PatientLinkReferenceRequestSchema,
+  PatientLinkReferenceResultSchema,
+  PatientLinkResultSchema,
+  PatientSMSNotifcationRequestSchema,
+  PatientSMSNotifcationResponseSchema,
+  SessionRequestSchema,
+  SessionResponseSchema,
+  ShareProfileRequestSchema,
+  ShareProfileResultSchema,
+} from './components'
+
+export const contract = {
+  getV05WellKnownOpenidConfiguration: oc
+    .route({
+      method: 'GET',
+      path: '/v0.5/.well-known/openid-configuration',
+      tags: ['Gateway'],
+      summary: 'Get openid configuration',
+    })
+    .output(OpenIdConfigurationSchema),
+  postV05CareContextsDiscover: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/care-contexts/discover',
+      tags: ['discovery'],
+      summary: "Discover patient's accounts",
+      description:
+        'Request for patient care context discover, made by Gateway intended for a specific HIP. It is expected that HIP will subsequently return either zero or one patient record with (potentially masked) associated care contexts\n  1. **At least one of the verified identifier matches**\n  2. **Name (fuzzy), gender matches**\n  3. **If YoB was given, age band(+-2) matches**\n  4. **If unverified identifiers were given, one of them matches**\n  5. **If more than one patient records would be found after aforementioned steps, then patient who matches most verified and unverified identifiers would be returned.**\n  6. **If there would be still more than one patients (after ranking) error would be returned**\n  7. **Intended HIP should be able to resolve and identify results returned in the subsequent link confirmation request via the specified transactionId**\n  8. **Intended HIP should store the discovery results with transactionId and care contexts discovered for subsequent link initiation**\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientDiscoveryRequestSchema),
+  postV05CareContextsOnDiscover: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/care-contexts/on-discover',
+      tags: ['Gateway'],
+      summary: "Response to patient's account discovery request",
+      description:
+        'Result of patient care-context discovery request at HIP end. If a matching patient found with zero or more care contexts associated, it is specified as result attribute. If the prior discovery request, resulted in errors then it is specified in the error attribute. Reasons of errors can be \n  1. **more than one definitive match for the given request** \n  2. **no verified identifer was specified**\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientDiscoveryResultSchema),
+  getV05Certs: oc
+    .route({
+      method: 'GET',
+      path: '/v0.5/certs',
+      tags: ['Gateway'],
+      summary: 'Get certs for JWT verification',
+    })
+    .output(CertsSchema),
+  postV05ConsentsHipNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/consents/hip/notify',
+      tags: ['consent flow'],
+      summary: 'Consent notification',
+      description:
+        'Notification of consents to health information providers consent request granted, consent revoked, consent expired. Only the GRANTED and REVOKED status notifications will be sent to HIP.\n  1. If consent is granted, status=GRANTED, then consentDetail contains the consent artefact details and signature is available. \n  2. If consent is revoked, then status=REVOKED, and consentId specifes which consent artefact is revoked. \n',
+      successStatus: 202,
+      successDescription: 'Request Accepted',
+    })
+    .input(HIPConsentNotificationSchema),
+  postV05ConsentsHipOnNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/consents/hip/on-notify',
+      tags: ['Gateway'],
+      summary: 'Consent notification',
+      description:
+        'This API is called by HIP as acknowledgement to notification of consents, in cases of consent revocation and expiration. \n',
+      successStatus: 202,
+      successDescription: 'Request Accepted',
+    })
+    .input(HIPConsentNotificationResponseSchema),
+  postV05HealthInformationHipOnRequest: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/health-information/hip/on-request',
+      tags: ['Gateway'],
+      summary: 'Health information data request',
+      description:
+        'API called by HIP to acknowledge Health information request receipt. Either the **hiRequest** or **error** must be specified. **hiRequest** element returns the same transactionId as before with a status indicating that the request is acknowledged.  \n',
+      successStatus: 202,
+      successDescription: 'Request accepted.',
+    })
+    .input(HIPHealthInformationRequestAcknowledgementSchema),
+  postV05HealthInformationHipRequest: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/health-information/hip/request',
+      tags: ['data flow'],
+      summary: 'Health information data request',
+      description:
+        'API called by CM to request Health information from HIP against a validated consent artefact. The transactionId is the correlation id that HIP should use use when pushing data to the **dataPushUrl**. \n',
+      successStatus: 202,
+      successDescription: 'Request accepted.',
+    })
+    .input(HIPHealthInformationRequestSchema),
+  postV05HealthInformationNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/health-information/notify',
+      tags: ['Gateway'],
+      summary: 'Notifications corresponding to events during data flow',
+      description:
+        'API called by HIU and HIP during data-transfer. \n1. HIP on transfer of data would send **sessionStatus** - one of [TRANSFERRED, FAILED]\n2. HIP would also send **hiStatus** for each *careContextReference* - on of [DELIVERED, ERRORED]\n3. HIU on receipt of data would send **sessionStatus** - one of [TRANSFERRED, FAILED]. For example, FAILED when if data was not sent or if invalid data was sent\n4. HIU would also send **hiStatus** for each *careContextReference* - one of [OK, ERRORED] \n',
+      successStatus: 204,
+      successDescription: 'Notification is Accepted',
+    })
+    .input(HealthInformationNotificationSchema),
+  postV05HealthInformationTransfer: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/health-information/transfer',
+      tags: ['data transfer'],
+      summary: 'health information transfer API',
+      description:
+        '**NOTE**: This API is actually the callback URL that is passed as **dataPushUrl** in the data request API - /v0.5/health-information/hip/request. This API is directly called by HIP Data Bridge and is not mediated via CM, and hence not routed through the Gateway. \n  1. This API should be implemented at HIU side. It maybe implemented by the Data Bridge representing the HIU. \n  2. Entry elements maybe ***content*** or ***link***, although for version 1, entry ***content*** is preferred. \n  3. Entry ***content*** (or even link reference content) must be encrypted by means of Elliptic-curve Diffie–Hellman Key Exchange, utilizing the HIU keymaterials that are passed through the data request API - /v0.5/health-information/hip/request. \n  4. Media contains the mimetype of content, and for v1, it is "application/fhir+json"\n  5. checksum is Md5 checksum of the data conent, before encryption\n  6. Please refer to the NDHM Sandbox Documentation for the format of FHIR bundle that is passed through content \n',
+      successStatus: 202,
+      successDescription: 'Data accepted.',
+    })
+    .input(DataNotificationSchema),
+  getV05Heartbeat: oc
+    .route({
+      method: 'GET',
+      path: '/v0.5/heartbeat',
+      tags: ['monitoring'],
+      summary: 'Get consent request status',
+    })
+    .output(HeartbeatResponseSchema),
+  postV05LinksLinkAddContexts: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/add-contexts',
+      tags: ['Gateway'],
+      summary: 'API for HIP initiated care-context linking for patient',
+      description:
+        'API to submit care-context to CM for HIP initiated linking. The API must accompany the "accessToken" fetched in the users/auth process.  \n  1. subsequent usage for accessToken may be invalid if it was meant for one-time usage or if it expired\n',
+      successStatus: 202,
+      successDescription: 'accepted',
+    })
+    .input(PatientCareContextLinkRequestSchema),
+  postV05LinksLinkConfirm: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/confirm',
+      tags: ['link'],
+      summary: 'Token submission by Consent Manager for link confirmation',
+      description: 'API to submit the token that was sent by HIP during the link request. \n',
+      successStatus: 202,
+      successDescription: 'accepted',
+    })
+    .input(LinkConfirmationRequestSchema),
+  postV05LinksLinkInit: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/init',
+      tags: ['link'],
+      summary: "Link patient's care contexts",
+      description:
+        'Request from Gateway to links care contexts associated with only one patient\n  1. **Validate account reference number and care context reference number**\n  2. **Validate transactionId in the request with discovery request entry to check whether there was a discovery\n      and were these care contexts discovered or not for a given patient**\n  3. **Before eventual link confirmation, HIP needs to authenticate the request with the patient(eg: OTP verification)**\n  4. **HIP should communicate the mode of authentication of a successful request to Consent Manager**\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientLinkReferenceRequestSchema),
+  postV05LinksLinkOnAddContexts: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/on-add-contexts',
+      tags: ['link'],
+      summary: 'callback API for HIP initiated patient linking /link/add-context',
+      description:
+        'If the accessToken is valid for purpose of linking, and specified details provided, CM will send "acknoweldgement.status" as SUCCESS. If any error occcurred, for example invalid token, or other required patient or care-context information not provided, then "error" attribute conveys so. \n  1. **accessToken must be valid and must be for the purpose of linking**\n',
+      successStatus: 202,
+      successDescription: 'accepted',
+    })
+    .input(PatientCareContextLinkResponseSchema),
+  postV05LinksLinkOnConfirm: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/on-confirm',
+      tags: ['Gateway'],
+      summary: 'Token authenticated by HIP, indicating completion of linkage of care-contexts',
+      description:
+        'Returns a list of linked care contexts with patient reference number.\n  1. **Validated and linked account reference number**\n  2. **Validated that the token sent from Consent Manager is same as the one generated by HIP**\n  3. **Verified that same Consent Manager which made the link request is sending the token**\n  4. **Results of unmasked linked care contexts with patient reference number**\n',
+      successStatus: 202,
+      successDescription: 'accepted',
+    })
+    .input(PatientLinkResultSchema),
+  postV05LinksLinkOnInit: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/links/link/on-init',
+      tags: ['Gateway'],
+      summary: "Response to patient's care context link request",
+      description:
+        'Result of patient care-context link request from HIP end. This happens in context of previous discovery of patient found at HIP end, therefore the link requests ought to be in reference to the patient reference and care-context references previously returned by the HIP. The correlation of discovery and link request is maintained through the transactionId. HIP should have\n  1. **Validated transactionId in the request to check whether there was a discovery done previously, and the link request corresponds to returned patient care care context references**\n  2. **Before returning the response, HIP should have sent an authentication request to the patient(eg: OTP verification)**\n  3. **HIP should communicate the mode of authentication of a successful request**\n  4. **HIP subsequently should expect the token passed via /link/confirm against the link.referenceNumber passed in this call**\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \nThe error section in the body, represents the potential errors that may have occurred. Possible reasons:\n  1. **Patient reference number is invalid**\n  2. **Care context reference numbers are invalid**\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientLinkReferenceResultSchema),
+  postV05PatientsProfileOnShare: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/patients/profile/on-share',
+      tags: ['Gateway'],
+      summary: "Response to patient's share profile request",
+      description: 'Result of patient share profile request at HIP end.\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(ShareProfileResultSchema),
+  postV05PatientsProfileShare: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/patients/profile/share',
+      tags: ['profile'],
+      summary: 'Share patient profile details',
+      description: "Request for sharing patient's profile details to HIP\n",
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(ShareProfileRequestSchema),
+  postV05PatientsSmsNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/patients/sms/notify',
+      tags: ['Gateway'],
+      summary: 'API for HIP to send SMS notifications to patients',
+      description: 'API to send SMS notifications to patient with custom deeplink.\n',
+      successStatus: 202,
+      successDescription: 'accepted',
+    })
+    .input(PatientSMSNotifcationRequestSchema),
+  postV05PatientsSmsOnNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/patients/sms/on-notify',
+      tags: ['patient notification'],
+      summary: 'Acknowledgment response for SMS notification sent to patient by HIP',
+      description:
+        'If the SMS notification is successfully sent to patient then "status" will be "ACKNOWLEDGED" with no error.\nIf the SMS notification is failed then "status" will be "ERRORED" with error.\n',
+      successStatus: 202,
+      successDescription: 'Request Accepted',
+    })
+    .input(PatientSMSNotifcationResponseSchema),
+  postV05Sessions: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/sessions',
+      tags: ['Gateway'],
+      summary: 'Get access token',
+    })
+    .input(SessionRequestSchema)
+    .output(SessionResponseSchema),
+  postV05UsersAuthConfirm: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/confirm',
+      tags: ['Gateway'],
+      summary:
+        'Confirmation request sending token, otp or other authentication details from HIP/HIU for confirmation',
+      description:
+        'This API is called by HIP/HIUs to confirm authentication of users. The transactionId returned by the previous callback API /users/auth/on-init must be sent. If Authentication is successful the callback API will send an "access token" for subsequent purpose specific API calls. Note only **credential.authCode** or **credential.demographic** should be sent\n  1. demographic details are only required for  demographic auth as of now. \n  2. demographic details are required only in MEDIATED cases and if the **auth.mode** so demands. e.g. if **auth.mode** is DEMOGRAPHICS. Usually for demographic authentication, the name, gender and DOB must be exactly as specified in User Account.\n  3. demographic.identifier is optional, however maybe required if authentication so mandates. \n  4. credential.authCode is required for other MEDIATED authentication like MOBILE_OTP, AADHAAR_OTP. \n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthConfirmRequestSchema),
+  postV05UsersAuthFetchModes: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/fetch-modes',
+      tags: ['Gateway'],
+      summary: "Get a patient's authentication modes relevant to specified purpose",
+      description:
+        'This API is meant for identify supported authentication modes for a patient given a specific purpose\n',
+      successStatus: 202,
+      successDescription: 'Request Accepted',
+    })
+    .input(PatientAuthModeQueryRequestSchema),
+  postV05UsersAuthInit: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/init',
+      tags: ['Gateway'],
+      summary: 'Initialize authentication from HIP',
+      description:
+        'This API is called by HIPs to initiate authentication of users. A transactionId is retuned by the corresponding callback API for confirmation of user auth.\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthInitRequestSchema),
+  postV05UsersAuthNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/notify',
+      tags: ['user auth'],
+      summary: 'notification API in case of DIRECT mode of authentication by the CM',
+      description:
+        'This API is called by CM to confirm authentication of users. The transactionId returned is same as that passed in /auth/on-init. The "auth.status" conveys whether the request was GRANTED or DENIED.\n\n  1. **auth.accessToken** - is specific to the purpose mentioned in the /auth/init. This token needs to be used for initiating the intended action. For example for HIP initiated linking of care-contexts\n  2. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both.\n  3. The payload is conditional to the purpose of auth. If purpose specified in /auth/init is KYC or KYC_AND_LINK, then patient details are passed. **auth.accessToken** is passed only if the purpose is LINK or KYC_AND_LINK.\n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthNotificationSchema),
+  postV05UsersAuthOnConfirm: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/on-confirm',
+      tags: ['user auth'],
+      summary:
+        'callback API for /auth/confirm (in case of MEDIATED auth) to confirm user authentication or not',
+      description:
+        'This API is called by CM to confirm authentication of users.\n\n  1. **auth.accessToken** - is specific to the purpose mentioned in the /auth/init. This token needs to be used for initiating the intended action. For example for HIP initiated linking of care-contexts\n  2. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both.     \n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthConfirmResponseSchema),
+  postV05UsersAuthOnFetchModes: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/on-fetch-modes',
+      tags: ['user auth'],
+      summary: 'Identification result for a consent-manager user-id',
+      description:
+        'If a patient is found then **auth** attribute contains the supported modes for the specified purpose. \nOtherwise, error is raised for invalid requests or for non-existent id.\nNote in addition to the "Authorization" header, one of the following headers must be specified\n1. **X-HIU-ID** if the requester is HIU (identified from /auth/fetch-modes requester.id)\n2. **X-HIP-ID** if the requester is HIP (identified from /auth/fetch-modes requester.id)\n',
+      successStatus: 202,
+      successDescription: 'Request Accepted',
+    })
+    .input(PatientAuthModeQueryResponseSchema),
+  postV05UsersAuthOnInit: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/on-init',
+      tags: ['user auth'],
+      summary: 'Response to user authentication initialization from HIP',
+      description:
+        "If the patient's id is valid, CM will return a transactionId as initialization of user auth. If the request is valid, then 'auth.mode' will convey how the authentication should be done. The authentication can be *mediated* or *direct*. For mediated authentication modes, HIP or HIU is epected to send over relevant code (OTP/token) or demographic info via subsequent API call to /auth/confirm. for direct authentication case, CM will notify requester through/users/auth/notify API. \n\n  1. **auth.mode** conveys whats the mode of authentication is, and what is expected from HIP/HIU in the subsequent /auth/confirm API call. Possible values \n      1. MOBILE_OTP - auth via OTP to registered mobile. Mediated. \n      2. AADHAAR_OTP - auth initiated with Aadhaar with OTP. Mediated. \n      3. DEMOGRAPHICS - auth initiated with demographic verification\n      4. DIRECT - for authentication directly with the patient. e.g. Mobile App, SMS. In this case, the HIP/HIU is not expected to call subsequent /auth/confirm call. CM will do direct authentication with the User (e.g. Mobile App, SMS etc) and will notify requester\n  2. **meta.expiry** conveys the expiry time of the token and the authentication session\n  3. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \nThe error section in the body, represents the potential errors that may have occurred. Possible reasons:\n  1. Patient id is invalid\n",
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthInitResponseSchema),
+  postV05UsersAuthOnNotify: oc
+    .route({
+      method: 'POST',
+      path: '/v0.5/users/auth/on-notify',
+      tags: ['Gateway'],
+      summary: 'callback API by HIU/HIPs as acknowledgement of auth notification',
+      description:
+        'This API is called by HIU/HIPs to confirm acknowledgement for receipt of auth notification is case of DIRECT authentication. \n',
+      successStatus: 202,
+      successDescription: 'Request accepted',
+    })
+    .input(PatientAuthNotificationAcknowledgementSchema),
+}

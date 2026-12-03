@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetSwbexternalserviceAttachcustomermanagedpolicyreferencetopermissionset } from './modules/xAmzTargetSwbexternalserviceAttachcustomermanagedpolicyreferencetopermissionset'
+import { xAmzTargetSwbexternalserviceAttachmanagedpolicytopermissionset } from './modules/xAmzTargetSwbexternalserviceAttachmanagedpolicytopermissionset'
+import { xAmzTargetSwbexternalserviceCreateaccountassignment } from './modules/xAmzTargetSwbexternalserviceCreateaccountassignment'
+import { xAmzTargetSwbexternalserviceCreateinstanceaccesscontrolattributeconfiguration } from './modules/xAmzTargetSwbexternalserviceCreateinstanceaccesscontrolattributeconfiguration'
+import { xAmzTargetSwbexternalserviceCreatepermissionset } from './modules/xAmzTargetSwbexternalserviceCreatepermissionset'
+import { xAmzTargetSwbexternalserviceDeleteaccountassignment } from './modules/xAmzTargetSwbexternalserviceDeleteaccountassignment'
+import { xAmzTargetSwbexternalserviceDeleteinlinepolicyfrompermissionset } from './modules/xAmzTargetSwbexternalserviceDeleteinlinepolicyfrompermissionset'
+import { xAmzTargetSwbexternalserviceDeleteinstanceaccesscontrolattributeconfiguration } from './modules/xAmzTargetSwbexternalserviceDeleteinstanceaccesscontrolattributeconfiguration'
+import { xAmzTargetSwbexternalserviceDeletepermissionset } from './modules/xAmzTargetSwbexternalserviceDeletepermissionset'
+import { xAmzTargetSwbexternalserviceDeletepermissionsboundaryfrompermissionset } from './modules/xAmzTargetSwbexternalserviceDeletepermissionsboundaryfrompermissionset'
+import { xAmzTargetSwbexternalserviceDescribeaccountassignmentcreationstatus } from './modules/xAmzTargetSwbexternalserviceDescribeaccountassignmentcreationstatus'
+import { xAmzTargetSwbexternalserviceDescribeaccountassignmentdeletionstatus } from './modules/xAmzTargetSwbexternalserviceDescribeaccountassignmentdeletionstatus'
+import { xAmzTargetSwbexternalserviceDescribeinstanceaccesscontrolattributeconfiguration } from './modules/xAmzTargetSwbexternalserviceDescribeinstanceaccesscontrolattributeconfiguration'
+import { xAmzTargetSwbexternalserviceDescribepermissionset } from './modules/xAmzTargetSwbexternalserviceDescribepermissionset'
+import { xAmzTargetSwbexternalserviceDescribepermissionsetprovisioningstatus } from './modules/xAmzTargetSwbexternalserviceDescribepermissionsetprovisioningstatus'
+import { xAmzTargetSwbexternalserviceDetachcustomermanagedpolicyreferencefrompermissionset } from './modules/xAmzTargetSwbexternalserviceDetachcustomermanagedpolicyreferencefrompermissionset'
+import { xAmzTargetSwbexternalserviceDetachmanagedpolicyfrompermissionset } from './modules/xAmzTargetSwbexternalserviceDetachmanagedpolicyfrompermissionset'
+import { xAmzTargetSwbexternalserviceGetinlinepolicyforpermissionset } from './modules/xAmzTargetSwbexternalserviceGetinlinepolicyforpermissionset'
+import { xAmzTargetSwbexternalserviceGetpermissionsboundaryforpermissionset } from './modules/xAmzTargetSwbexternalserviceGetpermissionsboundaryforpermissionset'
+import { xAmzTargetSwbexternalserviceListaccountassignmentcreationstatus } from './modules/xAmzTargetSwbexternalserviceListaccountassignmentcreationstatus'
+import { xAmzTargetSwbexternalserviceListaccountassignmentdeletionstatus } from './modules/xAmzTargetSwbexternalserviceListaccountassignmentdeletionstatus'
+import { xAmzTargetSwbexternalserviceListaccountassignments } from './modules/xAmzTargetSwbexternalserviceListaccountassignments'
+import { xAmzTargetSwbexternalserviceListaccountsforprovisionedpermissionset } from './modules/xAmzTargetSwbexternalserviceListaccountsforprovisionedpermissionset'
+import { xAmzTargetSwbexternalserviceListcustomermanagedpolicyreferencesinpermissionset } from './modules/xAmzTargetSwbexternalserviceListcustomermanagedpolicyreferencesinpermissionset'
+import { xAmzTargetSwbexternalserviceListinstances } from './modules/xAmzTargetSwbexternalserviceListinstances'
+import { xAmzTargetSwbexternalserviceListmanagedpoliciesinpermissionset } from './modules/xAmzTargetSwbexternalserviceListmanagedpoliciesinpermissionset'
+import { xAmzTargetSwbexternalserviceListpermissionsetprovisioningstatus } from './modules/xAmzTargetSwbexternalserviceListpermissionsetprovisioningstatus'
+import { xAmzTargetSwbexternalserviceListpermissionsets } from './modules/xAmzTargetSwbexternalserviceListpermissionsets'
+import { xAmzTargetSwbexternalserviceListpermissionsetsprovisionedtoaccount } from './modules/xAmzTargetSwbexternalserviceListpermissionsetsprovisionedtoaccount'
+import { xAmzTargetSwbexternalserviceListtagsforresource } from './modules/xAmzTargetSwbexternalserviceListtagsforresource'
+import { xAmzTargetSwbexternalserviceProvisionpermissionset } from './modules/xAmzTargetSwbexternalserviceProvisionpermissionset'
+import { xAmzTargetSwbexternalservicePutinlinepolicytopermissionset } from './modules/xAmzTargetSwbexternalservicePutinlinepolicytopermissionset'
+import { xAmzTargetSwbexternalservicePutpermissionsboundarytopermissionset } from './modules/xAmzTargetSwbexternalservicePutpermissionsboundarytopermissionset'
+import { xAmzTargetSwbexternalserviceTagresource } from './modules/xAmzTargetSwbexternalserviceTagresource'
+import { xAmzTargetSwbexternalserviceUntagresource } from './modules/xAmzTargetSwbexternalserviceUntagresource'
+import { xAmzTargetSwbexternalserviceUpdateinstanceaccesscontrolattributeconfiguration } from './modules/xAmzTargetSwbexternalserviceUpdateinstanceaccesscontrolattributeconfiguration'
+import { xAmzTargetSwbexternalserviceUpdatepermissionset } from './modules/xAmzTargetSwbexternalserviceUpdatepermissionset'
+
+export const app = new Elysia()
+  .use(xAmzTargetSwbexternalserviceAttachcustomermanagedpolicyreferencetopermissionset)
+  .use(xAmzTargetSwbexternalserviceAttachmanagedpolicytopermissionset)
+  .use(xAmzTargetSwbexternalserviceCreateaccountassignment)
+  .use(xAmzTargetSwbexternalserviceCreateinstanceaccesscontrolattributeconfiguration)
+  .use(xAmzTargetSwbexternalserviceCreatepermissionset)
+  .use(xAmzTargetSwbexternalserviceDeleteaccountassignment)
+  .use(xAmzTargetSwbexternalserviceDeleteinlinepolicyfrompermissionset)
+  .use(xAmzTargetSwbexternalserviceDeleteinstanceaccesscontrolattributeconfiguration)
+  .use(xAmzTargetSwbexternalserviceDeletepermissionset)
+  .use(xAmzTargetSwbexternalserviceDeletepermissionsboundaryfrompermissionset)
+  .use(xAmzTargetSwbexternalserviceDescribeaccountassignmentcreationstatus)
+  .use(xAmzTargetSwbexternalserviceDescribeaccountassignmentdeletionstatus)
+  .use(xAmzTargetSwbexternalserviceDescribeinstanceaccesscontrolattributeconfiguration)
+  .use(xAmzTargetSwbexternalserviceDescribepermissionset)
+  .use(xAmzTargetSwbexternalserviceDescribepermissionsetprovisioningstatus)
+  .use(xAmzTargetSwbexternalserviceDetachcustomermanagedpolicyreferencefrompermissionset)
+  .use(xAmzTargetSwbexternalserviceDetachmanagedpolicyfrompermissionset)
+  .use(xAmzTargetSwbexternalserviceGetinlinepolicyforpermissionset)
+  .use(xAmzTargetSwbexternalserviceGetpermissionsboundaryforpermissionset)
+  .use(xAmzTargetSwbexternalserviceListaccountassignmentcreationstatus)
+  .use(xAmzTargetSwbexternalserviceListaccountassignmentdeletionstatus)
+  .use(xAmzTargetSwbexternalserviceListaccountassignments)
+  .use(xAmzTargetSwbexternalserviceListaccountsforprovisionedpermissionset)
+  .use(xAmzTargetSwbexternalserviceListcustomermanagedpolicyreferencesinpermissionset)
+  .use(xAmzTargetSwbexternalserviceListinstances)
+  .use(xAmzTargetSwbexternalserviceListmanagedpoliciesinpermissionset)
+  .use(xAmzTargetSwbexternalserviceListpermissionsetprovisioningstatus)
+  .use(xAmzTargetSwbexternalserviceListpermissionsets)
+  .use(xAmzTargetSwbexternalserviceListpermissionsetsprovisionedtoaccount)
+  .use(xAmzTargetSwbexternalserviceListtagsforresource)
+  .use(xAmzTargetSwbexternalserviceProvisionpermissionset)
+  .use(xAmzTargetSwbexternalservicePutinlinepolicytopermissionset)
+  .use(xAmzTargetSwbexternalservicePutpermissionsboundarytopermissionset)
+  .use(xAmzTargetSwbexternalserviceTagresource)
+  .use(xAmzTargetSwbexternalserviceUntagresource)
+  .use(xAmzTargetSwbexternalserviceUpdateinstanceaccesscontrolattributeconfiguration)
+  .use(xAmzTargetSwbexternalserviceUpdatepermissionset)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

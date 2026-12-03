@@ -1,0 +1,26 @@
+import { implement } from '@orpc/server'
+import { contract } from '../contract'
+
+const os = implement(contract)
+
+export const getTasks = os.getTasks.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasks = os.postTasks.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksReorder = os.postTasksReorder.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksReposition = os.postTasksReposition.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getTasksId = os.getTasksId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putTasksId = os.putTasksId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const patchTasksId = os.patchTasksId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdAccept = os.postTasksIdAccept.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdAccountChange = os.postTasksIdAccountChange.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdActivate = os.postTasksIdActivate.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdAssign = os.postTasksIdAssign.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdCancel = os.postTasksIdCancel.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdComplete = os.postTasksIdComplete.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getTasksIdDocuments = os.getTasksIdDocuments.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getTasksIdEvents = os.getTasksIdEvents.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdFail = os.postTasksIdFail.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdReject = os.postTasksIdReject.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getTasksIdSignatures = os.getTasksIdSignatures.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdTransit = os.postTasksIdTransit.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdUnaccept = os.postTasksIdUnaccept.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postTasksIdUnassign = os.postTasksIdUnassign.handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,14 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { DescribeClustersRequestSchema, DescribeClustersResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetAmazonDAXV3DescribeClustersRouter = t.router({
+  postXAmzTargetAmazonDAXV3DescribeClusters: t.procedure
+    .input(Schema.toStandardSchemaV1(DescribeClustersRequestSchema))
+    .output(Schema.toStandardSchemaV1(DescribeClustersResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

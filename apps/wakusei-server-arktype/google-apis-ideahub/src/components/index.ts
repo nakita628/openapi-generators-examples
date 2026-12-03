@@ -1,0 +1,99 @@
+import { type } from 'arktype'
+
+export const GoogleSearchIdeahubV1alphaAvailableLocaleSchema = type({
+  'locale?': type('string').describe('A string in BCP 47 format, without a resource prefix.'),
+  'name?': type('string').describe(
+    'A string in BCP 47 format, prefixed with the platform and property name, and "locales/". Format: platforms/{platform}/properties/{property}/locales/{locale}',
+  ),
+}).describe('Represents locales that are available for a web property.')
+
+export type GoogleSearchIdeahubV1alphaAvailableLocaleSchema =
+  typeof GoogleSearchIdeahubV1alphaAvailableLocaleSchema.infer
+
+export const GoogleSearchIdeahubV1alphaTopicSchema = type({
+  'displayName?': type('string').describe(
+    'String displayed to the creator indicating the name of the Topic.',
+  ),
+  'mid?': type('string').describe('The mID of the topic.'),
+  'name?': type('string').describe('Unique identifier for the topic. Format: topics/{topic}'),
+}).describe(
+  'Represents a Topic umbrella for a list of questions that a Creator may want to respond to.',
+)
+
+export type GoogleSearchIdeahubV1alphaTopicSchema =
+  typeof GoogleSearchIdeahubV1alphaTopicSchema.infer
+
+export const GoogleSearchIdeahubV1alphaIdeaSchema = type({
+  'name?': type('string').describe('Unique identifier for the idea. Format: ideas/{ideaId}'),
+  'text?': type('string').describe('The idea’s text.'),
+  'topics?': type(GoogleSearchIdeahubV1alphaTopicSchema)
+    .array()
+    .describe('The Topics that match the idea.'),
+}).describe('A single Idea that we want to show the end user.')
+
+export type GoogleSearchIdeahubV1alphaIdeaSchema = typeof GoogleSearchIdeahubV1alphaIdeaSchema.infer
+
+export const GoogleSearchIdeahubV1alphaIdeaActivitySchema = type({
+  'ideas?': type('string[]').describe(
+    'The Idea IDs for this entry. If empty, topics should be set.',
+  ),
+  'name?': type('string').describe(
+    'Unique identifier for the idea activity. The name is ignored when creating an idea activity. Format: platforms/{platform}/properties/{property}/ideaActivities/{idea_activity}',
+  ),
+  'topics?': type('string[]').describe(
+    'The Topic IDs for this entry. If empty, ideas should be set.',
+  ),
+  'type?': type(
+    "'TYPE_UNSPECIFIED' | 'POST_DRAFTED' | 'POST_PUBLISHED' | 'POST_DELETED' | 'POST_UNPUBLISHED'",
+  ).describe('The type of activity performed.'),
+  'uri?': type('string').describe('The uri the activity relates to.'),
+}).describe('An idea activity entry.')
+
+export type GoogleSearchIdeahubV1alphaIdeaActivitySchema =
+  typeof GoogleSearchIdeahubV1alphaIdeaActivitySchema.infer
+
+export const GoogleSearchIdeahubV1alphaIdeaStateSchema = type({
+  'dismissed?': type('boolean').describe('Whether the idea is dismissed.'),
+  'name?': type('string').describe(
+    'Unique identifier for the idea state. Format: platforms/{platform}/properties/{property}/ideaStates/{idea_state}',
+  ),
+  'saved?': type('boolean').describe('Whether the idea is saved.'),
+}).describe('Represents idea state specific to a web property.')
+
+export type GoogleSearchIdeahubV1alphaIdeaStateSchema =
+  typeof GoogleSearchIdeahubV1alphaIdeaStateSchema.infer
+
+export const GoogleSearchIdeahubV1alphaListAvailableLocalesResponseSchema = type({
+  'availableLocales?': type(GoogleSearchIdeahubV1alphaAvailableLocaleSchema)
+    .array()
+    .describe('Locales for which ideas are available for the given Creator.'),
+  'nextPageToken?': type('string').describe(
+    'A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.',
+  ),
+}).describe(
+  'Response for whether ideas are available for a given web property on a platform, for the currently logged-in user.',
+)
+
+export type GoogleSearchIdeahubV1alphaListAvailableLocalesResponseSchema =
+  typeof GoogleSearchIdeahubV1alphaListAvailableLocalesResponseSchema.infer
+
+export const GoogleSearchIdeahubV1alphaListIdeasResponseSchema = type({
+  'ideas?': type(GoogleSearchIdeahubV1alphaIdeaSchema)
+    .array()
+    .describe('Results for the ListIdeasRequest.'),
+  'nextPageToken?': type('string').describe('Used to fetch the next page in a subsequent request.'),
+})
+
+export type GoogleSearchIdeahubV1alphaListIdeasResponseSchema =
+  typeof GoogleSearchIdeahubV1alphaListIdeasResponseSchema.infer
+
+export const GoogleSearchIdeahubV1alphaTopicStateSchema = type({
+  'dismissed?': type('boolean').describe('Whether the topic is dismissed.'),
+  'name?': type('string').describe(
+    'Unique identifier for the topic state. Format: platforms/{platform}/properties/{property}/topicStates/{topic_state}',
+  ),
+  'saved?': type('boolean').describe('Whether the topic is saved.'),
+}).describe('Represents topic state specific to a web property.')
+
+export type GoogleSearchIdeahubV1alphaTopicStateSchema =
+  typeof GoogleSearchIdeahubV1alphaTopicStateSchema.infer

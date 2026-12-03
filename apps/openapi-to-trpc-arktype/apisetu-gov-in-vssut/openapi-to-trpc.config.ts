@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Veer Surendra Sai University Of Technology 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/vssut/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/vssut/3.0.0/openapi.yaml', schema: 'arktype' })

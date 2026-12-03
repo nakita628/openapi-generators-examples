@@ -1,0 +1,120 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  AttributeMapSchema,
+  HTTPMethodSchema,
+  HostSchema,
+  NullableDoubleSchema,
+  NullableIntegerSchema,
+  ResourceARNSchema,
+  RuleNameSchema,
+  ServiceNameSchema,
+  ServiceTypeSchema,
+  StringSchema,
+  URLPathSchema,
+  UpdateSamplingRuleResultSchema,
+} from '../components'
+
+export const postUpdateSamplingRule = os
+  .route({
+    method: 'POST',
+    path: '/UpdateSamplingRule',
+    description: "Modifies a sampling rule's configuration.",
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      SamplingRuleUpdate: v.pipe(
+        v.partial(
+          v.object({
+            RuleName: v.intersect([
+              RuleNameSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'The name of the sampling rule. Specify a rule by either name or ARN, but not both.',
+                ),
+              ),
+            ]),
+            RuleARN: v.intersect([
+              StringSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.',
+                ),
+              ),
+            ]),
+            ResourceARN: v.intersect([
+              ResourceARNSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'Matches the ARN of the Amazon Web Services resource on which the service runs.',
+                ),
+              ),
+            ]),
+            Priority: v.intersect([
+              NullableIntegerSchema,
+              v.pipe(v.any(), v.description('The priority of the sampling rule.')),
+            ]),
+            FixedRate: v.intersect([
+              NullableDoubleSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'The percentage of matching requests to instrument, after the reservoir is exhausted.',
+                ),
+              ),
+            ]),
+            ReservoirSize: v.intersect([
+              NullableIntegerSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'A fixed number of matching requests to instrument per second, prior to applying the fixed rate. The reservoir is not used directly by services, but applies to all services using the rule collectively.',
+                ),
+              ),
+            ]),
+            Host: v.intersect([
+              HostSchema,
+              v.pipe(v.any(), v.description('Matches the hostname from a request URL.')),
+            ]),
+            ServiceName: v.intersect([
+              ServiceNameSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'Matches the <code>name</code> that the service uses to identify itself in segments.',
+                ),
+              ),
+            ]),
+            ServiceType: v.intersect([
+              ServiceTypeSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'Matches the <code>origin</code> that the service uses to identify its type in segments.',
+                ),
+              ),
+            ]),
+            HTTPMethod: v.intersect([
+              HTTPMethodSchema,
+              v.pipe(v.any(), v.description('Matches the HTTP method of a request.')),
+            ]),
+            URLPath: v.intersect([
+              URLPathSchema,
+              v.pipe(v.any(), v.description('Matches the path from a request URL.')),
+            ]),
+            Attributes: v.intersect([
+              AttributeMapSchema,
+              v.pipe(v.any(), v.description('Matches attributes derived from the request.')),
+            ]),
+          }),
+        ),
+        v.description("A document specifying changes to a sampling rule's configuration."),
+      ),
+    }),
+  )
+  .output(UpdateSamplingRuleResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,623 @@
+import { useMutation, mutationOptions } from '@tanstack/react-query'
+import type { UseMutationOptions, QueryClient } from '@tanstack/react-query'
+import { client } from '../lib'
+
+export function getCripcKey() {
+  return ['cripc'] as const
+}
+
+export function getCvipcKey() {
+  return ['cvipc'] as const
+}
+
+export function getEgipcKey() {
+  return ['egipc'] as const
+}
+
+export function getHlipcKey() {
+  return ['hlipc'] as const
+}
+
+export function getHmipcKey() {
+  return ['hmipc'] as const
+}
+
+export function getMripcKey() {
+  return ['mripc'] as const
+}
+
+export function getPodocKey() {
+  return ['podoc'] as const
+}
+
+export function getPripcKey() {
+  return ['pripc'] as const
+}
+
+export function getTripcKey() {
+  return ['tripc'] as const
+}
+
+export function getTwipcKey() {
+  return ['twipc'] as const
+}
+
+export function getPostCripcCertificateMutationKey() {
+  return ['cripc', '/cripc/certificate', 'POST'] as const
+}
+
+export function getPostCripcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.cripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.cripc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.cripc.certificate.post>[0]
+      options?: Parameters<typeof client.cripc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCripcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.cripc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCripcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.cripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.cripc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.cripc.certificate.post>[0]
+          options?: Parameters<typeof client.cripc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCripcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCvipcCertificateMutationKey() {
+  return ['cvipc', '/cvipc/certificate', 'POST'] as const
+}
+
+export function getPostCvipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.cvipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.cvipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.cvipc.certificate.post>[0]
+      options?: Parameters<typeof client.cvipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCvipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.cvipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCvipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.cvipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.cvipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.cvipc.certificate.post>[0]
+          options?: Parameters<typeof client.cvipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCvipcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostEgipcCertificateMutationKey() {
+  return ['egipc', '/egipc/certificate', 'POST'] as const
+}
+
+export function getPostEgipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.egipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.egipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.egipc.certificate.post>[0]
+      options?: Parameters<typeof client.egipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostEgipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.egipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostEgipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.egipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.egipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.egipc.certificate.post>[0]
+          options?: Parameters<typeof client.egipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostEgipcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostHlipcCertificateMutationKey() {
+  return ['hlipc', '/hlipc/certificate', 'POST'] as const
+}
+
+export function getPostHlipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.hlipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.hlipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.hlipc.certificate.post>[0]
+      options?: Parameters<typeof client.hlipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostHlipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.hlipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostHlipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.hlipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.hlipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.hlipc.certificate.post>[0]
+          options?: Parameters<typeof client.hlipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostHlipcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostHmipcCertificateMutationKey() {
+  return ['hmipc', '/hmipc/certificate', 'POST'] as const
+}
+
+export function getPostHmipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.hmipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.hmipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.hmipc.certificate.post>[0]
+      options?: Parameters<typeof client.hmipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostHmipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.hmipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostHmipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.hmipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.hmipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.hmipc.certificate.post>[0]
+          options?: Parameters<typeof client.hmipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostHmipcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostMripcCertificateMutationKey() {
+  return ['mripc', '/mripc/certificate', 'POST'] as const
+}
+
+export function getPostMripcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.mripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.mripc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.mripc.certificate.post>[0]
+      options?: Parameters<typeof client.mripc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMripcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.mripc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostMripcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.mripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.mripc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.mripc.certificate.post>[0]
+          options?: Parameters<typeof client.mripc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostMripcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPodocCertificateMutationKey() {
+  return ['podoc', '/podoc/certificate', 'POST'] as const
+}
+
+export function getPostPodocCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.podoc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.podoc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.podoc.certificate.post>[0]
+      options?: Parameters<typeof client.podoc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostPodocCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.podoc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostPodocCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.podoc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.podoc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.podoc.certificate.post>[0]
+          options?: Parameters<typeof client.podoc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostPodocCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPripcCertificateMutationKey() {
+  return ['pripc', '/pripc/certificate', 'POST'] as const
+}
+
+export function getPostPripcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.pripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.pripc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.pripc.certificate.post>[0]
+      options?: Parameters<typeof client.pripc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostPripcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.pripc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostPripcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.pripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.pripc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.pripc.certificate.post>[0]
+          options?: Parameters<typeof client.pripc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostPripcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostTripcCertificateMutationKey() {
+  return ['tripc', '/tripc/certificate', 'POST'] as const
+}
+
+export function getPostTripcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.tripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.tripc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.tripc.certificate.post>[0]
+      options?: Parameters<typeof client.tripc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTripcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.tripc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTripcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.tripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.tripc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.tripc.certificate.post>[0]
+          options?: Parameters<typeof client.tripc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTripcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostTwipcCertificateMutationKey() {
+  return ['twipc', '/twipc/certificate', 'POST'] as const
+}
+
+export function getPostTwipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.twipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.twipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.twipc.certificate.post>[0]
+      options?: Parameters<typeof client.twipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTwipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.twipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTwipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.twipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.twipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.twipc.certificate.post>[0]
+          options?: Parameters<typeof client.twipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTwipcCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

@@ -1,0 +1,48 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const V1Model = {
+  postV1OrderFeedbackQuery: t.Object({
+    id: t.String(),
+    key: t.String(),
+    format: t.Optional(t.UnionEnum(['json', 'xml'], { default: undefined })),
+    action: t.UnionEnum(['APPROVE', 'REJECT', 'REJECT_BLACKLIST'], { default: undefined }),
+    notes: t.Optional(t.String()),
+  }),
+  postV1OrderScreenQuery: t.Object({
+    ip: t.String(),
+    key: t.String(),
+    format: t.Optional(t.UnionEnum(['json', 'xml'], { default: undefined })),
+    last_name: t.Optional(t.String()),
+    first_name: t.Optional(t.String()),
+    bill_addr: t.Optional(t.String()),
+    bill_city: t.Optional(t.String()),
+    bill_state: t.Optional(t.String()),
+    bill_country: t.Optional(t.String()),
+    bill_zip_code: t.Optional(t.String()),
+    ship_addr: t.Optional(t.String()),
+    ship_city: t.Optional(t.String()),
+    ship_state: t.Optional(t.String()),
+    ship_country: t.Optional(t.String()),
+    ship_zip_code: t.Optional(t.String()),
+    email_domain: t.Optional(t.String()),
+    user_phone: t.Optional(t.String()),
+    email: t.Optional(t.String()),
+    email_hash: t.Optional(t.String()),
+    username_hash: t.Optional(t.String()),
+    password_hash: t.Optional(t.String()),
+    bin_no: t.Optional(t.String()),
+    card_hash: t.Optional(t.String()),
+    avs_result: t.Optional(t.String()),
+    cvv_result: t.Optional(t.String()),
+    user_order_id: t.Optional(t.String()),
+    user_order_memo: t.Optional(t.String()),
+    amount: t.Optional(t.Number()),
+    quantity: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    currency: t.Optional(t.String()),
+    department: t.Optional(t.String()),
+    payment_mode: t.Optional(t.String()),
+    flp_checksum: t.Optional(t.String()),
+  }),
+} as const
+
+export type V1Model = { [k in keyof typeof V1Model]: UnwrapSchema<(typeof V1Model)[k]> }

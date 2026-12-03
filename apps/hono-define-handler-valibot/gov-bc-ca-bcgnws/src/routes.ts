@@ -1,0 +1,729 @@
+import { defineHandler } from 'hono/factory'
+import * as v from 'valibot'
+
+export const getFeatureCategoriesHandler = defineHandler({
+  query: v.object({ outputFormat: v.optional(v.picklist(['json', 'xml']), 'json') }),
+})
+
+export const getFeatureClassesHandler = defineHandler({
+  query: v.object({ outputFormat: v.optional(v.picklist(['json', 'xml']), 'json') }),
+})
+
+export const getFeatureTypesHandler = defineHandler({
+  query: v.object({ outputFormat: v.optional(v.picklist(['json', 'xml']), 'json') }),
+})
+
+export const getFeaturesFeatureIdHandler = defineHandler({
+  param: v.object({
+    featureId: v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+    ),
+  }),
+})
+
+export const getNameAuthoritiesHandler = defineHandler({
+  query: v.object({ outputFormat: v.optional(v.picklist(['json', 'xml']), 'json') }),
+})
+
+export const getNamesChangesHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    fromDate: v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+    ),
+    toDate: v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(v.picklist(['name', 'featureType', 'decisionDate']), 'name'),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesDecisionsRecentHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    days: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '30',
+      ),
+      v.metadata({ default: 30 }),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(v.picklist(['name', 'featureType', 'decisionDate']), 'name'),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesDecisionsYearHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    year: v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(v.picklist(['name', 'featureType', 'decisionDate']), 'name'),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesInsideHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    bbox: v.string(),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(v.picklist(['name', 'featureType', 'decisionDate']), 'name'),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesNearHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    featurePoint: v.string(),
+    distance: v.string(),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(v.picklist(['name', 'featureType', 'decisionDate']), 'name'),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesNotOfficialSearchHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    name: v.string(),
+    exactSpelling: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', enum: [0, 1] }),
+          v.transform((input) => Number(input)),
+          v.union([v.literal(0), v.literal(1)]),
+        ),
+        '0',
+      ),
+      v.metadata({ default: 0 }),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(
+      v.picklist(['relevance', 'name', 'featureType', 'decisionDate']),
+      'relevance',
+    ),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesOfficialSearchHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    name: v.string(),
+    exactSpelling: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', enum: [0, 1] }),
+          v.transform((input) => Number(input)),
+          v.union([v.literal(0), v.literal(1)]),
+        ),
+        '0',
+      ),
+      v.metadata({ default: 0 }),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(
+      v.picklist(['relevance', 'name', 'featureType', 'decisionDate']),
+      'relevance',
+    ),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesSearchHandler = defineHandler({
+  query: v.object({
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv']), 'json'),
+    name: v.string(),
+    exactSpelling: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', enum: [0, 1] }),
+          v.transform((input) => Number(input)),
+          v.union([v.literal(0), v.literal(1)]),
+        ),
+        '0',
+      ),
+      v.metadata({ default: 0 }),
+    ),
+    featureClass: v.optional(v.string(), '*'),
+    featureCategory: v.optional(v.string(), '*'),
+    featureType: v.optional(v.string(), '*'),
+    sortBy: v.optional(
+      v.picklist(['relevance', 'name', 'featureType', 'decisionDate']),
+      'relevance',
+    ),
+    outputSRS: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            enum: [4326, 4269, 3005, 3857, 26907, 26908, 26909, 26910, 26911],
+          }),
+          v.transform((input) => Number(input)),
+          v.union([
+            v.literal(4326),
+            v.literal(4269),
+            v.literal(3005),
+            v.literal(3857),
+            v.literal(26907),
+            v.literal(26908),
+            v.literal(26909),
+            v.literal(26910),
+            v.literal(26911),
+          ]),
+        ),
+        '4326',
+      ),
+      v.metadata({ default: 4326 }),
+    ),
+    embed: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', enum: [0, 1] }),
+        v.transform((input) => Number(input)),
+        v.union([v.literal(0), v.literal(1)]),
+      ),
+    ),
+    outputStyle: v.optional(v.picklist(['summary', 'detail']), 'summary'),
+    itemsPerPage: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    startIndex: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+        '1',
+      ),
+      v.metadata({ default: 1 }),
+    ),
+  }),
+})
+
+export const getNamesNameIdOutputFormatHandler = defineHandler({
+  param: v.object({
+    nameId: v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+    ),
+    outputFormat: v.optional(v.picklist(['json', 'xml', 'kml', 'csv', 'html']), 'json'),
+  }),
+})

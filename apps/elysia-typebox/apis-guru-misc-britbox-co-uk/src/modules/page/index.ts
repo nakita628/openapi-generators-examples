@@ -1,0 +1,72 @@
+import { Elysia, t } from 'elysia'
+import {
+  ClassificationSummarySchema,
+  ContinueWatchingListDataSchema,
+  ContinueWatchingListDataExpansionSchema,
+  CreditSchema,
+  ExclusionRuleSchema,
+  ItemCustomMetadataSchema,
+  ItemDetailSchema,
+  ItemListSchema,
+  ItemSummarySchema,
+  ListDataSchema,
+  OfferSchema,
+  OfferRightsSchema,
+  PageSchema,
+  PageEntrySchema,
+  PageMetadataSchema,
+  PageSummarySchema,
+  PaginationSchema,
+  PaginationAuthSchema,
+  PaginationOptionsSchema,
+  PersonSchema,
+  ServiceErrorSchema,
+  ThemeSchema,
+  ThemeColorSchema,
+} from '../../components/schemas'
+import { PageModel } from './model'
+
+export const page = new Elysia()
+  .model({
+    ClassificationSummary: ClassificationSummarySchema,
+    ContinueWatchingListData: ContinueWatchingListDataSchema,
+    ContinueWatchingListDataExpansion: ContinueWatchingListDataExpansionSchema,
+    Credit: CreditSchema,
+    ExclusionRule: ExclusionRuleSchema,
+    ItemCustomMetadata: ItemCustomMetadataSchema,
+    ItemDetail: ItemDetailSchema,
+    ItemList: ItemListSchema,
+    ItemSummary: ItemSummarySchema,
+    ListData: ListDataSchema,
+    Offer: OfferSchema,
+    OfferRights: OfferRightsSchema,
+    Page: PageSchema,
+    PageEntry: PageEntrySchema,
+    PageMetadata: PageMetadataSchema,
+    PageSummary: PageSummarySchema,
+    Pagination: PaginationSchema,
+    PaginationAuth: PaginationAuthSchema,
+    PaginationOptions: PaginationOptionsSchema,
+    Person: PersonSchema,
+    ServiceError: ServiceErrorSchema,
+    Theme: ThemeSchema,
+    ThemeColor: ThemeColorSchema,
+  })
+  .get('/page', ({ query }) => { throw new Error('Not implemented') }, {
+    query: PageModel.getPageQuery,
+    response: {
+      200: 'Page',
+      301: t.Void(),
+      400: 'ServiceError',
+      404: 'ServiceError',
+      415: 'ServiceError',
+      500: 'ServiceError',
+      default: 'ServiceError',
+    },
+    detail: {
+      tags: ['app'],
+      description:
+        'Returns a page with the specified id.\n\nIf targeting the search page you must url encode the search term as a parameter\nusing the `q` key. For example if your browser path looks like `/search?q=the`\nthen what you pass to this endpoint would look like `/page?path=/search%3Fq%3Dthe`.\n',
+      operationId: 'getPage',
+    },
+  })

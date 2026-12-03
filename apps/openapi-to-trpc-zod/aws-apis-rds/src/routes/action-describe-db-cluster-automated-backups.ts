@@ -1,0 +1,33 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { FilterSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionDescribeDBClusterAutomatedBackupsRouter = t.router({
+  getActionDescribeDBClusterAutomatedBackups: t.procedure
+    .input(
+      z.object({
+        DbClusterResourceId: z.string().exactOptional(),
+        DBClusterIdentifier: z.string().exactOptional(),
+        Filters: z.array(z.intersection(FilterSchema, z.any())).exactOptional(),
+        MaxRecords: z.int().exactOptional(),
+        Marker: z.string().exactOptional(),
+        Action: z.literal('DescribeDBClusterAutomatedBackups'),
+        Version: z.literal('2014-10-31'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionDescribeDBClusterAutomatedBackups: t.procedure
+    .input(
+      z.object({
+        Action: z.literal('DescribeDBClusterAutomatedBackups'),
+        Version: z.literal('2014-10-31'),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

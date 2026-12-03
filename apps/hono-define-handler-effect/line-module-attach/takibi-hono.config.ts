@@ -1,3 +1,5 @@
 import { defineConfig } from 'takibi-hono/config'
 
-export default defineConfig({ input: '../../../openapi/line-module-attach.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })
+// LINE Messaging API 0.0.1, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/module-attach.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/line/line-openapi/main/module-attach.yml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

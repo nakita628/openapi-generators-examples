@@ -1,0 +1,58 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  NotFoundExceptionSchema,
+  InvalidArnExceptionSchema,
+  KMSInternalExceptionSchema,
+  KMSInvalidStateExceptionSchema,
+  TagExceptionSchema,
+  UntagResourceRequestSchema,
+} from '../components'
+
+export const xAmzTargetTrentServiceUntagResourceHandler = new Hono().post(
+  '/#X-Amz-Target=TrentService.UntagResource',
+  describeRoute({
+    operationId: 'UntagResource',
+    description:
+      '<p>Deletes tags from a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk">customer managed key</a>. To delete a tag, specify the tag key and the KMS key.</p> <note> <p>Tagging or untagging a KMS key can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>When it succeeds, the <code>UntagResource</code> operation doesn\'t return any output. Also, if the specified tag key isn\'t found on the KMS key, it doesn\'t throw an exception or return a response. To confirm that the operation worked, use the <a>ListResourceTags</a> operation.</p> <p>For information about using tags in KMS, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/tagging-keys.html">Tagging keys</a>. For general information about tags, including the format and syntax, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UntagResource</a> (key policy)</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a>CreateKey</a> </p> </li> <li> <p> <a>ListResourceTags</a> </p> </li> <li> <p> <a>ReplicateKey</a> </p> </li> <li> <p> <a>TagResource</a> </p> </li> </ul>',
+    responses: {
+      '200': { description: 'Success' },
+      '480': {
+        description: 'KMSInternalException',
+        content: { 'application/json': { schema: resolver(KMSInternalExceptionSchema) } },
+      },
+      '481': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+      '482': {
+        description: 'InvalidArnException',
+        content: { 'application/json': { schema: resolver(InvalidArnExceptionSchema) } },
+      },
+      '483': {
+        description: 'KMSInvalidStateException',
+        content: { 'application/json': { schema: resolver(KMSInvalidStateExceptionSchema) } },
+      },
+      '484': {
+        description: 'TagException',
+        content: { 'application/json': { schema: resolver(TagExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'TrentService.UntagResource'",
+    }),
+  ),
+  validator('json', UntagResourceRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

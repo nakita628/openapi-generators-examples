@@ -1,0 +1,139 @@
+import * as v from 'valibot'
+
+export const CCFErrorSchema = v.partial(
+  v.object({
+    error: v.partial(
+      v.object({
+        code: v.pipe(
+          v.string(),
+          v.description(
+            'Response error code. CCF error codes: https://microsoft.github.io/CCF/main/operations/troubleshooting.html#error-codes',
+          ),
+        ),
+        message: v.pipe(v.string(), v.description('Response error message')),
+      }),
+    ),
+  }),
+)
+
+export type CCFErrorSchema = v.InferOutput<typeof CCFErrorSchema>
+
+export const CoseSchema = v.file()
+
+export type CoseSchema = v.InferOutput<typeof CoseSchema>
+
+export const TransactionIdSchema = v.pipe(v.string(), v.regex(/^[0-9]+\.[0-9]+$/))
+
+export type TransactionIdSchema = v.InferOutput<typeof TransactionIdSchema>
+
+export const TransactionIdArraySchema = v.array(TransactionIdSchema)
+
+export type TransactionIdArraySchema = v.InferOutput<typeof TransactionIdArraySchema>
+
+export const GetCommitOutSchema = v.object({
+  transaction_id: TransactionIdSchema,
+  view_history: v.optional(TransactionIdArraySchema),
+})
+
+export type GetCommitOutSchema = v.InferOutput<typeof GetCommitOutSchema>
+
+export const TxStatusSchema = v.picklist(['Unknown', 'Pending', 'Committed', 'Invalid'])
+
+export type TxStatusSchema = v.InferOutput<typeof TxStatusSchema>
+
+export const GetTxStatusOutSchema = v.object({
+  status: TxStatusSchema,
+  transaction_id: TransactionIdSchema,
+})
+
+export type GetTxStatusOutSchema = v.InferOutput<typeof GetTxStatusOutSchema>
+
+export const Base64stringSchema = v.pipe(v.string(), v.base64())
+
+export type Base64stringSchema = v.InferOutput<typeof Base64stringSchema>
+
+export const Base64stringArraySchema = v.array(Base64stringSchema)
+
+export type Base64stringArraySchema = v.InferOutput<typeof Base64stringArraySchema>
+
+export const LoggingGetCoseEndorsementsOutSchema = v.object({
+  endorsements: v.union([Base64stringArraySchema, v.nullable(v.null())]),
+})
+
+export type LoggingGetCoseEndorsementsOutSchema = v.InferOutput<
+  typeof LoggingGetCoseEndorsementsOutSchema
+>
+
+export const LoggingGetCoseSignatureOutSchema = v.object({ cose_signature: Base64stringSchema })
+
+export type LoggingGetCoseSignatureOutSchema = v.InferOutput<
+  typeof LoggingGetCoseSignatureOutSchema
+>
+
+export const Uint64Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(18446744073709552000),
+)
+
+export type Uint64Schema = v.InferOutput<typeof Uint64Schema>
+
+export const StringSchema = v.string()
+
+export type StringSchema = v.InferOutput<typeof StringSchema>
+
+export const LoggingGetHistoricalRangeEntrySchema = v.object({
+  id: Uint64Schema,
+  msg: StringSchema,
+  seqno: Uint64Schema,
+})
+
+export type LoggingGetHistoricalRangeEntrySchema = v.InferOutput<
+  typeof LoggingGetHistoricalRangeEntrySchema
+>
+
+export const LoggingGetHistoricalRangeEntryArraySchema = v.array(
+  LoggingGetHistoricalRangeEntrySchema,
+)
+
+export type LoggingGetHistoricalRangeEntryArraySchema = v.InferOutput<
+  typeof LoggingGetHistoricalRangeEntryArraySchema
+>
+
+export const LoggingGetHistoricalRangeOutSchema = v.object({
+  '@nextLink': v.optional(StringSchema),
+  entries: LoggingGetHistoricalRangeEntryArraySchema,
+})
+
+export type LoggingGetHistoricalRangeOutSchema = v.InferOutput<
+  typeof LoggingGetHistoricalRangeOutSchema
+>
+
+export const JsonSchema = v.any()
+
+export type JsonSchema = v.InferOutput<typeof JsonSchema>
+
+export const LoggingGetReceiptOutSchema = v.object({ msg: StringSchema, receipt: JsonSchema })
+
+export type LoggingGetReceiptOutSchema = v.InferOutput<typeof LoggingGetReceiptOutSchema>
+
+export const LoggingGetOutSchema = v.object({ msg: StringSchema })
+
+export type LoggingGetOutSchema = v.InferOutput<typeof LoggingGetOutSchema>
+
+export const BooleanSchema = v.boolean()
+
+export type BooleanSchema = v.InferOutput<typeof BooleanSchema>
+
+export const LoggingPutOutSchema = v.object({ success: BooleanSchema, tx_id: StringSchema })
+
+export type LoggingPutOutSchema = v.InferOutput<typeof LoggingPutOutSchema>
+
+export const LoggingRecordInSchema = v.object({
+  id: Uint64Schema,
+  msg: StringSchema,
+  record_claim: v.optional(BooleanSchema),
+})
+
+export type LoggingRecordInSchema = v.InferOutput<typeof LoggingRecordInSchema>

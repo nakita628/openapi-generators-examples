@@ -1,0 +1,62 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { ChallengeSchema, VerifyChallengeResponseResultSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const v2Router = t.router({
+  postV2ChallengeGenerate: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(ChallengeSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV2ChallengeVerify: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        challengeResponse: z
+          .string()
+          .meta({
+            description:
+              'Required. The generated response to the challenge, the bytes representation of SignedData.',
+          })
+          .exactOptional(),
+        expectedIdentity: z
+          .string()
+          .meta({
+            description:
+              "Optional. Service can optionally provide identity information about the device or user associated with the key. For an EMK, this value is the enrolled domain. For an EUK, this value is the user's email address. If present, this value will be checked against contents of the response, and verification will fail if there is no match.",
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(VerifyChallengeResponseResultSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

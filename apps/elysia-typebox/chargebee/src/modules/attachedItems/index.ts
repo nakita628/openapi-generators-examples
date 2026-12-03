@@ -1,0 +1,105 @@
+import { Elysia } from 'elysia'
+import {
+  _400Schema,
+  _401Schema,
+  _403Schema,
+  _404Schema,
+  _405Schema,
+  _409Schema,
+  _422Schema,
+  _429Schema,
+  _500Schema,
+  _503Schema,
+  AttachedItemSchema,
+} from '../../components/schemas'
+import { AttachedItemsModel } from './model'
+
+export const attachedItems = new Elysia()
+  .model({
+    _400: _400Schema,
+    _401: _401Schema,
+    _403: _403Schema,
+    _404: _404Schema,
+    _405: _405Schema,
+    _409: _409Schema,
+    _422: _422Schema,
+    _429: _429Schema,
+    _500: _500Schema,
+    _503: _503Schema,
+    AttachedItem: AttachedItemSchema,
+  })
+  .get('/attached_items/:attached-item-id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: AttachedItemsModel.retrieve_an_attached_item_Params,
+    query: AttachedItemsModel.retrieve_an_attached_item_Query,
+    headers: AttachedItemsModel.retrieve_an_attached_item_Headers,
+    response: {
+      200: AttachedItemsModel.retrieve_an_attached_item_Response200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['attached_items'],
+      summary: 'Retrieve an attached item',
+      description: 'Retrieves details of an attached addon or a charge item.\n',
+      operationId: 'retrieve_an_attached_item_',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/attached_items/:attached-item-id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AttachedItemsModel.update_an_attached_itemParams,
+    headers: AttachedItemsModel.update_an_attached_itemHeaders,
+    body: AttachedItemsModel.update_an_attached_itemBody,
+    response: {
+      200: AttachedItemsModel.update_an_attached_itemResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['attached_items'],
+      summary: 'Update an attached item',
+      description: 'Updates an attached addon or a charge item for a plan.\n',
+      operationId: 'update_an_attached_item',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/attached_items/:attached-item-id/delete', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AttachedItemsModel.delete_an_attached_itemParams,
+    headers: AttachedItemsModel.delete_an_attached_itemHeaders,
+    body: AttachedItemsModel.delete_an_attached_itemBody,
+    response: {
+      200: AttachedItemsModel.delete_an_attached_itemResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['attached_items'],
+      summary: 'Delete an attached item',
+      description: 'Deletes an attached addon or a charge item.\n',
+      operationId: 'delete_an_attached_item',
+      security: [{ BasicAuth: [] }],
+    },
+  })

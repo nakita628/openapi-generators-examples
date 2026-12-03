@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Octobox 1.0.0, official OpenAPI spec:
+// https://github.com/octobox/octobox/blob/1a51ed08060621c4f0a63b8a337ac9f2720bd5ed/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/octobox/octobox/main/openapi.yaml', schema: 'arktype' })

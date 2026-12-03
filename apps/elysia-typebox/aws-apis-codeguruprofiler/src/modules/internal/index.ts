@@ -1,0 +1,157 @@
+import { Elysia } from 'elysia'
+import {
+  AnomaliesSchema,
+  AnomalySchema,
+  AnomalyInstanceSchema,
+  AnomalyInstancesSchema,
+  DoubleSchema,
+  FeedbackTypeSchema,
+  FindingsReportIdSchema,
+  FindingsReportSummariesSchema,
+  FindingsReportSummarySchema,
+  GetFindingsReportAccountSummaryResponseSchema,
+  GetRecommendationsResponseSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  ListFindingsReportsResponseSchema,
+  MatchSchema,
+  MatchesSchema,
+  MetricSchema,
+  MetricTypeSchema,
+  PaginationTokenSchema,
+  PatternSchema,
+  PercentageSchema,
+  ProfilingGroupNameSchema,
+  RecommendationSchema,
+  RecommendationsSchema,
+  ResourceNotFoundExceptionSchema,
+  StringSchema,
+  StringsSchema,
+  SubmitFeedbackResponseSchema,
+  TargetFrameSchema,
+  TargetFramesSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UserFeedbackSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { InternalModel } from './model'
+
+export const internal = new Elysia()
+  .model({
+    Anomalies: AnomaliesSchema,
+    Anomaly: AnomalySchema,
+    AnomalyInstance: AnomalyInstanceSchema,
+    AnomalyInstances: AnomalyInstancesSchema,
+    Double: DoubleSchema,
+    FeedbackType: FeedbackTypeSchema,
+    FindingsReportId: FindingsReportIdSchema,
+    FindingsReportSummaries: FindingsReportSummariesSchema,
+    FindingsReportSummary: FindingsReportSummarySchema,
+    GetFindingsReportAccountSummaryResponse: GetFindingsReportAccountSummaryResponseSchema,
+    GetRecommendationsResponse: GetRecommendationsResponseSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListFindingsReportsResponse: ListFindingsReportsResponseSchema,
+    Match: MatchSchema,
+    Matches: MatchesSchema,
+    Metric: MetricSchema,
+    MetricType: MetricTypeSchema,
+    PaginationToken: PaginationTokenSchema,
+    Pattern: PatternSchema,
+    Percentage: PercentageSchema,
+    ProfilingGroupName: ProfilingGroupNameSchema,
+    Recommendation: RecommendationSchema,
+    Recommendations: RecommendationsSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    String: StringSchema,
+    Strings: StringsSchema,
+    SubmitFeedbackResponse: SubmitFeedbackResponseSchema,
+    TargetFrame: TargetFrameSchema,
+    TargetFrames: TargetFramesSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    UserFeedback: UserFeedbackSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .get('/internal/findingsReports', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: InternalModel.GetFindingsReportAccountSummaryQuery,
+    headers: InternalModel.GetFindingsReportAccountSummaryHeaders,
+    response: {
+      200: 'GetFindingsReportAccountSummaryResponse',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_FindingsReportSummary.html"> <code>FindingsReportSummary</code> </a> objects that contain analysis results for all profiling groups in your AWS account. ',
+      operationId: 'GetFindingsReportAccountSummary',
+    },
+  })
+  .get(
+    '/internal/profilingGroups/:profilingGroupName/recommendations#endTime&startTime',
+    ({ params, query, headers }) => { throw new Error('Not implemented') },
+    {
+      params: InternalModel.GetRecommendationsParams,
+      query: InternalModel.GetRecommendationsQuery,
+      headers: InternalModel.GetRecommendationsHeaders,
+      response: {
+        200: 'GetRecommendationsResponse',
+        480: 'InternalServerException',
+        481: 'ValidationException',
+        482: 'ThrottlingException',
+        483: 'ResourceNotFoundException',
+      },
+      detail: {
+        tags: [],
+        description:
+          ' Returns a list of <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_Recommendation.html"> <code>Recommendation</code> </a> objects that contain recommendations for a profiling group for a given time period. A list of <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_Anomaly.html"> <code>Anomaly</code> </a> objects that contains details about anomalies detected in the profiling group for the same time period is also returned. ',
+        operationId: 'GetRecommendations',
+      },
+    },
+  )
+  .get(
+    '/internal/profilingGroups/:profilingGroupName/findingsReports#endTime&startTime',
+    ({ params, query, headers }) => { throw new Error('Not implemented') },
+    {
+      params: InternalModel.ListFindingsReportsParams,
+      query: InternalModel.ListFindingsReportsQuery,
+      headers: InternalModel.ListFindingsReportsHeaders,
+      response: {
+        200: 'ListFindingsReportsResponse',
+        480: 'InternalServerException',
+        481: 'ValidationException',
+        482: 'ThrottlingException',
+        483: 'ResourceNotFoundException',
+      },
+      detail: {
+        tags: [],
+        description: 'List the available reports for a given profiling group and time range.',
+        operationId: 'ListFindingsReports',
+      },
+    },
+  )
+  .post(
+    '/internal/profilingGroups/:profilingGroupName/anomalies/:anomalyInstanceId/feedback',
+    ({ params, headers, body }) => { throw new Error('Not implemented') },
+    {
+      params: InternalModel.SubmitFeedbackParams,
+      headers: InternalModel.SubmitFeedbackHeaders,
+      body: InternalModel.SubmitFeedbackBody,
+      response: {
+        204: 'SubmitFeedbackResponse',
+        480: 'InternalServerException',
+        481: 'ValidationException',
+        482: 'ThrottlingException',
+        483: 'ResourceNotFoundException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Sends feedback to CodeGuru Profiler about whether the anomaly detected by the analysis is useful or not.',
+        operationId: 'SubmitFeedback',
+      },
+    },
+  )

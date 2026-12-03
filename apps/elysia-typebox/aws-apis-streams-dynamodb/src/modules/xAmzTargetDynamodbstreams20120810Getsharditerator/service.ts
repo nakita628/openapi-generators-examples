@@ -1,0 +1,1 @@
+export abstract class XAmzTargetDynamodbstreams20120810Getsharditerator {}

@@ -1,0 +1,150 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  EdgestacksStackFileResponseSchema,
+  PortainerEdgeStackDeploymentTypeSchema,
+  PortainerEdgeStackSchema,
+  PortainerEdgeStackStatusTypeSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const edgeStacksRouter = t.router({
+  getEdgeStacks: t.procedure
+    .input(type({ 'summarizeStatuses?': 'boolean' }))
+    .output(type(PortainerEdgeStackSchema).array())
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getEdgeStacksId: t.procedure
+    .input(type({ id: 'number.integer' }))
+    .output(PortainerEdgeStackSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putEdgeStacksId: t.procedure
+    .input(
+      type({
+        id: 'number.integer',
+        'DeploymentType?': PortainerEdgeStackDeploymentTypeSchema,
+        'EdgeGroups?': 'number.integer[]',
+        'StackFileContent?': 'string',
+        'UpdateVersion?': 'boolean',
+        'UseManifestNamespaces?': type('boolean').describe(
+          "Uses the manifest's namespaces instead of the default one",
+        ),
+      }),
+    )
+    .output(PortainerEdgeStackSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteEdgeStacksId: t.procedure.input(type({ id: 'number.integer' })).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getEdgeStacksIdFile: t.procedure
+    .input(type({ id: 'number.integer' }))
+    .output(EdgestacksStackFileResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putEdgeStacksIdStatus: t.procedure
+    .input(
+      type({
+        id: 'number.integer',
+        'EndpointID?': 'number.integer',
+        'Error?': 'string',
+        'Status?': PortainerEdgeStackStatusTypeSchema,
+        'Time?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+        'Version?': 'number.integer',
+      }),
+    )
+    .output(PortainerEdgeStackSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postEdgeStacksCreateFile: t.procedure
+    .input(type({ 'dryrun?': 'string' }))
+    .output(PortainerEdgeStackSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postEdgeStacksCreateRepository: t.procedure
+    .input(
+      type({
+        'dryrun?': 'string',
+        'DeploymentType?': PortainerEdgeStackDeploymentTypeSchema.describe(
+          "Deployment type to deploy this stack\nValid values are: 0 - 'compose', 1 - 'kubernetes'\ncompose is enabled only for docker environments\nkubernetes is enabled only for kubernetes environments",
+        ),
+        EdgeGroups: type('number.integer[]').describe('List of identifiers of EdgeGroups'),
+        'FilePathInRepository?': type('string').describe(
+          'Path to the Stack file inside the Git repository',
+        ),
+        Name: type('string').describe(
+          'Name of the stack\nMax length: 255\nName must only contains lowercase characters, numbers, hyphens, or underscores\nName must start with a lowercase character or number\nExample: stack-name or stack_123 or stackName',
+        ),
+        'Registries?': type('number.integer[]').describe(
+          'List of Registries to use for this stack',
+        ),
+        'RepositoryAuthentication?': type('boolean').describe(
+          'Deprecated: Use SourceID instead. Use basic authentication to clone the Git repository.',
+        ),
+        'RepositoryPassword?': type('string').describe(
+          'Deprecated: Use SourceID instead. Password used in basic authentication.',
+        ),
+        'RepositoryReferenceName?': type('string').describe(
+          'Reference name of a Git repository hosting the Stack file',
+        ),
+        'RepositoryURL?': type('string').describe(
+          'Deprecated: Use SourceID instead. URL of a Git repository hosting the Stack file.',
+        ),
+        'RepositoryUsername?': type('string').describe(
+          'Deprecated: Use SourceID instead. Username used in basic authentication.',
+        ),
+        'SourceID?': type('number.integer').describe(
+          'SourceID references an existing Source for git credentials/URL.\nWhen set, the inline URL and authentication fields are ignored.',
+        ),
+        'TLSSkipVerify?': type('boolean').describe(
+          'Deprecated: Use SourceID instead. TLSSkipVerify skips SSL verification when cloning the Git repository.',
+        ),
+        'UseManifestNamespaces?': type('boolean').describe(
+          "Uses the manifest's namespaces instead of the default one",
+        ),
+      }),
+    )
+    .output(PortainerEdgeStackSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postEdgeStacksCreateString: t.procedure
+    .input(
+      type({
+        'dryrun?': 'string',
+        'DeploymentType?': PortainerEdgeStackDeploymentTypeSchema.describe(
+          "Deployment type to deploy this stack\nValid values are: 0 - 'compose', 1 - 'kubernetes'\ncompose is enabled only for docker environments\nkubernetes is enabled only for kubernetes environments",
+        ),
+        'EdgeGroups?': type('number.integer[]').describe('List of identifiers of EdgeGroups'),
+        Name: type('string').describe(
+          'Name of the stack\nMax length: 255\nName must only contains lowercase characters, numbers, hyphens, or underscores\nName must start with a lowercase character or number\nExample: stack-name or stack_123 or stackName',
+        ),
+        'Registries?': type('number.integer[]').describe(
+          'List of Registries to use for this stack',
+        ),
+        StackFileContent: type('string').describe('Content of the Stack file'),
+        'UseManifestNamespaces?': type('boolean').describe(
+          "Uses the manifest's namespaces instead of the default one",
+        ),
+      }),
+    )
+    .output(PortainerEdgeStackSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

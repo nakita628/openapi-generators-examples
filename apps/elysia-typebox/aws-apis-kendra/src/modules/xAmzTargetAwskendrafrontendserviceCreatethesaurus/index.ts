@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ClientTokenNameSchema,
+  ConflictExceptionSchema,
+  CreateThesaurusRequestSchema,
+  CreateThesaurusResponseSchema,
+  DescriptionSchema,
+  IndexIdSchema,
+  InternalServerExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleArnSchema,
+  S3BucketNameSchema,
+  S3ObjectKeySchema,
+  S3PathSchema,
+  ServiceQuotaExceededExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  ThesaurusIdSchema,
+  ThesaurusNameSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwskendrafrontendserviceCreatethesaurusModel } from './model'
+
+export const xAmzTargetAwskendrafrontendserviceCreatethesaurus = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ClientTokenName: ClientTokenNameSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateThesaurusRequest: CreateThesaurusRequestSchema,
+    CreateThesaurusResponse: CreateThesaurusResponseSchema,
+    Description: DescriptionSchema,
+    IndexId: IndexIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    RoleArn: RoleArnSchema,
+    S3BucketName: S3BucketNameSchema,
+    S3ObjectKey: S3ObjectKeySchema,
+    S3Path: S3PathSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    ThesaurusId: ThesaurusIdSchema,
+    ThesaurusName: ThesaurusNameSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSKendraFrontendService.CreateThesaurus', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwskendrafrontendserviceCreatethesaurusModel.CreateThesaurusHeaders,
+    body: 'CreateThesaurusRequest',
+    response: {
+      200: 'CreateThesaurusResponse',
+      480: 'ValidationException',
+      481: 'ConflictException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'ServiceQuotaExceededException',
+      485: 'AccessDeniedException',
+      486: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates a thesaurus for an index. The thesaurus contains a list of synonyms in Solr format.</p> <p>For an example of adding a thesaurus file to an index, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/index-synonyms-adding-thesaurus-file.html">Adding custom synonyms to an index</a>.</p>',
+      operationId: 'CreateThesaurus',
+    },
+  })

@@ -1,0 +1,2175 @@
+import { useQuery, useMutation, mutationOptions } from '@tanstack/vue-query'
+import type {
+  UseQueryOptions,
+  QueryFunctionContext,
+  UseMutationOptions,
+  QueryClient,
+} from '@tanstack/vue-query'
+import { computed, toValue } from 'vue'
+import type { MaybeRefOrGetter } from 'vue'
+import { client } from '../lib'
+
+export function get_20201120Key() {
+  return ['2020-11-20'] as const
+}
+
+export function getPost20201120ProjectsProjectNameDatasetsMutationKey() {
+  return ['2020-11-20', '/2020-11-20/projects/{projectName}/datasets', 'POST'] as const
+}
+
+export function getPost20201120ProjectsProjectNameDatasetsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameDatasetsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .datasets.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameDatasets<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsProjectNameDatasetsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameModelsQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models',
+    toValue(params),
+    keyArgs,
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameModelsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => get20201120ProjectsProjectNameModelsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameModels<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameModelsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => get20201120ProjectsProjectNameModelsQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .models.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsProjectNameModelsMutationKey() {
+  return ['2020-11-20', '/2020-11-20/projects/{projectName}/models', 'POST'] as const
+}
+
+export function getPost20201120ProjectsProjectNameModelsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameModelsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameModels<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['models']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsProjectNameModelsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsQueryKey(
+  options?: Parameters<(typeof client)['2020-11-20']['projects']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['2020-11-20', '/2020-11-20/projects', keyArgs] as const
+}
+
+export function get20201120ProjectsQueryOptions(
+  options?: Parameters<(typeof client)['2020-11-20']['projects']['get']>[0],
+) {
+  return {
+    queryKey: get20201120ProjectsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20'].projects.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120Projects<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['2020-11-20']['projects']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: get20201120ProjectsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20'].projects.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsMutationKey() {
+  return ['2020-11-20', '/2020-11-20/projects', 'POST'] as const
+}
+
+export function getPost20201120ProjectsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['2020-11-20']['projects']['post']>[0]
+      options?: Parameters<(typeof client)['2020-11-20']['projects']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20'].projects.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120Projects<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['2020-11-20']['projects']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['2020-11-20']['projects']['post']>[0]
+            options?: Parameters<(typeof client)['2020-11-20']['projects']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameDatasetsDatasetTypeQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+) {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/datasets/{datasetType}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameDatasetsDatasetTypeQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      get20201120ProjectsProjectNameDatasetsDatasetTypeQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .datasets(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameDatasetsDatasetType<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameDatasetsDatasetTypeQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        get20201120ProjectsProjectNameDatasetsDatasetTypeQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .datasets(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDelete20201120ProjectsProjectNameDatasetsDatasetTypeMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/datasets/{datasetType}',
+    'DELETE',
+  ] as const
+}
+
+export function getDelete20201120ProjectsProjectNameDatasetsDatasetTypeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDelete20201120ProjectsProjectNameDatasetsDatasetTypeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .datasets(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDelete20201120ProjectsProjectNameDatasetsDatasetType<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDelete20201120ProjectsProjectNameDatasetsDatasetTypeMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameModelsModelVersionQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+) {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models/{modelVersion}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameModelsModelVersionQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      get20201120ProjectsProjectNameModelsModelVersionQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameModelsModelVersion<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameModelsModelVersionQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        get20201120ProjectsProjectNameModelsModelVersionQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .models(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDelete20201120ProjectsProjectNameModelsModelVersionMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models/{modelVersion}',
+    'DELETE',
+  ] as const
+}
+
+export function getDelete20201120ProjectsProjectNameModelsModelVersionMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDelete20201120ProjectsProjectNameModelsModelVersionMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDelete20201120ProjectsProjectNameModelsModelVersion<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDelete20201120ProjectsProjectNameModelsModelVersionMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+) {
+  return ['2020-11-20', '/2020-11-20/projects/{projectName}', toValue(params)] as const
+}
+
+export function get20201120ProjectsProjectNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => get20201120ProjectsProjectNameQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => get20201120ProjectsProjectNameQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDelete20201120ProjectsProjectNameMutationKey() {
+  return ['2020-11-20', '/2020-11-20/projects/{projectName}', 'DELETE'] as const
+}
+
+export function getDelete20201120ProjectsProjectNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDelete20201120ProjectsProjectNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDelete20201120ProjectsProjectName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDelete20201120ProjectsProjectNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameModelpackagingjobsJobNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']>[0]
+  >,
+) {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/modelpackagingjobs/{jobName}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameModelpackagingjobsJobNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      get20201120ProjectsProjectNameModelpackagingjobsJobNameQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .modelpackagingjobs(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameModelpackagingjobsJobName<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameModelpackagingjobsJobNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        get20201120ProjectsProjectNameModelpackagingjobsJobNameQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .modelpackagingjobs(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionDetectContentTypeMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models/{modelVersion}/detect#Content-Type',
+    'POST',
+  ] as const
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionDetectContentTypeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+        >['detect#Content-Type']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+          >['detect#Content-Type']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+        >['detect#Content-Type']['post']
+      >[0]
+      options: Parameters<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+        >['detect#Content-Type']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameModelsModelVersionDetectContentTypeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models(toValue(params2))
+        ['detect#Content-Type'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameModelsModelVersionDetectContentType<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+        >['detect#Content-Type']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+                >['detect#Content-Type']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['detect#Content-Type']['post']
+            >[0]
+            options: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['detect#Content-Type']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPost20201120ProjectsProjectNameModelsModelVersionDetectContentTypeMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameDatasetsDatasetTypeEntriesQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['entries']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/datasets/{datasetType}/entries',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameDatasetsDatasetTypeEntriesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>['entries']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      get20201120ProjectsProjectNameDatasetsDatasetTypeEntriesQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .datasets(toValue(params2))
+        .entries.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameDatasetsDatasetTypeEntries<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+                >['entries']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+                >['entries']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameDatasetsDatasetTypeEntriesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+      >['entries']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        get20201120ProjectsProjectNameDatasetsDatasetTypeEntriesQueryKey(
+          params,
+          params2,
+          clientOptions,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .datasets(toValue(params2))
+          .entries.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPatch20201120ProjectsProjectNameDatasetsDatasetTypeEntriesMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/datasets/{datasetType}/entries',
+    'PATCH',
+  ] as const
+}
+
+export function getPatch20201120ProjectsProjectNameDatasetsDatasetTypeEntriesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+          >['entries']['patch']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['patch']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatch20201120ProjectsProjectNameDatasetsDatasetTypeEntriesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .datasets(toValue(params2))
+        .entries.patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatch20201120ProjectsProjectNameDatasetsDatasetTypeEntries<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+        >['entries']['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+                >['entries']['patch']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+              >['entries']['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['datasets']
+              >['entries']['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPatch20201120ProjectsProjectNameDatasetsDatasetTypeEntriesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120ProjectsProjectNameModelpackagingjobsQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: Parameters<
+    ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/modelpackagingjobs',
+    toValue(params),
+    keyArgs,
+  ] as const
+}
+
+export function get20201120ProjectsProjectNameModelpackagingjobsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: Parameters<
+    ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      get20201120ProjectsProjectNameModelpackagingjobsQueryKey(params, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .modelpackagingjobs.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120ProjectsProjectNameModelpackagingjobs<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120ProjectsProjectNameModelpackagingjobsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        get20201120ProjectsProjectNameModelpackagingjobsQueryKey(params, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .projects(toValue(params))
+          .modelpackagingjobs.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsProjectNameModelpackagingjobsMutationKey() {
+  return ['2020-11-20', '/2020-11-20/projects/{projectName}/modelpackagingjobs', 'POST'] as const
+}
+
+export function getPost20201120ProjectsProjectNameModelpackagingjobsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameModelpackagingjobsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .modelpackagingjobs.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameModelpackagingjobs<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['2020-11-20']['projects']>['modelpackagingjobs']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsProjectNameModelpackagingjobsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function get20201120TagsResourceArnQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['tags']>[0]>,
+) {
+  return ['2020-11-20', '/2020-11-20/tags/{resourceArn}', toValue(params)] as const
+}
+
+export function get20201120TagsResourceArnQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['tags']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => get20201120TagsResourceArnQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['2020-11-20']
+        .tags(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function use20201120TagsResourceArn<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['tags']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof get20201120TagsResourceArnQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => get20201120TagsResourceArnQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['2020-11-20']
+          .tags(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120TagsResourceArnMutationKey() {
+  return ['2020-11-20', '/2020-11-20/tags/{resourceArn}', 'POST'] as const
+}
+
+export function getPost20201120TagsResourceArnMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['tags']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120TagsResourceArnMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20'].tags(toValue(params)).post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120TagsResourceArn<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['tags']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>[0]
+            options?: Parameters<ReturnType<(typeof client)['2020-11-20']['tags']>['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120TagsResourceArnMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionStartMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models/{modelVersion}/start',
+    'POST',
+  ] as const
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionStartMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['start']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+          >['start']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['start']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['start']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameModelsModelVersionStartMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models(toValue(params2))
+        .start.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameModelsModelVersionStart<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['start']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+                >['start']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['start']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['start']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsProjectNameModelsModelVersionStartMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionStopMutationKey() {
+  return [
+    '2020-11-20',
+    '/2020-11-20/projects/{projectName}/models/{modelVersion}/stop',
+    'POST',
+  ] as const
+}
+
+export function getPost20201120ProjectsProjectNameModelsModelVersionStopMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['stop']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+          >['stop']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['stop']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['stop']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPost20201120ProjectsProjectNameModelsModelVersionStopMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['2020-11-20']
+        .projects(toValue(params))
+        .models(toValue(params2))
+        .stop.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePost20201120ProjectsProjectNameModelsModelVersionStop<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>['stop']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['2020-11-20']['projects']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['2020-11-20']['projects']>['models']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+                >['stop']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['stop']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['2020-11-20']['projects']>['models']
+              >['stop']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPost20201120ProjectsProjectNameModelsModelVersionStopMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

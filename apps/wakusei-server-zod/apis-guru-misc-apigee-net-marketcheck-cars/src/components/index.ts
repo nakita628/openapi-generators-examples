@@ -1,0 +1,2958 @@
+import * as z from 'zod'
+
+export const AveragesSchema = z.object({
+  age: z.number().meta({ description: 'Average age of the car' }).exactOptional(),
+  dom: z
+    .number()
+    .meta({
+      description:
+        'Average Days on Market value for the car based on all listings found in the Marketcheck database for this car',
+    })
+    .exactOptional(),
+  miles: z.number().meta({ description: 'Mean miles value for the car' }).exactOptional(),
+  msrp: z.number().meta({ description: 'Mean msrp value for the car' }).exactOptional(),
+  price: z.number().meta({ description: 'Mean price value for the car' }).exactOptional(),
+  units: z.number().meta({ description: 'No of units for this car on the market' }).exactOptional(),
+})
+
+export type AveragesSchema = z.infer<typeof AveragesSchema>
+
+export const BuildSchema = z
+  .object({
+    antibrake_sys: z.string().meta({ description: 'Antibrake system of the car' }).exactOptional(),
+    body_subtype: z.string().meta({ description: 'Body subtype of the car' }).exactOptional(),
+    body_type: z.string().meta({ description: 'Body type of the car' }).exactOptional(),
+    city_miles: z.string().meta({ description: 'City miles of the car' }).exactOptional(),
+    city_mpg: z.int().meta({ description: 'City Mileage in MPG' }).exactOptional(),
+    cylinders: z.int().meta({ description: 'No of cylinders of the car' }).exactOptional(),
+    doors: z.int().meta({ description: 'No of doors of the car' }).exactOptional(),
+    drivetrain: z.string().meta({ description: 'Drivetrain of the car' }).exactOptional(),
+    engine: z.string().meta({ description: 'Engine of the car' }).exactOptional(),
+    engine_aspiration: z
+      .string()
+      .meta({ description: 'Engine aspiration of the car' })
+      .exactOptional(),
+    engine_block: z.string().meta({ description: 'Engine block of the car' }).exactOptional(),
+    engine_measure: z.string().meta({ description: 'Engine block of the car' }).exactOptional(),
+    engine_size: z.number().meta({ description: 'Engine size of the car' }).exactOptional(),
+    fuel_type: z.string().meta({ description: 'Fuel type of the car' }).exactOptional(),
+    highway_miles: z.string().meta({ description: 'Highway miles of the car' }).exactOptional(),
+    highway_mpg: z.int().meta({ description: 'Highway Mileage in MPG' }).exactOptional(),
+    made_in: z.string().meta({ description: 'Made in of the car' }).exactOptional(),
+    make: z.string().meta({ description: 'Car Make' }).exactOptional(),
+    model: z.string().meta({ description: 'Car model' }).exactOptional(),
+    opt_seating: z.string().meta({ description: 'opt seating of the car' }).exactOptional(),
+    overall_height: z.string().meta({ description: 'Overall height of the car' }).exactOptional(),
+    overall_length: z.string().meta({ description: 'Overall length of the car' }).exactOptional(),
+    overall_width: z.string().meta({ description: 'Overall width of the car' }).exactOptional(),
+    powertrain_type: z.string().meta({ description: 'powertrain_type of the car' }).exactOptional(),
+    short_trim: z.string().meta({ description: 'Short trim of the car' }).exactOptional(),
+    std_seating: z.string().meta({ description: 'Std seating of the car' }).exactOptional(),
+    steering_type: z.string().meta({ description: 'Steering type of the car' }).exactOptional(),
+    tank_size: z.string().meta({ description: 'Tank size of the car' }).exactOptional(),
+    transmission: z.string().meta({ description: 'Transmission of the car' }).exactOptional(),
+    trim: z.string().meta({ description: 'Trim of the car' }).exactOptional(),
+    trim_r: z.string().meta({ description: 'Trim_r of the car' }).exactOptional(),
+    vehicle_type: z.string().meta({ description: 'Vehicle type of the car' }).exactOptional(),
+    year: z.int().meta({ description: 'Year of the Car' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the Car specification' })
+
+export type BuildSchema = z.infer<typeof BuildSchema>
+
+export const NestDealerSchema = z.object({
+  city: z.string().meta({ description: 'City of the dealer' }).exactOptional(),
+  country: z.string().meta({ description: 'country of the dealer' }).exactOptional(),
+  county: z.string().meta({ description: 'county of the dealer' }).exactOptional(),
+  dealer_type: z
+    .string()
+    .meta({ description: 'Type of dealer (franchise/independent)' })
+    .exactOptional(),
+  dealership_group_name: z
+    .string()
+    .meta({ description: 'dealership_group_name of dealer' })
+    .exactOptional(),
+  id: z
+    .int()
+    .meta({ description: 'The unique id associated with the dealer in the Marketcheck database' })
+    .exactOptional(),
+  latitude: z.string().meta({ description: 'Latutide for the dealer location' }).exactOptional(),
+  longitude: z.string().meta({ description: 'Longitude for the dealer location' }).exactOptional(),
+  msa_code: z.string().meta({ description: 'msa_code of the dealer' }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the dealer' }).exactOptional(),
+  phone: z.string().meta({ description: 'Contact no of the dealer' }).exactOptional(),
+  seller_email: z.string().meta({ description: 'Contact email of the dealer' }).exactOptional(),
+  state: z.string().meta({ description: 'State of the dealer' }).exactOptional(),
+  street: z.string().meta({ description: 'Street of the dealer' }).exactOptional(),
+  website: z.string().meta({ description: 'Website of the dealer' }).exactOptional(),
+  zip: z.string().meta({ description: 'Zip of the dealer' }).exactOptional(),
+})
+
+export type NestDealerSchema = z.infer<typeof NestDealerSchema>
+
+export const ListingFinanceSchema = z.object({
+  down_payment: z
+    .number()
+    .meta({ description: 'Down payment for this finance offer' })
+    .exactOptional(),
+  down_payment_percentage: z
+    .number()
+    .meta({ description: 'down payment percentage for this finance offer' })
+    .exactOptional(),
+  estimated_monthly_payment: z
+    .number()
+    .meta({ description: 'estimated monthly payment for this finance offer' })
+    .exactOptional(),
+  loan_apr: z.number().meta({ description: 'Loan APR for this finance offer' }).exactOptional(),
+  loan_term: z.int().meta({ description: 'Loan term for this finance offer' }).exactOptional(),
+})
+
+export type ListingFinanceSchema = z.infer<typeof ListingFinanceSchema>
+
+export const ListingLeaseSchema = z.object({
+  down_payment: z
+    .number()
+    .meta({ description: 'Down payment for this lease offer' })
+    .exactOptional(),
+  estimated_monthly_payment: z
+    .number()
+    .meta({ description: 'estimated monthly payment for this lease offer' })
+    .exactOptional(),
+  lease_term: z.int().meta({ description: 'Lease term for this lease offer' }).exactOptional(),
+})
+
+export type ListingLeaseSchema = z.infer<typeof ListingLeaseSchema>
+
+export const ListingNestMediaSchema = z.object({
+  photo_links: z
+    .array(z.string())
+    .meta({ description: 'A list of photo urls for the car' })
+    .exactOptional(),
+  photo_links_cached: z
+    .array(z.string())
+    .meta({ description: 'A list of cached photo urls for the car' })
+    .exactOptional(),
+})
+
+export type ListingNestMediaSchema = z.infer<typeof ListingNestMediaSchema>
+
+export const BaseListingSchema = z
+  .object({
+    base_ext_color: z
+      .string()
+      .meta({ description: 'Base exterior color of the car' })
+      .exactOptional(),
+    base_int_color: z
+      .string()
+      .meta({ description: 'Base interior color of the car' })
+      .exactOptional(),
+    build: BuildSchema.exactOptional(),
+    carfax_1_owner: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_1_owner' })
+      .exactOptional(),
+    carfax_clean_title: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_clean_title' })
+      .exactOptional(),
+    data_source: z.string().meta({ description: 'Data source of the listing' }).exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({ description: "Distance of the car's location from the specified user lcoation" })
+      .exactOptional(),
+    dom: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and historical listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_180: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 6 month listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_active: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 30 days listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the car' }).exactOptional(),
+    financing_options: z
+      .array(ListingFinanceSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    in_transit: z.boolean().meta({ description: 'in_transit of the listing' }).exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the car' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of car' }).exactOptional(),
+    is_certified: z.int().meta({ description: 'Certified car' }).exactOptional(),
+    is_translated: z
+      .boolean()
+      .meta({ description: 'is_translated of the listing' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    leasing_options: z
+      .array(ListingLeaseSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the car' })
+      .exactOptional(),
+    model_code: z.string().meta({ description: 'model_code of the listing' }).exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the car' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the car' }).exactOptional(),
+    price_change_percent: z
+      .number()
+      .meta({
+        description:
+          "Percentage difference between the cars's current price and ref_price i.e. last reported price",
+      })
+      .exactOptional(),
+    ref_miles: z
+      .string()
+      .meta({
+        description:
+          'Last Odometer reading / reported miles usage for the car. If the asking miles value is not or is available then the last_miles could perhaps be used. last_miles is the miles for the car listed on the source website as of last_miles_dt date',
+      })
+      .exactOptional(),
+    ref_miles_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last miles was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    ref_price: z
+      .string()
+      .meta({
+        description:
+          'Last reported price for the car. If the asking price value is not or is available then the last_price could perhaps be used. last_price is the price for the car listed on the source website as of last_price_dt date',
+      })
+      .exactOptional(),
+    ref_price_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last price was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the car' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of car in dealers inventory' })
+      .exactOptional(),
+    title_type: z.string().meta({ description: 'title_type of the listing' }).exactOptional(),
+    vdp_url: z
+      .string()
+      .meta({ description: 'Vehicle Details Page url of the specific car' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the car' }).exactOptional(),
+  })
+  .meta({ description: 'Minimal set of attributes describing a listing' })
+
+export type BaseListingSchema = z.infer<typeof BaseListingSchema>
+
+export const SalesStatsSchema = z
+  .object({
+    absolute_mean_deviation: z
+      .number()
+      .meta({ description: 'absolute_mean_deviation' })
+      .exactOptional(),
+    iqr: z.number().meta({ description: 'iqr' }).exactOptional(),
+    mean: z.number().meta({ description: 'mean' }).exactOptional(),
+    median: z.number().meta({ description: 'median' }).exactOptional(),
+    population_standard_deviation: z
+      .number()
+      .meta({ description: 'population_standard_deviation' })
+      .exactOptional(),
+    standard_deviation: z.number().meta({ description: 'standard_deviation' }).exactOptional(),
+    trimmed_mean: z.number().meta({ description: 'trimmed_mean' }).exactOptional(),
+    variance: z.number().meta({ description: 'variance' }).exactOptional(),
+    weighted_mean: z.number().meta({ description: 'weighted_mean' }).exactOptional(),
+  })
+  .meta({ description: 'Sales stats response' })
+
+export type SalesStatsSchema = z.infer<typeof SalesStatsSchema>
+
+export const BasePopularSchema = z
+  .object({
+    city: z.string().meta({ description: 'City' }).exactOptional(),
+    counts: z
+      .string()
+      .meta({ description: 'Number of sold listings of this model' })
+      .exactOptional(),
+    dom_stats: SalesStatsSchema.exactOptional(),
+    inventoryType: z.string().meta({ description: 'Inventory type' }).exactOptional(),
+    make: z.string().meta({ description: 'Make name' }).exactOptional(),
+    miles_stats: SalesStatsSchema.exactOptional(),
+    model: z.string().meta({ description: 'Model name' }).exactOptional(),
+    price_stats: SalesStatsSchema.exactOptional(),
+    state: z.string().meta({ description: 'State' }).exactOptional(),
+  })
+  .meta({ description: 'Single popular car in array' })
+
+export type BasePopularSchema = z.infer<typeof BasePopularSchema>
+
+export const CRMResponseSchema = z.object({
+  for_sale: z
+    .string()
+    .meta({
+      description: 'Boolean to indicate whether given vin has had listing after given date or not',
+    })
+    .exactOptional(),
+})
+
+export type CRMResponseSchema = z.infer<typeof CRMResponseSchema>
+
+export const CacheImageResponseSchema = z.file().meta({ description: 'Cached JPEG image' })
+
+export type CacheImageResponseSchema = z.infer<typeof CacheImageResponseSchema>
+
+export const ListingNestExtraAttributesSchema = z.object({
+  dealer_added_f: z
+    .array(z.string())
+    .meta({ description: 'List of dealer added features available with the car' })
+    .exactOptional(),
+  electronics_f: z
+    .array(z.string())
+    .meta({ description: 'List of electronic features available with the car' })
+    .exactOptional(),
+  exterior_f: z
+    .array(z.string())
+    .meta({ description: 'List of exterior features available with the car' })
+    .exactOptional(),
+  features: z
+    .array(z.string())
+    .meta({ description: 'List of Features available with the car' })
+    .exactOptional(),
+  interior_f: z
+    .array(z.string())
+    .meta({ description: 'List of interior features available with the car' })
+    .exactOptional(),
+  options: z
+    .array(z.string())
+    .meta({ description: 'Installed Options of the car' })
+    .exactOptional(),
+  safety_f: z
+    .array(z.string())
+    .meta({ description: 'List of safety features available with the car' })
+    .exactOptional(),
+  seller_comments: z.string().meta({ description: 'Seller comments for the car' }).exactOptional(),
+  standard_f: z
+    .array(z.string())
+    .meta({ description: 'List of standard features available with the car' })
+    .exactOptional(),
+  technical_f: z
+    .array(z.string())
+    .meta({ description: 'List of technical features available with the car' })
+    .exactOptional(),
+})
+
+export type ListingNestExtraAttributesSchema = z.infer<typeof ListingNestExtraAttributesSchema>
+
+export const ListingSchema = z
+  .object({
+    base_ext_color: z
+      .string()
+      .meta({ description: 'Base exterior color of the car' })
+      .exactOptional(),
+    base_int_color: z
+      .string()
+      .meta({ description: 'Base interior color of the car' })
+      .exactOptional(),
+    build: BuildSchema.exactOptional(),
+    carfax_1_owner: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_1_owner' })
+      .exactOptional(),
+    carfax_clean_title: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_clean_title' })
+      .exactOptional(),
+    data_source: z.string().meta({ description: 'Data source of the listing' }).exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dom: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and historical listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_180: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 6 month listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_active: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 30 days listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the car' }).exactOptional(),
+    extra: ListingNestExtraAttributesSchema.exactOptional(),
+    financing_options: z
+      .array(ListingFinanceSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    first_seen_at_mc: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped at MC timestamp' })
+      .exactOptional(),
+    first_seen_at_mc_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped at MC date' })
+      .exactOptional(),
+    first_seen_at_source: z
+      .int()
+      .meta({ description: 'Listing first seen at source relisted timestamp' })
+      .exactOptional(),
+    first_seen_at_source_date: z
+      .string()
+      .meta({ description: 'Listing first seen at source relisted date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the car' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of car' }).exactOptional(),
+    is_certified: z.int().meta({ description: 'Certified car' }).exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    leasing_options: z
+      .array(ListingLeaseSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the car' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the car' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the car' }).exactOptional(),
+    price_change_percent: z
+      .number()
+      .meta({
+        description:
+          "Percentage difference between the cars's current price and ref_price i.e. last reported price",
+      })
+      .exactOptional(),
+    rank: z
+      .int()
+      .meta({ description: 'Relative rank of the listing determined by ranking service' })
+      .exactOptional(),
+    ref_miles: z
+      .string()
+      .meta({
+        description:
+          'Last Odometer reading / reported miles usage for the car. If the asking miles value is not or is available then the last_miles could perhaps be used. last_miles is the miles for the car listed on the source website as of last_miles_dt date',
+      })
+      .exactOptional(),
+    ref_miles_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last miles was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    ref_price: z
+      .string()
+      .meta({
+        description:
+          'Last reported price for the car. If the asking price value is not or is available then the last_price could perhaps be used. last_price is the price for the car listed on the source website as of last_price_dt date',
+      })
+      .exactOptional(),
+    ref_price_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last price was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    score: z
+      .number()
+      .meta({
+        description:
+          'Score of the ranked listing as per the ranking criteria determined by ranking service',
+      })
+      .exactOptional(),
+    scraped_at: z
+      .int()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the car' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of car in dealers inventory' })
+      .exactOptional(),
+    vdp_url: z
+      .string()
+      .meta({ description: 'Vehicle Details Page url of the specific car' })
+      .exactOptional(),
+    vehicle_registration_mark: z
+      .string()
+      .meta({ description: ' Vehicle Registration Mark of the car' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the car' }).exactOptional(),
+  })
+  .meta({
+    description: 'Represents a full list of attributes available with Marketcheck for a car',
+  })
+
+export type ListingSchema = z.infer<typeof ListingSchema>
+
+export const CarListingRankSchema = z
+  .object({ ranked_listing: z.object({}).exactOptional() })
+  .meta({ description: 'Ranking query response' })
+
+export type CarListingRankSchema = z.infer<typeof CarListingRankSchema>
+
+export const CarLocationSchema = z.object({
+  city: z.string().meta({ description: 'City of the car' }).exactOptional(),
+  county: z.string().meta({ description: 'County of the car' }).exactOptional(),
+  latitude: z.string().meta({ description: 'Latitude component of car location' }).exactOptional(),
+  longitude: z
+    .string()
+    .meta({ description: 'Longitude component of car location' })
+    .exactOptional(),
+  seller_name: z.string().meta({ description: 'Seller name of the car' }).exactOptional(),
+  street: z.string().meta({ description: 'Street address of the car' }).exactOptional(),
+  zip: z.string().meta({ description: 'Zip/Postal code of the car' }).exactOptional(),
+})
+
+export type CarLocationSchema = z.infer<typeof CarLocationSchema>
+
+export const CarRankCriteriaSchema = z
+  .object({
+    carfax_1_owner: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Flag to indicate whether listing is carfax_1_owner.Weight for this is ranking process between 0-1.',
+      })
+      .exactOptional(),
+    carfax_clean_title: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Flag to indicate whether listing is carfax_clean_title.Weight for this is ranking process between 0-1',
+      })
+      .exactOptional(),
+    dom: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Days on Market value for the car based on current and historical listings found in the Marketcheck database for this car.Weight for this is ranking process between 0-1',
+      })
+      .exactOptional(),
+    dom_180: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 6 month listings found in the Marketcheck database for this car.Weight for this is ranking process between 0-1',
+      })
+      .exactOptional(),
+    dom_active: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 30 days listings found in the Marketcheck database for this car.Weight for this is ranking process between 0-1',
+      })
+      .exactOptional(),
+    is_certified: z
+      .number()
+      .default(1)
+      .meta({ description: 'Certified car.Weight for this is ranking process between 0-1' })
+      .exactOptional(),
+    miles: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Odometer reading / reported miles usage for the car.Weight for this is ranking process between 0-1',
+      })
+      .exactOptional(),
+    price: z
+      .number()
+      .default(0.9)
+      .meta({
+        description:
+          'Asking price for the vehicle. Weight for this is ranking process between 0-1.',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Ranking query request' })
+
+export type CarRankCriteriaSchema = z.infer<typeof CarRankCriteriaSchema>
+
+export const CarRankRequestSchema = z
+  .object({
+    listing_ids: z.array(z.string().meta({ description: 'MC active listing id' })).exactOptional(),
+    ranking_criteria: z.object({}).exactOptional(),
+  })
+  .meta({ description: 'Ranking query request' })
+
+export type CarRankRequestSchema = z.infer<typeof CarRankRequestSchema>
+
+export const CarRankResponseSchema = z
+  .object({
+    num_ranked: z.int().meta({ description: 'The number of listings ranked' }).exactOptional(),
+    ranked_listings: z.array(CarListingRankSchema).exactOptional(),
+  })
+  .meta({ description: 'Ranking query response' })
+
+export type CarRankResponseSchema = z.infer<typeof CarRankResponseSchema>
+
+export const FacetItemSchema = z.object({
+  count: z.int().meta({ description: 'Facet item count' }).exactOptional(),
+  item: z.string().meta({ description: 'Facet item' }).exactOptional(),
+})
+
+export type FacetItemSchema = z.infer<typeof FacetItemSchema>
+
+export const CarSearchFacetsSchema = z.object({
+  base_exterior_color: z.array(FacetItemSchema).exactOptional(),
+  base_interior_color: z.array(FacetItemSchema).exactOptional(),
+  body_subtype: z.array(FacetItemSchema).exactOptional(),
+  body_type: z.array(FacetItemSchema).exactOptional(),
+  car_type: z.array(FacetItemSchema).exactOptional(),
+  carfax_1_owner: z.array(FacetItemSchema).exactOptional(),
+  carfax_clean_title: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  cylinders: z.array(FacetItemSchema).exactOptional(),
+  data_source: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  dealer_type: z.array(FacetItemSchema).exactOptional(),
+  doors: z.array(FacetItemSchema).exactOptional(),
+  drivetrain: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  engine_aspiration: z.array(FacetItemSchema).exactOptional(),
+  engine_block: z.array(FacetItemSchema).exactOptional(),
+  engine_size: z.array(FacetItemSchema).exactOptional(),
+  exterior_color: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  interior_color: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  seller_name_o: z.array(FacetItemSchema).exactOptional(),
+  seller_type: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  trim: z.array(FacetItemSchema).exactOptional(),
+  trim_o: z.array(FacetItemSchema).exactOptional(),
+  trim_r: z.array(FacetItemSchema).exactOptional(),
+  vehicle_type: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type CarSearchFacetsSchema = z.infer<typeof CarSearchFacetsSchema>
+
+export const RangeFacetItemSchema = z.object({
+  after: z
+    .int()
+    .meta({ description: 'Number of listings that have field value after range end' })
+    .exactOptional(),
+  before: z
+    .int()
+    .meta({ description: 'Number of listings that have field value before range start' })
+    .exactOptional(),
+  between: z
+    .int()
+    .meta({
+      description: 'Number of listings that have field value between range start and range end',
+    })
+    .exactOptional(),
+  counts: z
+    .array(
+      z.object({
+        count: z.int().exactOptional(),
+        lower_bound: z.int().exactOptional(),
+        upper_bound: z.int().exactOptional(),
+      }),
+    )
+    .exactOptional(),
+  end: z.int().meta({ description: 'The end of range' }).exactOptional(),
+  gap: z.int().meta({ description: 'The range gap applied for range faceting' }).exactOptional(),
+  start: z.int().meta({ description: 'The start of range' }).exactOptional(),
+})
+
+export type RangeFacetItemSchema = z.infer<typeof RangeFacetItemSchema>
+
+export const CarSearchRangeFacetsSchema = z.object({
+  dom: z.object({}).exactOptional(),
+  dom_180: z.object({}).exactOptional(),
+  dom_active: z.object({}).exactOptional(),
+  finance_down_payment: z.object({}).exactOptional(),
+  finance_emp: z.object({}).exactOptional(),
+  finance_loan_apr: z.object({}).exactOptional(),
+  finance_loan_term: z.object({}).exactOptional(),
+  lease_down_payment: z.object({}).exactOptional(),
+  lease_emp: z.object({}).exactOptional(),
+  lease_term: z.object({}).exactOptional(),
+  miles: z.object({}).exactOptional(),
+  msrp: z.object({}).exactOptional(),
+  price: z.object({}).exactOptional(),
+})
+
+export type CarSearchRangeFacetsSchema = z.infer<typeof CarSearchRangeFacetsSchema>
+
+export const StatsItemSchema = z.object({
+  count: z.int().meta({ description: 'count' }).exactOptional(),
+  max: z.int().meta({ description: 'Maximum value of the field' }).exactOptional(),
+  mean: z.number().meta({ description: 'Mean of the field' }).exactOptional(),
+  median: z.number().meta({ description: 'median of the field' }).exactOptional(),
+  min: z.int().meta({ description: 'Minimum value of the field' }).exactOptional(),
+  missing: z
+    .int()
+    .meta({ description: 'count of listings missing particular field' })
+    .exactOptional(),
+  stddev: z.number().meta({ description: 'stddev of the field' }).exactOptional(),
+  sum: z.int().meta({ description: 'Summation of all values of the field' }).exactOptional(),
+  sum_of_squares: z.number().meta({ description: 'sum_of_squares of the field' }).exactOptional(),
+})
+
+export type StatsItemSchema = z.infer<typeof StatsItemSchema>
+
+export const CarSearchStatsSchema = z.object({
+  dom: StatsItemSchema.exactOptional(),
+  dom_180: StatsItemSchema.exactOptional(),
+  dom_active: StatsItemSchema.exactOptional(),
+  finance_down_payment: StatsItemSchema.exactOptional(),
+  finance_down_payment_per: StatsItemSchema.exactOptional(),
+  finance_emp: StatsItemSchema.exactOptional(),
+  finance_loan_apr: StatsItemSchema.exactOptional(),
+  finance_loan_term: StatsItemSchema.exactOptional(),
+  lease_down_payment: StatsItemSchema.exactOptional(),
+  lease_emp: StatsItemSchema.exactOptional(),
+  lease_term: StatsItemSchema.exactOptional(),
+  miles: StatsItemSchema.exactOptional(),
+  msrp: StatsItemSchema.exactOptional(),
+  price: StatsItemSchema.exactOptional(),
+})
+
+export type CarSearchStatsSchema = z.infer<typeof CarSearchStatsSchema>
+
+export const ClientFiltersRequestSchema = z
+  .object({
+    list: z.array(z.string().meta({ description: 'List of string values for given field' })),
+  })
+  .meta({ description: 'A client filters request' })
+
+export type ClientFiltersRequestSchema = z.infer<typeof ClientFiltersRequestSchema>
+
+export const ComparisonPointSchema = z.object({
+  dealer_indicator: z.string().meta({ description: 'Deal Indicator' }).exactOptional(),
+  fair_deal_price: z.number().meta({ description: 'Fair Deal Price' }).exactOptional(),
+  similar_vehicles_count: z
+    .number()
+    .meta({ description: 'Similar Vehicles Count' })
+    .exactOptional(),
+  vin_price: z.number().meta({ description: 'Price for Vin' }).exactOptional(),
+})
+
+export type ComparisonPointSchema = z.infer<typeof ComparisonPointSchema>
+
+export const CompetitorsCarDetailsSchema = z.object({
+  avg_market_value: z.string().meta({ description: 'Estimated market value' }).exactOptional(),
+  miles: z.string().meta({ description: 'mileage of car' }).exactOptional(),
+  name: z.string().meta({ description: 'Current car name' }).exactOptional(),
+  price: z.string().meta({ description: 'price of car' }).exactOptional(),
+})
+
+export type CompetitorsCarDetailsSchema = z.infer<typeof CompetitorsCarDetailsSchema>
+
+export const CompetitorsSameCarsSchema = z.object({
+  avg_market_value: z
+    .number()
+    .meta({ description: 'Estimated market value of year make model combination' })
+    .exactOptional(),
+  avg_miles: z
+    .number()
+    .meta({ description: 'Mileage of year make model combination' })
+    .exactOptional(),
+  avg_price: z
+    .number()
+    .meta({ description: 'Price of year make model combination' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'ymm_comb_name' }).exactOptional(),
+})
+
+export type CompetitorsSameCarsSchema = z.infer<typeof CompetitorsSameCarsSchema>
+
+export const CompetitorsSimilarCarsSchema = z.object({
+  avg_market_value: z
+    .number()
+    .meta({ description: 'Average market value of year make model combination' })
+    .exactOptional(),
+  avg_miles: z
+    .number()
+    .meta({ description: 'Average mileage of year make model combination' })
+    .exactOptional(),
+  avg_price: z
+    .number()
+    .meta({ description: 'Average price of year make model combination' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'ymm_comb_name' }).exactOptional(),
+})
+
+export type CompetitorsSimilarCarsSchema = z.infer<typeof CompetitorsSimilarCarsSchema>
+
+export const CompetitorsPointSchema = z.object({
+  current_car: CompetitorsCarDetailsSchema.exactOptional(),
+  same_car_models: z.array(CompetitorsSameCarsSchema).exactOptional(),
+  similar_car_models: z.array(CompetitorsSimilarCarsSchema).exactOptional(),
+})
+
+export type CompetitorsPointSchema = z.infer<typeof CompetitorsPointSchema>
+
+export const DailyStatsNestedJsonSchema = z
+  .object({
+    interquartile_range: z.number().meta({ description: 'Interquartile range' }).exactOptional(),
+    mean: z.number().meta({ description: 'Mean' }).exactOptional(),
+    median: z.number().meta({ description: 'Median' }).exactOptional(),
+    population_standard_deviation: z
+      .number()
+      .meta({ description: 'population standard deviation' })
+      .exactOptional(),
+    standard_deviation: z.number().meta({ description: 'Standard Deviation' }).exactOptional(),
+    trimmed_mean: z.number().meta({ description: 'Trimmed Mean' }).exactOptional(),
+    variance: z.number().meta({ description: 'variance' }).exactOptional(),
+  })
+  .meta({ description: 'All nested JSON of stats' })
+
+export type DailyStatsNestedJsonSchema = z.infer<typeof DailyStatsNestedJsonSchema>
+
+export const DailyStatsSchema = z.object({
+  dom: DailyStatsNestedJsonSchema.exactOptional(),
+  miles_stats: DailyStatsNestedJsonSchema.exactOptional(),
+  price_stats: DailyStatsNestedJsonSchema.exactOptional(),
+  units_for_sale: z
+    .number()
+    .meta({ description: 'Number of units of this car for sale on the market' })
+    .exactOptional(),
+})
+
+export type DailyStatsSchema = z.infer<typeof DailyStatsSchema>
+
+export const DealerSchema = z.object({
+  city: z.string().meta({ description: 'City of the dealer' }).exactOptional(),
+  country: z.string().meta({ description: 'country of the dealer' }).exactOptional(),
+  data_source: z.string().meta({ description: 'Datasource of the dealer' }).exactOptional(),
+  dealer_type: z
+    .string()
+    .meta({ description: 'Type of dealer (franchise/independent)' })
+    .exactOptional(),
+  dealership_group_name: z
+    .string()
+    .meta({ description: 'Dealership group name of dealer' })
+    .exactOptional(),
+  distance: z
+    .number()
+    .meta({ description: 'Distance of dealer from given location' })
+    .exactOptional(),
+  id: z
+    .string()
+    .meta({ description: 'The unique id associated with the dealer in the Marketcheck database' })
+    .exactOptional(),
+  inventory_url: z.string().meta({ description: 'Website of the dealer' }).exactOptional(),
+  latitude: z.string().meta({ description: 'Latutide for the dealer location' }).exactOptional(),
+  listing_count: z.int().meta({ description: 'Listing count of the dealer' }).exactOptional(),
+  location_ll: z
+    .string()
+    .meta({ description: 'location_ll for the dealer location' })
+    .exactOptional(),
+  longitude: z.string().meta({ description: 'Longitude for the dealer location' }).exactOptional(),
+  seller_email: z.string().meta({ description: 'Contact email of the dealer' }).exactOptional(),
+  seller_name: z.string().meta({ description: 'Name of the dealer' }).exactOptional(),
+  seller_phone: z.string().meta({ description: 'Contact no of the dealer' }).exactOptional(),
+  state: z.string().meta({ description: 'State of the dealer' }).exactOptional(),
+  status: z.string().meta({ description: 'Status of the dealer' }).exactOptional(),
+  street: z.string().meta({ description: 'Street of the dealer' }).exactOptional(),
+  zip: z.string().meta({ description: 'Zip of the dealer' }).exactOptional(),
+})
+
+export type DealerSchema = z.infer<typeof DealerSchema>
+
+export const DealerLandingPageSchema = z
+  .object({
+    crawled_at: z
+      .number()
+      .meta({ description: 'The timestamp indicating the time when the SRP was cached' })
+      .exactOptional(),
+    html: z
+      .string()
+      .meta({ description: 'The HTML string for the listing web page' })
+      .exactOptional(),
+    srp_url: z.string().meta({ description: 'The URL of the SRP' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the dealer landing page (SRP) HTML object' })
+
+export type DealerLandingPageSchema = z.infer<typeof DealerLandingPageSchema>
+
+export const RatingComponentsSchema = z.object({
+  actual_rating: z
+    .number()
+    .meta({ description: 'rating of car on that condition' })
+    .exactOptional(),
+  rating_condition: z
+    .string()
+    .meta({ description: 'Specifices rating condition parameter' })
+    .exactOptional(),
+})
+
+export type RatingComponentsSchema = z.infer<typeof RatingComponentsSchema>
+
+export const DealerRatingSchema = z.object({
+  city: z.string().meta({ description: 'City of the dealer' }).exactOptional(),
+  latitude: z.string().meta({ description: 'Latutide for the dealer location' }).exactOptional(),
+  longitude: z.string().meta({ description: 'Longitude for the dealer location' }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the dealer' }).exactOptional(),
+  overall_rating: z
+    .number()
+    .meta({ description: 'Overall rating of the dealership on scale 1-5' })
+    .exactOptional(),
+  rating_components: z.array(RatingComponentsSchema).exactOptional(),
+  state: z.string().meta({ description: 'State of the dealer' }).exactOptional(),
+  street: z.string().meta({ description: 'Street of the dealer' }).exactOptional(),
+  zip: z.string().meta({ description: 'Zip of the dealer' }).exactOptional(),
+})
+
+export type DealerRatingSchema = z.infer<typeof DealerRatingSchema>
+
+export const ReviewComponentsSchema = z.object({
+  actual_review: z
+    .string()
+    .meta({ description: 'review of car given by current user' })
+    .exactOptional(),
+  user_name: z.string().meta({ description: 'Name of user who has given review' }).exactOptional(),
+  user_rating: z
+    .number()
+    .meta({ description: 'rating for dealer given by user ranging from 1-5' })
+    .exactOptional(),
+})
+
+export type ReviewComponentsSchema = z.infer<typeof ReviewComponentsSchema>
+
+export const DealerReviewSchema = z.object({
+  city: z.string().meta({ description: 'City of the dealer' }).exactOptional(),
+  latitude: z.string().meta({ description: 'Latutide for the dealer location' }).exactOptional(),
+  longitude: z.string().meta({ description: 'Longitude for the dealer location' }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the dealer' }).exactOptional(),
+  overall_reviews: z
+    .number()
+    .meta({ description: 'Overall reviews of the dealership' })
+    .exactOptional(),
+  review_components: z.array(ReviewComponentsSchema).exactOptional(),
+  state: z.string().meta({ description: 'State of the dealer' }).exactOptional(),
+  street: z.string().meta({ description: 'Street of the dealer' }).exactOptional(),
+  zip: z.string().meta({ description: 'Zip of the dealer' }).exactOptional(),
+})
+
+export type DealerReviewSchema = z.infer<typeof DealerReviewSchema>
+
+export const DealersResponseSchema = z
+  .object({
+    dealers: z.array(DealerSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'number of dealers found' }).exactOptional(),
+  })
+  .meta({ description: 'Dealers Response' })
+
+export type DealersResponseSchema = z.infer<typeof DealersResponseSchema>
+
+export const DepreciationStatsSchema = z.object({
+  current_value: z
+    .number()
+    .meta({ description: 'Price of year make model combination' })
+    .exactOptional(),
+  five_year_from_now: z
+    .number()
+    .meta({ description: 'price after five year from now' })
+    .exactOptional(),
+  five_year_from_now_percent: z
+    .number()
+    .meta({ description: 'price depreciation percent after five year from now' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'ymm_comb_name' }).exactOptional(),
+  one_year_from_now: z
+    .number()
+    .meta({ description: 'price after one year from now' })
+    .exactOptional(),
+  one_year_from_now_percent: z
+    .number()
+    .meta({ description: 'price depreciation percent after one year from now' })
+    .exactOptional(),
+  two_year_from_now: z
+    .number()
+    .meta({ description: 'price after two year from now' })
+    .exactOptional(),
+  two_year_from_now_percent: z
+    .number()
+    .meta({ description: 'price depreciation percent after two year from now' })
+    .exactOptional(),
+})
+
+export type DepreciationStatsSchema = z.infer<typeof DepreciationStatsSchema>
+
+export const DepreciationPointSchema = z.object({
+  similar_models: z.array(DepreciationStatsSchema).exactOptional(),
+})
+
+export type DepreciationPointSchema = z.infer<typeof DepreciationPointSchema>
+
+export const EconomySchema = z.object({
+  ghg_emissions_indicator: z
+    .string()
+    .meta({ description: 'Contains text like bad|Good|Very Good| Excellent' })
+    .exactOptional(),
+  ghg_emissions_rating: z
+    .number()
+    .meta({
+      description:
+        'Show vehicle impact on climate change in terms of greeenhouse gases. This rating will be in the range of 1 - 10',
+    })
+    .exactOptional(),
+  smog_indicator: z
+    .string()
+    .meta({ description: 'Contains text like bad|Good|Very Good| Excellent' })
+    .exactOptional(),
+  smog_rating: z
+    .number()
+    .meta({
+      description:
+        "Shows vehicle's emissions of pollutants known to cause smog and other forms of air pollution. This rating will be in the range of 1 - 10",
+    })
+    .exactOptional(),
+})
+
+export type EconomySchema = z.infer<typeof EconomySchema>
+
+export const ErrorSchema = z.object({
+  code: z.int().meta({ description: 'Error code' }).exactOptional(),
+  message: z.string().meta({ description: 'Error message' }).exactOptional(),
+})
+
+export type ErrorSchema = z.infer<typeof ErrorSchema>
+
+export const FareValueSchema = z
+  .object({
+    avg_days_to_sold_local: z
+      .int()
+      .meta({ description: 'Average days to sold of car around given postal code & radius' })
+      .exactOptional(),
+    avg_days_to_sold_national: z
+      .int()
+      .meta({ description: 'Average days to sold of car for all available listings' })
+      .exactOptional(),
+    fmv_local: z
+      .int()
+      .meta({
+        description:
+          'Fare value calculated for all available listing around given postal code & radius',
+      })
+      .exactOptional(),
+    fmv_national: z
+      .int()
+      .meta({ description: 'Fare value calculated for all available listing' })
+      .exactOptional(),
+  })
+  .meta({
+    description: 'Fare value of a car',
+    examples: [
+      {
+        avg_days_to_sold_local: 32,
+        avg_days_to_sold_national: 42,
+        fmv_local: 13854,
+        fmv_national: 13915,
+      },
+    ],
+  })
+
+export type FareValueSchema = z.infer<typeof FareValueSchema>
+
+export const FuelEfficiencySchema = z.object({
+  annual_miles: z.number().meta({ description: 'Annual Miles of Car' }).exactOptional(),
+  city_mileage: z.string().meta({ description: 'City Mileage in MPG' }).exactOptional(),
+  combined_mileage: z.string().meta({ description: 'Combined Mileage' }).exactOptional(),
+  highway_mileage: z.string().meta({ description: 'Highway Mileage in MPG' }).exactOptional(),
+  monthly_fuel_expense: z.number().meta({ description: 'Monthly fuel expense' }).exactOptional(),
+})
+
+export type FuelEfficiencySchema = z.infer<typeof FuelEfficiencySchema>
+
+export const GetClientFiltersResponseSchema = z
+  .object({
+    list: z.string().meta({ description: 'Description of operation' }).exactOptional(),
+    status: z.int().meta({ description: 'status code of operation' }).exactOptional(),
+  })
+  .meta({ description: 'A client filters response' })
+
+export type GetClientFiltersResponseSchema = z.infer<typeof GetClientFiltersResponseSchema>
+
+export const HeavyEquipmentsBuildSchema = z
+  .object({
+    body_type: z.string().meta({ description: 'Body type of the heavy equipment' }).exactOptional(),
+    category: z.string().meta({ description: 'Heavy equipment category' }).exactOptional(),
+    condition: z.string().meta({ description: 'Heavy equipment condition' }).exactOptional(),
+    drivetrain: z
+      .string()
+      .meta({ description: 'Drivetrain of the heavy equipment' })
+      .exactOptional(),
+    engine: z.string().meta({ description: 'Engine of the heavy equipment' }).exactOptional(),
+    fuel_type: z.string().meta({ description: 'Fuel type of the heavy equipment' }).exactOptional(),
+    make: z.string().meta({ description: 'Heavy equipment Make' }).exactOptional(),
+    model: z.string().meta({ description: 'Heavy equipment model' }).exactOptional(),
+    sub_category: z.string().meta({ description: 'Heavy equipment sub_category' }).exactOptional(),
+    transmission: z
+      .string()
+      .meta({ description: 'Transmission of the heavy equipment' })
+      .exactOptional(),
+    trim: z.string().meta({ description: 'Trim of the heavy equipment' }).exactOptional(),
+    year: z.int().meta({ description: 'Year of the heavy equipment' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the Heavy Equipments specification' })
+
+export type HeavyEquipmentsBuildSchema = z.infer<typeof HeavyEquipmentsBuildSchema>
+
+export const HeavyEquipmentsBaseListingSchema = z
+  .object({
+    build: HeavyEquipmentsBuildSchema.exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({
+        description: "Distance of the quipments's location from the specified user lcoation",
+      })
+      .exactOptional(),
+    dp_url: z
+      .string()
+      .meta({ description: 'Details Page url of the specific heavy equipment' })
+      .exactOptional(),
+    exterior_color: z
+      .string()
+      .meta({ description: 'Exterior color of the heavy equipment' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z
+      .string()
+      .meta({ description: 'Interior color of the heavy equipment' })
+      .exactOptional(),
+    inventory_type: z
+      .string()
+      .meta({ description: 'Inventory type of heavy equipment' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the heavy equipment' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the heavy equipment' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the heavy equipment' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z
+      .string()
+      .meta({ description: 'Seller type for the heavy equipment' })
+      .exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of heavy equipment in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the heavy equipment' }).exactOptional(),
+  })
+  .meta({ description: 'Base heavy equipment listing' })
+
+export type HeavyEquipmentsBaseListingSchema = z.infer<typeof HeavyEquipmentsBaseListingSchema>
+
+export const RVBuildSchema = z
+  .object({
+    area: z.string().meta({ description: 'Area of the RV' }).exactOptional(),
+    class: z.string().meta({ description: 'Class of the RV' }).exactOptional(),
+    engine: z.string().meta({ description: 'Engine of the RV' }).exactOptional(),
+    fuel_type: z.string().meta({ description: 'Fuel type of the RV' }).exactOptional(),
+    gvwr: z.string().meta({ description: 'Gross Vehicle Weight Ratio of RV' }).exactOptional(),
+    length: z.string().meta({ description: 'Length of the RV' }).exactOptional(),
+    made_in: z.string().meta({ description: 'Made in of the RV' }).exactOptional(),
+    make: z.string().meta({ description: 'RV Make' }).exactOptional(),
+    model: z.string().meta({ description: 'RV model' }).exactOptional(),
+    sleeps: z.string().meta({ description: 'Sleeps of the RV' }).exactOptional(),
+    slideouts: z.string().meta({ description: 'Slideouts of the RV' }).exactOptional(),
+    transmission: z.string().meta({ description: 'Transmission of the RV' }).exactOptional(),
+    year: z.int().meta({ description: 'Year of the RV' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the RV specification' })
+
+export type RVBuildSchema = z.infer<typeof RVBuildSchema>
+
+export const HeavyEquipmentsListingSchema = z
+  .object({
+    build: RVBuildSchema.exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dp_url: z
+      .string()
+      .meta({ description: 'Details Page url of the specific heavy equipment' })
+      .exactOptional(),
+    exterior_color: z
+      .string()
+      .meta({ description: 'Exterior color of the heavy equipment' })
+      .exactOptional(),
+    extra: ListingNestExtraAttributesSchema.exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z
+      .string()
+      .meta({ description: 'Interior color of the heavy equipment' })
+      .exactOptional(),
+    inventory_type: z
+      .string()
+      .meta({ description: 'Inventory type of heavy equipment' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the heavy equipment' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the heavy equipment' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the heavy equipment' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z
+      .string()
+      .meta({ description: 'Seller type for the heavy equipment' })
+      .exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of heavy equipment in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the heavy equipment' }).exactOptional(),
+  })
+  .meta({
+    description: 'Represents a full list of attributes available with Marketcheck for a car',
+  })
+
+export type HeavyEquipmentsListingSchema = z.infer<typeof HeavyEquipmentsListingSchema>
+
+export const HeavyEquipmentsSearchFacetsSchema = z.object({
+  body_type: z.array(FacetItemSchema).exactOptional(),
+  category: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  cylinders: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  drivetrain: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  exterior_color: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  interior_color: z.array(FacetItemSchema).exactOptional(),
+  inventory_type: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  sub_category: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  trim: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type HeavyEquipmentsSearchFacetsSchema = z.infer<typeof HeavyEquipmentsSearchFacetsSchema>
+
+export const HeavyEquipmentsSearchRangeFacetsSchema = z.object({
+  hours_used: z.object({}).exactOptional(),
+  miles: z.object({}).exactOptional(),
+  price: z.object({}).exactOptional(),
+})
+
+export type HeavyEquipmentsSearchRangeFacetsSchema = z.infer<
+  typeof HeavyEquipmentsSearchRangeFacetsSchema
+>
+
+export const HeavyEquipmentsSearchStatsSchema = z.object({
+  hours_used: StatsItemSchema.exactOptional(),
+  miles: StatsItemSchema.exactOptional(),
+  price: StatsItemSchema.exactOptional(),
+})
+
+export type HeavyEquipmentsSearchStatsSchema = z.infer<typeof HeavyEquipmentsSearchStatsSchema>
+
+export const HeavyEquipmentsSearchResponseSchema = z
+  .object({
+    facets: z.object({}).exactOptional(),
+    listings: z.array(HeavyEquipmentsBaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: z.object({}).exactOptional(),
+    stats: z.object({}).exactOptional(),
+  })
+  .meta({ description: 'Heavy Equipments search query response' })
+
+export type HeavyEquipmentsSearchResponseSchema = z.infer<
+  typeof HeavyEquipmentsSearchResponseSchema
+>
+
+export const HistoricalListingSchema = z
+  .object({
+    carfax_1_owner: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_1_owner' })
+      .exactOptional(),
+    carfax_clean_title: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_clean_title' })
+      .exactOptional(),
+    city: z.string().meta({ description: 'City of the listing' }).exactOptional(),
+    data_source: z.string().meta({ description: 'Data source of the listing' }).exactOptional(),
+    dealer_id: z
+      .int()
+      .meta({ description: 'Unique MC assigned dealers id for the listing' })
+      .exactOptional(),
+    dom: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and historical listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_180: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 6 month listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_active: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 30 days listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the car' }).exactOptional(),
+    financing_options: z
+      .array(ListingFinanceSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the car' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of car' }).exactOptional(),
+    is_certified: z.int().meta({ description: 'Certified car' }).exactOptional(),
+    is_searchable: z
+      .string()
+      .meta({ description: 'Flag to indicate listing is marked searchable or not' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    latitude: z.string().meta({ description: 'Latitude of the listing' }).exactOptional(),
+    leasing_options: z
+      .array(ListingLeaseSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    longitude: z.string().meta({ description: 'Longitude of the listing' }).exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the car' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the car' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the car' }).exactOptional(),
+    ref_miles: z
+      .string()
+      .meta({
+        description:
+          'Last Odometer reading / reported miles usage for the car. If the asking miles value is not or is available then the last_miles could perhaps be used. last_miles is the miles for the car listed on the source website as of last_miles_dt date',
+      })
+      .exactOptional(),
+    ref_miles_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last miles was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    ref_price: z
+      .string()
+      .meta({
+        description:
+          'Last reported price for the car. If the asking price value is not or is available then the last_price could perhaps be used. last_price is the price for the car listed on the source website as of last_price_dt date',
+      })
+      .exactOptional(),
+    ref_price_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last price was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    scraped_at: z
+      .int()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_name: z
+      .string()
+      .meta({ description: 'Seller name of the listing from the Marketcheck database' })
+      .exactOptional(),
+    seller_name_o: z
+      .string()
+      .meta({ description: 'Seller name of the listing from the Marketcheck database' })
+      .exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the car' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    state: z.string().meta({ description: 'State of the listing' }).exactOptional(),
+    status_date: z.int().meta({ description: 'Timestamp of status date' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of car in dealers inventory' })
+      .exactOptional(),
+    street: z.string().meta({ description: 'Street of the listing' }).exactOptional(),
+    trim_r: z.string().meta({ description: 'Trim of the car' }).exactOptional(),
+    vdp_url: z
+      .string()
+      .meta({ description: 'Vehicle Details Page url of the specific car' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the car' }).exactOptional(),
+    zip: z.string().meta({ description: 'Zip of the listing' }).exactOptional(),
+  })
+  .meta({ description: 'Represents a car history entry' })
+
+export type HistoricalListingSchema = z.infer<typeof HistoricalListingSchema>
+
+export const ListingDebugAttributesSchema = z.object({
+  cycle_id: z.number().meta({ description: 'Cycle id' }).exactOptional(),
+  robot_id: z.number().meta({ description: 'Robot id' }).exactOptional(),
+  scraped_at: z.string().meta({ description: 'Scraped date and time' }).exactOptional(),
+  taxonomy_vin: z.string().meta({ description: 'Taxonomy vin' }).exactOptional(),
+  template_id: z.number().meta({ description: 'Template id' }).exactOptional(),
+  user_id: z.number().meta({ description: 'User id' }).exactOptional(),
+})
+
+export type ListingDebugAttributesSchema = z.infer<typeof ListingDebugAttributesSchema>
+
+export const ListingExtraAttributesSchema = z.object({
+  dealer_added_f: z
+    .array(z.string())
+    .meta({ description: 'List of dealer added features available with the car' })
+    .exactOptional(),
+  electronics_f: z
+    .array(z.string())
+    .meta({ description: 'List of electronic features available with the car' })
+    .exactOptional(),
+  exterior_f: z
+    .array(z.string())
+    .meta({ description: 'List of exterior features available with the car' })
+    .exactOptional(),
+  features: z
+    .array(z.string())
+    .meta({ description: 'List of Features available with the car' })
+    .exactOptional(),
+  id: z
+    .string()
+    .meta({
+      description:
+        'Unique identifier representing a specific listing from the Marketcheck database',
+    })
+    .exactOptional(),
+  interior_f: z
+    .array(z.string())
+    .meta({ description: 'List of interior features available with the car' })
+    .exactOptional(),
+  options: z
+    .array(z.string())
+    .meta({ description: 'Installed Options of the car' })
+    .exactOptional(),
+  safety_f: z
+    .array(z.string())
+    .meta({ description: 'List of safety features available with the car' })
+    .exactOptional(),
+  seller_cmts: z.string().meta({ description: 'Seller comment for the car' }).exactOptional(),
+  standard_f: z
+    .array(z.string())
+    .meta({ description: 'List of standard features available with the car' })
+    .exactOptional(),
+  technical_f: z
+    .array(z.string())
+    .meta({ description: 'List of technical features available with the car' })
+    .exactOptional(),
+})
+
+export type ListingExtraAttributesSchema = z.infer<typeof ListingExtraAttributesSchema>
+
+export const ListingMediaSchema = z.object({
+  id: z
+    .string()
+    .meta({
+      description:
+        'Unique identifier representing a specific listing from the Marketcheck database',
+    })
+    .exactOptional(),
+  photo_links: z
+    .array(z.string())
+    .meta({ description: 'A list of photo urls for the car' })
+    .exactOptional(),
+  photo_url: z.string().meta({ description: 'Single photo url of the car' }).exactOptional(),
+})
+
+export type ListingMediaSchema = z.infer<typeof ListingMediaSchema>
+
+export const ListingVDPSchema = z
+  .object({
+    crawled_at: z
+      .number()
+      .meta({ description: 'The timestamp indicating the time when the VDP was cached' })
+      .exactOptional(),
+    html: z
+      .string()
+      .meta({ description: 'The HTML string for the listing web page' })
+      .exactOptional(),
+    vdp_url: z.string().meta({ description: 'The URL of the VDP' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the VDP (Vehicle Details Page) HTML object' })
+
+export type ListingVDPSchema = z.infer<typeof ListingVDPSchema>
+
+export const LocationSchema = z
+  .object({
+    city: z.string().meta({ description: 'City of the listing' }).exactOptional(),
+    latitude: z
+      .number()
+      .meta({ description: 'Latitude component of the location' })
+      .exactOptional(),
+    longitude: z
+      .number()
+      .meta({ description: 'Longitude component of the location' })
+      .exactOptional(),
+    state: z.string().meta({ description: 'State of the listing' }).exactOptional(),
+    zip: z.string().meta({ description: 'Zip of the listing' }).exactOptional(),
+  })
+  .meta({ description: 'Represents a location' })
+
+export type LocationSchema = z.infer<typeof LocationSchema>
+
+export const MakeModelSchema = z.object({
+  make: z.string().exactOptional(),
+  model: z.string().exactOptional(),
+})
+
+export type MakeModelSchema = z.infer<typeof MakeModelSchema>
+
+export const MdsSchema = z
+  .object({
+    make: z.string().meta({ description: 'Make of vin provided' }).exactOptional(),
+    mds: z.int().meta({ description: 'Provides Market days supply count' }).exactOptional(),
+    model: z.string().meta({ description: 'Model of vin provided' }).exactOptional(),
+    sold_vins: z
+      .array(z.string().meta({ description: 'Sold vins array' }))
+      .meta({ description: 'Sold vins array' })
+      .exactOptional(),
+    total_active_cars_for_ymmt: z
+      .int()
+      .meta({ description: 'Active cars for ymmt combination' })
+      .exactOptional(),
+    total_cars_sold_in_last_45_days: z
+      .int()
+      .meta({ description: 'Cars sold in last 45 days' })
+      .exactOptional(),
+    trim: z.string().meta({ description: 'Trim of vin provided' }).exactOptional(),
+    year: z.int().meta({ description: 'Year of vin provided' }).exactOptional(),
+  })
+  .meta({
+    description: 'Describes Market days supply results for year make model trim combination',
+  })
+
+export type MdsSchema = z.infer<typeof MdsSchema>
+
+export const MotorcycleBuildSchema = z
+  .object({
+    body_type: z.string().meta({ description: 'Body type of the motorcycle' }).exactOptional(),
+    cylinders: z.int().meta({ description: 'No of cylinders of the motorcycle' }).exactOptional(),
+    drivetrain: z.string().meta({ description: 'Drivetrain of the motorcycle' }).exactOptional(),
+    dry_weight: z.string().meta({ description: 'Dry weight of motorcycle' }).exactOptional(),
+    engine: z.string().meta({ description: 'Engine of the motorcycle' }).exactOptional(),
+    fuel_type: z.string().meta({ description: 'Fuel type of the motorcycle' }).exactOptional(),
+    made_in: z.string().meta({ description: 'Made in of the motorcycle' }).exactOptional(),
+    make: z.string().meta({ description: 'Motorcycle Make' }).exactOptional(),
+    model: z.string().meta({ description: 'Motorcycle model' }).exactOptional(),
+    transmission: z
+      .string()
+      .meta({ description: 'Transmission of the motorcycle' })
+      .exactOptional(),
+    trim: z.string().meta({ description: 'Trim of the motorcycle' }).exactOptional(),
+    vehicle_type: z
+      .string()
+      .meta({ description: 'Vehicle type of the motorcycle' })
+      .exactOptional(),
+    year: z.int().meta({ description: 'Year of the motorcycle' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the Motorcycle specification' })
+
+export type MotorcycleBuildSchema = z.infer<typeof MotorcycleBuildSchema>
+
+export const MotorcycleBaseListingSchema = z
+  .object({
+    build: MotorcycleBuildSchema.exactOptional(),
+    color: z.string().meta({ description: 'Color of the motorcycle' }).exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({
+        description: "Distance of the motorcycle's location from the specified user lcoation",
+      })
+      .exactOptional(),
+    dp_url: z
+      .string()
+      .meta({ description: 'Details Page url of the specific motorcycle' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    inventory_type: z
+      .string()
+      .meta({ description: 'Inventory type of motorcycle' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the motorcycle' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the motorcycle' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the motorcycle' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the motorcycle' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of motorcycle in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the Motorcycle' }).exactOptional(),
+  })
+  .meta({ description: 'Base motorcycle listing' })
+
+export type MotorcycleBaseListingSchema = z.infer<typeof MotorcycleBaseListingSchema>
+
+export const MotorcycleListingSchema = z
+  .object({
+    build: MotorcycleBuildSchema.exactOptional(),
+    color: z.string().meta({ description: 'Color of the motorcycle' }).exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dp_url: z
+      .string()
+      .meta({ description: 'Details Page url of the specific motorcycle' })
+      .exactOptional(),
+    extra: ListingNestExtraAttributesSchema.exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    inventory_type: z
+      .string()
+      .meta({ description: 'Inventory type of motorcycle' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the motorcycle' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the motorcycle' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the motorcycle' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the motorcycle' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of motorcycle in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the Motorcycle' }).exactOptional(),
+  })
+  .meta({
+    description: 'Represents a full list of attributes available with Marketcheck for a car',
+  })
+
+export type MotorcycleListingSchema = z.infer<typeof MotorcycleListingSchema>
+
+export const MotorcycleSearchFacetsSchema = z.object({
+  body_type: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  color: z.array(FacetItemSchema).exactOptional(),
+  cylinders: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  drivetrain: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  inventory_type: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  trim: z.array(FacetItemSchema).exactOptional(),
+  vehicle_type: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type MotorcycleSearchFacetsSchema = z.infer<typeof MotorcycleSearchFacetsSchema>
+
+export const MotorcycleSearchRangeFacetsSchema = z.object({
+  miles: z.object({}).exactOptional(),
+  price: z.object({}).exactOptional(),
+})
+
+export type MotorcycleSearchRangeFacetsSchema = z.infer<typeof MotorcycleSearchRangeFacetsSchema>
+
+export const MotorcycleSearchStatsSchema = z.object({
+  miles: StatsItemSchema.exactOptional(),
+  price: StatsItemSchema.exactOptional(),
+})
+
+export type MotorcycleSearchStatsSchema = z.infer<typeof MotorcycleSearchStatsSchema>
+
+export const MotorcycleSearchResponseSchema = z
+  .object({
+    facets: z.object({}).exactOptional(),
+    listings: z.array(MotorcycleBaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: z.object({}).exactOptional(),
+    stats: z.object({}).exactOptional(),
+  })
+  .meta({ description: 'Motorcycle search query response' })
+
+export type MotorcycleSearchResponseSchema = z.infer<typeof MotorcycleSearchResponseSchema>
+
+export const NeoVINSchema = z
+  .object({
+    available_options_details: z
+      .object({})
+      .meta({
+        description:
+          'Listing of all options and packages with detailed equipment identified that could have been installed on the vehicle',
+      })
+      .exactOptional(),
+    body_subtype: z
+      .string()
+      .meta({ description: 'Body subtype (cab) of the vehicle' })
+      .exactOptional(),
+    body_type: z.string().meta({ description: 'Body type of the vehicle' }).exactOptional(),
+    city_mpg: z.number().meta({ description: 'City miles per gallon' }).exactOptional(),
+    combined_msrp: z
+      .number()
+      .meta({
+        description:
+          'Calculated combination of base MSRP with the delivery charges and the installed options MSRP',
+      })
+      .exactOptional(),
+    created_at: z.int().meta({ description: 'vin first decoded at timestamp' }).exactOptional(),
+    created_at_date: z.string().meta({ description: 'vin first decoded at date' }).exactOptional(),
+    decode_version: z
+      .int()
+      .meta({ description: 'This will represent if previous vin decode values are updated' })
+      .exactOptional(),
+    delivery_charges: z
+      .number()
+      .meta({ description: 'Manufacturer defined delivery charges' })
+      .exactOptional(),
+    doors: z.int().meta({ description: 'Number of doors on the vehicle' }).exactOptional(),
+    drivetrain: z
+      .string()
+      .meta({ description: 'Identified drivetrain of the vehicle' })
+      .exactOptional(),
+    engine: z
+      .string()
+      .meta({
+        description:
+          'Base identification of the number of cylinders and configuration of the installed engine on the vehicle',
+      })
+      .exactOptional(),
+    exterior_color: z
+      .object({})
+      .meta({
+        description:
+          'The manufacturer defined option code and name for the exterior color of the vehicle',
+      })
+      .exactOptional(),
+    features: z
+      .object({})
+      .meta({
+        description:
+          'Normalized feature set of equipment identified that have been identified as installed on the vehicle, including whether that item was standard to the version of the vehicle or was added as an installed option',
+      })
+      .exactOptional(),
+    fuel_type: z
+      .string()
+      .meta({ description: 'Identified Fuel type of the vehicle' })
+      .exactOptional(),
+    height: z.number().meta({ description: 'Overall height of the vehicle (in)' }).exactOptional(),
+    highway_mpg: z.number().meta({ description: 'Highway miles per gallon' }).exactOptional(),
+    installed_equipment: z
+      .object({})
+      .meta({
+        description:
+          'Detailed equipment identified as installed on the vehicle, including whether that item was standard to the version of the vehicle or was added as an installed option',
+      })
+      .exactOptional(),
+    installed_options_details: z
+      .object({})
+      .meta({
+        description:
+          'Listing of all options and packages with detailed equipment identified that have been identified as installed on the vehicle',
+      })
+      .exactOptional(),
+    installed_options_msrp: z
+      .number()
+      .meta({
+        description: 'Calculated combination of the MSRP for the installed options and packages',
+      })
+      .exactOptional(),
+    interior_color: z
+      .object({})
+      .meta({
+        description:
+          'The manufacturer defined option code and name for the interior color of the vehicle',
+      })
+      .exactOptional(),
+    length: z.number().meta({ description: 'Overall length of the vehicle (in)' }).exactOptional(),
+    listing_confidence: z
+      .string()
+      .meta({
+        description:
+          'Identification of primary source data used for trim and installed colors and options',
+      })
+      .exactOptional(),
+    make: z.string().meta({ description: 'Make of the vehicle' }).exactOptional(),
+    manufacturer_code: z
+      .string()
+      .meta({ description: 'Manufacturer code of the vehicle' })
+      .exactOptional(),
+    model: z.string().meta({ description: 'Model of the vehicle' }).exactOptional(),
+    msrp: z
+      .number()
+      .meta({
+        description:
+          'Base MSRP as defined for the defined version of that vehicle with no options installed',
+      })
+      .exactOptional(),
+    options_packages: z
+      .string()
+      .meta({ description: 'Option and package codes installed on the vehicle' })
+      .exactOptional(),
+    package_code: z
+      .string()
+      .meta({
+        description:
+          'Extracted manufacturer package code related to selection of the vehicle version (where available / applicable)',
+      })
+      .exactOptional(),
+    package_description: z
+      .string()
+      .meta({
+        description:
+          'Extracted manufacturer package code description (where available / applicable)',
+      })
+      .exactOptional(),
+    seating_capacity: z
+      .number()
+      .meta({ description: 'Identified seating capacity of the vehicle' })
+      .exactOptional(),
+    squish_vin: z
+      .string()
+      .meta({ description: 'Vin prefix identification used in the decoding of the vehicle' })
+      .exactOptional(),
+    transmission: z
+      .string()
+      .meta({ description: 'Identified installed Transmission of the vehicle' })
+      .exactOptional(),
+    transmission_confidence: z
+      .string()
+      .meta({
+        description:
+          'Identification of confidence related to the selection of the installed transmission',
+      })
+      .exactOptional(),
+    transmission_description: z
+      .string()
+      .meta({ description: 'The description of the installed transmission' })
+      .exactOptional(),
+    trim: z.string().meta({ description: 'Trim of the vehicle' }).exactOptional(),
+    trim_confidence: z
+      .string()
+      .meta({ description: 'Identification of confidence related to the selection of the trim' })
+      .exactOptional(),
+    updated_at: z.int().meta({ description: 'vin last decoded at timestamp' }).exactOptional(),
+    updated_at_date: z.string().meta({ description: 'vin last decoded at date' }).exactOptional(),
+    version: z.string().meta({ description: 'Version Name of the vehicle' }).exactOptional(),
+    version_confidence: z
+      .string()
+      .meta({
+        description: 'Identification of confidence related to the selection of the vehicle version',
+      })
+      .exactOptional(),
+    vin: z.string().meta({ description: '17 char long VIN of the vehicle' }).exactOptional(),
+    weight: z.number().meta({ description: 'Gross vehicle weight (lbs)' }).exactOptional(),
+    width: z.number().meta({ description: 'Overall width of the vehicle (in)' }).exactOptional(),
+    year: z.int().meta({ description: 'Model Year of the vehicle' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the NeoVIN specification' })
+
+export type NeoVINSchema = z.infer<typeof NeoVINSchema>
+
+export const PlotPointSchema = z.object({
+  dom: z.number().meta({ description: 'DOM' }).exactOptional(),
+  id: z.string().meta({ description: 'Listing id' }).exactOptional(),
+  miles: z.number().meta({ description: 'Miles' }).exactOptional(),
+  msrp: z.number().meta({ description: 'Msrp' }).exactOptional(),
+  price: z.number().meta({ description: 'Price' }).exactOptional(),
+  seller_name: z.string().meta({ description: 'Seller name' }).exactOptional(),
+  vin: z.string().meta({ description: 'Vin' }).exactOptional(),
+})
+
+export type PlotPointSchema = z.infer<typeof PlotPointSchema>
+
+export const PopularCarsSchema = z
+  .object({
+    new_top50: z
+      .array(BasePopularSchema)
+      .meta({ description: 'Array of all new top 50 cars' })
+      .exactOptional(),
+    used_top50: z
+      .array(BasePopularSchema)
+      .meta({ description: 'Array of all used top 50 cars' })
+      .exactOptional(),
+  })
+  .meta({ description: 'Top 50 popular cars' })
+
+export type PopularCarsSchema = z.infer<typeof PopularCarsSchema>
+
+export const PopularityItemSchema = z.object({
+  color: z
+    .string()
+    .meta({ description: 'Color depending upon left and right analysis numbers' })
+    .exactOptional(),
+  delta_percent: z.number().meta({ description: 'Delta percent' }).exactOptional(),
+  difference: z
+    .number()
+    .meta({ description: 'Difference depending upon left and right analysis' })
+    .exactOptional(),
+  left: z
+    .number()
+    .meta({ description: 'Left side rating for above description (2016 ford F-150 Lariat)' })
+    .exactOptional(),
+  right: z
+    .number()
+    .meta({ description: 'Right side rating for above description (All Other Cars)' })
+    .exactOptional(),
+  text: z
+    .string()
+    .meta({
+      description:
+        'Description for which popularity should be show eg: 2016 ford F-150 Lariat vs All Other Cars',
+    })
+    .exactOptional(),
+  thumbs: z
+    .string()
+    .meta({ description: 'Thumbs up/down depending upon left and right analysis numbers' })
+    .exactOptional(),
+})
+
+export type PopularityItemSchema = z.infer<typeof PopularityItemSchema>
+
+export const PredictedSpecsSchema = z
+  .object({
+    base_exterior_color: z
+      .string()
+      .meta({ description: 'Base exterior color of vehicle' })
+      .exactOptional(),
+    base_interior_color: z
+      .string()
+      .meta({ description: 'base interior color of vehicle' })
+      .exactOptional(),
+    carfax_1_owner: z
+      .boolean()
+      .meta({ description: 'Indicates whether car has had only one owner or not' })
+      .exactOptional(),
+    carfax_clean_title: z
+      .boolean()
+      .meta({ description: 'Indicates whether car has clean ownership records' })
+      .exactOptional(),
+    city_mpg: z.number().meta({ description: 'City mileage' }).exactOptional(),
+    cylinders: z.int().meta({ description: 'Number of cylinders' }).exactOptional(),
+    doors: z.int().meta({ description: 'Number of doors' }).exactOptional(),
+    drivetrain: z.string().meta({ description: 'Drivetrain of the vehicle' }).exactOptional(),
+    engine_block: z.string().meta({ description: 'Engine block of the vehicle' }).exactOptional(),
+    engine_size: z.number().meta({ description: 'Engine size' }).exactOptional(),
+    highway_mpg: z.number().meta({ description: 'Highway mileage' }).exactOptional(),
+    is_certified: z.boolean().meta({ description: 'Certified vehicle' }).exactOptional(),
+    latitude: z.number().meta({ description: 'Latutide for the vehicle location' }).exactOptional(),
+    longitude: z
+      .number()
+      .meta({ description: 'Longitude for the vehicle location' })
+      .exactOptional(),
+    make: z.string().meta({ description: 'make' }).exactOptional(),
+    miles: z.int().meta({ description: 'Miles' }).exactOptional(),
+    model: z.string().meta({ description: 'model' }).exactOptional(),
+    transmission: z.string().meta({ description: 'transmission' }).exactOptional(),
+    trim: z.string().meta({ description: 'trim' }).exactOptional(),
+    year: z.int().meta({ description: 'year' }).exactOptional(),
+  })
+  .meta({
+    description: 'Specs of predicted vehicle',
+    examples: [
+      {
+        base_exterior_color: 'Black',
+        base_interior_color: 'Brown',
+        carfax_1_owner: false,
+        carfax_clean_title: false,
+        city_mpg: 18,
+        cylinders: 6,
+        doors: 4,
+        drivetrain: '4WD',
+        engine_block: 'V',
+        engine_size: 2.7,
+        highway_mpg: 23,
+        is_certified: false,
+        latitude: 44.71164,
+        longitude: -92.851607,
+        make: 'ford',
+        miles: 28741,
+        model: 'f-150',
+        transmission: 'Automatic',
+        trim: 'xlt',
+        year: 2018,
+      },
+    ],
+  })
+
+export type PredictedSpecsSchema = z.infer<typeof PredictedSpecsSchema>
+
+export const PricePredictionSchema = z
+  .object({
+    predicted_price: z
+      .int()
+      .meta({ description: 'Actual predicted price of a car' })
+      .exactOptional(),
+    price_range: z
+      .object({
+        lower_bound: z.int().meta({ description: 'Lower bound' }).exactOptional(),
+        upper_bound: z.int().meta({ description: 'Upper bound' }).exactOptional(),
+      })
+      .meta({
+        description:
+          'Price range around the predicted price, estimating the error in predicted price',
+      })
+      .exactOptional(),
+    specs: PredictedSpecsSchema.exactOptional(),
+  })
+  .meta({
+    description: 'Predicted price of a car',
+    examples: [
+      {
+        predicted_price: 37998,
+        price_range: { lower_bound: 32913, upper_bound: 44358 },
+        specs: {
+          base_exterior_color: 'Black',
+          base_interior_color: 'Brown',
+          carfax_1_owner: false,
+          carfax_clean_title: false,
+          city_mpg: 18,
+          cylinders: 6,
+          doors: 4,
+          drivetrain: '4WD',
+          engine_block: 'V',
+          engine_size: 2.7,
+          highway_mpg: 23,
+          is_certified: false,
+          latitude: 44.71164,
+          longitude: -92.851607,
+          make: 'ford',
+          miles: 28741,
+          model: 'f-150',
+          transmission: 'Automatic',
+          trim: 'xlt',
+          year: 2018,
+        },
+      },
+    ],
+  })
+
+export type PricePredictionSchema = z.infer<typeof PricePredictionSchema>
+
+export const RVBaseListingSchema = z
+  .object({
+    build: RVBuildSchema.exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({ description: "Distance of the RV's location from the specified user lcoation" })
+      .exactOptional(),
+    dp_url: z.string().meta({ description: 'Details Page url of the specific RV' }).exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the RV' }).exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the RV' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of RV' }).exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the RV' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the RV' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the RV' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the RV' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of RV in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the RV' }).exactOptional(),
+  })
+  .meta({ description: 'Base RV listing' })
+
+export type RVBaseListingSchema = z.infer<typeof RVBaseListingSchema>
+
+export const RVListingSchema = z
+  .object({
+    build: RVBuildSchema.exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dp_url: z.string().meta({ description: 'Details Page url of the specific RV' }).exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the RV' }).exactOptional(),
+    extra: ListingNestExtraAttributesSchema.exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the RV' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of RV' }).exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the RV' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the RV' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the RV' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the RV' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of RV in dealers inventory' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the RV' }).exactOptional(),
+  })
+  .meta({
+    description: 'Represents a full list of attributes available with Marketcheck for a car',
+  })
+
+export type RVListingSchema = z.infer<typeof RVListingSchema>
+
+export const RVSearchFacetsSchema = z.object({
+  area: z.array(FacetItemSchema).exactOptional(),
+  awnings: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  class: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  exterior_color: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  interior_color: z.array(FacetItemSchema).exactOptional(),
+  inventory_type: z.array(FacetItemSchema).exactOptional(),
+  length: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  sleeps: z.array(FacetItemSchema).exactOptional(),
+  slideouts: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type RVSearchFacetsSchema = z.infer<typeof RVSearchFacetsSchema>
+
+export const RVSearchResponseSchema = z
+  .object({
+    facets: z.object({}).exactOptional(),
+    listings: z.array(RVBaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: z.object({}).exactOptional(),
+    stats: z.object({}).exactOptional(),
+  })
+  .meta({ description: 'RV search query response' })
+
+export type RVSearchResponseSchema = z.infer<typeof RVSearchResponseSchema>
+
+export const SafetyRatingSchema = z
+  .object({
+    driver_front_rating: z
+      .number()
+      .meta({ description: 'Driver front rating of the Listing on scale 1-5' })
+      .exactOptional(),
+    driver_side_rating: z
+      .number()
+      .meta({ description: 'Driver Side rating of the Listing on scale 1-5' })
+      .exactOptional(),
+    overall_rating: z
+      .number()
+      .meta({ description: 'Overall rating of the Listing on scale 1-5' })
+      .exactOptional(),
+    passenger_front_rating: z
+      .number()
+      .meta({ description: 'Passenger front rating of the Listing on scale 1-5' })
+      .exactOptional(),
+    roll_over_rating: z
+      .number()
+      .meta({ description: 'Roll Over rating of the Listing on scale 1-5' })
+      .exactOptional(),
+  })
+  .meta({ description: 'Describes the Safety Ratings of current listing' })
+
+export type SafetyRatingSchema = z.infer<typeof SafetyRatingSchema>
+
+export const SalesSchema = z
+  .object({
+    city: z.string().meta({ description: 'City' }).exactOptional(),
+    counts: z.int().meta({ description: 'Sales count' }).exactOptional(),
+    cpo: z.int().meta({ description: 'cpo sales count' }).exactOptional(),
+    dom_stats: SalesStatsSchema.exactOptional(),
+    inventory_type: z.string().meta({ description: 'inventory_type' }).exactOptional(),
+    make: z.string().meta({ description: 'Make' }).exactOptional(),
+    miles_stats: SalesStatsSchema.exactOptional(),
+    model: z.string().meta({ description: 'model' }).exactOptional(),
+    'non-cpo': z.int().meta({ description: 'Non-cpo sales count' }).exactOptional(),
+    price_stats: SalesStatsSchema.exactOptional(),
+    state: z.string().meta({ description: 'State' }).exactOptional(),
+    taxonomy_vin: z.string().meta({ description: 'taxonomy_vin' }).exactOptional(),
+    trim: z.string().meta({ description: 'trim' }).exactOptional(),
+    year: z.string().meta({ description: 'year' }).exactOptional(),
+  })
+  .meta({ description: 'Sales count query response' })
+
+export type SalesSchema = z.infer<typeof SalesSchema>
+
+export const SearchAutoCompleteResponseSchema = z
+  .object({
+    terms: z
+      .array(
+        z.object({
+          count: z
+            .int()
+            .meta({ description: 'The number of listings with item as value for given field' })
+            .exactOptional(),
+          item: z
+            .string()
+            .meta({ description: 'The actual term that either has prefix or contains given input' })
+            .exactOptional(),
+        }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'Search auto complete query response' })
+
+export type SearchAutoCompleteResponseSchema = z.infer<typeof SearchAutoCompleteResponseSchema>
+
+export const SearchResponseSchema = z
+  .object({
+    facets: CarSearchFacetsSchema.exactOptional(),
+    listings: z.array(BaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: CarSearchRangeFacetsSchema.exactOptional(),
+    stats: CarSearchStatsSchema.exactOptional(),
+  })
+  .meta({ description: 'Search query response' })
+
+export type SearchResponseSchema = z.infer<typeof SearchResponseSchema>
+
+export const SetClientFiltersResponseSchema = z
+  .object({
+    message: z.string().meta({ description: 'Description of operation' }).exactOptional(),
+    status: z.int().meta({ description: 'status code of operation' }).exactOptional(),
+  })
+  .meta({ description: 'A client filters response' })
+
+export type SetClientFiltersResponseSchema = z.infer<typeof SetClientFiltersResponseSchema>
+
+export const SpecsAutoCompleteResponseSchema = z
+  .object({
+    terms: z
+      .array(
+        z
+          .string()
+          .meta({ description: 'The actual term that either has prefix or contains given input' }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'Specs auto complete query response' })
+
+export type SpecsAutoCompleteResponseSchema = z.infer<typeof SpecsAutoCompleteResponseSchema>
+
+export const TrendPointSchema = z.object({
+  dom: z.number().meta({ description: 'Days on Market' }).exactOptional(),
+  miles: z.number().meta({ description: 'Miles' }).exactOptional(),
+  msrp: z.number().meta({ description: 'MSRP' }).exactOptional(),
+  price: z.number().meta({ description: 'Price' }).exactOptional(),
+  units: z.number().meta({ description: 'Units' }).exactOptional(),
+})
+
+export type TrendPointSchema = z.infer<typeof TrendPointSchema>
+
+export const UKBaseListingSchema = z
+  .object({
+    base_ext_color: z
+      .string()
+      .meta({ description: 'Base exterior color of the car' })
+      .exactOptional(),
+    base_int_color: z
+      .string()
+      .meta({ description: 'Base interior color of the car' })
+      .exactOptional(),
+    build: BuildSchema.exactOptional(),
+    car_location: CarLocationSchema.exactOptional(),
+    carfax_1_owner: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_1_owner' })
+      .exactOptional(),
+    carfax_clean_title: z
+      .boolean()
+      .meta({ description: 'Flag to indicate whether listing is carfax_clean_title' })
+      .exactOptional(),
+    co2_emissions: z.string().meta({ description: 'CO2 emissions by car' }).exactOptional(),
+    data_source: z.string().meta({ description: 'Data source of the listing' }).exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({ description: "Distance of the car's location from the specified user lcoation" })
+      .exactOptional(),
+    dom: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and historical listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_180: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 6 month listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    dom_active: z
+      .int()
+      .meta({
+        description:
+          'Days on Market value for the car based on current and last 30 days listings found in the Marketcheck database for this car',
+      })
+      .exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the car' }).exactOptional(),
+    financing_options: z
+      .array(ListingFinanceSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    in_transit: z.boolean().meta({ description: 'in_transit of the listing' }).exactOptional(),
+    insurance_group: z.string().meta({ description: 'Insurance Group of car' }).exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the car' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of car' }).exactOptional(),
+    is_certified: z.int().meta({ description: 'Certified car' }).exactOptional(),
+    is_translated: z
+      .boolean()
+      .meta({ description: 'is_translated of the listing' })
+      .exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    leasing_options: z
+      .array(ListingLeaseSchema)
+      .meta({ description: 'Array of all finance offers for this listing' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the car' })
+      .exactOptional(),
+    model_code: z.string().meta({ description: 'model_code of the listing' }).exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the car' }).exactOptional(),
+    num_owners: z.string().meta({ description: 'Number of owners' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the car' }).exactOptional(),
+    price_change_percent: z
+      .number()
+      .meta({
+        description:
+          "Percentage difference between the cars's current price and ref_price i.e. last reported price",
+      })
+      .exactOptional(),
+    ref_miles: z
+      .string()
+      .meta({
+        description:
+          'Last Odometer reading / reported miles usage for the car. If the asking miles value is not or is available then the last_miles could perhaps be used. last_miles is the miles for the car listed on the source website as of last_miles_dt date',
+      })
+      .exactOptional(),
+    ref_miles_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last miles was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    ref_price: z
+      .string()
+      .meta({
+        description:
+          'Last reported price for the car. If the asking price value is not or is available then the last_price could perhaps be used. last_price is the price for the car listed on the source website as of last_price_dt date',
+      })
+      .exactOptional(),
+    ref_price_dt: z
+      .int()
+      .meta({
+        description:
+          'The date at which the last price was reported online. This is earlier to last_seen_date',
+      })
+      .exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the car' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of car in dealers inventory' })
+      .exactOptional(),
+    title_type: z.string().meta({ description: 'title_type of the listing' }).exactOptional(),
+    uvc_id: z.string().meta({ description: 'UVC ID of the car' }).exactOptional(),
+    vdp_url: z
+      .string()
+      .meta({ description: 'Vehicle Details Page url of the specific car' })
+      .exactOptional(),
+    vehicle_registration_mark: z
+      .string()
+      .meta({ description: ' Vehicle Registration Mark of the car' })
+      .exactOptional(),
+  })
+  .meta({ description: 'Minimal set of attributes describing a listing' })
+
+export type UKBaseListingSchema = z.infer<typeof UKBaseListingSchema>
+
+export const UKCarSearchFacetsSchema = z.object({
+  base_exterior_color: z.array(FacetItemSchema).exactOptional(),
+  base_interior_color: z.array(FacetItemSchema).exactOptional(),
+  body_subtype: z.array(FacetItemSchema).exactOptional(),
+  body_type: z.array(FacetItemSchema).exactOptional(),
+  car_location_city: z.array(FacetItemSchema).exactOptional(),
+  car_location_county: z.array(FacetItemSchema).exactOptional(),
+  car_location_seller_name: z.array(FacetItemSchema).exactOptional(),
+  car_location_street: z.array(FacetItemSchema).exactOptional(),
+  car_location_zip: z.array(FacetItemSchema).exactOptional(),
+  car_type: z.array(FacetItemSchema).exactOptional(),
+  carfax_1_owner: z.array(FacetItemSchema).exactOptional(),
+  carfax_clean_title: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  co2_emissions: z.array(FacetItemSchema).exactOptional(),
+  cylinders: z.array(FacetItemSchema).exactOptional(),
+  data_source: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  dealer_type: z.array(FacetItemSchema).exactOptional(),
+  dealership_group_name: z.array(FacetItemSchema).exactOptional(),
+  doors: z.array(FacetItemSchema).exactOptional(),
+  drivetrain: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  engine_aspiration: z.array(FacetItemSchema).exactOptional(),
+  engine_block: z.array(FacetItemSchema).exactOptional(),
+  engine_size: z.array(FacetItemSchema).exactOptional(),
+  exterior_color: z.array(FacetItemSchema).exactOptional(),
+  fca_status: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  in_transit: z.array(FacetItemSchema).exactOptional(),
+  insurance_group: z.array(FacetItemSchema).exactOptional(),
+  interior_color: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  mas_code: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  num_owners: z.array(FacetItemSchema).exactOptional(),
+  powertrain_type: z.array(FacetItemSchema).exactOptional(),
+  seating_capacity: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  seller_type: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  trim: z.array(FacetItemSchema).exactOptional(),
+  vehicle_registration_mark: z.array(FacetItemSchema).exactOptional(),
+  vehicle_type: z.array(FacetItemSchema).exactOptional(),
+  vrm: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type UKCarSearchFacetsSchema = z.infer<typeof UKCarSearchFacetsSchema>
+
+export const UKRVBuildSchema = z
+  .object({
+    area: z.string().meta({ description: 'Area of the RV' }).exactOptional(),
+    berths: z.string().meta({ description: 'berths of RV' }).exactOptional(),
+    category: z.string().meta({ description: 'category of the RV' }).exactOptional(),
+    chassis: z.string().meta({ description: 'chassis of RV' }).exactOptional(),
+    drive_type: z.string().meta({ description: 'drive_type of RV' }).exactOptional(),
+    drivetrain: z.string().meta({ description: 'Drivetrain of the RV' }).exactOptional(),
+    engine: z.string().meta({ description: 'Engine of the RV' }).exactOptional(),
+    engine_size: z.string().meta({ description: 'engine_size of RV' }).exactOptional(),
+    exterior_length: z.string().meta({ description: 'exterior_length of RV' }).exactOptional(),
+    floorplan: z.string().meta({ description: 'floorplan of RV' }).exactOptional(),
+    floorplan_layout: z.string().meta({ description: 'floorplan_layout of RV' }).exactOptional(),
+    fuel_type: z.string().meta({ description: 'Fuel type of the RV' }).exactOptional(),
+    gvwr: z.string().meta({ description: 'Gross Vehicle Weight Ratio of RV' }).exactOptional(),
+    interior_length: z.string().meta({ description: 'interior_length of RV' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of the RV' }).exactOptional(),
+    make: z.string().meta({ description: 'RV Make' }).exactOptional(),
+    model: z.string().meta({ description: 'RV model' }).exactOptional(),
+    mtplm: z.string().meta({ description: 'mtplm of RV' }).exactOptional(),
+    slideouts: z.string().meta({ description: 'Slideouts of the RV' }).exactOptional(),
+    steering: z.string().meta({ description: 'steering of RV' }).exactOptional(),
+    sub_category: z.string().meta({ description: 'sub_category of the RV' }).exactOptional(),
+    transmission: z.string().meta({ description: 'Transmission of the RV' }).exactOptional(),
+    width: z.string().meta({ description: 'width of RV' }).exactOptional(),
+    year: z.int().meta({ description: 'Year of the RV' }).exactOptional(),
+  })
+  .meta({ description: 'Describes the RV specification' })
+
+export type UKRVBuildSchema = z.infer<typeof UKRVBuildSchema>
+
+export const UKRVBaseListingSchema = z
+  .object({
+    availability_status: z
+      .string()
+      .meta({ description: 'availability_status of the listing' })
+      .exactOptional(),
+    build: UKRVBuildSchema.exactOptional(),
+    currency_indicator: z
+      .string()
+      .meta({ description: 'currency_indicator of the listing' })
+      .exactOptional(),
+    dealer: NestDealerSchema.exactOptional(),
+    dist: z
+      .number()
+      .meta({ description: "Distance of the RV's location from the specified user lcoation" })
+      .exactOptional(),
+    exterior_color: z.string().meta({ description: 'Exterior color of the RV' }).exactOptional(),
+    first_seen_at: z
+      .int()
+      .meta({ description: 'Listing first seen at first scraped timestamp' })
+      .exactOptional(),
+    first_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing first seen at first scraped date' })
+      .exactOptional(),
+    heading: z
+      .string()
+      .meta({ description: 'Listing title as displayed on the source website' })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'Unique identifier representing a specific listing from the Marketcheck database',
+      })
+      .exactOptional(),
+    interior_color: z.string().meta({ description: 'Interior color of the RV' }).exactOptional(),
+    inventory_type: z.string().meta({ description: 'Inventory type of RV' }).exactOptional(),
+    last_seen_at: z
+      .int()
+      .meta({ description: 'Listing last seen at (most recent) timestamp' })
+      .exactOptional(),
+    last_seen_at_date: z
+      .string()
+      .meta({ description: 'Listing last seen at (most recent) date' })
+      .exactOptional(),
+    media: ListingNestMediaSchema.exactOptional(),
+    miles: z
+      .int()
+      .meta({ description: 'Odometer reading / reported miles usage for the RV' })
+      .exactOptional(),
+    miles_indicator: z
+      .string()
+      .meta({ description: 'miles_indicator of the listing' })
+      .exactOptional(),
+    mot_expires: z.string().meta({ description: 'mot_expires of the listing' }).exactOptional(),
+    motorhome_build: z
+      .string()
+      .meta({ description: 'motorhome_build of the listing' })
+      .exactOptional(),
+    msrp: z.int().meta({ description: 'MSRP for the RV' }).exactOptional(),
+    origin: z.string().meta({ description: 'origin of the listing' }).exactOptional(),
+    price: z.int().meta({ description: 'Asking price for the RV' }).exactOptional(),
+    scraped_at: z
+      .number()
+      .meta({ description: 'Listing last seen at date timestamp' })
+      .exactOptional(),
+    scraped_at_date: z.string().meta({ description: 'Listing last seen at date' }).exactOptional(),
+    seller_type: z.string().meta({ description: 'Seller type for the RV' }).exactOptional(),
+    source: z.string().meta({ description: 'Source domain of the listing' }).exactOptional(),
+    stock_no: z
+      .string()
+      .meta({ description: 'Stock number of RV in dealers inventory' })
+      .exactOptional(),
+    vdp_url: z
+      .string()
+      .meta({ description: 'Details Page url of the specific RV' })
+      .exactOptional(),
+    vin: z.string().meta({ description: 'VIN for the RV' }).exactOptional(),
+  })
+  .meta({ description: 'Base RV listing' })
+
+export type UKRVBaseListingSchema = z.infer<typeof UKRVBaseListingSchema>
+
+export const UKRVSearchFacetsSchema = z.object({
+  berths: z.array(FacetItemSchema).exactOptional(),
+  category: z.array(FacetItemSchema).exactOptional(),
+  chassis: z.array(FacetItemSchema).exactOptional(),
+  city: z.array(FacetItemSchema).exactOptional(),
+  dealer_id: z.array(FacetItemSchema).exactOptional(),
+  drive_type: z.array(FacetItemSchema).exactOptional(),
+  drivetrain: z.array(FacetItemSchema).exactOptional(),
+  engine: z.array(FacetItemSchema).exactOptional(),
+  exterior_color: z.array(FacetItemSchema).exactOptional(),
+  fuel_type: z.array(FacetItemSchema).exactOptional(),
+  interior_color: z.array(FacetItemSchema).exactOptional(),
+  inventory_type: z.array(FacetItemSchema).exactOptional(),
+  make: z.array(FacetItemSchema).exactOptional(),
+  model: z.array(FacetItemSchema).exactOptional(),
+  postal_code: z.array(FacetItemSchema).exactOptional(),
+  seller_name: z.array(FacetItemSchema).exactOptional(),
+  source: z.array(FacetItemSchema).exactOptional(),
+  state: z.array(FacetItemSchema).exactOptional(),
+  steering: z.array(FacetItemSchema).exactOptional(),
+  sub_category: z.array(FacetItemSchema).exactOptional(),
+  transmission: z.array(FacetItemSchema).exactOptional(),
+  year: z.array(FacetItemSchema).exactOptional(),
+  zip: z.array(FacetItemSchema).exactOptional(),
+})
+
+export type UKRVSearchFacetsSchema = z.infer<typeof UKRVSearchFacetsSchema>
+
+export const UKRVSearchRangeFacetsSchema = z.object({
+  exterior_length: z.object({}).exactOptional(),
+  interior_length: z.object({}).exactOptional(),
+  miles: z.object({}).exactOptional(),
+  price: z.object({}).exactOptional(),
+  width: z.object({}).exactOptional(),
+})
+
+export type UKRVSearchRangeFacetsSchema = z.infer<typeof UKRVSearchRangeFacetsSchema>
+
+export const UKRVSearchResponseSchema = z
+  .object({
+    facets: z.object({}).exactOptional(),
+    listings: z.array(UKRVBaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: z.object({}).exactOptional(),
+    stats: z.object({}).exactOptional(),
+  })
+  .meta({ description: 'RV search query response' })
+
+export type UKRVSearchResponseSchema = z.infer<typeof UKRVSearchResponseSchema>
+
+export const UKSearchResponseSchema = z
+  .object({
+    facets: UKCarSearchFacetsSchema.exactOptional(),
+    listings: z.array(UKBaseListingSchema).exactOptional(),
+    num_found: z.int().meta({ description: 'The number of listings found' }).exactOptional(),
+    range_facets: CarSearchRangeFacetsSchema.exactOptional(),
+    stats: CarSearchStatsSchema.exactOptional(),
+  })
+  .meta({ description: 'Search query response' })
+
+export type UKSearchResponseSchema = z.infer<typeof UKSearchResponseSchema>
+
+export const VinReportSchema = z.object({
+  icon: z.string().meta({ description: 'icon url' }).exactOptional(),
+  some_text: z.string().meta({ description: 'Some descriptional text' }).exactOptional(),
+})
+
+export type VinReportSchema = z.infer<typeof VinReportSchema>

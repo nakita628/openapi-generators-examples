@@ -1,0 +1,74 @@
+import {
+  BadRequestResponseSchema,
+  CreateEcommerceCustomerResponseSchema,
+  CreateEcommerceOrderResponseSchema,
+  CreateProductResponseSchema,
+  DeleteEcommerceCustomerResponseSchema,
+  DeleteEcommerceOrderResponseSchema,
+  DeleteProductResponseSchema,
+  GetEcommerceCustomerResponseSchema,
+  GetEcommerceCustomersResponseSchema,
+  GetEcommerceOrderResponseSchema,
+  GetEcommerceOrdersResponseSchema,
+  GetProductResponseSchema,
+  GetProductsResponseSchema,
+  GetStoreResponseSchema,
+  GetStoresResponseSchema,
+  NotFoundResponseSchema,
+  NotImplementedResponseSchema,
+  PaymentRequiredResponseSchema,
+  UnauthorizedResponseSchema,
+  UnexpectedErrorResponseSchema,
+  UnprocessableResponseSchema,
+  UpdateEcommerceCustomerResponseSchema,
+  UpdateEcommerceOrderResponseSchema,
+  UpdateProductResponseSchema,
+} from './schemas'
+
+export const BadRequestResponseResponseSchema = BadRequestResponseSchema
+
+export const CreateEcommerceCustomerResponseResponseSchema = CreateEcommerceCustomerResponseSchema
+
+export const CreateEcommerceOrderResponseResponseSchema = CreateEcommerceOrderResponseSchema
+
+export const CreateProductResponseResponseSchema = CreateProductResponseSchema
+
+export const DeleteEcommerceCustomerResponseResponseSchema = DeleteEcommerceCustomerResponseSchema
+
+export const DeleteEcommerceOrderResponseResponseSchema = DeleteEcommerceOrderResponseSchema
+
+export const DeleteProductResponseResponseSchema = DeleteProductResponseSchema
+
+export const GetEcommerceCustomerResponseResponseSchema = GetEcommerceCustomerResponseSchema
+
+export const GetEcommerceCustomersResponseResponseSchema = GetEcommerceCustomersResponseSchema
+
+export const GetEcommerceOrderResponseResponseSchema = GetEcommerceOrderResponseSchema
+
+export const GetEcommerceOrdersResponseResponseSchema = GetEcommerceOrdersResponseSchema
+
+export const GetProductResponseResponseSchema = GetProductResponseSchema
+
+export const GetProductsResponseResponseSchema = GetProductsResponseSchema
+
+export const GetStoreResponseResponseSchema = GetStoreResponseSchema
+
+export const GetStoresResponseResponseSchema = GetStoresResponseSchema
+
+export const NotFoundResponseResponseSchema = NotFoundResponseSchema
+
+export const NotImplementedResponseResponseSchema = NotImplementedResponseSchema
+
+export const PaymentRequiredResponseResponseSchema = PaymentRequiredResponseSchema
+
+export const UnauthorizedResponseResponseSchema = UnauthorizedResponseSchema
+
+export const UnexpectedErrorResponseResponseSchema = UnexpectedErrorResponseSchema
+
+export const UnprocessableResponseResponseSchema = UnprocessableResponseSchema
+
+export const UpdateEcommerceCustomerResponseResponseSchema = UpdateEcommerceCustomerResponseSchema
+
+export const UpdateEcommerceOrderResponseResponseSchema = UpdateEcommerceOrderResponseSchema
+
+export const UpdateProductResponseResponseSchema = UpdateProductResponseSchema

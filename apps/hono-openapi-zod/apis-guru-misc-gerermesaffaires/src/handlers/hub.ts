@@ -1,0 +1,607 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { MenusResponse, SpaceMenusResponse, SpaceMenusAllResponse } from '../components'
+
+export const hubHandler = new Hono()
+  .get(
+    '/hub/business-groups/:Id/menus',
+    describeRoute({
+      description:
+        'Returns predefined folders and workbooks of the Hub for all the spaces of the business group',
+      responses: { '200': SpaceMenusResponse },
+      security: [{ gma_auth: ['collaborator'] }],
+    }),
+    validator('param', z.object({ Id: z.string().meta({ examples: ['P156HUFHA476'] }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/hub/documents',
+    describeRoute({
+      description:
+        'Add a document (this document is analyzed to be saved in the correct folder and correct space)',
+      responses: {
+        '201': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  Id: z
+                    .string()
+                    .meta({ examples: ['T1234'] })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+          description: 'Id of documents created',
+          headers: {
+            Location: {
+              schema: {
+                description: 'path of the documents created',
+                example: '/hub/spaces/PFJOJAF14546/documents/P48548FDAF',
+                type: 'string',
+              },
+            },
+          },
+        },
+      },
+      security: [{ gma_auth: ['collaborator', 'owner', 'robot'] }],
+    }),
+    validator(
+      'json',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        AddContractAllowed: z
+          .boolean()
+          .meta({ examples: [true] })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.object({
+          Content64Encoded: z
+            .string()
+            .meta({ examples: ['gjgjJ9FJA829H9HA18B'] })
+            .exactOptional(),
+          Name: z
+            .string()
+            .meta({ examples: ['Mon Document'] })
+            .exactOptional(),
+        }),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    validator(
+      'form',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.file(),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/hub/menus',
+    describeRoute({
+      description: 'Returns predefined folders and workbooks of the Hub for all the spaces',
+      responses: { '200': SpaceMenusResponse },
+      security: [{ gma_auth: ['collaborator'] }],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/hub/menus/all',
+    describeRoute({
+      description:
+        'Returns predefined folders and workbooks of the Hub for all the spaces and customer spaces',
+      responses: { '200': SpaceMenusAllResponse },
+      security: [{ gma_auth: ['collaborator'] }],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/hub/payslips',
+    describeRoute({
+      description:
+        'Add a payslip (this document is analyzed to be saved in the correct folder and correct space)',
+      responses: {
+        '201': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  Id: z
+                    .string()
+                    .meta({ examples: ['T1234'] })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+          description: 'Id of documents created',
+          headers: {
+            Location: {
+              schema: {
+                description: 'path of the documents created',
+                example: '/hub/spaces/PFJOJAF14546/documents/P48548FDAF',
+                type: 'string',
+              },
+            },
+          },
+        },
+      },
+      security: [{ gma_auth: ['collaborator', 'owner', 'robot'] }],
+    }),
+    validator(
+      'json',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        AddContractAllowed: z
+          .boolean()
+          .meta({ examples: [true] })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.object({
+          Content64Encoded: z
+            .string()
+            .meta({ examples: ['gjgjJ9FJA829H9HA18B'] })
+            .exactOptional(),
+          Name: z
+            .string()
+            .meta({ examples: ['Mon Document'] })
+            .exactOptional(),
+        }),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    validator(
+      'form',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.file(),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/hub/spaces/:spaceId/documents',
+    describeRoute({
+      description:
+        'Add a document in a space (this document is analyzed to be saved in the correct folder)',
+      responses: {
+        '201': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  Id: z
+                    .string()
+                    .meta({ examples: ['T1234'] })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+          description: 'Id of documents created',
+          headers: {
+            Location: {
+              schema: {
+                description: 'path of the documents created',
+                example: '/hub/spaces/PFJOJAF14546/documents/P48548FDAF',
+                type: 'string',
+              },
+            },
+          },
+        },
+      },
+      security: [{ gma_auth: ['collaborator', 'owner', 'robot'] }],
+    }),
+    validator('param', z.object({ spaceId: z.string().meta({ examples: ['P156HUFHA476'] }) })),
+    validator(
+      'json',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Code: z
+          .string()
+          .meta({ examples: ['COD'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.object({
+          Content64Encoded: z
+            .string()
+            .meta({ examples: ['gjgjJ9FJA829H9HA18B'] })
+            .exactOptional(),
+          Name: z
+            .string()
+            .meta({ examples: ['Mon Document'] })
+            .exactOptional(),
+        }),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    validator(
+      'form',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Code: z
+          .string()
+          .meta({ examples: ['COD'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.file(),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/hub/spaces/:spaceId/menus',
+    describeRoute({
+      description: 'Returns predefined folders and workbooks of the Hub for the space',
+      responses: { '200': MenusResponse },
+    }),
+    validator('param', z.object({ spaceId: z.string().meta({ examples: ['P156HUFHA476'] }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/hub/spaces/:spaceId/payslips',
+    describeRoute({
+      description:
+        'Add a payslip in a space (this document is analyzed to be saved in the correct folder)',
+      responses: {
+        '201': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                z.object({
+                  Id: z
+                    .string()
+                    .meta({ examples: ['T1234'] })
+                    .exactOptional(),
+                }),
+              ),
+            },
+          },
+          description: 'Id of documents created',
+          headers: {
+            Location: {
+              schema: {
+                description: 'path of the documents created',
+                example: '/hub/spaces/PFJOJAF14546/documents/P48548FDAF',
+                type: 'string',
+              },
+            },
+          },
+        },
+      },
+      security: [{ gma_auth: ['collaborator', 'owner', 'robot'] }],
+    }),
+    validator('param', z.object({ spaceId: z.string().meta({ examples: ['P156HUFHA476'] }) })),
+    validator(
+      'json',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Code: z
+          .string()
+          .meta({ examples: ['COD'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.object({
+          Content64Encoded: z
+            .string()
+            .meta({ examples: ['gjgjJ9FJA829H9HA18B'] })
+            .exactOptional(),
+          Name: z
+            .string()
+            .meta({ examples: ['Mon Document'] })
+            .exactOptional(),
+        }),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    validator(
+      'form',
+      z.object({
+        Accounting: z
+          .object({
+            AccountedOn: z
+              .string()
+              .meta({ examples: ['20181202'] })
+              .exactOptional(),
+            Workbook: z
+              .enum([
+                'customer',
+                'provider',
+                'bank',
+                'cashWoucher',
+                'fiscal',
+                'insurance',
+                'social',
+                'other',
+                'permanent',
+              ])
+              .meta({ examples: ['fiscal'] })
+              .exactOptional(),
+            YearMonth: z
+              .string()
+              .meta({ examples: [201902] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        Author: z
+          .string()
+          .meta({ examples: ['Antoine Dupond'] })
+          .exactOptional(),
+        Code: z
+          .string()
+          .meta({ examples: ['COD'] })
+          .exactOptional(),
+        Comment: z
+          .string()
+          .meta({ examples: ['my document'] })
+          .exactOptional(),
+        Date: z
+          .string()
+          .meta({ examples: ['20161203'] })
+          .exactOptional(),
+        File: z.file(),
+        Title: z.string().meta({ examples: ['Facture décembre'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

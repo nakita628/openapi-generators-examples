@@ -1,0 +1,56 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const getFollowingHandler = new Hono().post(
+  '/get_following',
+  describeRoute({
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            examples: {
+              success: {
+                value: {
+                  clubs: [
+                    {
+                      club_id: 123,
+                      description: 'Example',
+                      is_follower: false,
+                      is_member: false,
+                      name: 'Example Club',
+                      num_followers: 456,
+                      num_members: 123,
+                      photo_url:
+                        'https://clubhouseprod.s3.amazonaws.com:443/club_<club_id>_<guid>_thumbnail_250x250',
+                    },
+                  ],
+                  count: 2,
+                  next: null,
+                  previous: null,
+                  success: true,
+                  users: [
+                    {
+                      bio: 'Bio',
+                      name: 'John Smith',
+                      photo_url:
+                        'https://clubhouseprod.s3.amazonaws.com:443/<user_id>_<uuid>_thumbnail_250x250',
+                      twitter: null,
+                      user_id: 12345,
+                      username: 'johnsmith',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        },
+        description: 'returns list of users and clubs',
+      },
+    },
+    summary:
+      'get a list of the users and clubs that this user is following. Returned users have bios truncated to ~80 characters.',
+  }),
+  validator('json', v.object({})),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,102 @@
+import { Elysia } from 'elysia'
+import {
+  AWSAccountIdSchema,
+  AccessDeniedExceptionSchema,
+  AttachmentSchema,
+  AttachmentIdSchema,
+  AttachmentStateSchema,
+  AttachmentTypeSchema,
+  ConflictExceptionSchema,
+  ConstrainedStringSchema,
+  CoreNetworkArnSchema,
+  CoreNetworkIdSchema,
+  CreateTransitGatewayRouteTableAttachmentResponseSchema,
+  DateTimeSchema,
+  ExternalRegionCodeSchema,
+  GetTransitGatewayRouteTableAttachmentResponseSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  PeeringIdSchema,
+  ProposedSegmentChangeSchema,
+  ResourceArnSchema,
+  ResourceNotFoundExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  TransitGatewayRouteTableArnSchema,
+  TransitGatewayRouteTableAttachmentSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { TransitGatewayRouteTableAttachmentsModel } from './model'
+
+export const transitGatewayRouteTableAttachments = new Elysia()
+  .model({
+    AWSAccountId: AWSAccountIdSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Attachment: AttachmentSchema,
+    AttachmentId: AttachmentIdSchema,
+    AttachmentState: AttachmentStateSchema,
+    AttachmentType: AttachmentTypeSchema,
+    ConflictException: ConflictExceptionSchema,
+    ConstrainedString: ConstrainedStringSchema,
+    CoreNetworkArn: CoreNetworkArnSchema,
+    CoreNetworkId: CoreNetworkIdSchema,
+    CreateTransitGatewayRouteTableAttachmentResponse:
+      CreateTransitGatewayRouteTableAttachmentResponseSchema,
+    DateTime: DateTimeSchema,
+    ExternalRegionCode: ExternalRegionCodeSchema,
+    GetTransitGatewayRouteTableAttachmentResponse:
+      GetTransitGatewayRouteTableAttachmentResponseSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    PeeringId: PeeringIdSchema,
+    ProposedSegmentChange: ProposedSegmentChangeSchema,
+    ResourceArn: ResourceArnSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    TransitGatewayRouteTableArn: TransitGatewayRouteTableArnSchema,
+    TransitGatewayRouteTableAttachment: TransitGatewayRouteTableAttachmentSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/transit-gateway-route-table-attachments', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      TransitGatewayRouteTableAttachmentsModel.CreateTransitGatewayRouteTableAttachmentHeaders,
+    body: TransitGatewayRouteTableAttachmentsModel.CreateTransitGatewayRouteTableAttachmentBody,
+    response: {
+      200: 'CreateTransitGatewayRouteTableAttachmentResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'ConflictException',
+      484: 'ThrottlingException',
+      485: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates a transit gateway route table attachment.',
+      operationId: 'CreateTransitGatewayRouteTableAttachment',
+    },
+  })
+  .get('/transit-gateway-route-table-attachments/:attachmentId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: TransitGatewayRouteTableAttachmentsModel.GetTransitGatewayRouteTableAttachmentParams,
+    headers: TransitGatewayRouteTableAttachmentsModel.GetTransitGatewayRouteTableAttachmentHeaders,
+    response: {
+      200: 'GetTransitGatewayRouteTableAttachmentResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns information about a transit gateway route table attachment.',
+      operationId: 'GetTransitGatewayRouteTableAttachment',
+    },
+  })

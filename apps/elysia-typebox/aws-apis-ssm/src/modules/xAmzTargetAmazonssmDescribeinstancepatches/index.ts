@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  DateTimeSchema,
+  DescribeInstancePatchesRequestSchema,
+  DescribeInstancePatchesResultSchema,
+  InstanceIdSchema,
+  InternalServerErrorSchema,
+  InvalidFilterSchema,
+  InvalidInstanceIdSchema,
+  InvalidNextTokenSchema,
+  NextTokenSchema,
+  PatchCVEIdsSchema,
+  PatchClassificationSchema,
+  PatchComplianceDataSchema,
+  PatchComplianceDataListSchema,
+  PatchComplianceDataStateSchema,
+  PatchComplianceMaxResultsSchema,
+  PatchKbNumberSchema,
+  PatchOrchestratorFilterSchema,
+  PatchOrchestratorFilterKeySchema,
+  PatchOrchestratorFilterListSchema,
+  PatchOrchestratorFilterValueSchema,
+  PatchOrchestratorFilterValuesSchema,
+  PatchSeveritySchema,
+  PatchTitleSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmDescribeinstancepatchesModel } from './model'
+
+export const xAmzTargetAmazonssmDescribeinstancepatches = new Elysia()
+  .model({
+    DateTime: DateTimeSchema,
+    DescribeInstancePatchesRequest: DescribeInstancePatchesRequestSchema,
+    DescribeInstancePatchesResult: DescribeInstancePatchesResultSchema,
+    InstanceId: InstanceIdSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidFilter: InvalidFilterSchema,
+    InvalidInstanceId: InvalidInstanceIdSchema,
+    InvalidNextToken: InvalidNextTokenSchema,
+    NextToken: NextTokenSchema,
+    PatchCVEIds: PatchCVEIdsSchema,
+    PatchClassification: PatchClassificationSchema,
+    PatchComplianceData: PatchComplianceDataSchema,
+    PatchComplianceDataList: PatchComplianceDataListSchema,
+    PatchComplianceDataState: PatchComplianceDataStateSchema,
+    PatchComplianceMaxResults: PatchComplianceMaxResultsSchema,
+    PatchKbNumber: PatchKbNumberSchema,
+    PatchOrchestratorFilter: PatchOrchestratorFilterSchema,
+    PatchOrchestratorFilterKey: PatchOrchestratorFilterKeySchema,
+    PatchOrchestratorFilterList: PatchOrchestratorFilterListSchema,
+    PatchOrchestratorFilterValue: PatchOrchestratorFilterValueSchema,
+    PatchOrchestratorFilterValues: PatchOrchestratorFilterValuesSchema,
+    PatchSeverity: PatchSeveritySchema,
+    PatchTitle: PatchTitleSchema,
+  })
+  .post('/#X-Amz-Target=AmazonSSM.DescribeInstancePatches', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAmazonssmDescribeinstancepatchesModel.DescribeInstancePatchesQuery,
+    headers: XAmzTargetAmazonssmDescribeinstancepatchesModel.DescribeInstancePatchesHeaders,
+    body: 'DescribeInstancePatchesRequest',
+    response: {
+      200: 'DescribeInstancePatchesResult',
+      480: 'InternalServerError',
+      481: 'InvalidInstanceId',
+      482: 'InvalidFilter',
+      483: 'InvalidNextToken',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves information about the patches on the specified managed node and their state relative to the patch baseline being used for the node.',
+      operationId: 'DescribeInstancePatches',
+    },
+  })

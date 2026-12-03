@@ -1,0 +1,644 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  BaseScreenshotsSchema,
+  BlobSchema,
+  CodeHandlerSchema,
+  CreateCanaryResponseSchema,
+  DeleteCanaryResponseSchema,
+  EnvironmentVariablesMapSchema,
+  GetCanaryResponseSchema,
+  GetCanaryRunsResponseSchema,
+  MaxFifteenMinutesInSecondsSchema,
+  MaxOneYearInSecondsSchema,
+  MaxSize3008Schema,
+  NullableBooleanSchema,
+  S3EncryptionConfigSchema,
+  SecurityGroupIdsSchema,
+  StartCanaryResponseSchema,
+  StopCanaryResponseSchema,
+  StringSchema,
+  SubnetIdsSchema,
+  TagValueSchema,
+  UpdateCanaryResponseSchema,
+} from '../components'
+
+export const postCanary = os
+  .route({
+    method: 'POST',
+    path: '/canary',
+    description:
+      '<p>Creates a canary. Canaries are scripts that monitor your endpoints and APIs from the outside-in. Canaries help you check the availability and latency of your web services and troubleshoot anomalies by investigating load time data, screenshots of the UI, logs, and metrics. You can set up a canary to run continuously or just once. </p> <p>Do not use <code>CreateCanary</code> to modify an existing canary. Use <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_UpdateCanary.html">UpdateCanary</a> instead.</p> <p>To create canaries, you must have the <code>CloudWatchSyntheticsFullAccess</code> policy. If you are creating a new IAM role for the canary, you also need the <code>iam:CreateRole</code>, <code>iam:CreatePolicy</code> and <code>iam:AttachRolePolicy</code> permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Roles">Necessary Roles and Permissions</a>.</p> <p>Do not include secrets or proprietary information in your canary names. The canary name makes up part of the Amazon Resource Name (ARN) for the canary, and the ARN is included in outbound calls over the internet. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html">Security Considerations for Synthetics Canaries</a>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      Name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21)
+        .meta({
+          description:
+            '<p>The name for this canary. Be sure to give it a descriptive name that distinguishes it from other canaries in your account.</p> <p>Do not include secrets or proprietary information in your canary names. The canary name makes up part of the canary ARN, and the ARN is included in outbound calls over the internet. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html">Security Considerations for Synthetics Canaries</a>.</p>',
+        }),
+      Code: z
+        .object({
+          S3Bucket: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'If your canary script is located in S3, specify the bucket name here. Do not include <code>s3://</code> as the start of the bucket name.',
+                }),
+            )
+            .exactOptional(),
+          S3Key: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The S3 key of your script. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingObjects.html">Working with Amazon S3 Objects</a>.',
+                }),
+            )
+            .exactOptional(),
+          S3Version: z
+            .intersection(
+              StringSchema,
+              z.any().meta({ description: 'The S3 version ID of your script.' }),
+            )
+            .exactOptional(),
+          ZipFile: z
+            .intersection(
+              BlobSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>If you input your canary script directly into the canary instead of referring to an S3 location, the value of this parameter is the base64-encoded contents of the .zip file that contains the script. It must be smaller than 225 Kb.</p> <p>For large canary scripts, we recommend that you use an S3 location instead of inputting it directly with this parameter.</p>',
+                }),
+            )
+            .exactOptional(),
+          Handler: z
+            .intersection(
+              CodeHandlerSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The entry point to use for the source code when running the canary. For canaries that use the <code>syn-python-selenium-1.0</code> runtime or a <code>syn-nodejs.puppeteer</code> runtime earlier than <code>syn-nodejs.puppeteer-3.4</code>, the handler must be specified as <code> <i>fileName</i>.handler</code>. For <code>syn-python-selenium-1.1</code>, <code>syn-nodejs.puppeteer-3.4</code>, and later runtimes, the handler can be specified as <code> <i>fileName</i>.<i>functionName</i> </code>, or you can specify a folder where canary scripts reside as <code> <i>folder</i>/<i>fileName</i>.<i>functionName</i> </code>.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'Use this structure to input your script code for the canary. This structure contains the Lambda handler with the location where the canary should start running the script. If the script is stored in an S3 bucket, the bucket name, key, and version are also included. If the script was passed into the canary directly, the script code is contained in the value of <code>Zipfile</code>. ',
+        }),
+      ArtifactS3Location: z
+        .string()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            "The location in Amazon S3 where Synthetics stores artifacts from the test runs of this canary. Artifacts include the log file, screenshots, and HAR files. The name of the S3 bucket can't include a period (.).",
+        }),
+      ExecutionRoleArn: z
+        .string()
+        .regex(/arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role\/?[a-zA-Z_0-9+=,.@\-_\/]+/)
+        .min(1)
+        .max(2048)
+        .meta({
+          description:
+            '<p>The ARN of the IAM role to be used to run the canary. This role must already exist, and must include <code>lambda.amazonaws.com</code> as a principal in the trust policy. The role must also have the following permissions:</p> <ul> <li> <p> <code>s3:PutObject</code> </p> </li> <li> <p> <code>s3:GetBucketLocation</code> </p> </li> <li> <p> <code>s3:ListAllMyBuckets</code> </p> </li> <li> <p> <code>cloudwatch:PutMetricData</code> </p> </li> <li> <p> <code>logs:CreateLogGroup</code> </p> </li> <li> <p> <code>logs:CreateLogStream</code> </p> </li> <li> <p> <code>logs:PutLogEvents</code> </p> </li> </ul>',
+        }),
+      Schedule: z
+        .object({
+          Expression: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>A <code>rate</code> expression or a <code>cron</code> expression that defines how often the canary is to run.</p> <p>For a rate expression, The syntax is <code>rate(<i>number unit</i>)</code>. <i>unit</i> can be <code>minute</code>, <code>minutes</code>, or <code>hour</code>. </p> <p>For example, <code>rate(1 minute)</code> runs the canary once a minute, <code>rate(10 minutes)</code> runs it once every 10 minutes, and <code>rate(1 hour)</code> runs it once every hour. You can specify a frequency between <code>rate(1 minute)</code> and <code>rate(1 hour)</code>.</p> <p>Specifying <code>rate(0 minute)</code> or <code>rate(0 hour)</code> is a special value that causes the canary to run only once when it is started.</p> <p>Use <code>cron(<i>expression</i>)</code> to specify a cron expression. You can\'t schedule a canary to wait for more than a year before running. For information about the syntax for cron expressions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_cron.html"> Scheduling canary runs using cron</a>.</p>',
+                }),
+            )
+            .exactOptional(),
+          DurationInSeconds: z
+            .intersection(
+              MaxOneYearInSecondsSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'How long, in seconds, for the canary to continue making regular runs according to the schedule in the <code>Expression</code> value. If you specify 0, the canary continues making runs until you stop it. If you omit this field, the default of 0 is used.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'This structure specifies how often a canary is to make runs and the date and time when it should stop making runs.',
+        }),
+      RunConfig: z
+        .object({
+          TimeoutInSeconds: z
+            .intersection(
+              MaxFifteenMinutesInSecondsSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    "<p>How long the canary is allowed to run before it must stop. You can't set this time to be longer than the frequency of the runs of this canary.</p> <p>If you omit this field, the frequency of the canary is used as this value, up to a maximum of 14 minutes.</p>",
+                }),
+            )
+            .exactOptional(),
+          MemoryInMB: z
+            .intersection(
+              MaxSize3008Schema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The maximum amount of memory available to the canary while it is running, in MB. This value must be a multiple of 64.',
+                }),
+            )
+            .exactOptional(),
+          ActiveTracing: z
+            .intersection(
+              NullableBooleanSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Specifies whether this canary is to use active X-Ray tracing when it runs. Active tracing enables this canary run to be displayed in the ServiceLens and X-Ray service maps even if the canary does not hit an endpoint that has X-Ray tracing enabled. Using X-Ray tracing incurs charges. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_tracing.html"> Canaries and X-Ray tracing</a>.</p> <p>You can enable active tracing only for canaries that use version <code>syn-nodejs-2.0</code> or later for their canary runtime.</p>',
+                }),
+            )
+            .exactOptional(),
+          EnvironmentVariables: z
+            .intersection(
+              EnvironmentVariablesMapSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Specifies the keys and values to use for any environment variables used in the canary script. Use the following format:</p> <p>{ "key1" : "value1", "key2" : "value2", ...}</p> <p>Keys must start with a letter and be at least two characters. The total size of your environment variables cannot exceed 4 KB. You can\'t specify any Lambda reserved environment variables as the keys for your environment variables. For more information about reserved keys, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-runtime"> Runtime environment variables</a>.</p> <important> <p>The environment variables keys and values are not encrypted. Do not store sensitive information in this field.</p> </important>',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'A structure that contains input information for a canary run.' })
+        .exactOptional(),
+      SuccessRetentionPeriodInDays: z
+        .int()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            'The number of days to retain data about successful runs of this canary. If you omit this field, the default of 31 days is used. The valid range is 1 to 455 days.',
+        })
+        .exactOptional(),
+      FailureRetentionPeriodInDays: z
+        .int()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            'The number of days to retain data about failed runs of this canary. If you omit this field, the default of 31 days is used. The valid range is 1 to 455 days.',
+        })
+        .exactOptional(),
+      RuntimeVersion: z
+        .string()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            'Specifies the runtime version to use for the canary. For a list of valid runtime versions and more information about runtime versions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Library.html"> Canary Runtime Versions</a>.',
+        }),
+      VpcConfig: z
+        .object({
+          SubnetIds: z
+            .intersection(
+              SubnetIdsSchema,
+              z.any().meta({ description: 'The IDs of the subnets where this canary is to run.' }),
+            )
+            .exactOptional(),
+          SecurityGroupIds: z
+            .intersection(
+              SecurityGroupIdsSchema,
+              z.any().meta({ description: 'The IDs of the security groups for this canary.' }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'If this canary is to test an endpoint in a VPC, this structure contains information about the subnets and security groups of the VPC endpoint. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_VPC.html"> Running a Canary in a VPC</a>.',
+        })
+        .exactOptional(),
+      Tags: z
+        .record(z.string(), TagValueSchema)
+        .meta({
+          description:
+            '<p>A list of key-value pairs to associate with the canary. You can associate as many as 50 tags with a canary.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only the resources that have certain tag values.</p>',
+        })
+        .exactOptional(),
+      ArtifactConfig: z
+        .object({
+          S3Encryption: z
+            .intersection(
+              S3EncryptionConfigSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'A structure that contains the configuration of the encryption-at-rest settings for artifacts that the canary uploads to Amazon S3. Artifact encryption functionality is available only for canaries that use Synthetics runtime version syn-nodejs-puppeteer-3.3 or later. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_artifact_encryption.html">Encrypting canary artifacts</a> ',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'A structure that contains the configuration for canary artifacts, including the encryption-at-rest settings for artifacts that the canary uploads to Amazon S3.',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(CreateCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCanaryName = os
+  .route({
+    method: 'GET',
+    path: '/canary/{name}',
+    description:
+      'Retrieves complete information about one canary. You must specify the name of the canary that you want. To get a list of canaries and their names, use <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_DescribeCanaries.html">DescribeCanaries</a>.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+    }),
+  )
+  .output(GetCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteCanaryName = os
+  .route({
+    method: 'DELETE',
+    path: '/canary/{name}',
+    description:
+      "<p>Permanently deletes the specified canary.</p> <p>If you specify <code>DeleteLambda</code> to <code>true</code>, CloudWatch Synthetics also deletes the Lambda functions and layers that are used by the canary.</p> <p>Other resources used and created by the canary are not automatically deleted. After you delete a canary that you do not intend to use again, you should also delete the following:</p> <ul> <li> <p>The CloudWatch alarms created for this canary. These alarms have a name of <code>Synthetics-SharpDrop-Alarm-<i>MyCanaryName</i> </code>.</p> </li> <li> <p>Amazon S3 objects and buckets, such as the canary's artifact location.</p> </li> <li> <p>IAM roles created for the canary. If they were created in the console, these roles have the name <code> role/service-role/CloudWatchSyntheticsRole-<i>MyCanaryName</i> </code>.</p> </li> <li> <p>CloudWatch Logs log groups created for the canary. These logs groups have the name <code>/aws/lambda/cwsyn-<i>MyCanaryName</i> </code>. </p> </li> </ul> <p>Before you delete a canary, you might want to use <code>GetCanary</code> to display the information about this canary. Make note of the information returned by this operation so that you can delete these resources after you delete the canary.</p>",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+      deleteLambda: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(DeleteCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchCanaryName = os
+  .route({
+    method: 'PATCH',
+    path: '/canary/{name}',
+    description:
+      '<p>Updates the configuration of a canary that has already been created.</p> <p>You can\'t use this operation to update the tags of an existing canary. To change the tags of an existing canary, use <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_TagResource.html">TagResource</a>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+      Code: z
+        .object({
+          S3Bucket: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'If your canary script is located in S3, specify the bucket name here. Do not include <code>s3://</code> as the start of the bucket name.',
+                }),
+            )
+            .exactOptional(),
+          S3Key: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The S3 key of your script. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingObjects.html">Working with Amazon S3 Objects</a>.',
+                }),
+            )
+            .exactOptional(),
+          S3Version: z
+            .intersection(
+              StringSchema,
+              z.any().meta({ description: 'The S3 version ID of your script.' }),
+            )
+            .exactOptional(),
+          ZipFile: z
+            .intersection(
+              BlobSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>If you input your canary script directly into the canary instead of referring to an S3 location, the value of this parameter is the base64-encoded contents of the .zip file that contains the script. It must be smaller than 225 Kb.</p> <p>For large canary scripts, we recommend that you use an S3 location instead of inputting it directly with this parameter.</p>',
+                }),
+            )
+            .exactOptional(),
+          Handler: z
+            .intersection(
+              CodeHandlerSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The entry point to use for the source code when running the canary. For canaries that use the <code>syn-python-selenium-1.0</code> runtime or a <code>syn-nodejs.puppeteer</code> runtime earlier than <code>syn-nodejs.puppeteer-3.4</code>, the handler must be specified as <code> <i>fileName</i>.handler</code>. For <code>syn-python-selenium-1.1</code>, <code>syn-nodejs.puppeteer-3.4</code>, and later runtimes, the handler can be specified as <code> <i>fileName</i>.<i>functionName</i> </code>, or you can specify a folder where canary scripts reside as <code> <i>folder</i>/<i>fileName</i>.<i>functionName</i> </code>.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'Use this structure to input your script code for the canary. This structure contains the Lambda handler with the location where the canary should start running the script. If the script is stored in an S3 bucket, the bucket name, key, and version are also included. If the script was passed into the canary directly, the script code is contained in the value of <code>Zipfile</code>. ',
+        })
+        .exactOptional(),
+      ExecutionRoleArn: z
+        .string()
+        .regex(/arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role\/?[a-zA-Z_0-9+=,.@\-_\/]+/)
+        .min(1)
+        .max(2048)
+        .meta({
+          description:
+            '<p>The ARN of the IAM role to be used to run the canary. This role must already exist, and must include <code>lambda.amazonaws.com</code> as a principal in the trust policy. The role must also have the following permissions:</p> <ul> <li> <p> <code>s3:PutObject</code> </p> </li> <li> <p> <code>s3:GetBucketLocation</code> </p> </li> <li> <p> <code>s3:ListAllMyBuckets</code> </p> </li> <li> <p> <code>cloudwatch:PutMetricData</code> </p> </li> <li> <p> <code>logs:CreateLogGroup</code> </p> </li> <li> <p> <code>logs:CreateLogStream</code> </p> </li> <li> <p> <code>logs:CreateLogStream</code> </p> </li> </ul>',
+        })
+        .exactOptional(),
+      RuntimeVersion: z
+        .string()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            'Specifies the runtime version to use for the canary. For a list of valid runtime versions and for more information about runtime versions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Library.html"> Canary Runtime Versions</a>.',
+        })
+        .exactOptional(),
+      Schedule: z
+        .object({
+          Expression: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>A <code>rate</code> expression or a <code>cron</code> expression that defines how often the canary is to run.</p> <p>For a rate expression, The syntax is <code>rate(<i>number unit</i>)</code>. <i>unit</i> can be <code>minute</code>, <code>minutes</code>, or <code>hour</code>. </p> <p>For example, <code>rate(1 minute)</code> runs the canary once a minute, <code>rate(10 minutes)</code> runs it once every 10 minutes, and <code>rate(1 hour)</code> runs it once every hour. You can specify a frequency between <code>rate(1 minute)</code> and <code>rate(1 hour)</code>.</p> <p>Specifying <code>rate(0 minute)</code> or <code>rate(0 hour)</code> is a special value that causes the canary to run only once when it is started.</p> <p>Use <code>cron(<i>expression</i>)</code> to specify a cron expression. You can\'t schedule a canary to wait for more than a year before running. For information about the syntax for cron expressions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_cron.html"> Scheduling canary runs using cron</a>.</p>',
+                }),
+            )
+            .exactOptional(),
+          DurationInSeconds: z
+            .intersection(
+              MaxOneYearInSecondsSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'How long, in seconds, for the canary to continue making regular runs according to the schedule in the <code>Expression</code> value. If you specify 0, the canary continues making runs until you stop it. If you omit this field, the default of 0 is used.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'This structure specifies how often a canary is to make runs and the date and time when it should stop making runs.',
+        })
+        .exactOptional(),
+      RunConfig: z
+        .object({
+          TimeoutInSeconds: z
+            .intersection(
+              MaxFifteenMinutesInSecondsSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    "<p>How long the canary is allowed to run before it must stop. You can't set this time to be longer than the frequency of the runs of this canary.</p> <p>If you omit this field, the frequency of the canary is used as this value, up to a maximum of 14 minutes.</p>",
+                }),
+            )
+            .exactOptional(),
+          MemoryInMB: z
+            .intersection(
+              MaxSize3008Schema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The maximum amount of memory available to the canary while it is running, in MB. This value must be a multiple of 64.',
+                }),
+            )
+            .exactOptional(),
+          ActiveTracing: z
+            .intersection(
+              NullableBooleanSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Specifies whether this canary is to use active X-Ray tracing when it runs. Active tracing enables this canary run to be displayed in the ServiceLens and X-Ray service maps even if the canary does not hit an endpoint that has X-Ray tracing enabled. Using X-Ray tracing incurs charges. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_tracing.html"> Canaries and X-Ray tracing</a>.</p> <p>You can enable active tracing only for canaries that use version <code>syn-nodejs-2.0</code> or later for their canary runtime.</p>',
+                }),
+            )
+            .exactOptional(),
+          EnvironmentVariables: z
+            .intersection(
+              EnvironmentVariablesMapSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Specifies the keys and values to use for any environment variables used in the canary script. Use the following format:</p> <p>{ "key1" : "value1", "key2" : "value2", ...}</p> <p>Keys must start with a letter and be at least two characters. The total size of your environment variables cannot exceed 4 KB. You can\'t specify any Lambda reserved environment variables as the keys for your environment variables. For more information about reserved keys, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-runtime"> Runtime environment variables</a>.</p> <important> <p>The environment variables keys and values are not encrypted. Do not store sensitive information in this field.</p> </important>',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'A structure that contains input information for a canary run.' })
+        .exactOptional(),
+      SuccessRetentionPeriodInDays: z
+        .int()
+        .min(1)
+        .max(1024)
+        .meta({
+          description: 'The number of days to retain data about successful runs of this canary.',
+        })
+        .exactOptional(),
+      FailureRetentionPeriodInDays: z
+        .int()
+        .min(1)
+        .max(1024)
+        .meta({
+          description: 'The number of days to retain data about failed runs of this canary.',
+        })
+        .exactOptional(),
+      VpcConfig: z
+        .object({
+          SubnetIds: z
+            .intersection(
+              SubnetIdsSchema,
+              z.any().meta({ description: 'The IDs of the subnets where this canary is to run.' }),
+            )
+            .exactOptional(),
+          SecurityGroupIds: z
+            .intersection(
+              SecurityGroupIdsSchema,
+              z.any().meta({ description: 'The IDs of the security groups for this canary.' }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'If this canary is to test an endpoint in a VPC, this structure contains information about the subnets and security groups of the VPC endpoint. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_VPC.html"> Running a Canary in a VPC</a>.',
+        })
+        .exactOptional(),
+      VisualReference: z
+        .object({
+          BaseScreenshots: z
+            .intersection(
+              BaseScreenshotsSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    "An array of screenshots that will be used as the baseline for visual monitoring in future runs of this canary. If there is a screenshot that you don't want to be used for visual monitoring, remove it from this array.",
+                }),
+            )
+            .exactOptional(),
+          BaseCanaryRunId: z
+            .intersection(
+              StringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'Specifies which canary run to use the screenshots from as the baseline for future visual monitoring with this canary. Valid values are <code>nextrun</code> to use the screenshots from the next run after this update is made, <code>lastrun</code> to use the screenshots from the most recent run before this update was made, or the value of <code>Id</code> in the <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_CanaryRun.html"> CanaryRun</a> from any past run of this canary.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            '<p>An object that specifies what screenshots to use as a baseline for visual monitoring by this canary. It can optionally also specify parts of the screenshots to ignore during the visual monitoring comparison.</p> <p>Visual monitoring is supported only on canaries running the <b>syn-puppeteer-node-3.2</b> runtime or later. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Library_SyntheticsLogger_VisualTesting.html"> Visual monitoring</a> and <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Blueprints_VisualTesting.html"> Visual monitoring blueprint</a> </p>',
+        })
+        .exactOptional(),
+      ArtifactS3Location: z
+        .string()
+        .min(1)
+        .max(1024)
+        .meta({
+          description:
+            "The location in Amazon S3 where Synthetics stores artifacts from the test runs of this canary. Artifacts include the log file, screenshots, and HAR files. The name of the S3 bucket can't include a period (.).",
+        })
+        .exactOptional(),
+      ArtifactConfig: z
+        .object({
+          S3Encryption: z
+            .intersection(
+              S3EncryptionConfigSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'A structure that contains the configuration of the encryption-at-rest settings for artifacts that the canary uploads to Amazon S3. Artifact encryption functionality is available only for canaries that use Synthetics runtime version syn-nodejs-puppeteer-3.3 or later. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_artifact_encryption.html">Encrypting canary artifacts</a> ',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'A structure that contains the configuration for canary artifacts, including the encryption-at-rest settings for artifacts that the canary uploads to Amazon S3.',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(UpdateCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCanaryNameRuns = os
+  .route({
+    method: 'POST',
+    path: '/canary/{name}/runs',
+    description: 'Retrieves a list of runs for a specified canary.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+      MaxResults: z.string().exactOptional(),
+      NextToken: z.string().exactOptional(),
+    }),
+  )
+  .output(GetCanaryRunsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCanaryNameStart = os
+  .route({
+    method: 'POST',
+    path: '/canary/{name}/start',
+    description:
+      'Use this operation to run a canary that has already been created. The frequency of the canary runs is determined by the value of the canary\'s <code>Schedule</code>. To see a canary\'s schedule, use <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_GetCanary.html">GetCanary</a>.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+    }),
+  )
+  .output(StartCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCanaryNameStop = os
+  .route({
+    method: 'POST',
+    path: '/canary/{name}/stop',
+    description:
+      '<p>Stops the canary to prevent all future runs. If the canary is currently running,the run that is in progress completes on its own, publishes metrics, and uploads artifacts, but it is not recorded in Synthetics as a completed run.</p> <p>You can use <code>StartCanary</code> to start it running again with the canary’s current schedule at any point in the future. </p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/^[0-9a-z_\-]+$/)
+        .min(1)
+        .max(21),
+    }),
+  )
+  .output(StopCanaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

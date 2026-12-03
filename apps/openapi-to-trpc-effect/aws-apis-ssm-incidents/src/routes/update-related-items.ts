@@ -1,0 +1,118 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
+import {
+  ItemIdentifierSchema,
+  RelatedItemSchema,
+  UpdateRelatedItemsOutputSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const updateRelatedItemsRouter = t.router({
+  postUpdateRelatedItems: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          clientToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 0, {
+                expected: 'a string of at least 0 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 128, {
+                expected: 'a string of at most 128 characters',
+              }),
+            ).annotate({
+              description:
+                'A token that ensures that a client calls the operation only once with the specified details.',
+            }),
+          ),
+          incidentRecordArn: Schema.String.check(
+            Schema.isPattern(/^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$/),
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 1000, {
+              expected: 'a string of at most 1000 characters',
+            }),
+          ).annotate({
+            description:
+              'The Amazon Resource Name (ARN) of the incident record that contains the related items that you update.',
+          }),
+          relatedItemsUpdate: Schema.Struct({
+            itemToAdd: Schema.optionalKey(
+              (() => {
+                const M0 = RelatedItemSchema
+                const M1 = Schema.Unknown.annotate({
+                  description: "Details about the related item you're adding.",
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+            itemToRemove: Schema.optionalKey(
+              (() => {
+                const M0 = ItemIdentifierSchema
+                const M1 = Schema.Unknown.annotate({
+                  description: "Details about the related item you're deleting.",
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+          }).annotate({ description: "Details about the related item you're adding." }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(UpdateRelatedItemsOutputSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

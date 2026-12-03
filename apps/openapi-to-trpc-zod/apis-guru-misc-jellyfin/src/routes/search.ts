@@ -1,0 +1,118 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { SearchHintResultSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const SearchRouter = t.router({
+  getSearchHints: t.procedure
+    .input(
+      z.object({
+        startIndex: z
+          .int32()
+          .nullable()
+          .meta({
+            description:
+              'Optional. The record index to start at. All items with a lower index will be dropped from the results.',
+          })
+          .exactOptional(),
+        limit: z
+          .int32()
+          .nullable()
+          .meta({ description: 'Optional. The maximum number of records to return.' })
+          .exactOptional(),
+        userId: z
+          .uuid()
+          .nullable()
+          .meta({
+            description:
+              "Optional. Supply a user id to search within a user's library or omit to search all.",
+          })
+          .exactOptional(),
+        searchTerm: z.string().meta({ description: 'The search term to filter on.' }),
+        includeItemTypes: z
+          .array(z.string())
+          .nullable()
+          .meta({
+            description:
+              'If specified, only results with the specified item types are returned. This allows multiple, comma delimeted.',
+          })
+          .exactOptional(),
+        excludeItemTypes: z
+          .array(z.string())
+          .nullable()
+          .meta({
+            description:
+              'If specified, results with these item types are filtered out. This allows multiple, comma delimeted.',
+          })
+          .exactOptional(),
+        mediaTypes: z
+          .array(z.string())
+          .nullable()
+          .meta({
+            description:
+              'If specified, only results with the specified media types are returned. This allows multiple, comma delimeted.',
+          })
+          .exactOptional(),
+        parentId: z
+          .uuid()
+          .nullable()
+          .meta({ description: 'If specified, only children of the parent are returned.' })
+          .exactOptional(),
+        isMovie: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Optional filter for movies.' })
+          .exactOptional(),
+        isSeries: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Optional filter for series.' })
+          .exactOptional(),
+        isNews: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Optional filter for news.' })
+          .exactOptional(),
+        isKids: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Optional filter for kids.' })
+          .exactOptional(),
+        isSports: z
+          .boolean()
+          .nullable()
+          .meta({ description: 'Optional filter for sports.' })
+          .exactOptional(),
+        includePeople: z
+          .boolean()
+          .default(true)
+          .meta({ description: 'Optional filter whether to include people.' })
+          .exactOptional(),
+        includeMedia: z
+          .boolean()
+          .default(true)
+          .meta({ description: 'Optional filter whether to include media.' })
+          .exactOptional(),
+        includeGenres: z
+          .boolean()
+          .default(true)
+          .meta({ description: 'Optional filter whether to include genres.' })
+          .exactOptional(),
+        includeStudios: z
+          .boolean()
+          .default(true)
+          .meta({ description: 'Optional filter whether to include studios.' })
+          .exactOptional(),
+        includeArtists: z
+          .boolean()
+          .default(true)
+          .meta({ description: 'Optional filter whether to include artists.' })
+          .exactOptional(),
+      }),
+    )
+    .output(SearchHintResultSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

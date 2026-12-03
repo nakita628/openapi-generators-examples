@@ -1,0 +1,26 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+
+export const v1Handler = new Hono().get(
+  '/v1/agreements',
+  tbValidator('query', Type.Object({ keys: Type.Array(Type.String()) })),
+  tbValidator(
+    'header',
+    Type.Object({
+      'x-private-label-id': Type.Optional(
+        Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      ),
+      'x-market-id': Type.Optional(Type.String({ default: 'en-US' })),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

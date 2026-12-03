@@ -1,0 +1,107 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { DiskImageFormatSchema, ImportManifestUrlSchema } from '../components'
+
+export const actionImportVolumeHandler = new Hono()
+  .get(
+    '/#Action=ImportVolume',
+    sValidator(
+      'query',
+      v.object({
+        AvailabilityZone: v.string(),
+        Description: v.optional(v.string()),
+        DryRun: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        Image: v.pipe(
+          v.object({
+            Bytes: v.intersect([
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.pipe(v.any(), v.description('The size of the disk image, in GiB.')),
+            ]),
+            Format: v.intersect([
+              DiskImageFormatSchema,
+              v.pipe(v.any(), v.description('The disk image format.')),
+            ]),
+            ImportManifestUrl: v.intersect([
+              ImportManifestUrlSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  '<p>A presigned URL for the import manifest stored in Amazon S3 and presented here as an Amazon S3 presigned URL. For information about creating a presigned URL for an Amazon S3 object, read the "Query String Request Authentication Alternative" section of the <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html">Authenticating REST Requests</a> topic in the <i>Amazon Simple Storage Service Developer Guide</i>.</p> <p>For information about the import manifest referenced by this API action, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/manifest.html">VM Import Manifest</a>.</p>',
+                ),
+              ),
+            ]),
+          }),
+          v.description('Describes a disk image.'),
+        ),
+        Volume: v.pipe(
+          v.object({
+            Size: v.intersect([
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.pipe(v.any(), v.description('The size of the volume, in GiB.')),
+            ]),
+          }),
+          v.description('Describes an EBS volume.'),
+        ),
+        Action: v.literal('ImportVolume'),
+        Version: v.literal('2016-11-15'),
+      }),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=ImportVolume',
+    sValidator(
+      'query',
+      v.object({ Action: v.literal('ImportVolume'), Version: v.literal('2016-11-15') }),
+    ),
+    sValidator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

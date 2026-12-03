@@ -1,0 +1,442 @@
+import { Elysia, t } from 'elysia'
+import {
+  AccountHolderSchema,
+  AccountHolderCapabilitySchema,
+  AccountSupportingEntityCapabilitySchema,
+  ActiveNetworkTokensRestrictionSchema,
+  AddressSchema,
+  AmountSchema,
+  BalancePlatformSchema,
+  BalancePlatformConfigurationSchema,
+  BalancePlatformConfigurationsSchema,
+  BalanceWebhookSettingInfoSchema,
+  BalanceWebhookSettingInfoUpdateSchema,
+  BankIdentificationSchema,
+  BrandVariantsRestrictionSchema,
+  CapabilityProblemSchema,
+  CapabilityProblemEntitySchema,
+  CapabilityProblemEntityRecursiveSchema,
+  CapabilitySettingsSchema,
+  ConditionSchema,
+  ContactDetailsSchema,
+  CounterpartyBankRestrictionSchema,
+  CounterpartyTypesRestrictionSchema,
+  CountriesRestrictionSchema,
+  CreateScaInformationSchema,
+  CreateTransferLimitRequestSchema,
+  DayOfWeekRestrictionSchema,
+  DefaultErrorResponseEntitySchema,
+  DifferentCurrenciesRestrictionSchema,
+  DurationSchema,
+  EntryModesRestrictionSchema,
+  InternationalTransactionRestrictionSchema,
+  InvalidFieldSchema,
+  JSONObjectSchema,
+  LimitStatusSchema,
+  MatchingTransactionsRestrictionSchema,
+  MatchingValuesRestrictionSchema,
+  MccsRestrictionSchema,
+  MerchantAcquirerPairSchema,
+  MerchantNamesRestrictionSchema,
+  MerchantsRestrictionSchema,
+  PaginatedAccountHoldersResponseSchema,
+  PhoneSchema,
+  ProcessingTypesRestrictionSchema,
+  RemediatingActionSchema,
+  RestServiceErrorSchema,
+  RiskScoresSchema,
+  RiskScoresRestrictionSchema,
+  SameAmountRestrictionSchema,
+  SameCounterpartyRestrictionSchema,
+  ScaExemptionSchema,
+  ScaInformationSchema,
+  ScaStatusSchema,
+  ScheduledPayoutFrequencySchema,
+  ScopeSchema,
+  SettingStatusSchema,
+  SettingTypeSchema,
+  SourceAccountTypesRestrictionSchema,
+  StringMatchSchema,
+  TargetSchema,
+  TargetUpdateSchema,
+  TimeOfDaySchema,
+  TimeOfDayRestrictionSchema,
+  TokenRequestorsRestrictionSchema,
+  TotalAmountRestrictionSchema,
+  TransactionRuleSchema,
+  TransactionRuleEntityKeySchema,
+  TransactionRuleIntervalSchema,
+  TransactionRuleRestrictionsSchema,
+  TransactionRulesResponseSchema,
+  TransferLimitSchema,
+  TransferLimitListResponseSchema,
+  TransferTypeSchema,
+  VerificationDeadlineSchema,
+  VerificationErrorSchema,
+  VerificationErrorRecursiveSchema,
+  WalletProviderAccountScoreRestrictionSchema,
+  WalletProviderDeviceScoreSchema,
+  WalletProviderDeviceTypeSchema,
+  WebhookSettingSchema,
+  WebhookSettingsSchema,
+} from '../../components/schemas'
+import { BalanceplatformsModel } from './model'
+
+export const balanceplatforms = new Elysia()
+  .model({
+    AccountHolder: AccountHolderSchema,
+    AccountHolderCapability: AccountHolderCapabilitySchema,
+    AccountSupportingEntityCapability: AccountSupportingEntityCapabilitySchema,
+    ActiveNetworkTokensRestriction: ActiveNetworkTokensRestrictionSchema,
+    Address: AddressSchema,
+    Amount: AmountSchema,
+    BalancePlatform: BalancePlatformSchema,
+    BalancePlatformConfiguration: BalancePlatformConfigurationSchema,
+    BalancePlatformConfigurations: BalancePlatformConfigurationsSchema,
+    BalanceWebhookSettingInfo: BalanceWebhookSettingInfoSchema,
+    BalanceWebhookSettingInfoUpdate: BalanceWebhookSettingInfoUpdateSchema,
+    BankIdentification: BankIdentificationSchema,
+    BrandVariantsRestriction: BrandVariantsRestrictionSchema,
+    CapabilityProblem: CapabilityProblemSchema,
+    CapabilityProblemEntity: CapabilityProblemEntitySchema,
+    CapabilityProblemEntityRecursive: CapabilityProblemEntityRecursiveSchema,
+    CapabilitySettings: CapabilitySettingsSchema,
+    Condition: ConditionSchema,
+    ContactDetails: ContactDetailsSchema,
+    CounterpartyBankRestriction: CounterpartyBankRestrictionSchema,
+    CounterpartyTypesRestriction: CounterpartyTypesRestrictionSchema,
+    CountriesRestriction: CountriesRestrictionSchema,
+    CreateScaInformation: CreateScaInformationSchema,
+    CreateTransferLimitRequest: CreateTransferLimitRequestSchema,
+    DayOfWeekRestriction: DayOfWeekRestrictionSchema,
+    DefaultErrorResponseEntity: DefaultErrorResponseEntitySchema,
+    DifferentCurrenciesRestriction: DifferentCurrenciesRestrictionSchema,
+    Duration: DurationSchema,
+    EntryModesRestriction: EntryModesRestrictionSchema,
+    InternationalTransactionRestriction: InternationalTransactionRestrictionSchema,
+    InvalidField: InvalidFieldSchema,
+    JSONObject: JSONObjectSchema,
+    LimitStatus: LimitStatusSchema,
+    MatchingTransactionsRestriction: MatchingTransactionsRestrictionSchema,
+    MatchingValuesRestriction: MatchingValuesRestrictionSchema,
+    MccsRestriction: MccsRestrictionSchema,
+    MerchantAcquirerPair: MerchantAcquirerPairSchema,
+    MerchantNamesRestriction: MerchantNamesRestrictionSchema,
+    MerchantsRestriction: MerchantsRestrictionSchema,
+    PaginatedAccountHoldersResponse: PaginatedAccountHoldersResponseSchema,
+    Phone: PhoneSchema,
+    ProcessingTypesRestriction: ProcessingTypesRestrictionSchema,
+    RemediatingAction: RemediatingActionSchema,
+    RestServiceError: RestServiceErrorSchema,
+    RiskScores: RiskScoresSchema,
+    RiskScoresRestriction: RiskScoresRestrictionSchema,
+    SameAmountRestriction: SameAmountRestrictionSchema,
+    SameCounterpartyRestriction: SameCounterpartyRestrictionSchema,
+    ScaExemption: ScaExemptionSchema,
+    ScaInformation: ScaInformationSchema,
+    ScaStatus: ScaStatusSchema,
+    ScheduledPayoutFrequency: ScheduledPayoutFrequencySchema,
+    Scope: ScopeSchema,
+    SettingStatus: SettingStatusSchema,
+    SettingType: SettingTypeSchema,
+    SourceAccountTypesRestriction: SourceAccountTypesRestrictionSchema,
+    StringMatch: StringMatchSchema,
+    Target: TargetSchema,
+    TargetUpdate: TargetUpdateSchema,
+    TimeOfDay: TimeOfDaySchema,
+    TimeOfDayRestriction: TimeOfDayRestrictionSchema,
+    TokenRequestorsRestriction: TokenRequestorsRestrictionSchema,
+    TotalAmountRestriction: TotalAmountRestrictionSchema,
+    TransactionRule: TransactionRuleSchema,
+    TransactionRuleEntityKey: TransactionRuleEntityKeySchema,
+    TransactionRuleInterval: TransactionRuleIntervalSchema,
+    TransactionRuleRestrictions: TransactionRuleRestrictionsSchema,
+    TransactionRulesResponse: TransactionRulesResponseSchema,
+    TransferLimit: TransferLimitSchema,
+    TransferLimitListResponse: TransferLimitListResponseSchema,
+    TransferType: TransferTypeSchema,
+    VerificationDeadline: VerificationDeadlineSchema,
+    VerificationError: VerificationErrorSchema,
+    VerificationErrorRecursive: VerificationErrorRecursiveSchema,
+    WalletProviderAccountScoreRestriction: WalletProviderAccountScoreRestrictionSchema,
+    WalletProviderDeviceScore: WalletProviderDeviceScoreSchema,
+    WalletProviderDeviceType: WalletProviderDeviceTypeSchema,
+    WebhookSetting: WebhookSettingSchema,
+    WebhookSettings: WebhookSettingsSchema,
+  })
+  .get('/balancePlatforms/:balancePlatformId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsIdParams,
+    response: {
+      200: 'BalancePlatform',
+      400: 'RestServiceError',
+      401: 'RestServiceError',
+      403: 'RestServiceError',
+      422: 'RestServiceError',
+      500: 'RestServiceError',
+    },
+    detail: {
+      tags: ['Platform'],
+      summary: 'Get a balance platform',
+      description: 'Returns a balance platform.',
+      operationId: 'get-balancePlatforms-id',
+      security: [{ clientKey: [] }, { BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/accountHolders', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsIdAccountHoldersParams,
+    query: BalanceplatformsModel.getBalancePlatformsIdAccountHoldersQuery,
+    response: {
+      200: 'PaginatedAccountHoldersResponse',
+      400: 'RestServiceError',
+      401: 'RestServiceError',
+      403: 'RestServiceError',
+      422: 'RestServiceError',
+      500: 'RestServiceError',
+    },
+    detail: {
+      tags: ['Platform'],
+      summary: 'Get all account holders under a balance platform',
+      description:
+        'Returns a paginated list of all the account holders that belong to the balance platform. To fetch multiple pages, use the query parameters. \n\nFor example, to limit the page to 5 account holders and to skip the first 20, use `/balancePlatforms/{id}/accountHolders?limit=5&offset=20`.',
+      operationId: 'get-balancePlatforms-id-accountHolders',
+      security: [{ clientKey: [] }, { BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/transactionRules', ({ params }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsIdTransactionRulesParams,
+    response: {
+      200: 'TransactionRulesResponse',
+      400: 'RestServiceError',
+      401: 'RestServiceError',
+      403: 'RestServiceError',
+      422: 'RestServiceError',
+      500: 'RestServiceError',
+    },
+    detail: {
+      tags: ['Platform'],
+      summary: 'Get all transaction rules for a balance platform',
+      description: 'Returns a list of transaction rules associated with a balance platform.',
+      operationId: 'get-balancePlatforms-id-transactionRules',
+      security: [{ clientKey: [] }, { BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/payoutSchedules', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsBalancePlatformIdPayoutSchedulesParams,
+    query: BalanceplatformsModel.getBalancePlatformsBalancePlatformIdPayoutSchedulesQuery,
+    response: {
+      200: 'BalancePlatformConfigurations',
+      401: 'DefaultErrorResponseEntity',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+      500: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Managed payout schedules'],
+      summary: 'Get all managed payout schedules on your balance platform',
+      description:
+        'Returns a list of all the payout schedules that are configured for your balance platform. You can use query parameters to filter the elements that are returned in the list.',
+      operationId: 'get-balancePlatforms-balancePlatformId-payoutSchedules',
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/payoutSchedules/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsBalancePlatformIdPayoutSchedulesIdParams,
+    response: {
+      200: 'BalancePlatformConfiguration',
+      401: 'DefaultErrorResponseEntity',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+      500: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Managed payout schedules'],
+      summary: 'Get a specific managed payout schedule on your balance platform',
+      description:
+        'Returns the specified managed payout schedule configured on your balance platform.',
+      operationId: 'get-balancePlatforms-balancePlatformId-payoutSchedules-id',
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/webhooks/:webhookId/settings', ({ params }) => { throw new Error('Not implemented') }, {
+    params:
+      BalanceplatformsModel.getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsParams,
+    response: {
+      200: 'WebhookSettings',
+      400: 'DefaultErrorResponseEntity',
+      401: 'DefaultErrorResponseEntity',
+      403: 'DefaultErrorResponseEntity',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+      500: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Balances'],
+      summary: 'Get all balance webhook settings',
+      description:
+        'Returns all balance webhook settings configured for triggering [balance webhooks](https://docs.adyen.com/api-explorer/balance-webhooks/latest/post/balanceAccount.balance.updated).',
+      operationId: 'get-balancePlatforms-balancePlatformId-webhooks-webhookId-settings',
+    },
+  })
+  .post(
+    '/balancePlatforms/:balancePlatformId/webhooks/:webhookId/settings',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        BalanceplatformsModel.postBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsParams,
+      body: 'BalanceWebhookSettingInfo',
+      response: {
+        200: 'WebhookSetting',
+        400: 'DefaultErrorResponseEntity',
+        401: 'DefaultErrorResponseEntity',
+        403: 'DefaultErrorResponseEntity',
+        404: 'DefaultErrorResponseEntity',
+        422: 'DefaultErrorResponseEntity',
+        500: 'DefaultErrorResponseEntity',
+      },
+      detail: {
+        tags: ['Balances'],
+        summary: 'Create a balance webhook setting',
+        description:
+          'Configures the criteria for triggering [balance webhooks](https://docs.adyen.com/api-explorer/balance-webhooks/1/post/balancePlatform.balanceAccount.balance.updated).\n\nAdyen sends balance webhooks to notify you of balance changes in your balance platform. They can be triggered when the balance reaches, exceeds, or drops below a specific value in a specific currency.\n\nYou can get notified about balance changes in your entire balance platform, in the balance accounts of a specific user, or a specific balance account. The hierarchy between the webhook settings are based on the following business logic:\n\n* Settings on a higher level apply to all lower level resources (balance platform > account holder > balance acocunt).\n\n* The most granular setting overrides higher level settings (balance account > account holder > balance platform).',
+        operationId: 'post-balancePlatforms-balancePlatformId-webhooks-webhookId-settings',
+      },
+    },
+  )
+  .get(
+    '/balancePlatforms/:balancePlatformId/webhooks/:webhookId/settings/:settingId',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        BalanceplatformsModel.getBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdParams,
+      response: {
+        200: 'WebhookSetting',
+        400: 'DefaultErrorResponseEntity',
+        401: 'DefaultErrorResponseEntity',
+        403: 'DefaultErrorResponseEntity',
+        404: 'DefaultErrorResponseEntity',
+        422: 'DefaultErrorResponseEntity',
+        500: 'DefaultErrorResponseEntity',
+      },
+      detail: {
+        tags: ['Balances'],
+        summary: 'Get a balance webhook setting by id',
+        description:
+          'Returns the details of a specific balance webhook setting configured for triggering [balance webhooks](https://docs.adyen.com/api-explorer/balance-webhooks/latest/post/balanceAccount.balance.updated).',
+        operationId: 'get-balancePlatforms-balancePlatformId-webhooks-webhookId-settings-settingId',
+      },
+    },
+  )
+  .delete(
+    '/balancePlatforms/:balancePlatformId/webhooks/:webhookId/settings/:settingId',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params:
+        BalanceplatformsModel.deleteBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdParams,
+      response: {
+        204: t.Void(),
+        400: 'DefaultErrorResponseEntity',
+        401: 'DefaultErrorResponseEntity',
+        403: 'DefaultErrorResponseEntity',
+        404: 'DefaultErrorResponseEntity',
+        422: 'DefaultErrorResponseEntity',
+        500: 'DefaultErrorResponseEntity',
+      },
+      detail: {
+        tags: ['Balances'],
+        summary: 'Delete a balance webhook setting by id',
+        description:
+          'Deletes a balance webhook setting that contains the conditions for triggering [balance webhooks](https://docs.adyen.com/api-explorer/balance-webhooks/latest/post/balanceAccount.balance.updated).',
+        operationId:
+          'delete-balancePlatforms-balancePlatformId-webhooks-webhookId-settings-settingId',
+      },
+    },
+  )
+  .patch(
+    '/balancePlatforms/:balancePlatformId/webhooks/:webhookId/settings/:settingId',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params:
+        BalanceplatformsModel.patchBalancePlatformsBalancePlatformIdWebhooksWebhookIdSettingsSettingIdParams,
+      body: 'BalanceWebhookSettingInfoUpdate',
+      response: {
+        200: 'WebhookSetting',
+        400: 'DefaultErrorResponseEntity',
+        401: 'DefaultErrorResponseEntity',
+        403: 'DefaultErrorResponseEntity',
+        404: 'DefaultErrorResponseEntity',
+        422: 'DefaultErrorResponseEntity',
+        500: 'DefaultErrorResponseEntity',
+      },
+      detail: {
+        tags: ['Balances'],
+        summary: 'Update a balance webhook setting by id',
+        description:
+          'Updates the conditions the balance change needs to meet for Adyen to send a [balance webhook](https://docs.adyen.com/api-explorer/balance-webhooks/latest/post/balanceAccount.balance.updated).',
+        operationId:
+          'patch-balancePlatforms-balancePlatformId-webhooks-webhookId-settings-settingId',
+      },
+    },
+  )
+  .get('/balancePlatforms/:balancePlatformId/transferLimits', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsIdTransferLimitsParams,
+    query: BalanceplatformsModel.getBalancePlatformsIdTransferLimitsQuery,
+    response: {
+      200: 'TransferLimitListResponse',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Transfer limits - balance platform level'],
+      summary: 'Filter and view the transfer limits',
+      description:
+        "Filter and view the transfer limits configured for your balance platform using the balance platform's unique `id` and the available query parameters.\n",
+      operationId: 'get-balancePlatforms-id-transferLimits',
+    },
+  })
+  .post('/balancePlatforms/:balancePlatformId/transferLimits', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.postBalancePlatformsIdTransferLimitsParams,
+    body: 'CreateTransferLimitRequest',
+    response: {
+      200: 'TransferLimit',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Transfer limits - balance platform level'],
+      summary: 'Create a transfer limit',
+      description:
+        'Create a transfer limit for your balance platform using the unique `id` of your balance platform.\n',
+      operationId: 'post-balancePlatforms-id-transferLimits',
+    },
+  })
+  .get('/balancePlatforms/:balancePlatformId/transferLimits/:transferLimitId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: BalanceplatformsModel.getBalancePlatformsIdTransferLimitsTransferLimitIdParams,
+    response: {
+      200: 'TransferLimit',
+      404: 'DefaultErrorResponseEntity',
+      422: 'DefaultErrorResponseEntity',
+    },
+    detail: {
+      tags: ['Transfer limits - balance platform level'],
+      summary: 'Get the details of a transfer limit',
+      description: 'Get the details of a transfer limit using its unique `transferLimitId`.\n',
+      operationId: 'get-balancePlatforms-id-transferLimits-transferLimitId',
+    },
+  })
+  .delete(
+    '/balancePlatforms/:balancePlatformId/transferLimits/:transferLimitId',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: BalanceplatformsModel.deleteBalancePlatformsIdTransferLimitsTransferLimitIdParams,
+      response: {
+        204: t.Void(),
+        404: 'DefaultErrorResponseEntity',
+        422: 'DefaultErrorResponseEntity',
+      },
+      detail: {
+        tags: ['Transfer limits - balance platform level'],
+        summary: 'Delete a scheduled or pending transfer limit',
+        description:
+          'Delete a scheduled or pending transfer limit using its unique `transferLimitId`. You cannot delete an active limit.\n',
+        operationId: 'delete-balancePlatforms-id-transferLimits-transferLimitId',
+      },
+    },
+  )

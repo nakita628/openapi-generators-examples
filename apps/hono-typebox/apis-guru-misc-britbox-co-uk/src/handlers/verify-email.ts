@@ -1,0 +1,28 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type } from 'typebox'
+
+export const verifyEmailHandler = new Hono().post(
+  '/verify-email',
+  tbValidator(
+    'query',
+    Type.Object({
+      ff: Type.Optional(
+        Type.Array(
+          Type.Union([
+            Type.Literal('all'),
+            Type.Literal('idp'),
+            Type.Literal('ldp'),
+            Type.Literal('hb'),
+            Type.Literal('rpt'),
+            Type.Literal('cas'),
+            Type.Literal('lrl'),
+            Type.Literal('cd'),
+          ]),
+        ),
+      ),
+      lang: Type.Optional(Type.String()),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

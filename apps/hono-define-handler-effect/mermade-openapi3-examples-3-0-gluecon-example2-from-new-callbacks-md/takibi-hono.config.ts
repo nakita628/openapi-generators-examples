@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Example of links with callbacks 0.9.0, official OpenAPI spec:
+// https://github.com/Mermade/openapi3-examples/blob/9c2997e1a25919a8182080cc43a4db06d2dc775d/3.0/pass/gluecon/example2_from_._New_callbacks.md.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.0/pass/gluecon/example2_from_._New_callbacks.md.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

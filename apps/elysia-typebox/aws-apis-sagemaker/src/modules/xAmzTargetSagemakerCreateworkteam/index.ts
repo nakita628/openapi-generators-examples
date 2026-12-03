@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  ClientIdSchema,
+  CognitoMemberDefinitionSchema,
+  CognitoUserGroupSchema,
+  CognitoUserPoolSchema,
+  CreateWorkteamRequestSchema,
+  CreateWorkteamResponseSchema,
+  GroupSchema,
+  GroupsSchema,
+  MemberDefinitionSchema,
+  MemberDefinitionsSchema,
+  NotificationConfigurationSchema,
+  NotificationTopicArnSchema,
+  OidcMemberDefinitionSchema,
+  ResourceInUseSchema,
+  ResourceLimitExceededSchema,
+  String200Schema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  WorkforceNameSchema,
+  WorkteamArnSchema,
+  WorkteamNameSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerCreateworkteamModel } from './model'
+
+export const xAmzTargetSagemakerCreateworkteam = new Elysia()
+  .model({
+    ClientId: ClientIdSchema,
+    CognitoMemberDefinition: CognitoMemberDefinitionSchema,
+    CognitoUserGroup: CognitoUserGroupSchema,
+    CognitoUserPool: CognitoUserPoolSchema,
+    CreateWorkteamRequest: CreateWorkteamRequestSchema,
+    CreateWorkteamResponse: CreateWorkteamResponseSchema,
+    Group: GroupSchema,
+    Groups: GroupsSchema,
+    MemberDefinition: MemberDefinitionSchema,
+    MemberDefinitions: MemberDefinitionsSchema,
+    NotificationConfiguration: NotificationConfigurationSchema,
+    NotificationTopicArn: NotificationTopicArnSchema,
+    OidcMemberDefinition: OidcMemberDefinitionSchema,
+    ResourceInUse: ResourceInUseSchema,
+    ResourceLimitExceeded: ResourceLimitExceededSchema,
+    String200: String200Schema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    WorkforceName: WorkforceNameSchema,
+    WorkteamArn: WorkteamArnSchema,
+    WorkteamName: WorkteamNameSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.CreateWorkteam', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerCreateworkteamModel.CreateWorkteamHeaders,
+    body: 'CreateWorkteamRequest',
+    response: { 200: 'CreateWorkteamResponse', 480: 'ResourceInUse', 481: 'ResourceLimitExceeded' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates a new work team for labeling your data. A work team is defined by one or more Amazon Cognito user pools. You must first create the user pools before you can create a work team.</p> <p>You cannot create more than 25 work teams in an account and region.</p>',
+      operationId: 'CreateWorkteam',
+    },
+  })

@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const indexPhpHandler = new Hono()
+  .post(
+    '/index.php/ocm/shares',
+    sValidator(
+      'json',
+      type({
+        shareWith: type('string').describe('The user who the share will be shared with'),
+        name: type('string').describe('The resource name (e.g. document.odt)'),
+        'description?': type('string | null').describe('Share description'),
+        providerId: type('string').describe('Resource UID on the provider side'),
+        owner: type('string').describe('Provider specific UID of the user who owns the resource'),
+        'ownerDisplayName?': type('string | null').describe(
+          'Display name of the user who shared the item',
+        ),
+        'sharedBy?': type('string | null').describe(
+          'Provider specific UID of the user who shared the resource',
+        ),
+        'sharedByDisplayName?': type('string | null').describe(
+          'Display name of the user who shared the resource',
+        ),
+        protocol: type({
+          name: 'string',
+          'options?': type({ '[string]': type({}) }),
+          'webdav?': type({ '[string]': type({}) }),
+        }).describe(
+          "Legacy format: ['name' => 'webdav', 'options' => ['sharedSecret' => '...', 'permissions' => '...']], new single-protocol format: ['name' => 'webdav', 'webdav' => ['uri' => '...', 'sharedSecret' => '...', 'permissions' => [...]]], or multi-protocol envelope per OCM spec: ['name' => 'multi', 'webdav' => ['sharedSecret' => '...', ...], 'webapp' => [...]]",
+        ),
+        shareType: type('string').describe("'group' or 'user' share"),
+        resourceType: type('string').describe("'file', 'calendar',..."),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/index.php/ocm/notifications',
+    sValidator(
+      'json',
+      type({
+        notificationType: type('string').describe('Notification type, e.g. SHARE_ACCEPTED'),
+        resourceType: type('string').describe('calendar, file, contact,...'),
+        'providerId?': type('string | null').describe('ID of the share'),
+        'notification?': type(type({ '[string]': type({}) }))
+          .or('null')
+          .describe('The actual payload of the notification'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

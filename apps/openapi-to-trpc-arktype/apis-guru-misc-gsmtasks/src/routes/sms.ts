@@ -1,0 +1,285 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { EmailStateEnumSchema, PaginatedSMSListSchema, SMSSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const smsRouter = t.router({
+  getSms: t.procedure
+    .input(
+      type({
+        'account?': 'string',
+        'alphanumeric_sender_id?': 'string',
+        'alphanumeric_sender_id__icontains?': 'string',
+        'created_at__date?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'created_at__date_or_isnull?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'created_at__gt?': 'string',
+        'created_at__gt_or_isnull?': 'string',
+        'created_at__gte?': 'string',
+        'created_at__gte_or_isnull?': 'string',
+        'created_at__lt?': 'string',
+        'created_at__lt_or_isnull?': 'string',
+        'created_at__lte?': 'string',
+        'created_at__lte_or_isnull?': 'string',
+        'cursor?': 'number.integer',
+        'failed_at__date?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'failed_at__date_or_isnull?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'failed_at__gt?': 'string',
+        'failed_at__gt_or_isnull?': 'string',
+        'failed_at__gte?': 'string',
+        'failed_at__gte_or_isnull?': 'string',
+        'failed_at__lt?': 'string',
+        'failed_at__lt_or_isnull?': 'string',
+        'failed_at__lte?': 'string',
+        'failed_at__lte_or_isnull?': 'string',
+        'format?': "'json' | 'xlsx'",
+        'id?': 'string',
+        'message?': 'string',
+        'message__icontains?': 'string',
+        'ordering?': 'string',
+        'page_size?': 'number.integer',
+        'phone?': 'string',
+        'phone__icontains?': 'string',
+        'price?': 'string',
+        'price__gt?': 'string',
+        'price__gte?': 'string',
+        'price__lt?': 'string',
+        'price__lte?': 'string',
+        'provider?': "'twilio' | 'smsapi'",
+        'provider__in?': 'string',
+        'received_at__date?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'received_at__date_or_isnull?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'received_at__gt?': 'string',
+        'received_at__gt_or_isnull?': 'string',
+        'received_at__gte?': 'string',
+        'received_at__gte_or_isnull?': 'string',
+        'received_at__lt?': 'string',
+        'received_at__lt_or_isnull?': 'string',
+        'received_at__lte?': 'string',
+        'received_at__lte_or_isnull?': 'string',
+        'search?': 'string',
+        'segments_count?': 'string',
+        'segments_count__gt?': 'string',
+        'segments_count__gte?': 'string',
+        'segments_count__lt?': 'string',
+        'segments_count__lte?': 'string',
+        'sent_at__date?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'sent_at__date_or_isnull?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'sent_at__gt?': 'string',
+        'sent_at__gt_or_isnull?': 'string',
+        'sent_at__gte?': 'string',
+        'sent_at__gte_or_isnull?': 'string',
+        'sent_at__lt?': 'string',
+        'sent_at__lt_or_isnull?': 'string',
+        'sent_at__lte?': 'string',
+        'sent_at__lte_or_isnull?': 'string',
+        'state?': "'queued' | 'over_quota' | 'sent' | 'failed' | 'received'",
+        'state__in?': 'string',
+        'updated_at__date?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'updated_at__date_or_isnull?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+        'updated_at__gt?': 'string',
+        'updated_at__gt_or_isnull?': 'string',
+        'updated_at__gte?': 'string',
+        'updated_at__gte_or_isnull?': 'string',
+        'updated_at__lt?': 'string',
+        'updated_at__lt_or_isnull?': 'string',
+        'updated_at__lte?': 'string',
+        'updated_at__lte_or_isnull?': 'string',
+      }),
+    )
+    .output(PaginatedSMSListSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postSms: t.procedure
+    .input(
+      type({
+        'format?': "'json' | 'xlsx'",
+        account: 'string.url',
+        'alphanumeric_sender_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 20 || ctx.mustBe('at most 20 characters'),
+        ),
+        created_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'error?': 'string | null',
+        'external_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 34 || ctx.mustBe('at most 34 characters'),
+        ),
+        failed_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        id: 'string.uuid',
+        'message?': 'string | null',
+        notification: 'string.url',
+        phone: type('string').narrow(
+          (data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'),
+        ),
+        received_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'segments_count?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+        sender: 'string.url',
+        sent_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        state: EmailStateEnumSchema,
+        url: 'string.url',
+      }),
+    )
+    .output(SMSSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getSmsId: t.procedure
+    .input(type({ 'format?': "'json' | 'xlsx'", id: 'string.uuid' }))
+    .output(SMSSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putSmsId: t.procedure
+    .input(
+      type({
+        'format?': "'json' | 'xlsx'",
+        id: 'string.uuid',
+        account: 'string.url',
+        'alphanumeric_sender_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 20 || ctx.mustBe('at most 20 characters'),
+        ),
+        created_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'error?': 'string | null',
+        'external_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 34 || ctx.mustBe('at most 34 characters'),
+        ),
+        failed_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'message?': 'string | null',
+        notification: 'string.url',
+        phone: type('string').narrow(
+          (data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'),
+        ),
+        received_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'segments_count?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+        sender: 'string.url',
+        sent_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        state: EmailStateEnumSchema,
+        url: 'string.url',
+      }),
+    )
+    .output(SMSSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteSmsId: t.procedure
+    .input(type({ 'format?': "'json' | 'xlsx'", id: 'string.uuid' }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchSmsId: t.procedure
+    .input(
+      type({
+        'format?': "'json' | 'xlsx'",
+        id: 'string.uuid',
+        'account?': 'string.url',
+        'alphanumeric_sender_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 20 || ctx.mustBe('at most 20 characters'),
+        ),
+        'created_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'error?': 'string | null',
+        'external_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 34 || ctx.mustBe('at most 34 characters'),
+        ),
+        'failed_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'message?': 'string | null',
+        'notification?': 'string.url',
+        'phone?': type('string').narrow(
+          (data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'),
+        ),
+        'received_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'segments_count?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+        'sender?': 'string.url',
+        'sent_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'state?': EmailStateEnumSchema,
+        'url?': 'string.url',
+      }),
+    )
+    .output(SMSSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postSmsIdResend: t.procedure
+    .input(
+      type({
+        'format?': "'json' | 'xlsx'",
+        id: 'string.uuid',
+        account: 'string.url',
+        'alphanumeric_sender_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 20 || ctx.mustBe('at most 20 characters'),
+        ),
+        created_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'error?': 'string | null',
+        'external_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 34 || ctx.mustBe('at most 34 characters'),
+        ),
+        failed_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'message?': 'string | null',
+        notification: 'string.url',
+        phone: type('string').narrow(
+          (data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'),
+        ),
+        received_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'segments_count?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+        sender: 'string.url',
+        sent_at: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        state: EmailStateEnumSchema,
+        url: 'string.url',
+      }),
+    )
+    .output(SMSSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,62 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+
+export const rootHandler = new Hono().get(
+  '/',
+  describeRoute({
+    description: "Geolocate user's location information via IP address",
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            examples: {
+              '0': {
+                value:
+                  '{"ip":"8.8.8.8","country_code":"US","country_name":"United States of America","region_name":"California","city_name":"Mountain View","latitude":37.405992,"longitude":-122.078515,"zip_code":"94043","time_zone":"-07:00","asn":"15169","as":"Google LLC","isp":"Google LLC","domain":"google.com","net_speed":"T1","idd_code":"1","area_code":"650","weather_station_code":"USCA0746","weather_station_name":"Mountain View","mcc":"-","mnc":"-","mobile_brand":"-","elevation":32,"usage_type":"DCH","address_type":"Anycast","continent":{"name":"North America","code":"NA","hemisphere":["north","west"],"translation":{"lang":"ko","value":"북아메리카"}},"country":{"name":"United States of America","alpha3_code":"USA","numeric_code":840,"demonym":"Americans","flag":"https://cdn.ip2location.io/assets/img/flags/us.png","capital":"Washington, D.C.","total_area":9826675,"population":331002651,"currency":{"code":"USD","name":"United States Dollar","symbol":"$"},"language":{"code":"EN","name":"English"},"tld":"us","translation":{"lang":"ko","value":"미국"}},"region":{"name":"California","code":"US-CA","translation":{"lang":"ko","value":"캘리포니아주"}},"city":{"name":"Mountain View","translation":{"lang":null,"value":null}},"time_zone_info":{"olson":"America/Los_Angeles","current_time":"2022-05-09T23:37:36-07:00","gmt_offset":-25200,"is_dst":true,"sunrise":"06:03","sunset":"20:06"},"geotargeting":{"metro":"807"},"ads_category":"IAB19","ads_category_name":"Technology & Computing","is_proxy":false,"proxy":{"last_seen":9,"proxy_type":"DCH","threat":"-","provider":"-"}}',
+              },
+            },
+          },
+        },
+        description: 'Get response from IP lookup',
+      },
+    },
+  }),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        key: Schema.String,
+        ip: Schema.String.annotate({ jsonSchemaExamples: ['8.8.8.8'] }),
+        format: Schema.optionalKey(Schema.Literals(['json', 'xml'])),
+        lang: Schema.optionalKey(
+          Schema.Literals([
+            'ar',
+            'cs',
+            'da',
+            'de',
+            'en',
+            'es',
+            'et',
+            'fi',
+            'fr',
+            'ga',
+            'it',
+            'ja',
+            'ko',
+            'ms',
+            'nl',
+            'pt',
+            'ru',
+            'sv',
+            'tr',
+            'vi',
+            'zh-cn',
+            'zh-tw',
+          ]),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

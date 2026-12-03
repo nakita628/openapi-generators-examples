@@ -1,0 +1,475 @@
+import { Elysia, t } from 'elysia'
+import {
+  CPUCountSchema,
+  ConnectSandboxSchema,
+  DiskSizeMBSchema,
+  EnvVarsSchema,
+  EnvdUnresponsiveAtPauseSchema,
+  EnvdVersionSchema,
+  ErrorSchema,
+  ListedSandboxSchema,
+  LogLevelSchema,
+  McpSchema,
+  MemoryMBSchema,
+  NewSandboxSchema,
+  ResumedSandboxSchema,
+  SandboxSchema,
+  SandboxAutoResumeConfigSchema,
+  SandboxAutoResumeEnabledSchema,
+  SandboxDetailSchema,
+  SandboxEgressProxyConfigSchema,
+  SandboxEgressProxyTLSConfigSchema,
+  SandboxForkRequestSchema,
+  SandboxForkResultSchema,
+  SandboxIamSchema,
+  SandboxIamTokenSchema,
+  SandboxIamTokensSchema,
+  SandboxLifecycleSchema,
+  SandboxLogSchema,
+  SandboxLogEntrySchema,
+  SandboxLogsSchema,
+  SandboxMetadataSchema,
+  SandboxMetricSchema,
+  SandboxNetworkConfigSchema,
+  SandboxNetworkRuleSchema,
+  SandboxNetworkTransformSchema,
+  SandboxNetworkUpdateConfigSchema,
+  SandboxOnTimeoutSchema,
+  SandboxPauseModeSchema,
+  SandboxPauseRequestSchema,
+  SandboxPausedRetentionRequestSchema,
+  SandboxPausedRetentionSecondsSchema,
+  SandboxRefreshRequestSchema,
+  SandboxSnapshotRequestSchema,
+  SandboxStateSchema,
+  SandboxTimeoutRequestSchema,
+  SandboxVolumeMountSchema,
+  SandboxesWithMetricsSchema,
+  SnapshotInfoSchema,
+} from '../../components/schemas'
+import { SandboxesModel } from './model'
+
+export const sandboxes = new Elysia()
+  .model({
+    CPUCount: CPUCountSchema,
+    ConnectSandbox: ConnectSandboxSchema,
+    DiskSizeMB: DiskSizeMBSchema,
+    EnvVars: EnvVarsSchema,
+    EnvdUnresponsiveAtPause: EnvdUnresponsiveAtPauseSchema,
+    EnvdVersion: EnvdVersionSchema,
+    Error: ErrorSchema,
+    ListedSandbox: ListedSandboxSchema,
+    LogLevel: LogLevelSchema,
+    Mcp: McpSchema,
+    MemoryMB: MemoryMBSchema,
+    NewSandbox: NewSandboxSchema,
+    ResumedSandbox: ResumedSandboxSchema,
+    Sandbox: SandboxSchema,
+    SandboxAutoResumeConfig: SandboxAutoResumeConfigSchema,
+    SandboxAutoResumeEnabled: SandboxAutoResumeEnabledSchema,
+    SandboxDetail: SandboxDetailSchema,
+    SandboxEgressProxyConfig: SandboxEgressProxyConfigSchema,
+    SandboxEgressProxyTLSConfig: SandboxEgressProxyTLSConfigSchema,
+    SandboxForkRequest: SandboxForkRequestSchema,
+    SandboxForkResult: SandboxForkResultSchema,
+    SandboxIam: SandboxIamSchema,
+    SandboxIamToken: SandboxIamTokenSchema,
+    SandboxIamTokens: SandboxIamTokensSchema,
+    SandboxLifecycle: SandboxLifecycleSchema,
+    SandboxLog: SandboxLogSchema,
+    SandboxLogEntry: SandboxLogEntrySchema,
+    SandboxLogs: SandboxLogsSchema,
+    SandboxMetadata: SandboxMetadataSchema,
+    SandboxMetric: SandboxMetricSchema,
+    SandboxNetworkConfig: SandboxNetworkConfigSchema,
+    SandboxNetworkRule: SandboxNetworkRuleSchema,
+    SandboxNetworkTransform: SandboxNetworkTransformSchema,
+    SandboxNetworkUpdateConfig: SandboxNetworkUpdateConfigSchema,
+    SandboxOnTimeout: SandboxOnTimeoutSchema,
+    SandboxPauseMode: SandboxPauseModeSchema,
+    SandboxPauseRequest: SandboxPauseRequestSchema,
+    SandboxPausedRetentionRequest: SandboxPausedRetentionRequestSchema,
+    SandboxPausedRetentionSeconds: SandboxPausedRetentionSecondsSchema,
+    SandboxRefreshRequest: SandboxRefreshRequestSchema,
+    SandboxSnapshotRequest: SandboxSnapshotRequestSchema,
+    SandboxState: SandboxStateSchema,
+    SandboxTimeoutRequest: SandboxTimeoutRequestSchema,
+    SandboxVolumeMount: SandboxVolumeMountSchema,
+    SandboxesWithMetrics: SandboxesWithMetricsSchema,
+    SnapshotInfo: SnapshotInfoSchema,
+  })
+  .get('/sandboxes', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SandboxesModel.getSandboxesQuery,
+    response: {
+      200: SandboxesModel.getSandboxesResponse200,
+      400: 'Error',
+      401: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'List running sandboxes',
+      description:
+        'List all running sandboxes. Returns 400 when more than 5000 running sandboxes match; use GET /v2/sandboxes to page through them.',
+      operationId: 'getSandboxes',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'NewSandbox',
+    response: {
+      201: 'Sandbox',
+      400: 'Error',
+      401: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+      504: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Create sandbox',
+      description:
+        'Create a sandbox from the template. All system communication with the sandbox is secured. Use POST /v2/sandboxes instead.',
+      operationId: 'postSandboxes',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .get('/sandboxes/metrics', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SandboxesModel.getSandboxesMetricsQuery,
+    response: {
+      200: 'SandboxesWithMetrics',
+      400: 'Error',
+      401: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'List sandbox metrics',
+      description: 'List metrics for given sandboxes',
+      operationId: 'getSandboxesMetrics',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .get('/sandboxes/:sandboxID/logs', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.getSandboxesBySandboxIDLogsParams,
+    query: SandboxesModel.getSandboxesBySandboxIDLogsQuery,
+    response: { 200: 'SandboxLogs', 401: 'Error', 404: 'Error', 429: 'Error', 500: 'Error' },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Sandbox logs',
+      description: 'Get sandbox logs. Use /v2/sandboxes/{sandboxID}/logs instead.',
+      operationId: 'getSandboxesBySandboxIDLogs',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .get('/sandboxes/:sandboxID', ({ params }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.getSandboxesBySandboxIDParams,
+    response: { 200: 'SandboxDetail', 401: 'Error', 404: 'Error', 429: 'Error', 500: 'Error' },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Sandbox',
+      description: 'Get a sandbox by id',
+      operationId: 'getSandboxesBySandboxID',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .delete('/sandboxes/:sandboxID', ({ params }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.deleteSandboxesBySandboxIDParams,
+    response: {
+      204: t.Void(),
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Kill sandbox',
+      description: 'Kill a sandbox',
+      operationId: 'deleteSandboxesBySandboxID',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .get('/sandboxes/:sandboxID/metrics', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.getSandboxesBySandboxIDMetricsParams,
+    query: SandboxesModel.getSandboxesBySandboxIDMetricsQuery,
+    response: {
+      200: SandboxesModel.getSandboxesBySandboxIDMetricsResponse200,
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Sandbox metrics',
+      description: 'Get sandbox metrics',
+      operationId: 'getSandboxesBySandboxIDMetrics',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/pause', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDPauseParams,
+    body: 'SandboxPauseRequest',
+    response: {
+      204: t.Void(),
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Pause sandbox',
+      description:
+        'Pause the sandbox. Answers 503 and leaves the sandbox running when it cannot be paused right now: its node is busy, it is being snapshotted, or `requireHealthyGuest` was set and the sandbox guest agent is not responding; retry later.',
+      operationId: 'postSandboxesBySandboxIDPause',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/resume', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDResumeParams,
+    body: 'ResumedSandbox',
+    response: {
+      201: 'Sandbox',
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+      504: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Resume sandbox',
+      description:
+        'Resume the sandbox. Answers 409 when the sandbox is already running, or when its snapshot was taken while the sandbox guest agent was not responding and a plain resume would restore that memory (error_code sandbox_snapshot_guest_agent_unresponsive); resume such a sandbox without memory (`memory: false`).',
+      operationId: 'postSandboxesBySandboxIDResume',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/fork', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDForkParams,
+    body: 'SandboxForkRequest',
+    response: {
+      201: SandboxesModel.postSandboxesBySandboxIDForkResponse201,
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Fork sandbox',
+      description:
+        'Fork the sandbox: checkpoint the running sandbox in place (it is briefly paused, snapshotted with its full memory state, and resumed on its node, keeping its ID and expiration untouched) and create count new sandboxes from that snapshot. Returns one result per requested fork, each carrying either the created sandbox or the error that prevented it from starting. A non-201 status means the request failed before any fork was attempted.',
+      operationId: 'postSandboxesBySandboxIDFork',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/connect', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDConnectParams,
+    body: 'ConnectSandbox',
+    response: {
+      200: 'Sandbox',
+      201: 'Sandbox',
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+      504: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Connect sandbox',
+      description:
+        "Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is only extended. Use POST /v2/sandboxes/{sandboxID}/connect instead. Answers 409 with error_code sandbox_snapshot_guest_agent_unresponsive when the paused sandbox's snapshot was taken while its guest agent was not responding and the request did not ask for `memory: false`.",
+      operationId: 'postSandboxesBySandboxIDConnect',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/timeout', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDTimeoutParams,
+    body: 'SandboxTimeoutRequest',
+    response: { 204: t.Void(), 401: 'Error', 404: 'Error', 429: 'Error', 500: 'Error' },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Set sandbox timeout',
+      description:
+        'Set the timeout for the sandbox. The sandbox will expire x seconds from the time of the request. Calling this method multiple times overwrites the TTL, each time using the current timestamp as the starting point to measure the timeout duration.',
+      operationId: 'postSandboxesBySandboxIDTimeout',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .put('/sandboxes/:sandboxID/paused-retention', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.putSandboxesBySandboxIDPausedRetentionParams,
+    body: 'SandboxPausedRetentionRequest',
+    response: {
+      204: t.Void(),
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Set the paused sandbox retention',
+      description:
+        "Replace the sandbox's paused retention (pausedRetentionSeconds); null removes it. For a paused sandbox the clock restarts: expiresAt becomes the time of the request plus the new retention, or null when the retention is removed. A running sandbox keeps the new retention for when its current run ends.",
+      operationId: 'putSandboxesBySandboxIDPausedRetention',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .put('/sandboxes/:sandboxID/network', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.putSandboxesBySandboxIDNetworkParams,
+    body: 'SandboxNetworkUpdateConfig',
+    response: {
+      204: t.Void(),
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      429: 'Error',
+      500: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Update sandbox network',
+      description:
+        'Update the network configuration for a running sandbox. Replaces the current egress rules with the provided configuration. Omitting field clears it.',
+      operationId: 'putSandboxesBySandboxIDNetwork',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/refreshes', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDRefreshesParams,
+    body: 'SandboxRefreshRequest',
+    response: { 204: t.Void(), 401: 'Error', 404: 'Error', 429: 'Error' },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Refresh sandbox',
+      description: 'Refresh the sandbox extending its time to live',
+      operationId: 'postSandboxesBySandboxIDRefreshes',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })
+  .post('/sandboxes/:sandboxID/snapshots', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: SandboxesModel.postSandboxesBySandboxIDSnapshotsParams,
+    headers: SandboxesModel.postSandboxesBySandboxIDSnapshotsHeaders,
+    body: 'SandboxSnapshotRequest',
+    response: {
+      201: 'SnapshotInfo',
+      400: 'Error',
+      401: 'Error',
+      404: 'Error',
+      409: 'Error',
+      422: 'Error',
+      429: 'Error',
+      500: 'Error',
+      503: 'Error',
+    },
+    detail: {
+      tags: ['sandboxes'],
+      summary: 'Create snapshot',
+      description:
+        "Create a persistent snapshot from the sandbox's current state. Snapshots can be used to create new sandboxes and persist beyond the original sandbox's lifetime.",
+      operationId: 'postSandboxesBySandboxIDSnapshots',
+      security: [
+        { ApiKeyAuth: [] },
+        { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+        { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+        { AdminJWTAuth: [], AdminTeamAuth: [] },
+      ],
+    },
+  })

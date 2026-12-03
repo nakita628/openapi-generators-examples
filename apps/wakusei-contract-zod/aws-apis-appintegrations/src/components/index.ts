@@ -1,0 +1,974 @@
+import * as z from 'zod'
+
+export const ArnSchema = z
+  .string()
+  .regex(
+    /^arn:aws:[A-Za-z0-9][A-Za-z0-9_\/.-]{0,62}:[A-Za-z0-9_\/.-]{0,63}:[A-Za-z0-9_\/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_\/+=,@.-]{0,1023}$/,
+  )
+  .min(1)
+  .max(2048)
+
+export type ArnSchema = z.infer<typeof ArnSchema>
+
+export const UUIDSchema = z
+  .string()
+  .regex(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
+
+export type UUIDSchema = z.infer<typeof UUIDSchema>
+
+export const NameSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9\/\._\-]+$/)
+  .min(1)
+  .max(255)
+
+export type NameSchema = z.infer<typeof NameSchema>
+
+export const DescriptionSchema = z.string().regex(/.*/).min(1).max(1000)
+
+export type DescriptionSchema = z.infer<typeof DescriptionSchema>
+
+export const NonBlankStringSchema = z
+  .string()
+  .regex(/.*\S.*/)
+  .min(1)
+  .max(255)
+
+export type NonBlankStringSchema = z.infer<typeof NonBlankStringSchema>
+
+export const SourceURISchema = z
+  .string()
+  .regex(
+    /^(\w+\:\/\/[\w.-]+[\w\/!@#+=.-]+$)|(\w+\:\/\/[\w.-]+[\w\/!@#+=.-]+[\w\/!@#+=.-]+[\w\/!@#+=.,-]+$)/,
+  )
+  .min(1)
+  .max(1000)
+
+export type SourceURISchema = z.infer<typeof SourceURISchema>
+
+export const ObjectSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9\/\._\-]+$/)
+  .min(1)
+  .max(255)
+
+export type ObjectSchema = z.infer<typeof ObjectSchema>
+
+export const ScheduleConfigurationSchema = z
+  .object({
+    FirstExecutionFrom: z
+      .intersection(
+        NonBlankStringSchema,
+        z
+          .any()
+          .meta({
+            description:
+              'The start date for objects to import in the first flow run as an Unix/epoch timestamp in milliseconds or in ISO-8601 format.',
+          }),
+      )
+      .exactOptional(),
+    Object: z
+      .intersection(
+        ObjectSchema,
+        z.any().meta({ description: 'The name of the object to pull from the data source.' }),
+      )
+      .exactOptional(),
+    ScheduleExpression: z.intersection(
+      NonBlankStringSchema,
+      z.any().meta({ description: 'How often the data should be pulled from data source.' }),
+    ),
+  })
+  .meta({ description: 'The name of the data and how often it should be pulled from the source.' })
+
+export type ScheduleConfigurationSchema = z.infer<typeof ScheduleConfigurationSchema>
+
+export const TagValueSchema = z.string().max(256)
+
+export type TagValueSchema = z.infer<typeof TagValueSchema>
+
+export const TagMapSchema = z.record(z.string(), TagValueSchema)
+
+export type TagMapSchema = z.infer<typeof TagMapSchema>
+
+export const IdempotencyTokenSchema = z.string().regex(/.*/).min(1).max(2048)
+
+export type IdempotencyTokenSchema = z.infer<typeof IdempotencyTokenSchema>
+
+export const NonBlankLongStringSchema = z
+  .string()
+  .regex(/.*\S.*/)
+  .min(1)
+  .max(200)
+
+export type NonBlankLongStringSchema = z.infer<typeof NonBlankLongStringSchema>
+
+export const FolderListSchema = z.array(NonBlankLongStringSchema).min(1).max(10)
+
+export type FolderListSchema = z.infer<typeof FolderListSchema>
+
+export const FieldsSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9\/\._\-]+$/)
+  .min(1)
+  .max(255)
+
+export type FieldsSchema = z.infer<typeof FieldsSchema>
+
+export const FieldsListSchema = z.array(FieldsSchema).min(1).max(2048)
+
+export type FieldsListSchema = z.infer<typeof FieldsListSchema>
+
+export const FieldsMapSchema = z.record(z.string(), FieldsListSchema)
+
+export type FieldsMapSchema = z.infer<typeof FieldsMapSchema>
+
+export const FileConfigurationSchema = z
+  .object({
+    Folders: z.intersection(
+      FolderListSchema,
+      z
+        .any()
+        .meta({
+          description: 'Identifiers for the source folders to pull all files from recursively.',
+        }),
+    ),
+    Filters: z
+      .intersection(
+        FieldsMapSchema,
+        z
+          .any()
+          .meta({ description: 'Restrictions for what files should be pulled from the source.' }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'The configuration for what files should be pulled from the source.' })
+
+export type FileConfigurationSchema = z.infer<typeof FileConfigurationSchema>
+
+export const ObjectConfigurationSchema = z
+  .record(z.string(), FieldsMapSchema)
+  .meta({ description: 'The configuration for what data should be pulled from the source.' })
+
+export type ObjectConfigurationSchema = z.infer<typeof ObjectConfigurationSchema>
+
+export const CreateDataIntegrationResponseSchema = z.object({
+  Arn: z
+    .intersection(ArnSchema, z.any().meta({ description: 'The Amazon Resource Name (ARN)' }))
+    .exactOptional(),
+  Id: z
+    .intersection(UUIDSchema, z.any().meta({ description: 'A unique identifier.' }))
+    .exactOptional(),
+  Name: z
+    .intersection(NameSchema, z.any().meta({ description: 'The name of the DataIntegration.' }))
+    .exactOptional(),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'A description of the DataIntegration.' }),
+    )
+    .exactOptional(),
+  KmsKey: z
+    .intersection(
+      NonBlankStringSchema,
+      z.any().meta({ description: 'The KMS key for the DataIntegration.' }),
+    )
+    .exactOptional(),
+  SourceURI: z
+    .intersection(SourceURISchema, z.any().meta({ description: 'The URI of the data source.' }))
+    .exactOptional(),
+  ScheduleConfiguration: z
+    .intersection(
+      ScheduleConfigurationSchema,
+      z
+        .any()
+        .meta({
+          description: 'The name of the data and how often it should be pulled from the source.',
+        }),
+    )
+    .exactOptional(),
+  Tags: z
+    .intersection(
+      TagMapSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+        }),
+    )
+    .exactOptional(),
+  ClientToken: z
+    .intersection(
+      IdempotencyTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.',
+        }),
+    )
+    .exactOptional(),
+  FileConfiguration: z
+    .intersection(
+      FileConfigurationSchema,
+      z
+        .any()
+        .meta({
+          description: 'The configuration for what files should be pulled from the source.',
+        }),
+    )
+    .exactOptional(),
+  ObjectConfiguration: z
+    .intersection(
+      ObjectConfigurationSchema,
+      z
+        .any()
+        .meta({ description: 'The configuration for what data should be pulled from the source.' }),
+    )
+    .exactOptional(),
+})
+
+export type CreateDataIntegrationResponseSchema = z.infer<
+  typeof CreateDataIntegrationResponseSchema
+>
+
+export const InternalServiceErrorSchema = z.any()
+
+export type InternalServiceErrorSchema = z.infer<typeof InternalServiceErrorSchema>
+
+export const ResourceQuotaExceededExceptionSchema = z.any()
+
+export type ResourceQuotaExceededExceptionSchema = z.infer<
+  typeof ResourceQuotaExceededExceptionSchema
+>
+
+export const DuplicateResourceExceptionSchema = z.any()
+
+export type DuplicateResourceExceptionSchema = z.infer<typeof DuplicateResourceExceptionSchema>
+
+export const ThrottlingExceptionSchema = z.any()
+
+export type ThrottlingExceptionSchema = z.infer<typeof ThrottlingExceptionSchema>
+
+export const InvalidRequestExceptionSchema = z.any()
+
+export type InvalidRequestExceptionSchema = z.infer<typeof InvalidRequestExceptionSchema>
+
+export const AccessDeniedExceptionSchema = z.any()
+
+export type AccessDeniedExceptionSchema = z.infer<typeof AccessDeniedExceptionSchema>
+
+export const CreateEventIntegrationResponseSchema = z.object({
+  EventIntegrationArn: z
+    .intersection(
+      ArnSchema,
+      z.any().meta({ description: 'The Amazon Resource Name (ARN) of the event integration. ' }),
+    )
+    .exactOptional(),
+})
+
+export type CreateEventIntegrationResponseSchema = z.infer<
+  typeof CreateEventIntegrationResponseSchema
+>
+
+export const SourceSchema = z
+  .string()
+  .regex(/^aws\.partner\/.*$/)
+  .min(1)
+  .max(256)
+
+export type SourceSchema = z.infer<typeof SourceSchema>
+
+export const DeleteDataIntegrationResponseSchema = z.object({})
+
+export type DeleteDataIntegrationResponseSchema = z.infer<
+  typeof DeleteDataIntegrationResponseSchema
+>
+
+export const ResourceNotFoundExceptionSchema = z.any()
+
+export type ResourceNotFoundExceptionSchema = z.infer<typeof ResourceNotFoundExceptionSchema>
+
+export const DeleteEventIntegrationResponseSchema = z.object({})
+
+export type DeleteEventIntegrationResponseSchema = z.infer<
+  typeof DeleteEventIntegrationResponseSchema
+>
+
+export const GetDataIntegrationResponseSchema = z.object({
+  Arn: z
+    .intersection(
+      ArnSchema,
+      z.any().meta({ description: 'The Amazon Resource Name (ARN) for the DataIntegration.' }),
+    )
+    .exactOptional(),
+  Id: z
+    .intersection(UUIDSchema, z.any().meta({ description: 'A unique identifier.' }))
+    .exactOptional(),
+  Name: z
+    .intersection(NameSchema, z.any().meta({ description: 'The name of the DataIntegration.' }))
+    .exactOptional(),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'The KMS key for the DataIntegration.' }),
+    )
+    .exactOptional(),
+  KmsKey: z
+    .intersection(
+      NonBlankStringSchema,
+      z.any().meta({ description: 'The KMS key for the DataIntegration.' }),
+    )
+    .exactOptional(),
+  SourceURI: z
+    .intersection(SourceURISchema, z.any().meta({ description: 'The URI of the data source.' }))
+    .exactOptional(),
+  ScheduleConfiguration: z
+    .intersection(
+      ScheduleConfigurationSchema,
+      z
+        .any()
+        .meta({
+          description: 'The name of the data and how often it should be pulled from the source.',
+        }),
+    )
+    .exactOptional(),
+  Tags: z
+    .intersection(
+      TagMapSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+        }),
+    )
+    .exactOptional(),
+  FileConfiguration: z
+    .intersection(
+      FileConfigurationSchema,
+      z
+        .any()
+        .meta({
+          description: 'The configuration for what files should be pulled from the source.',
+        }),
+    )
+    .exactOptional(),
+  ObjectConfiguration: z
+    .intersection(
+      ObjectConfigurationSchema,
+      z
+        .any()
+        .meta({ description: 'The configuration for what data should be pulled from the source.' }),
+    )
+    .exactOptional(),
+})
+
+export type GetDataIntegrationResponseSchema = z.infer<typeof GetDataIntegrationResponseSchema>
+
+export const EventBridgeBusSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9\/\._\-]+$/)
+  .min(1)
+  .max(255)
+
+export type EventBridgeBusSchema = z.infer<typeof EventBridgeBusSchema>
+
+export const EventFilterSchema = z
+  .object({
+    Source: z.intersection(
+      SourceSchema,
+      z.any().meta({ description: 'The source of the events.' }),
+    ),
+  })
+  .meta({ description: 'The event filter.' })
+
+export type EventFilterSchema = z.infer<typeof EventFilterSchema>
+
+export const GetEventIntegrationResponseSchema = z.object({
+  Name: z
+    .intersection(NameSchema, z.any().meta({ description: 'The name of the event integration. ' }))
+    .exactOptional(),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'The description of the event integration.' }),
+    )
+    .exactOptional(),
+  EventIntegrationArn: z
+    .intersection(
+      ArnSchema,
+      z.any().meta({ description: 'The Amazon Resource Name (ARN) for the event integration.' }),
+    )
+    .exactOptional(),
+  EventBridgeBus: z
+    .intersection(EventBridgeBusSchema, z.any().meta({ description: 'The EventBridge bus.' }))
+    .exactOptional(),
+  EventFilter: z
+    .intersection(EventFilterSchema, z.any().meta({ description: 'The event filter.' }))
+    .exactOptional(),
+  Tags: z
+    .intersection(
+      TagMapSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type GetEventIntegrationResponseSchema = z.infer<typeof GetEventIntegrationResponseSchema>
+
+export const ClientIdSchema = z.string().regex(/.*/).min(1).max(255)
+
+export type ClientIdSchema = z.infer<typeof ClientIdSchema>
+
+export const DataIntegrationAssociationSummarySchema = z
+  .object({
+    DataIntegrationAssociationArn: z
+      .intersection(
+        ArnSchema,
+        z
+          .any()
+          .meta({
+            description: 'The Amazon Resource Name (ARN) of the DataIntegration association.',
+          }),
+      )
+      .exactOptional(),
+    DataIntegrationArn: z
+      .intersection(
+        ArnSchema,
+        z.any().meta({ description: 'The Amazon Resource Name (ARN) of the DataIntegration.' }),
+      )
+      .exactOptional(),
+    ClientId: z
+      .intersection(
+        ClientIdSchema,
+        z
+          .any()
+          .meta({
+            description:
+              'The identifier for the client that is associated with the DataIntegration association.',
+          }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'Summary information about the DataIntegration association.' })
+
+export type DataIntegrationAssociationSummarySchema = z.infer<
+  typeof DataIntegrationAssociationSummarySchema
+>
+
+export const DataIntegrationAssociationsListSchema = z
+  .array(DataIntegrationAssociationSummarySchema)
+  .min(1)
+  .max(50)
+
+export type DataIntegrationAssociationsListSchema = z.infer<
+  typeof DataIntegrationAssociationsListSchema
+>
+
+export const NextTokenSchema = z.string().regex(/.*/).min(1).max(1000)
+
+export type NextTokenSchema = z.infer<typeof NextTokenSchema>
+
+export const ListDataIntegrationAssociationsResponseSchema = z.object({
+  DataIntegrationAssociations: z
+    .intersection(
+      DataIntegrationAssociationsListSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The Amazon Resource Name (ARN) and unique ID of the DataIntegration association.',
+        }),
+    )
+    .exactOptional(),
+  NextToken: z
+    .intersection(
+      NextTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'If there are additional results, this is the token for the next set of results.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type ListDataIntegrationAssociationsResponseSchema = z.infer<
+  typeof ListDataIntegrationAssociationsResponseSchema
+>
+
+export const DataIntegrationSummarySchema = z
+  .object({
+    Arn: z
+      .intersection(
+        ArnSchema,
+        z.any().meta({ description: 'The Amazon Resource Name (ARN) of the DataIntegration.' }),
+      )
+      .exactOptional(),
+    Name: z
+      .intersection(NameSchema, z.any().meta({ description: 'The name of the DataIntegration.' }))
+      .exactOptional(),
+    SourceURI: z
+      .intersection(SourceURISchema, z.any().meta({ description: 'The URI of the data source.' }))
+      .exactOptional(),
+  })
+  .meta({ description: 'Summary information about the DataIntegration.' })
+
+export type DataIntegrationSummarySchema = z.infer<typeof DataIntegrationSummarySchema>
+
+export const DataIntegrationsListSchema = z.array(DataIntegrationSummarySchema).min(1).max(50)
+
+export type DataIntegrationsListSchema = z.infer<typeof DataIntegrationsListSchema>
+
+export const ListDataIntegrationsResponseSchema = z.object({
+  DataIntegrations: z
+    .intersection(
+      DataIntegrationsListSchema,
+      z.any().meta({ description: 'The DataIntegrations associated with this account.' }),
+    )
+    .exactOptional(),
+  NextToken: z
+    .intersection(
+      NextTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'If there are additional results, this is the token for the next set of results.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type ListDataIntegrationsResponseSchema = z.infer<typeof ListDataIntegrationsResponseSchema>
+
+export const EventBridgeRuleNameSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9\/\._\-]+$/)
+  .min(1)
+  .max(2048)
+
+export type EventBridgeRuleNameSchema = z.infer<typeof EventBridgeRuleNameSchema>
+
+export const ClientAssociationMetadataSchema = z.record(z.string(), NonBlankStringSchema)
+
+export type ClientAssociationMetadataSchema = z.infer<typeof ClientAssociationMetadataSchema>
+
+export const EventIntegrationAssociationSchema = z
+  .object({
+    EventIntegrationAssociationArn: z
+      .intersection(
+        ArnSchema,
+        z
+          .any()
+          .meta({
+            description: 'The Amazon Resource Name (ARN) for the event integration association.',
+          }),
+      )
+      .exactOptional(),
+    EventIntegrationAssociationId: z
+      .intersection(
+        UUIDSchema,
+        z.any().meta({ description: 'The identifier for the event integration association.' }),
+      )
+      .exactOptional(),
+    EventIntegrationName: z
+      .intersection(NameSchema, z.any().meta({ description: 'The name of the event integration.' }))
+      .exactOptional(),
+    ClientId: z
+      .intersection(
+        ClientIdSchema,
+        z
+          .any()
+          .meta({
+            description:
+              'The identifier for the client that is associated with the event integration.',
+          }),
+      )
+      .exactOptional(),
+    EventBridgeRuleName: z
+      .intersection(
+        EventBridgeRuleNameSchema,
+        z.any().meta({ description: 'The name of the EventBridge rule.' }),
+      )
+      .exactOptional(),
+    ClientAssociationMetadata: z
+      .intersection(
+        ClientAssociationMetadataSchema,
+        z.any().meta({ description: 'The metadata associated with the client.' }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'The event integration association.' })
+
+export type EventIntegrationAssociationSchema = z.infer<typeof EventIntegrationAssociationSchema>
+
+export const EventIntegrationAssociationsListSchema = z
+  .array(EventIntegrationAssociationSchema)
+  .min(1)
+  .max(50)
+
+export type EventIntegrationAssociationsListSchema = z.infer<
+  typeof EventIntegrationAssociationsListSchema
+>
+
+export const ListEventIntegrationAssociationsResponseSchema = z.object({
+  EventIntegrationAssociations: z
+    .intersection(
+      EventIntegrationAssociationsListSchema,
+      z.any().meta({ description: 'The event integration associations.' }),
+    )
+    .exactOptional(),
+  NextToken: z
+    .intersection(
+      NextTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'If there are additional results, this is the token for the next set of results.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type ListEventIntegrationAssociationsResponseSchema = z.infer<
+  typeof ListEventIntegrationAssociationsResponseSchema
+>
+
+export const EventIntegrationSchema = z
+  .object({
+    EventIntegrationArn: z
+      .intersection(
+        ArnSchema,
+        z.any().meta({ description: 'The Amazon Resource Name (ARN) of the event integration.' }),
+      )
+      .exactOptional(),
+    Name: z
+      .intersection(NameSchema, z.any().meta({ description: 'The name of the event integration.' }))
+      .exactOptional(),
+    Description: z
+      .intersection(
+        DescriptionSchema,
+        z.any().meta({ description: 'The event integration description.' }),
+      )
+      .exactOptional(),
+    EventFilter: z
+      .intersection(
+        EventFilterSchema,
+        z.any().meta({ description: 'The event integration filter.' }),
+      )
+      .exactOptional(),
+    EventBridgeBus: z
+      .intersection(
+        EventBridgeBusSchema,
+        z.any().meta({ description: 'The Amazon EventBridge bus for the event integration.' }),
+      )
+      .exactOptional(),
+    Tags: z
+      .intersection(
+        TagMapSchema,
+        z
+          .any()
+          .meta({
+            description:
+              'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+          }),
+      )
+      .exactOptional(),
+  })
+  .meta({ description: 'The event integration.' })
+
+export type EventIntegrationSchema = z.infer<typeof EventIntegrationSchema>
+
+export const EventIntegrationsListSchema = z.array(EventIntegrationSchema).min(1).max(50)
+
+export type EventIntegrationsListSchema = z.infer<typeof EventIntegrationsListSchema>
+
+export const ListEventIntegrationsResponseSchema = z.object({
+  EventIntegrations: z
+    .intersection(
+      EventIntegrationsListSchema,
+      z.any().meta({ description: 'The event integrations.' }),
+    )
+    .exactOptional(),
+  NextToken: z
+    .intersection(
+      NextTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'If there are additional results, this is the token for the next set of results.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type ListEventIntegrationsResponseSchema = z.infer<
+  typeof ListEventIntegrationsResponseSchema
+>
+
+export const ListTagsForResourceResponseSchema = z.object({
+  tags: z
+    .intersection(TagMapSchema, z.any().meta({ description: 'Information about the tags.' }))
+    .exactOptional(),
+})
+
+export type ListTagsForResourceResponseSchema = z.infer<typeof ListTagsForResourceResponseSchema>
+
+export const TagResourceResponseSchema = z.object({})
+
+export type TagResourceResponseSchema = z.infer<typeof TagResourceResponseSchema>
+
+export const UntagResourceResponseSchema = z.object({})
+
+export type UntagResourceResponseSchema = z.infer<typeof UntagResourceResponseSchema>
+
+export const TagKeySchema = z
+  .string()
+  .regex(/^(?!aws:)[a-zA-Z+-=._:\/]+$/)
+  .min(1)
+  .max(128)
+
+export type TagKeySchema = z.infer<typeof TagKeySchema>
+
+export const UpdateDataIntegrationResponseSchema = z.object({})
+
+export type UpdateDataIntegrationResponseSchema = z.infer<
+  typeof UpdateDataIntegrationResponseSchema
+>
+
+export const UpdateEventIntegrationResponseSchema = z.object({})
+
+export type UpdateEventIntegrationResponseSchema = z.infer<
+  typeof UpdateEventIntegrationResponseSchema
+>
+
+export const CreateDataIntegrationRequestSchema = z.object({
+  Name: z.intersection(
+    NameSchema,
+    z.any().meta({ description: 'The name of the DataIntegration.' }),
+  ),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'A description of the DataIntegration.' }),
+    )
+    .exactOptional(),
+  KmsKey: z.intersection(
+    NonBlankStringSchema,
+    z.any().meta({ description: 'The KMS key for the DataIntegration.' }),
+  ),
+  SourceURI: z.intersection(
+    SourceURISchema,
+    z.any().meta({ description: 'The URI of the data source.' }),
+  ),
+  ScheduleConfig: z.intersection(
+    ScheduleConfigurationSchema,
+    z
+      .any()
+      .meta({
+        description: 'The name of the data and how often it should be pulled from the source.',
+      }),
+  ),
+  Tags: z
+    .intersection(
+      TagMapSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+        }),
+    )
+    .exactOptional(),
+  ClientToken: z
+    .intersection(
+      IdempotencyTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.',
+        }),
+    )
+    .exactOptional(),
+  FileConfiguration: z
+    .intersection(
+      FileConfigurationSchema,
+      z
+        .any()
+        .meta({
+          description: 'The configuration for what files should be pulled from the source.',
+        }),
+    )
+    .exactOptional(),
+  ObjectConfiguration: z
+    .intersection(
+      ObjectConfigurationSchema,
+      z
+        .any()
+        .meta({ description: 'The configuration for what data should be pulled from the source.' }),
+    )
+    .exactOptional(),
+})
+
+export type CreateDataIntegrationRequestSchema = z.infer<typeof CreateDataIntegrationRequestSchema>
+
+export const CreateEventIntegrationRequestSchema = z.object({
+  Name: z.intersection(
+    NameSchema,
+    z.any().meta({ description: 'The name of the event integration.' }),
+  ),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'The description of the event integration.' }),
+    )
+    .exactOptional(),
+  EventFilter: z.intersection(
+    EventFilterSchema,
+    z.any().meta({ description: 'The event filter.' }),
+  ),
+  EventBridgeBus: z.intersection(
+    EventBridgeBusSchema,
+    z.any().meta({ description: 'The EventBridge bus.' }),
+  ),
+  ClientToken: z
+    .intersection(
+      IdempotencyTokenSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.',
+        }),
+    )
+    .exactOptional(),
+  Tags: z
+    .intersection(
+      TagMapSchema,
+      z
+        .any()
+        .meta({
+          description:
+            'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+        }),
+    )
+    .exactOptional(),
+})
+
+export type CreateEventIntegrationRequestSchema = z.infer<
+  typeof CreateEventIntegrationRequestSchema
+>
+
+export const IdentifierSchema = z
+  .string()
+  .regex(/.*\S.*/)
+  .min(1)
+  .max(255)
+
+export type IdentifierSchema = z.infer<typeof IdentifierSchema>
+
+export const DeleteDataIntegrationRequestSchema = z.object({})
+
+export type DeleteDataIntegrationRequestSchema = z.infer<typeof DeleteDataIntegrationRequestSchema>
+
+export const DeleteEventIntegrationRequestSchema = z.object({})
+
+export type DeleteEventIntegrationRequestSchema = z.infer<
+  typeof DeleteEventIntegrationRequestSchema
+>
+
+export const GetDataIntegrationRequestSchema = z.object({})
+
+export type GetDataIntegrationRequestSchema = z.infer<typeof GetDataIntegrationRequestSchema>
+
+export const GetEventIntegrationRequestSchema = z.object({})
+
+export type GetEventIntegrationRequestSchema = z.infer<typeof GetEventIntegrationRequestSchema>
+
+export const MaxResultsSchema = z.int().min(1).max(50)
+
+export type MaxResultsSchema = z.infer<typeof MaxResultsSchema>
+
+export const ListDataIntegrationAssociationsRequestSchema = z.object({})
+
+export type ListDataIntegrationAssociationsRequestSchema = z.infer<
+  typeof ListDataIntegrationAssociationsRequestSchema
+>
+
+export const ListDataIntegrationsRequestSchema = z.object({})
+
+export type ListDataIntegrationsRequestSchema = z.infer<typeof ListDataIntegrationsRequestSchema>
+
+export const ListEventIntegrationAssociationsRequestSchema = z.object({})
+
+export type ListEventIntegrationAssociationsRequestSchema = z.infer<
+  typeof ListEventIntegrationAssociationsRequestSchema
+>
+
+export const ListEventIntegrationsRequestSchema = z.object({})
+
+export type ListEventIntegrationsRequestSchema = z.infer<typeof ListEventIntegrationsRequestSchema>
+
+export const ListTagsForResourceRequestSchema = z.object({})
+
+export type ListTagsForResourceRequestSchema = z.infer<typeof ListTagsForResourceRequestSchema>
+
+export const TagKeyListSchema = z.array(TagKeySchema).min(1).max(200)
+
+export type TagKeyListSchema = z.infer<typeof TagKeyListSchema>
+
+export const TagResourceRequestSchema = z.object({
+  tags: z.intersection(
+    TagMapSchema,
+    z
+      .any()
+      .meta({
+        description:
+          'The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.',
+      }),
+  ),
+})
+
+export type TagResourceRequestSchema = z.infer<typeof TagResourceRequestSchema>
+
+export const UntagResourceRequestSchema = z.object({})
+
+export type UntagResourceRequestSchema = z.infer<typeof UntagResourceRequestSchema>
+
+export const UpdateDataIntegrationRequestSchema = z.object({
+  Name: z
+    .intersection(NameSchema, z.any().meta({ description: 'The name of the DataIntegration.' }))
+    .exactOptional(),
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'A description of the DataIntegration.' }),
+    )
+    .exactOptional(),
+})
+
+export type UpdateDataIntegrationRequestSchema = z.infer<typeof UpdateDataIntegrationRequestSchema>
+
+export const UpdateEventIntegrationRequestSchema = z.object({
+  Description: z
+    .intersection(
+      DescriptionSchema,
+      z.any().meta({ description: 'The description of the event inegration.' }),
+    )
+    .exactOptional(),
+})
+
+export type UpdateEventIntegrationRequestSchema = z.infer<
+  typeof UpdateEventIntegrationRequestSchema
+>

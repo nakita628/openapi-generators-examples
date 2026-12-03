@@ -1,0 +1,257 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  ActionResponseWithResultsPublicStatusSchema,
+  ActionResponseWithResultsPublicWideStatusSchema,
+  ActionResponseWithResultsSubscriptionDefinitionSchema,
+  BatchInputPublicStatusRequestSchema,
+  BatchResponsePublicBulkOptOutFromAllResponseSchema,
+  BatchResponsePublicStatusBulkResponseSchema,
+  BatchResponsePublicStatusSchema,
+  BatchResponsePublicWideStatusBulkResponseSchema,
+} from '../components'
+
+export const getCommunicationPreferences202609Definitions = os
+  .route({
+    method: 'GET',
+    path: '/communication-preferences/2026-09/definitions',
+    tags: ['Definitions'],
+    summary: 'Retrieve all subscription status definitions',
+    description: 'Get a list of subscription status definitions from the account.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'includeTranslations?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(ActionResponseWithResultsSubscriptionDefinitionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesBatchRead = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/batch/read',
+    tags: ['Batch'],
+    summary: 'Batch retrieve subscription statuses',
+    description: 'Batch retrieve subscription statuses for a set of contacts.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      inputs: type('string[]').describe(
+        'A list of strings representing the inputs for batch operations.',
+      ),
+    }),
+  )
+  .output(BatchResponsePublicStatusBulkResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesBatchUnsubscribeAll = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/batch/unsubscribe-all',
+    tags: ['Batch'],
+    summary: 'Batch unsubscribe contacts from all subscriptions',
+    description: 'Unsubscribe a set of contacts from all email subscriptions.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'verbose?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      inputs: type('string[]').describe(
+        'A list of strings representing the inputs for batch operations.',
+      ),
+    }),
+  )
+  .output(BatchResponsePublicBulkOptOutFromAllResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesBatchUnsubscribeAllRead = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/batch/unsubscribe-all/read',
+    tags: ['Batch'],
+    summary: 'Batch retrieve contacts who have opted out of all communications',
+    description: 'Checks whether a set of contacts have opted out of all communications.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      inputs: type('string[]').describe(
+        'A list of strings representing the inputs for batch operations.',
+      ),
+    }),
+  )
+  .output(BatchResponsePublicWideStatusBulkResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesBatchWrite = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/batch/write',
+    tags: ['Batch'],
+    summary: 'Batch update subscription status',
+    description: 'Update the subscription status for a set of contacts.',
+    successDescription: 'successful operation',
+  })
+  .input(BatchInputPublicStatusRequestSchema)
+  .output(BatchResponsePublicStatusSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCommunicationPreferences202609StatusesSubscriberIdString = os
+  .route({
+    method: 'GET',
+    path: '/communication-preferences/2026-09/statuses/{subscriberIdString}',
+    tags: ['Status'],
+    summary: 'Get subscription preferences for a specific contact',
+    description: "Retrieve a contact's current email subscription preferences.",
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      subscriberIdString: type('string'),
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+  )
+  .output(ActionResponseWithResultsPublicStatusSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesSubscriberIdString = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/{subscriberIdString}',
+    tags: ['Status'],
+    summary: "Update a contact's subscription status",
+    description: 'Set the subscription status of a specific contact.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      subscriberIdString: type('string'),
+      channel: type("'EMAIL'").describe(
+        "The type of communication channel, with 'EMAIL' as the only supported option.",
+      ),
+      'legalBasis?': type(
+        "'CONSENT_WITH_NOTICE' | 'LEGITIMATE_INTEREST_CLIENT' | 'LEGITIMATE_INTEREST_OTHER' | 'LEGITIMATE_INTEREST_PQL' | 'NON_GDPR' | 'PERFORMANCE_OF_CONTRACT' | 'PROCESS_AND_STORE'",
+      ).describe(
+        "The legal basis for communication, with options including 'LEGITIMATE_INTEREST_PQL', 'LEGITIMATE_INTEREST_CLIENT', 'PERFORMANCE_OF_CONTRACT', 'CONSENT_WITH_NOTICE', 'NON_GDPR', 'PROCESS_AND_STORE', and 'LEGITIMATE_INTEREST_OTHER'.",
+      ),
+      'legalBasisExplanation?': type('string').describe(
+        'An explanation for the legal basis used for communication.',
+      ),
+      statusState: type("'NOT_SPECIFIED' | 'SUBSCRIBED' | 'UNSUBSCRIBED'").describe(
+        "The current subscription status of the contact, which can be 'SUBSCRIBED', 'UNSUBSCRIBED', or 'NOT_SPECIFIED'.",
+      ),
+      subscriptionId: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        )
+        .describe('The unique identifier of the subscription to be updated.'),
+    }),
+  )
+  .output(ActionResponseWithResultsPublicStatusSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAll = os
+  .route({
+    method: 'GET',
+    path: '/communication-preferences/2026-09/statuses/{subscriberIdString}/unsubscribe-all',
+    tags: ['Status'],
+    summary: "Retrieve a contact's unsubscribed status",
+    description:
+      'Check whether a contact has unsubscribed from all email subscriptions. If a contact has not opted out of all communications, the response `results` array will be empty.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      subscriberIdString: type('string'),
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'verbose?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(ActionResponseWithResultsPublicWideStatusSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postCommunicationPreferences202609StatusesSubscriberIdStringUnsubscribeAll = os
+  .route({
+    method: 'POST',
+    path: '/communication-preferences/2026-09/statuses/{subscriberIdString}/unsubscribe-all',
+    tags: ['Definitions'],
+    summary: 'Unsubscribe a contact from all subscriptions',
+    description: 'Unsubscribe a contact from all email subscriptions.',
+    successDescription: 'successful operation',
+  })
+  .input(
+    type({
+      subscriberIdString: type('string'),
+      channel: type("'EMAIL'"),
+      'businessUnitId?': type('string')
+        .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      'verbose?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(ActionResponseWithResultsPublicStatusSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

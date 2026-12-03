@@ -1,0 +1,1157 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  ConsentDomainUpdateSchema,
+  ConsentSchema,
+  ContactSchema,
+  DNSRecordSchema,
+  DomainAvailableBulkSchema,
+  DomainAvailableResponseSchema,
+  DomainDetailSchema,
+  DomainPurchaseResponseSchema,
+  DomainPurchaseSchema,
+  DomainSuggestionSchema,
+  DomainSummarySchema,
+  JsonSchemaSchema,
+  LegalAgreementSchema,
+  TldSummarySchema,
+} from '../components'
+
+export const getV1Domains = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains',
+    tags: ['v1'],
+    summary: 'Retrieve a list of Domains for the specified Shopper',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      statuses: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => {
+            if (typeof input !== 'string') return input
+            const text = input
+            return text === '' ? [] : text.split(',')
+          }),
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.picklist([
+              'ACTIVE',
+              'AWAITING_CLAIM_ACK',
+              'AWAITING_DOCUMENT_AFTER_TRANSFER',
+              'AWAITING_DOCUMENT_AFTER_UPDATE_ACCOUNT',
+              'AWAITING_DOCUMENT_UPLOAD',
+              'AWAITING_FAILED_TRANSFER_WHOIS_PRIVACY',
+              'AWAITING_PAYMENT',
+              'AWAITING_RENEWAL_TRANSFER_IN_COMPLETE',
+              'AWAITING_TRANSFER_IN_ACK',
+              'AWAITING_TRANSFER_IN_AUTH',
+              'AWAITING_TRANSFER_IN_AUTO',
+              'AWAITING_TRANSFER_IN_WHOIS',
+              'AWAITING_TRANSFER_IN_WHOIS_FIX',
+              'AWAITING_VERIFICATION_ICANN',
+              'AWAITING_VERIFICATION_ICANN_MANUAL',
+              'CANCELLED',
+              'CANCELLED_HELD',
+              'CANCELLED_REDEEMABLE',
+              'CANCELLED_TRANSFER',
+              'CONFISCATED',
+              'DISABLED_SPECIAL',
+              'EXCLUDED_INVALID_CLAIM_FIREHOSE',
+              'EXPIRED_REASSIGNED',
+              'FAILED_BACKORDER_CAPTURE',
+              'FAILED_DROP_IMMEDIATE_THEN_ADD',
+              'FAILED_PRE_REGISTRATION',
+              'FAILED_REDEMPTION',
+              'FAILED_REDEMPTION_REPORT',
+              'FAILED_REGISTRATION',
+              'FAILED_REGISTRATION_FIREHOSE',
+              'FAILED_RESTORATION_REDEMPTION_MOCK',
+              'FAILED_SETUP',
+              'FAILED_TRANSFER_IN',
+              'FAILED_TRANSFER_IN_BAD_STATUS',
+              'FAILED_TRANSFER_IN_REGISTRY',
+              'HELD_COURT_ORDERED',
+              'HELD_DISPUTED',
+              'HELD_EXPIRATION_PROTECTION',
+              'HELD_EXPIRED_REDEMPTION_MOCK',
+              'HELD_REGISTRAR_ADD',
+              'HELD_REGISTRAR_REMOVE',
+              'HELD_SHOPPER',
+              'HELD_TEMPORARY',
+              'LOCKED_ABUSE',
+              'LOCKED_COPYRIGHT',
+              'LOCKED_REGISTRY',
+              'LOCKED_SUPER',
+              'PARKED_AND_HELD',
+              'PARKED_EXPIRED',
+              'PARKED_VERIFICATION_ICANN',
+              'PENDING_ABORT_CANCEL_SETUP',
+              'PENDING_AGREEMENT_PRE_REGISTRATION',
+              'PENDING_APPLY_RENEWAL_CREDITS',
+              'PENDING_BACKORDER_CAPTURE',
+              'PENDING_BLOCKED_REGISTRY',
+              'PENDING_CANCEL_REGISTRANT_PROFILE',
+              'PENDING_COMPLETE_REDEMPTION_WITHOUT_RECEIPT',
+              'PENDING_COMPLETE_REGISTRANT_PROFILE',
+              'PENDING_COO',
+              'PENDING_COO_COMPLETE',
+              'PENDING_DNS',
+              'PENDING_DNS_ACTIVE',
+              'PENDING_DNS_INACTIVE',
+              'PENDING_DOCUMENT_VALIDATION',
+              'PENDING_DOCUMENT_VERIFICATION',
+              'PENDING_DROP_IMMEDIATE',
+              'PENDING_DROP_IMMEDIATE_THEN_ADD',
+              'PENDING_EPP_CREATE',
+              'PENDING_EPP_DELETE',
+              'PENDING_EPP_UPDATE',
+              'PENDING_ESCALATION_REGISTRY',
+              'PENDING_EXPIRATION',
+              'PENDING_EXPIRATION_RESPONSE',
+              'PENDING_EXPIRATION_SYNC',
+              'PENDING_EXPIRED_REASSIGNMENT',
+              'PENDING_EXPIRE_AUTO_ADD',
+              'PENDING_EXTEND_REGISTRANT_PROFILE',
+              'PENDING_FAILED_COO',
+              'PENDING_FAILED_EPP_CREATE',
+              'PENDING_FAILED_HELD',
+              'PENDING_FAILED_PURCHASE_PREMIUM',
+              'PENDING_FAILED_RECONCILE_FIREHOSE',
+              'PENDING_FAILED_REDEMPTION_WITHOUT_RECEIPT',
+              'PENDING_FAILED_RELEASE_PREMIUM',
+              'PENDING_FAILED_RENEW_EXPIRATION_PROTECTION',
+              'PENDING_FAILED_RESERVE_PREMIUM',
+              'PENDING_FAILED_SUBMIT_FIREHOSE',
+              'PENDING_FAILED_TRANSFER_ACK_PREMIUM',
+              'PENDING_FAILED_TRANSFER_IN_ACK_PREMIUM',
+              'PENDING_FAILED_TRANSFER_IN_PREMIUM',
+              'PENDING_FAILED_TRANSFER_PREMIUM',
+              'PENDING_FAILED_TRANSFER_SUBMIT_PREMIUM',
+              'PENDING_FAILED_UNLOCK_PREMIUM',
+              'PENDING_FAILED_UPDATE_API',
+              'PENDING_FRAUD_VERIFICATION',
+              'PENDING_FRAUD_VERIFIED',
+              'PENDING_GET_CONTACTS',
+              'PENDING_GET_HOSTS',
+              'PENDING_GET_NAME_SERVERS',
+              'PENDING_GET_STATUS',
+              'PENDING_HOLD_ESCROW',
+              'PENDING_HOLD_REDEMPTION',
+              'PENDING_LOCK_CLIENT_REMOVE',
+              'PENDING_LOCK_DATA_QUALITY',
+              'PENDING_LOCK_THEN_HOLD_REDEMPTION',
+              'PENDING_PARKING_DETERMINATION',
+              'PENDING_PARK_INVALID_WHOIS',
+              'PENDING_PARK_INVALID_WHOIS_REMOVAL',
+              'PENDING_PURCHASE_PREMIUM',
+              'PENDING_RECONCILE',
+              'PENDING_RECONCILE_FIREHOSE',
+              'PENDING_REDEMPTION',
+              'PENDING_REDEMPTION_REPORT',
+              'PENDING_REDEMPTION_REPORT_COMPLETE',
+              'PENDING_REDEMPTION_REPORT_SUBMITTED',
+              'PENDING_REDEMPTION_WITHOUT_RECEIPT',
+              'PENDING_REDEMPTION_WITHOUT_RECEIPT_MOCK',
+              'PENDING_RELEASE_PREMIUM',
+              'PENDING_REMOVAL',
+              'PENDING_REMOVAL_HELD',
+              'PENDING_REMOVAL_PARKED',
+              'PENDING_REMOVAL_UNPARK',
+              'PENDING_RENEWAL',
+              'PENDING_RENEW_EXPIRATION_PROTECTION',
+              'PENDING_RENEW_INFINITE',
+              'PENDING_RENEW_LOCKED',
+              'PENDING_RENEW_WITHOUT_RECEIPT',
+              'PENDING_REPORT_REDEMPTION_WITHOUT_RECEIPT',
+              'PENDING_RESERVE_PREMIUM',
+              'PENDING_RESET_VERIFICATION_ICANN',
+              'PENDING_RESPONSE_FIREHOSE',
+              'PENDING_RESTORATION',
+              'PENDING_RESTORATION_INACTIVE',
+              'PENDING_RESTORATION_REDEMPTION_MOCK',
+              'PENDING_RETRY_EPP_CREATE',
+              'PENDING_RETRY_HELD',
+              'PENDING_SEND_AUTH_CODE',
+              'PENDING_SETUP',
+              'PENDING_SETUP_ABANDON',
+              'PENDING_SETUP_AGREEMENT_LANDRUSH',
+              'PENDING_SETUP_AGREEMENT_SUNRISE2_A',
+              'PENDING_SETUP_AGREEMENT_SUNRISE2_B',
+              'PENDING_SETUP_AGREEMENT_SUNRISE2_C',
+              'PENDING_SETUP_AUTH',
+              'PENDING_SETUP_DNS',
+              'PENDING_SETUP_FAILED',
+              'PENDING_SETUP_REVIEW',
+              'PENDING_SETUP_SUNRISE',
+              'PENDING_SETUP_SUNRISE_PRE',
+              'PENDING_SETUP_SUNRISE_RESPONSE',
+              'PENDING_SUBMIT_FAILURE',
+              'PENDING_SUBMIT_FIREHOSE',
+              'PENDING_SUBMIT_HOLD_FIREHOSE',
+              'PENDING_SUBMIT_HOLD_LANDRUSH',
+              'PENDING_SUBMIT_HOLD_SUNRISE',
+              'PENDING_SUBMIT_LANDRUSH',
+              'PENDING_SUBMIT_RESPONSE_FIREHOSE',
+              'PENDING_SUBMIT_RESPONSE_LANDRUSH',
+              'PENDING_SUBMIT_RESPONSE_SUNRISE',
+              'PENDING_SUBMIT_SUCCESS_FIREHOSE',
+              'PENDING_SUBMIT_SUCCESS_LANDRUSH',
+              'PENDING_SUBMIT_SUCCESS_SUNRISE',
+              'PENDING_SUBMIT_SUNRISE',
+              'PENDING_SUBMIT_WAITING_LANDRUSH',
+              'PENDING_SUCCESS_PRE_REGISTRATION',
+              'PENDING_SUSPENDED_DATA_QUALITY',
+              'PENDING_TRANSFER_ACK_PREMIUM',
+              'PENDING_TRANSFER_IN',
+              'PENDING_TRANSFER_IN_ACK',
+              'PENDING_TRANSFER_IN_ACK_PREMIUM',
+              'PENDING_TRANSFER_IN_BAD_REGISTRANT',
+              'PENDING_TRANSFER_IN_CANCEL',
+              'PENDING_TRANSFER_IN_CANCEL_REGISTRY',
+              'PENDING_TRANSFER_IN_COMPLETE_ACK',
+              'PENDING_TRANSFER_IN_DELETE',
+              'PENDING_TRANSFER_IN_LOCK',
+              'PENDING_TRANSFER_IN_NACK',
+              'PENDING_TRANSFER_IN_NOTIFICATION',
+              'PENDING_TRANSFER_IN_PREMIUM',
+              'PENDING_TRANSFER_IN_RELEASE',
+              'PENDING_TRANSFER_IN_RESPONSE',
+              'PENDING_TRANSFER_IN_UNDERAGE',
+              'PENDING_TRANSFER_OUT',
+              'PENDING_TRANSFER_OUT_ACK',
+              'PENDING_TRANSFER_OUT_NACK',
+              'PENDING_TRANSFER_OUT_PREMIUM',
+              'PENDING_TRANSFER_OUT_UNDERAGE',
+              'PENDING_TRANSFER_OUT_VALIDATION',
+              'PENDING_TRANSFER_PREMIUM',
+              'PENDING_TRANSFER_PREMUIM',
+              'PENDING_TRANSFER_SUBMIT_PREMIUM',
+              'PENDING_UNLOCK_DATA_QUALITY',
+              'PENDING_UNLOCK_PREMIUM',
+              'PENDING_UPDATE',
+              'PENDING_UPDATED_REGISTRANT_DATA_QUALITY',
+              'PENDING_UPDATE_ACCOUNT',
+              'PENDING_UPDATE_API',
+              'PENDING_UPDATE_API_RESPONSE',
+              'PENDING_UPDATE_AUTH',
+              'PENDING_UPDATE_CONTACTS',
+              'PENDING_UPDATE_CONTACTS_PRIVACY',
+              'PENDING_UPDATE_DNS',
+              'PENDING_UPDATE_DNS_SECURITY',
+              'PENDING_UPDATE_ELIGIBILITY',
+              'PENDING_UPDATE_EPP_CONTACTS',
+              'PENDING_UPDATE_MEMBERSHIP',
+              'PENDING_UPDATE_OWNERSHIP',
+              'PENDING_UPDATE_OWNERSHIP_AUTH_AUCTION',
+              'PENDING_UPDATE_OWNERSHIP_HELD',
+              'PENDING_UPDATE_REGISTRANT',
+              'PENDING_UPDATE_REPO',
+              'PENDING_VALIDATION_DATA_QUALITY',
+              'PENDING_VERIFICATION_FRAUD',
+              'PENDING_VERIFICATION_STATUS',
+              'PENDING_VERIFY_REGISTRANT_DATA_QUALITY',
+              'RESERVED',
+              'RESERVED_PREMIUM',
+              'REVERTED',
+              'SUSPENDED_VERIFICATION_ICANN',
+              'TRANSFERRED_OUT',
+              'UNLOCKED_ABUSE',
+              'UNLOCKED_SUPER',
+              'UNPARKED_AND_UNHELD',
+              'UPDATED_OWNERSHIP',
+              'UPDATED_OWNERSHIP_HELD',
+            ]),
+          ),
+        ),
+      ),
+      statusGroups: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => {
+            if (typeof input !== 'string') return input
+            const text = input
+            return text === '' ? [] : text.split(',')
+          }),
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.picklist([
+              'INACTIVE',
+              'PRE_REGISTRATION',
+              'REDEMPTION',
+              'RENEWABLE',
+              'VERIFICATION_ICANN',
+              'VISIBLE',
+            ]),
+          ),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+          v.maxValue(1000),
+        ),
+      ),
+      marker: v.optional(v.string()),
+      includes: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => {
+            if (typeof input !== 'string') return input
+            const text = input
+            return text === '' ? [] : text.split(',')
+          }),
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(v.picklist(['authCode', 'contacts', 'nameServers'])),
+        ),
+      ),
+      modifiedDate: v.optional(v.string()),
+    }),
+  )
+  .output(v.array(DomainSummarySchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsAgreements = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/agreements',
+    tags: ['v1'],
+    summary: 'Retrieve the legal agreement(s) required to purchase the specified TLD and add-ons',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      tlds: v.pipe(
+        v.unknown(),
+        v.transform((input) => {
+          if (typeof input !== 'string') return input
+          const text = input
+          return text === '' ? [] : text.split(',')
+        }),
+        v.unknown(),
+        v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+        v.array(v.string()),
+      ),
+      privacy: v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      forTransfer: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+    }),
+  )
+  .output(v.array(LegalAgreementSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsAvailable = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/available',
+    tags: ['v1'],
+    summary: 'Determine whether or not the specified domain is available for purchase',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      checkType: v.optional(v.optional(v.picklist(['FAST', 'FULL', 'fast', 'full']), 'FAST')),
+      forTransfer: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+    }),
+  )
+  .output(DomainAvailableResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsAvailable = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/available',
+    tags: ['v1'],
+    summary: 'Determine whether or not the specified domains are available for purchase',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      checkType: v.optional(v.optional(v.picklist(['FAST', 'FULL', 'fast', 'full']), 'FAST')),
+    }),
+  )
+  .output(DomainAvailableBulkSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsContactsValidate = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/contacts/validate',
+    tags: ['v1'],
+    summary:
+      'Validate the request body using the Domain Contact Validation Schema for specified domains.',
+    description:
+      'All contacts specified in request will be validated against all domains specifed in "domains". As an alternative, you can also pass in tlds, with the exception of `uk`, which requires full domain names',
+    successDescription: 'No response was specified',
+  })
+  .input(
+    v.object({
+      marketId: v.optional(v.optional(v.string(), 'en-US')),
+      contactAdmin: v.optional(ContactSchema),
+      contactBilling: v.optional(ContactSchema),
+      contactPresence: v.optional(ContactSchema),
+      contactRegistrant: v.optional(ContactSchema),
+      contactTech: v.optional(ContactSchema),
+      domains: v.pipe(
+        v.array(v.string()),
+        v.description(
+          'An array of domain names to be validated against. Alternatively, you can specify the extracted tlds. However, full domain names are required if the tld is `uk`',
+        ),
+      ),
+      entityType: v.optional(
+        v.pipe(
+          v.picklist([
+            'ABORIGINAL',
+            'ASSOCIATION',
+            'CITIZEN',
+            'CORPORATION',
+            'EDUCATIONAL',
+            'GOVERNMENT',
+            'HOSPITAL',
+            'INDIAN_BAND',
+            'LEGAL_REPRESENTATIVE',
+            'LIBRARY_ARCHIVE_MUSEUM',
+            'MARK_REGISTERED',
+            'MARK_TRADE',
+            'PARTNERSHIP',
+            'POLITICAL_PARTY',
+            'RESIDENT_PERMANENT',
+            'TRUST',
+            'UNION',
+          ]),
+          v.description('Canadian Presence Requirement (CA)'),
+        ),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsPurchase = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/purchase',
+    tags: ['v1'],
+    summary: 'Purchase and register the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(DomainPurchaseSchema)
+  .output(DomainPurchaseResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsPurchaseSchemaTld = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/purchase/schema/{tld}',
+    tags: ['v1'],
+    summary: 'Retrieve the schema to be submitted when registering a Domain for the specified TLD',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ tld: v.string() }))
+  .output(JsonSchemaSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsPurchaseValidate = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/purchase/validate',
+    tags: ['v1'],
+    summary: 'Validate the request body using the Domain Purchase Schema for the specified TLD',
+    successDescription: 'Request was successful',
+  })
+  .input(DomainPurchaseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsSuggest = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/suggest',
+    tags: ['v1'],
+    summary:
+      "Suggest alternate Domain names based on a seed Domain, a set of keywords, or the shopper's purchase history",
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      query: v.optional(v.string()),
+      country: v.optional(
+        v.picklist([
+          'AC',
+          'AD',
+          'AE',
+          'AF',
+          'AG',
+          'AI',
+          'AL',
+          'AM',
+          'AO',
+          'AQ',
+          'AR',
+          'AS',
+          'AT',
+          'AU',
+          'AW',
+          'AX',
+          'AZ',
+          'BA',
+          'BB',
+          'BD',
+          'BE',
+          'BF',
+          'BG',
+          'BH',
+          'BI',
+          'BJ',
+          'BM',
+          'BN',
+          'BO',
+          'BQ',
+          'BR',
+          'BS',
+          'BT',
+          'BV',
+          'BW',
+          'BY',
+          'BZ',
+          'CA',
+          'CC',
+          'CD',
+          'CF',
+          'CG',
+          'CH',
+          'CI',
+          'CK',
+          'CL',
+          'CM',
+          'CN',
+          'CO',
+          'CR',
+          'CV',
+          'CW',
+          'CX',
+          'CY',
+          'CZ',
+          'DE',
+          'DJ',
+          'DK',
+          'DM',
+          'DO',
+          'DZ',
+          'EC',
+          'EE',
+          'EG',
+          'EH',
+          'ER',
+          'ES',
+          'ET',
+          'FI',
+          'FJ',
+          'FK',
+          'FM',
+          'FO',
+          'FR',
+          'GA',
+          'GB',
+          'GD',
+          'GE',
+          'GF',
+          'GG',
+          'GH',
+          'GI',
+          'GL',
+          'GM',
+          'GN',
+          'GP',
+          'GQ',
+          'GR',
+          'GS',
+          'GT',
+          'GU',
+          'GW',
+          'GY',
+          'HK',
+          'HM',
+          'HN',
+          'HR',
+          'HT',
+          'HU',
+          'ID',
+          'IE',
+          'IL',
+          'IM',
+          'IN',
+          'IO',
+          'IQ',
+          'IS',
+          'IT',
+          'JE',
+          'JM',
+          'JO',
+          'JP',
+          'KE',
+          'KG',
+          'KH',
+          'KI',
+          'KM',
+          'KN',
+          'KR',
+          'KV',
+          'KW',
+          'KY',
+          'KZ',
+          'LA',
+          'LB',
+          'LC',
+          'LI',
+          'LK',
+          'LR',
+          'LS',
+          'LT',
+          'LU',
+          'LV',
+          'LY',
+          'MA',
+          'MC',
+          'MD',
+          'ME',
+          'MG',
+          'MH',
+          'MK',
+          'ML',
+          'MM',
+          'MN',
+          'MO',
+          'MP',
+          'MQ',
+          'MR',
+          'MS',
+          'MT',
+          'MU',
+          'MV',
+          'MW',
+          'MX',
+          'MY',
+          'MZ',
+          'NA',
+          'NC',
+          'NE',
+          'NF',
+          'NG',
+          'NI',
+          'NL',
+          'NO',
+          'NP',
+          'NR',
+          'NU',
+          'NZ',
+          'OM',
+          'PA',
+          'PE',
+          'PF',
+          'PG',
+          'PH',
+          'PK',
+          'PL',
+          'PM',
+          'PN',
+          'PR',
+          'PS',
+          'PT',
+          'PW',
+          'PY',
+          'QA',
+          'RE',
+          'RO',
+          'RS',
+          'RU',
+          'RW',
+          'SA',
+          'SB',
+          'SC',
+          'SE',
+          'SG',
+          'SH',
+          'SI',
+          'SJ',
+          'SK',
+          'SL',
+          'SM',
+          'SN',
+          'SO',
+          'SR',
+          'ST',
+          'SV',
+          'SX',
+          'SZ',
+          'TC',
+          'TD',
+          'TF',
+          'TG',
+          'TH',
+          'TJ',
+          'TK',
+          'TL',
+          'TM',
+          'TN',
+          'TO',
+          'TP',
+          'TR',
+          'TT',
+          'TV',
+          'TW',
+          'TZ',
+          'UA',
+          'UG',
+          'UM',
+          'US',
+          'UY',
+          'UZ',
+          'VA',
+          'VC',
+          'VE',
+          'VG',
+          'VI',
+          'VN',
+          'VU',
+          'WF',
+          'WS',
+          'YE',
+          'YT',
+          'ZA',
+          'ZM',
+          'ZW',
+        ]),
+      ),
+      city: v.optional(v.string()),
+      sources: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => {
+            if (typeof input !== 'string') return input
+            const text = input
+            return text === '' ? [] : text.split(',')
+          }),
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.picklist([
+              'CC_TLD',
+              'EXTENSION',
+              'KEYWORD_SPIN',
+              'PREMIUM',
+              'cctld',
+              'extension',
+              'keywordspin',
+              'premium',
+            ]),
+          ),
+        ),
+      ),
+      tlds: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => {
+            if (typeof input !== 'string') return input
+            const text = input
+            return text === '' ? [] : text.split(',')
+          }),
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(v.string()),
+        ),
+      ),
+      lengthMax: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      lengthMin: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      waitMs: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+            ),
+            '1000',
+          ),
+          v.metadata({ default: 1000 }),
+        ),
+      ),
+    }),
+  )
+  .output(v.array(DomainSuggestionSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsTlds = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/tlds',
+    tags: ['v1'],
+    summary: 'Retrieves a list of TLDs supported and enabled for sale',
+    successDescription: 'Request was successful',
+  })
+  .output(v.array(TldSummarySchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsDomain = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/{domain}',
+    tags: ['v1'],
+    summary: 'Retrieve details for the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .output(DomainDetailSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DomainsDomain = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/domains/{domain}',
+    tags: ['v1'],
+    summary: 'Cancel a purchased domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1DomainsDomain = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/domains/{domain}',
+    tags: ['v1'],
+    summary: 'Update details for the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      consent: v.optional(ConsentDomainUpdateSchema),
+      exposeWhois: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('Whether or not the domain contact details should be shown in the WHOIS'),
+        ),
+      ),
+      locked: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('Whether or not the domain should be locked to prevent transfers'),
+        ),
+      ),
+      nameServers: v.optional(
+        v.pipe(
+          v.array(v.any()),
+          v.description(
+            'Fully-qualified domain names for Name Servers to associate with the domain',
+          ),
+        ),
+      ),
+      renewAuto: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description('Whether or not the domain should be configured to automatically renew'),
+        ),
+      ),
+      subaccountId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('Reseller subaccount shopperid who can manage the domain'),
+        ),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1DomainsDomainContacts = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/domains/{domain}/contacts',
+    tags: ['v1'],
+    summary: 'Update domain',
+    successDescription: 'No response was specified',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      contactAdmin: v.optional(ContactSchema),
+      contactBilling: v.optional(ContactSchema),
+      contactRegistrant: ContactSchema,
+      contactTech: v.optional(ContactSchema),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DomainsDomainPrivacy = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/domains/{domain}/privacy',
+    tags: ['v1'],
+    summary: 'Submit a privacy cancellation request for the given domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsDomainPrivacyPurchase = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/{domain}/privacy/purchase',
+    tags: ['v1'],
+    summary: 'Purchase privacy for a specified domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string(), consent: ConsentSchema }))
+  .output(DomainPurchaseResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DomainsDomainRecords = os
+  .route({
+    method: 'PUT',
+    path: '/v1/domains/{domain}/records',
+    tags: ['v1'],
+    summary: 'Replace all DNS Records for the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1DomainsDomainRecords = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/domains/{domain}/records',
+    tags: ['v1'],
+    summary: 'Add the specified DNS Records to the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DomainsDomainRecordsType = os
+  .route({
+    method: 'PUT',
+    path: '/v1/domains/{domain}/records/{type}',
+    tags: ['v1'],
+    summary: 'Replace all DNS Records for the specified Domain with the specified Type',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      type: v.picklist(['A', 'AAAA', 'CNAME', 'MX', 'NS', 'SOA', 'SRV', 'TXT']),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DomainsDomainRecordsTypeName = os
+  .route({
+    method: 'GET',
+    path: '/v1/domains/{domain}/records/{type}/{name}',
+    tags: ['v1'],
+    summary:
+      'Retrieve DNS Records for the specified Domain, optionally with the specified Type and/or Name',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      type: v.picklist(['A', 'AAAA', 'CNAME', 'MX', 'NS', 'SOA', 'SRV', 'TXT']),
+      name: v.string(),
+      offset: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+    }),
+  )
+  .output(v.array(DNSRecordSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DomainsDomainRecordsTypeName = os
+  .route({
+    method: 'PUT',
+    path: '/v1/domains/{domain}/records/{type}/{name}',
+    tags: ['v1'],
+    summary: 'Replace all DNS Records for the specified Domain with the specified Type and Name',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      type: v.picklist(['A', 'AAAA', 'CNAME', 'MX', 'NS', 'SOA', 'SRV', 'TXT']),
+      name: v.string(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DomainsDomainRecordsTypeName = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/domains/{domain}/records/{type}/{name}',
+    tags: ['v1'],
+    summary: 'Delete all DNS Records for the specified Domain with the specified Type and Name',
+    successStatus: 204,
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      type: v.picklist(['A', 'AAAA', 'CNAME', 'MX', 'SRV', 'TXT']),
+      name: v.string(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsDomainRenew = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/{domain}/renew',
+    tags: ['v1'],
+    summary: 'Renew the specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      period: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(10)),
+          v.description(
+            'Number of years to extend the Domain. Must not exceed maximum for TLD. When omitted, defaults to `period` specified during original purchase',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(DomainPurchaseResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsDomainTransfer = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/{domain}/transfer',
+    tags: ['v1'],
+    summary: 'Purchase and start or restart transfer process',
+    successDescription: 'Request was successful',
+  })
+  .input(
+    v.object({
+      domain: v.string(),
+      authCode: v.pipe(
+        v.string(),
+        v.description('Authorization code from registrar for transferring a domain'),
+      ),
+      consent: ConsentSchema,
+      contactAdmin: v.optional(ContactSchema),
+      contactBilling: v.optional(ContactSchema),
+      contactRegistrant: v.optional(ContactSchema),
+      contactTech: v.optional(ContactSchema),
+      period: v.optional(
+        v.pipe(
+          v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(10)), 1),
+          v.description(
+            'Can be more than 1 but no more than 10 years total including current registration length',
+          ),
+        ),
+      ),
+      privacy: v.optional(
+        v.pipe(
+          v.optional(v.boolean(), false),
+          v.description('Whether or not privacy has been requested'),
+        ),
+      ),
+      renewAuto: v.optional(
+        v.pipe(
+          v.optional(v.boolean(), true),
+          v.description('Whether or not the domain should be configured to automatically renew'),
+        ),
+      ),
+    }),
+  )
+  .output(DomainPurchaseResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DomainsDomainVerifyRegistrantEmail = os
+  .route({
+    method: 'POST',
+    path: '/v1/domains/{domain}/verifyRegistrantEmail',
+    tags: ['v1'],
+    summary: 'Re-send Contact E-mail Verification for specified Domain',
+    successDescription: 'Request was successful',
+  })
+  .input(v.object({ domain: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

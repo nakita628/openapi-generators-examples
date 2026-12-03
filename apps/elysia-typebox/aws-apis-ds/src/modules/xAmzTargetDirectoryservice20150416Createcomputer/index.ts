@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeSchema,
+  AttributeNameSchema,
+  AttributeValueSchema,
+  AttributesSchema,
+  AuthenticationFailedExceptionSchema,
+  ClientExceptionSchema,
+  ComputerSchema,
+  ComputerNameSchema,
+  ComputerPasswordSchema,
+  CreateComputerRequestSchema,
+  CreateComputerResultSchema,
+  DirectoryIdSchema,
+  DirectoryUnavailableExceptionSchema,
+  EntityAlreadyExistsExceptionSchema,
+  EntityDoesNotExistExceptionSchema,
+  InvalidParameterExceptionSchema,
+  OrganizationalUnitDNSchema,
+  SIDSchema,
+  ServiceExceptionSchema,
+  UnsupportedOperationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetDirectoryservice20150416CreatecomputerModel } from './model'
+
+export const xAmzTargetDirectoryservice20150416Createcomputer = new Elysia()
+  .model({
+    Attribute: AttributeSchema,
+    AttributeName: AttributeNameSchema,
+    AttributeValue: AttributeValueSchema,
+    Attributes: AttributesSchema,
+    AuthenticationFailedException: AuthenticationFailedExceptionSchema,
+    ClientException: ClientExceptionSchema,
+    Computer: ComputerSchema,
+    ComputerName: ComputerNameSchema,
+    ComputerPassword: ComputerPasswordSchema,
+    CreateComputerRequest: CreateComputerRequestSchema,
+    CreateComputerResult: CreateComputerResultSchema,
+    DirectoryId: DirectoryIdSchema,
+    DirectoryUnavailableException: DirectoryUnavailableExceptionSchema,
+    EntityAlreadyExistsException: EntityAlreadyExistsExceptionSchema,
+    EntityDoesNotExistException: EntityDoesNotExistExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    OrganizationalUnitDN: OrganizationalUnitDNSchema,
+    SID: SIDSchema,
+    ServiceException: ServiceExceptionSchema,
+    UnsupportedOperationException: UnsupportedOperationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=DirectoryService_20150416.CreateComputer', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetDirectoryservice20150416CreatecomputerModel.CreateComputerHeaders,
+    body: 'CreateComputerRequest',
+    response: {
+      200: 'CreateComputerResult',
+      480: 'AuthenticationFailedException',
+      481: 'DirectoryUnavailableException',
+      482: 'EntityAlreadyExistsException',
+      483: 'EntityDoesNotExistException',
+      484: 'InvalidParameterException',
+      485: 'UnsupportedOperationException',
+      486: 'ClientException',
+      487: 'ServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates an Active Directory computer object in the specified directory.',
+      operationId: 'CreateComputer',
+    },
+  })

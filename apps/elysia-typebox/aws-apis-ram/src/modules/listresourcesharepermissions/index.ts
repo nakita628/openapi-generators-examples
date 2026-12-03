@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  DateTimeSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  ListResourceSharePermissionsResponseSchema,
+  MalformedArnExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  PermissionFeatureSetSchema,
+  PermissionTypeSchema,
+  ResourceSharePermissionListSchema,
+  ResourceSharePermissionSummarySchema,
+  ServerInternalExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  UnknownResourceExceptionSchema,
+} from '../../components/schemas'
+import { ListresourcesharepermissionsModel } from './model'
+
+export const listresourcesharepermissions = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    DateTime: DateTimeSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    ListResourceSharePermissionsResponse: ListResourceSharePermissionsResponseSchema,
+    MalformedArnException: MalformedArnExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    PermissionFeatureSet: PermissionFeatureSetSchema,
+    PermissionType: PermissionTypeSchema,
+    ResourceSharePermissionList: ResourceSharePermissionListSchema,
+    ResourceSharePermissionSummary: ResourceSharePermissionSummarySchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    UnknownResourceException: UnknownResourceExceptionSchema,
+  })
+  .post('/listresourcesharepermissions', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListresourcesharepermissionsModel.ListResourceSharePermissionsQuery,
+    headers: ListresourcesharepermissionsModel.ListResourceSharePermissionsHeaders,
+    body: ListresourcesharepermissionsModel.ListResourceSharePermissionsBody,
+    response: {
+      200: 'ListResourceSharePermissionsResponse',
+      480: 'InvalidParameterException',
+      481: 'MalformedArnException',
+      482: 'UnknownResourceException',
+      483: 'InvalidNextTokenException',
+      484: 'ServerInternalException',
+      485: 'ServiceUnavailableException',
+      486: 'OperationNotPermittedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Lists the RAM permissions that are associated with a resource share.',
+      operationId: 'ListResourceSharePermissions',
+    },
+  })

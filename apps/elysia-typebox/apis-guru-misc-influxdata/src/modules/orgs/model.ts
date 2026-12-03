@@ -1,0 +1,40 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const OrgsModel = {
+  GetOrgsQuery: t.Object({
+    offset: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 100, default: 20 })),
+    descending: t.Optional(t.Boolean({ default: false })),
+    org: t.Optional(t.String()),
+    orgID: t.Optional(t.String()),
+    userID: t.Optional(t.String()),
+  }),
+  GetOrgsHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PostOrgsHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  GetOrgsIDParams: t.Object({ orgID: t.String() }),
+  GetOrgsIDHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  DeleteOrgsIDParams: t.Object({ orgID: t.String() }),
+  DeleteOrgsIDHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PatchOrgsIDParams: t.Object({ orgID: t.String() }),
+  PatchOrgsIDHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  GetOrgsIDMembersParams: t.Object({ orgID: t.String() }),
+  GetOrgsIDMembersHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PostOrgsIDMembersParams: t.Object({ orgID: t.String() }),
+  PostOrgsIDMembersHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  DeleteOrgsIDMembersIDParams: t.Object({ userID: t.String(), orgID: t.String() }),
+  DeleteOrgsIDMembersIDHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  GetOrgsIDOwnersParams: t.Object({ orgID: t.String() }),
+  GetOrgsIDOwnersHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PostOrgsIDOwnersParams: t.Object({ orgID: t.String() }),
+  PostOrgsIDOwnersHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  DeleteOrgsIDOwnersIDParams: t.Object({ userID: t.String(), orgID: t.String() }),
+  DeleteOrgsIDOwnersIDHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  GetOrgsIDSecretsParams: t.Object({ orgID: t.String() }),
+  GetOrgsIDSecretsHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PatchOrgsIDSecretsParams: t.Object({ orgID: t.String() }),
+  PatchOrgsIDSecretsHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+  PostOrgsIDSecretsParams: t.Object({ orgID: t.String() }),
+  PostOrgsIDSecretsHeaders: t.Object({ 'zap-trace-span': t.Optional(t.String()) }),
+} as const
+
+export type OrgsModel = { [k in keyof typeof OrgsModel]: UnwrapSchema<(typeof OrgsModel)[k]> }

@@ -1,0 +1,330 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  BatchInputSimplePublicObjectBatchInputForCreateSchema,
+  BatchInputSimplePublicObjectBatchInputSchema,
+  BatchInputSimplePublicObjectBatchInputUpsertSchema,
+  BatchInputSimplePublicObjectIdSchema,
+  BatchResponsePublicDefaultAssociationSchema,
+  BatchResponseSimplePublicObjectSchema,
+  BatchResponseSimplePublicUpsertObjectSchema,
+  CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema,
+  CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema,
+  CollectionResponseWithTotalSimplePublicObjectSchema,
+  LabelsBetweenObjectPairSchema,
+  PublicGdprDeleteInputSchema,
+  PublicMergeInputSchema,
+  PublicObjectSearchRequestSchema,
+  SimplePublicObjectIdSchema,
+  SimplePublicObjectInputForCreateSchema,
+  SimplePublicObjectSchema,
+  SimplePublicObjectWithAssociationsSchema,
+} from './components'
+
+export const contract = {
+  getCrmObjects202609Subscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/subscriptions',
+      tags: ['Basic'],
+      summary: 'Retrieve a list of subscription objects.',
+      description:
+        'Retrieve a list of subscription objects, with options to filter by properties, associations, and archived status.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        'after?': type('string'),
+        'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'associations?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'properties?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'propertiesWithHistory?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    )
+    .output(CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema),
+  postCrmObjects202609Subscriptions: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions',
+      tags: ['Basic'],
+      summary: 'Create a new subscription object.',
+      description:
+        'Create a new subscription object with specified properties and optional associations.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(SimplePublicObjectInputForCreateSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609SubscriptionsBatchArchive: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/batch/archive',
+      tags: ['Batch'],
+      summary: 'Archive multiple subscription objects in a single request.',
+      description:
+        'Archive a batch of subscription objects by providing their IDs in the request body.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(BatchInputSimplePublicObjectIdSchema),
+  postCrmObjects202609SubscriptionsBatchCreate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/batch/create',
+      tags: ['Batch'],
+      summary: 'Batch create subscription objects.',
+      description:
+        'Create multiple subscription objects in a single batch operation, allowing for efficient data entry and management.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputForCreateSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609SubscriptionsBatchRead: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/batch/read',
+      tags: ['Batch'],
+      summary: 'Retrieve a batch of subscription objects by IDs.',
+      description:
+        'Retrieve a batch of CRM subscription objects by their IDs, including specified properties and their histories.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'idProperty?': type('string').describe(
+          'A string representing the name of a property whose values are unique for this object type. This is optional and can be used to identify objects by a unique property value instead of the internal ID.',
+        ),
+        inputs: type(SimplePublicObjectIdSchema)
+          .array()
+          .describe(
+            'An array of SimplePublicObjectId objects, each containing an ID of the object to be read. These IDs are used to identify the objects for which the properties and historical values are requested.',
+          ),
+        properties: type('string[]').describe(
+          'An array of strings representing the properties to be returned for each object. If any specified properties are not present on the requested objects, they will be ignored.',
+        ),
+        propertiesWithHistory: type('string[]').describe(
+          'An array of strings representing the properties to be returned along with their history of previous values. If any specified properties are not present on the requested objects, they will be ignored.',
+        ),
+      }),
+    )
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609SubscriptionsBatchUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/batch/update',
+      tags: ['Batch'],
+      summary: 'Update multiple subscriptions in a batch.',
+      description:
+        'Update multiple subscription objects in a single batch operation, allowing for efficient modifications of CRM subscription records.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609SubscriptionsBatchUpsert: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/batch/upsert',
+      tags: ['Batch'],
+      summary: 'Perform a batch upsert operation on subscription objects.',
+      description:
+        'This endpoint allows you to perform a batch upsert operation on subscription objects, which will either update existing records or create new ones if they do not already exist. The operation returns the status, timestamps, and a list of successfully processed objects.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputUpsertSchema)
+    .output(BatchResponseSimplePublicUpsertObjectSchema),
+  postCrmObjects202609SubscriptionsGdprDelete: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/gdpr-delete',
+      tags: ['Advanced'],
+      summary: 'GDPR Delete',
+      description:
+        "Permanently delete a contact and all associated content in compliance with GDPR regulations. This endpoint allows you to specify a contact by its email address using the optional 'idProperty' set to 'email'. If the email address is not found, it will be added to a blocklist to prevent future use.",
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(PublicGdprDeleteInputSchema),
+  postCrmObjects202609SubscriptionsMerge: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/merge',
+      tags: ['Advanced'],
+      summary: 'Merge objects',
+      description:
+        "Merge two CRM objects of the same type in your HubSpot account. This operation combines the properties of the two objects, retaining the primary object's ID and merging the secondary object's data into it. This is useful for consolidating duplicate records into a single, comprehensive entry.",
+      successDescription: 'successful operation',
+    })
+    .input(PublicMergeInputSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609SubscriptionsSearch: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/subscriptions/search',
+      tags: ['Search'],
+      summary: 'Search for CRM commerce subscriptions using specified criteria.',
+      description:
+        'Execute a search for CRM commerce subscriptions based on defined filters, properties, and sorting options. This endpoint allows for complex queries to retrieve specific subscription data, supporting pagination and a variety of search parameters.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicObjectSearchRequestSchema)
+    .output(CollectionResponseWithTotalSimplePublicObjectSchema),
+  getCrmObjects202609SubscriptionsSubscriptionId: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/subscriptions/{subscriptionId}',
+      tags: ['Basic'],
+      summary: 'Retrieve a subscription.',
+      description:
+        'Retrieve a specific subscription by its ID, including its properties and associations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        subscriptionId: type('string').and(/.+/),
+        'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'associations?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'idProperty?': type('string'),
+        'properties?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'propertiesWithHistory?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    )
+    .output(SimplePublicObjectWithAssociationsSchema),
+  deleteCrmObjects202609SubscriptionsSubscriptionId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/subscriptions/{subscriptionId}',
+      tags: ['Basic'],
+      summary: 'Delete a subscription.',
+      description: 'Delete a specific subscription by its ID.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(type({ subscriptionId: type('string').and(/.+/) })),
+  patchCrmObjects202609SubscriptionsSubscriptionId: oc
+    .route({
+      method: 'PATCH',
+      path: '/crm/objects/2026-09/subscriptions/{subscriptionId}',
+      tags: ['Basic'],
+      summary: 'Update a subscription.',
+      description: 'Update a specific subscription by its ID with new property values.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        subscriptionId: type('string').and(/.+/),
+        'idProperty?': type('string'),
+        properties: type({ '[string]': 'string' }).describe(
+          "An object containing key-value pairs where each key is a property name and each value is the property's new value. All provided properties will be updated on the object.",
+        ),
+      }),
+    )
+    .output(SimplePublicObjectSchema),
+  getCrmObjects202609SubscriptionsSubscriptionIdAssociationsToObjectType: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/subscriptions/{subscriptionId}/associations/{toObjectType}',
+      tags: ['Basic'],
+      summary: 'List associations',
+      description:
+        'List all associations of an object by object type. This endpoint allows you to retrieve associations between different object types within your CRM. The maximum number of results per call is limited to 500.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        subscriptionId: type('string').and(/.+/),
+        toObjectType: type('string'),
+        'after?': type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    )
+    .output(CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema),
+  putCrmObjects202609FromObjectTypeFromObjectIdAssociationsDefaultToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}',
+      tags: ['Batch'],
+      summary: 'Create Association',
+      description:
+        'Create the default association type between two specified object types in the CRM. This operation is useful for linking related records, such as associating a contact with a company or a deal. The endpoint requires specifying both the source and target object types and their respective IDs.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        fromObjectId: type('string'),
+        fromObjectType: type('string'),
+        toObjectId: type('string'),
+        toObjectType: type('string'),
+      }),
+    )
+    .output(BatchResponsePublicDefaultAssociationSchema),
+  putCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Set association labels between two records. This endpoint allows you to create associations between specified object types and IDs, facilitating the management of relationships within your CRM data.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        objectId: type('string'),
+        objectType: type('string'),
+        toObjectId: type('string'),
+        toObjectType: type('string'),
+      }),
+    )
+    .output(LabelsBetweenObjectPairSchema),
+  deleteCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Delete',
+      description:
+        'Delete all associations between two specified records in the CRM. This operation is useful when you need to remove links between objects, such as contacts and companies, or deals and tickets, ensuring that no association data remains between them.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      type({
+        objectId: type('string'),
+        objectType: type('string'),
+        toObjectId: type('string'),
+        toObjectType: type('string'),
+      }),
+    ),
+}

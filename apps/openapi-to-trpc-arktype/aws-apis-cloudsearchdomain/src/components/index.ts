@@ -1,0 +1,397 @@
+import { type } from 'arktype'
+
+export const LongSchema = type('number.integer')
+
+export type LongSchema = typeof LongSchema.infer
+
+export const StringSchema = type('string')
+
+export type StringSchema = typeof StringSchema.infer
+
+export const SearchStatusSchema = type({
+  'timems?': type(LongSchema).and(
+    type('unknown').describe('How long it took to process the request, in milliseconds.'),
+  ),
+  'rid?': type(StringSchema).and(
+    type('unknown').describe('The encrypted resource ID for the request.'),
+  ),
+}).describe(
+  'Contains the resource id (<code>rid</code>) and the time it took to process the request (<code>timems</code>).',
+)
+
+export type SearchStatusSchema = typeof SearchStatusSchema.infer
+
+export const FieldValueSchema = type(StringSchema).array()
+
+export type FieldValueSchema = typeof FieldValueSchema.infer
+
+export const FieldsSchema = type({ '[string]': FieldValueSchema })
+
+export type FieldsSchema = typeof FieldsSchema.infer
+
+export const ExprsSchema = type({ '[string]': StringSchema })
+
+export type ExprsSchema = typeof ExprsSchema.infer
+
+export const HighlightsSchema = type({ '[string]': StringSchema })
+
+export type HighlightsSchema = typeof HighlightsSchema.infer
+
+export const HitSchema = type({
+  'id?': type(StringSchema).and(
+    type('unknown').describe('The document ID of a document that matches the search request.'),
+  ),
+  'fields?': type(FieldsSchema).and(
+    type('unknown').describe(
+      'The fields returned from a document that matches the search request.',
+    ),
+  ),
+  'exprs?': type(ExprsSchema).and(
+    type('unknown').describe(
+      'The expressions returned from a document that matches the search request.',
+    ),
+  ),
+  'highlights?': type(HighlightsSchema).and(
+    type('unknown').describe(
+      'The highlights returned from a document that matches the search request.',
+    ),
+  ),
+}).describe('Information about a document that matches the search request.')
+
+export type HitSchema = typeof HitSchema.infer
+
+export const HitListSchema = type(HitSchema).array()
+
+export type HitListSchema = typeof HitListSchema.infer
+
+export const HitsSchema = type({
+  'found?': type(LongSchema).and(
+    type('unknown').describe('The total number of documents that match the search request.'),
+  ),
+  'start?': type(LongSchema).and(
+    type('unknown').describe('The index of the first matching document.'),
+  ),
+  'cursor?': type(StringSchema).and(
+    type('unknown').describe(
+      'A cursor that can be used to retrieve the next set of matching documents when you want to page through a large result set.',
+    ),
+  ),
+  'hit?': type(HitListSchema).and(
+    type('unknown').describe('A document that matches the search request.'),
+  ),
+}).describe('The collection of documents that match the search request.')
+
+export type HitsSchema = typeof HitsSchema.infer
+
+export const BucketSchema = type({
+  'value?': type(StringSchema).and(type('unknown').describe('The facet value being counted.')),
+  'count?': type(LongSchema).and(
+    type('unknown').describe(
+      'The number of hits that contain the facet value in the specified facet field.',
+    ),
+  ),
+}).describe('A container for facet information. ')
+
+export type BucketSchema = typeof BucketSchema.infer
+
+export const BucketListSchema = type(BucketSchema).array()
+
+export type BucketListSchema = typeof BucketListSchema.infer
+
+export const BucketInfoSchema = type({
+  'buckets?': type(BucketListSchema).and(
+    type('unknown').describe('A list of the calculated facet values and counts.'),
+  ),
+}).describe('A container for the calculated facet values and counts.')
+
+export type BucketInfoSchema = typeof BucketInfoSchema.infer
+
+export const FacetsSchema = type({ '[string]': BucketInfoSchema })
+
+export type FacetsSchema = typeof FacetsSchema.infer
+
+export const DoubleSchema = type('number')
+
+export type DoubleSchema = typeof DoubleSchema.infer
+
+export const FieldStatsSchema = type({
+  'min?': type(StringSchema).and(
+    type('unknown').describe(
+      '<p>The minimum value found in the specified field in the result set.</p> <p>If the field is numeric (<code>int</code>, <code>int-array</code>, <code>double</code>, or <code>double-array</code>), <code>min</code> is the string representation of a double-precision 64-bit floating point value. If the field is <code>date</code> or <code>date-array</code>, <code>min</code> is the string representation of a date with the format specified in <a href="http://tools.ietf.org/html/rfc3339">IETF RFC3339</a>: yyyy-mm-ddTHH:mm:ss.SSSZ.</p>',
+    ),
+  ),
+  'max?': type(StringSchema).and(
+    type('unknown').describe(
+      '<p>The maximum value found in the specified field in the result set.</p> <p>If the field is numeric (<code>int</code>, <code>int-array</code>, <code>double</code>, or <code>double-array</code>), <code>max</code> is the string representation of a double-precision 64-bit floating point value. If the field is <code>date</code> or <code>date-array</code>, <code>max</code> is the string representation of a date with the format specified in <a href="http://tools.ietf.org/html/rfc3339">IETF RFC3339</a>: yyyy-mm-ddTHH:mm:ss.SSSZ.</p>',
+    ),
+  ),
+  'count?': type(LongSchema).and(
+    type('unknown').describe(
+      'The number of documents that contain a value in the specified field in the result set.',
+    ),
+  ),
+  'missing?': type(LongSchema).and(
+    type('unknown').describe(
+      'The number of documents that do not contain a value in the specified field in the result set.',
+    ),
+  ),
+  'sum?': type(DoubleSchema).and(
+    type('unknown').describe(
+      'The sum of the field values across the documents in the result set. <code>null</code> for date fields.',
+    ),
+  ),
+  'sumOfSquares?': type(DoubleSchema).and(
+    type('unknown').describe('The sum of all field values in the result set squared.'),
+  ),
+  'mean?': type(StringSchema).and(
+    type('unknown').describe(
+      '<p>The average of the values found in the specified field in the result set.</p> <p>If the field is numeric (<code>int</code>, <code>int-array</code>, <code>double</code>, or <code>double-array</code>), <code>mean</code> is the string representation of a double-precision 64-bit floating point value. If the field is <code>date</code> or <code>date-array</code>, <code>mean</code> is the string representation of a date with the format specified in <a href="http://tools.ietf.org/html/rfc3339">IETF RFC3339</a>: yyyy-mm-ddTHH:mm:ss.SSSZ.</p>',
+    ),
+  ),
+  'stddev?': type(DoubleSchema).and(
+    type('unknown').describe(
+      'The standard deviation of the values in the specified field in the result set.',
+    ),
+  ),
+}).describe('The statistics for a field calculated in the request.')
+
+export type FieldStatsSchema = typeof FieldStatsSchema.infer
+
+export const StatsSchema = type({ '[string]': FieldStatsSchema }).describe(
+  'The statistics calculated in the request.',
+)
+
+export type StatsSchema = typeof StatsSchema.infer
+
+export const SearchResponseSchema = type({
+  'status?': type(SearchStatusSchema).and(
+    type('unknown').describe('The status information returned for the search request.'),
+  ),
+  'hits?': type(HitsSchema).and(
+    type('unknown').describe('The documents that match the search criteria.'),
+  ),
+  'facets?': type(FacetsSchema).and(type('unknown').describe('The requested facet information.')),
+  'stats?': type(StatsSchema).and(
+    type('unknown').describe('The requested field statistics information.'),
+  ),
+}).describe(
+  'The result of a <code>Search</code> request. Contains the documents that match the specified search criteria and any requested fields, highlights, and facet information.',
+)
+
+export type SearchResponseSchema = typeof SearchResponseSchema.infer
+
+export const SearchExceptionSchema = type({
+  'message?': type(StringSchema).and(
+    type('unknown').describe('A description of the error returned by the search service.'),
+  ),
+}).describe('Information about any problems encountered while processing a search request.')
+
+export type SearchExceptionSchema = typeof SearchExceptionSchema.infer
+
+export const SuggestStatusSchema = type({
+  'timems?': type(LongSchema).and(
+    type('unknown').describe('How long it took to process the request, in milliseconds.'),
+  ),
+  'rid?': type(StringSchema).and(
+    type('unknown').describe('The encrypted resource ID for the request.'),
+  ),
+}).describe(
+  'Contains the resource id (<code>rid</code>) and the time it took to process the request (<code>timems</code>).',
+)
+
+export type SuggestStatusSchema = typeof SuggestStatusSchema.infer
+
+export const SuggestionMatchSchema = type({
+  'suggestion?': type(StringSchema).and(
+    type('unknown').describe(
+      'The string that matches the query string specified in the <code>SuggestRequest</code>. ',
+    ),
+  ),
+  'score?': type(LongSchema).and(
+    type('unknown').describe('The relevance score of a suggested match.'),
+  ),
+  'id?': type(StringSchema).and(
+    type('unknown').describe('The document ID of the suggested document.'),
+  ),
+}).describe(
+  'An autocomplete suggestion that matches the query string specified in a <code>SuggestRequest</code>. ',
+)
+
+export type SuggestionMatchSchema = typeof SuggestionMatchSchema.infer
+
+export const SuggestionsSchema = type(SuggestionMatchSchema).array()
+
+export type SuggestionsSchema = typeof SuggestionsSchema.infer
+
+export const SuggestModelSchema = type({
+  'query?': type(StringSchema).and(
+    type('unknown').describe('The query string specified in the suggest request.'),
+  ),
+  'found?': type(LongSchema).and(
+    type('unknown').describe('The number of documents that were found to match the query string.'),
+  ),
+  'suggestions?': type(SuggestionsSchema).and(
+    type('unknown').describe('The documents that match the query string.'),
+  ),
+}).describe('Container for the suggestion information returned in a <code>SuggestResponse</code>.')
+
+export type SuggestModelSchema = typeof SuggestModelSchema.infer
+
+export const SuggestResponseSchema = type({
+  'status?': type(SuggestStatusSchema).and(
+    type('unknown').describe(
+      'The status of a <code>SuggestRequest</code>. Contains the resource ID (<code>rid</code>) and how long it took to process the request (<code>timems</code>).',
+    ),
+  ),
+  'suggest?': type(SuggestModelSchema).and(
+    type('unknown').describe('Container for the matching search suggestion information.'),
+  ),
+}).describe('Contains the response to a <code>Suggest</code> request.')
+
+export type SuggestResponseSchema = typeof SuggestResponseSchema.infer
+
+export const AddsSchema = type('number.integer')
+
+export type AddsSchema = typeof AddsSchema.infer
+
+export const DeletesSchema = type('number.integer')
+
+export type DeletesSchema = typeof DeletesSchema.infer
+
+export const DocumentServiceWarningSchema = type({
+  'message?': type(StringSchema).and(
+    type('unknown').describe('The description for a warning returned by the document service.'),
+  ),
+}).describe(
+  'A warning returned by the document service when an issue is discovered while processing an upload request.',
+)
+
+export type DocumentServiceWarningSchema = typeof DocumentServiceWarningSchema.infer
+
+export const DocumentServiceWarningsSchema = type(DocumentServiceWarningSchema).array()
+
+export type DocumentServiceWarningsSchema = typeof DocumentServiceWarningsSchema.infer
+
+export const UploadDocumentsResponseSchema = type({
+  'status?': type(StringSchema).and(
+    type('unknown').describe('The status of an <code>UploadDocumentsRequest</code>.'),
+  ),
+  'adds?': type(AddsSchema).and(
+    type('unknown').describe('The number of documents that were added to the search domain.'),
+  ),
+  'deletes?': type(DeletesSchema).and(
+    type('unknown').describe('The number of documents that were deleted from the search domain.'),
+  ),
+  'warnings?': type(DocumentServiceWarningsSchema).and(
+    type('unknown').describe(
+      'Any warnings returned by the document service about the documents being uploaded.',
+    ),
+  ),
+}).describe('Contains the response to an <code>UploadDocuments</code> request.')
+
+export type UploadDocumentsResponseSchema = typeof UploadDocumentsResponseSchema.infer
+
+export const DocumentServiceExceptionSchema = type({
+  'status?': type(StringSchema).and(
+    type('unknown').describe(
+      'The return status of a document upload request, <code>error</code> or <code>success</code>.',
+    ),
+  ),
+  'message?': type(StringSchema).and(
+    type('unknown').describe('The description of the errors returned by the document service.'),
+  ),
+}).describe('Information about any problems encountered while processing an upload request.')
+
+export type DocumentServiceExceptionSchema = typeof DocumentServiceExceptionSchema.infer
+
+export const BlobSchema = type('string')
+
+export type BlobSchema = typeof BlobSchema.infer
+
+export const ContentTypeSchema = type("'application/json' | 'application/xml'")
+
+export type ContentTypeSchema = typeof ContentTypeSchema.infer
+
+export const CursorSchema = type('string')
+
+export type CursorSchema = typeof CursorSchema.infer
+
+export const ExprSchema = type('string')
+
+export type ExprSchema = typeof ExprSchema.infer
+
+export const FacetSchema = type('string')
+
+export type FacetSchema = typeof FacetSchema.infer
+
+export const FilterQuerySchema = type('string')
+
+export type FilterQuerySchema = typeof FilterQuerySchema.infer
+
+export const HighlightSchema = type('string')
+
+export type HighlightSchema = typeof HighlightSchema.infer
+
+export const PartialSchema = type('boolean')
+
+export type PartialSchema = typeof PartialSchema.infer
+
+export const QuerySchema = type('string')
+
+export type QuerySchema = typeof QuerySchema.infer
+
+export const QueryOptionsSchema = type('string')
+
+export type QueryOptionsSchema = typeof QueryOptionsSchema.infer
+
+export const QueryParserSchema = type("'simple' | 'structured' | 'lucene' | 'dismax'")
+
+export type QueryParserSchema = typeof QueryParserSchema.infer
+
+export const ReturnSchema = type('string')
+
+export type ReturnSchema = typeof ReturnSchema.infer
+
+export const SizeSchema = type('number.integer')
+
+export type SizeSchema = typeof SizeSchema.infer
+
+export const SortSchema = type('string')
+
+export type SortSchema = typeof SortSchema.infer
+
+export const StartSchema = type('number.integer')
+
+export type StartSchema = typeof StartSchema.infer
+
+export const StatSchema = type('string')
+
+export type StatSchema = typeof StatSchema.infer
+
+export const SearchRequestSchema = type({}).describe(
+  'Container for the parameters to the <code>Search</code> request.',
+)
+
+export type SearchRequestSchema = typeof SearchRequestSchema.infer
+
+export const SuggesterSchema = type('string')
+
+export type SuggesterSchema = typeof SuggesterSchema.infer
+
+export const SuggestionsSizeSchema = type('number.integer')
+
+export type SuggestionsSizeSchema = typeof SuggestionsSizeSchema.infer
+
+export const SuggestRequestSchema = type({}).describe(
+  'Container for the parameters to the <code>Suggest</code> request.',
+)
+
+export type SuggestRequestSchema = typeof SuggestRequestSchema.infer
+
+export const UploadDocumentsRequestSchema = type({
+  documents: type(BlobSchema).and(
+    type('unknown').describe('A batch of documents formatted in JSON or HTML.'),
+  ),
+}).describe('Container for the parameters to the <code>UploadDocuments</code> request.')
+
+export type UploadDocumentsRequestSchema = typeof UploadDocumentsRequestSchema.infer

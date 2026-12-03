@@ -1,0 +1,5357 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  CommonResponseTypeSchema,
+  GETPaymentRunCollectionTypeSchema,
+  GETPaymentRunDataArrayResponseSchema,
+  GETPaymentRunSummaryResponseSchema,
+  GETPaymentRunTypeSchema,
+} from '../components'
+
+export const getV1AccountingCodes = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounting-codes',
+    tags: ['Accounting Codes'],
+    summary: 'List all accounting codes',
+    description:
+      'This reference describes how to query all accounting codes in your chart of accounts through the REST API.',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(300)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AccountingCodes = os
+  .route({
+    method: 'POST',
+    path: '/v1/accounting-codes',
+    tags: ['Accounting Codes'],
+    summary: 'Create an accounting code',
+    description:
+      'This reference describes how to create a new accounting code through the REST API. \nThe accounting code will be active as soon as it has been created.\n\n## Prerequisites\n  If you have Zuora Finance enabled on your tenant, you must have the  Configure Accounting Codes permission. \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountingCodesAcId = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounting-codes/{ac-id}',
+    tags: ['Accounting Codes'],
+    summary: 'Retrieve an accounting code',
+    description: 'This reference describes how to query an accounting code through the REST API.',
+  })
+  .input(z.object({ 'ac-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingCodesAcId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-codes/{ac-id}',
+    tags: ['Accounting Codes'],
+    summary: 'Update an accounting code',
+    description:
+      'This reference describes how to update an existing accounting code through the REST API.\n## Prerequisites\n  If you have Zuora Finance enabled on your tenant, you must have the  Manage Accounting Code permission. \n## Limitations\nYou can only update accounting codes that are not already associated with any transactions.\n',
+  })
+  .input(z.object({ 'ac-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1AccountingCodesAcId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/accounting-codes/{ac-id}',
+    tags: ['Accounting Codes'],
+    summary: 'Delete an accounting code',
+    description:
+      'This reference describes how to delete an accounting code through the REST API.\n## Prerequisites\nIf you have Zuora Finance enabled on your tenant, then you must have the Delete Unused Accounting Code permission.\n## Limitations\nYou can only delete accounting codes that have never been associated with any transactions. An accounting code must be deactivated before you can delete it.\n',
+  })
+  .input(z.object({ 'ac-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingCodesAcIdActivate = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-codes/{ac-id}/activate',
+    tags: ['Accounting Codes'],
+    summary: 'Activate an accounting code',
+    description:
+      'This reference describes how to activate an accounting code through the REST API.\n\nPrerequisites\n-------------\nIf you have Zuora Finance enabled on your tenant, you must have the Manage Accounting Code permission. \n',
+  })
+  .input(z.object({ 'ac-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingCodesAcIdDeactivate = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-codes/{ac-id}/deactivate',
+    tags: ['Accounting Codes'],
+    summary: 'Deactivate an accounting code',
+    description:
+      'This reference describes how to deactivate an accounting code through the REST API.\n\n## Prerequisites\nIf you have Zuora Finance enabled on your tenant, you must have the Manage Accounting Code permission.\n## Limitations\nYou can only deactivate accounting codes that are not associated with any transactions. \nYou cannot disable accounting codes of type AccountsReceivable.\n',
+  })
+  .input(z.object({ 'ac-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountingPeriods = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounting-periods',
+    tags: ['Accounting Periods'],
+    summary: 'List all accounting periods',
+    description: 'Retrieves all accounting periods on your tenant.',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(300)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AccountingPeriods = os
+  .route({
+    method: 'POST',
+    path: '/v1/accounting-periods',
+    tags: ['Accounting Periods'],
+    summary: 'Create an accounting period',
+    description:
+      'Creates an accounting period.\nPrerequisites\n-------------\n* You must have Zuora Finance enabled on your tenant.\n* You must have the Create Accounting Period user permission.\n\nLimitations\n-----------\n* When creating the first accounting period on your tenant, the start date must be equal to or earlier than the date of the earliest transaction on the tenant.\n* Start and end dates of accounting periods must be contiguous. For example, if one accounting period ends on January 31, the next period must start on February 1.\n* If you have the Revenue Recognition Package and have enabled the "Monthly recognition over time" revenue recognition model, the accounting period start date and end date must be on the first day and last day of the month, respectively. Note that the start and end dates do not necessarily have to be in the same month.',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountingPeriodsApId = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounting-periods/{ap-id}',
+    tags: ['Accounting Periods'],
+    summary: 'Retrieve an accounting period',
+    description:
+      'Retrieves an accounting period.\nPrerequisites\n-------------\n\nYou must have Zuora Finance enabled on your tenant.\n',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingPeriodsApId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-periods/{ap-id}',
+    tags: ['Accounting Periods'],
+    summary: 'Update an accounting period',
+    description:
+      '\nUpdates an accounting period.\n\nPrerequisites\n-------------\n\n* You must have Zuora Finance enabled on your tenant.\n\n* You must have the Create Accounting Period user permission. See [Finance Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/f_Finance_Roles).\n\nLimitations\n-----------\n\n* You can update the start date of only the earliest accounting period on your tenant. You cannot update the start date of later periods.\n\n* If you update the earliest accounting period, the start date must be equal to or earlier than the date of the earliest transaction on the tenant.\n\n* Start and end dates of accounting periods must be contiguous. For example, if one accounting period ends on January 31, the next period must start on February 1.\n\n* If you have the Revenue Recognition Package and have enabled the "Monthly recognition over time" revenue recognition model, the accounting period start date and end date must be on the first day and last day of the month, respectively. Note that the start and end dates do not necessarily have to be in the same month.\n\n* You cannot update the start date or end date of an accounting period if:\n  * Any revenue has been distributed into the period.\n  * The period has any active journal entries.\n',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1AccountingPeriodsApId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/accounting-periods/{ap-id}',
+    tags: ['Accounting Periods'],
+    summary: 'Delete an accounting period',
+    description:
+      'Deletes an accounting period.\n\nPrerequisites\n-------------\n\n * You must have Zuora Finance enabled on your tenant.\n\n * You must have the Delete Accounting Period user permission. See [Finance Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/f_Finance_Roles).\n\n\nLimitations\n-----------\n\nThe accounting period to be deleted:\n\n* Must be the most recent accounting period\n\n* Must be an open accounting period\n\n* Must have no revenue distributed into it\n\n* Must not have any active journal entries\n\n* Must not be the open-ended accounting period\n\n* Must not be in the process of running a trial balance\n',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingPeriodsApIdClose = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-periods/{ap-id}/close',
+    tags: ['Accounting Periods'],
+    summary: 'Close an accounting period',
+    description:
+      'Close an accounting period by accounting period ID.\n\nPrerequisites\n-------------\nYou must have Zuora Finance enabled on your tenant. You must have the Manage Close Process and Run Trial Balance user permissions.\n\nLimitations\n-----------\n* The accounting period cannot already be closed.\n* The accounting period cannot be in the process of running a trial balance.\n* All earlier accounting periods must be closed.\n* There must be no required action items for the accounting period. See Reconcile Transactions Before Closing an Accounting Period for more information.\n\nNotes\n-----\nWhen you close an accounting period in Zuora, a trial balance is automatically run for that period. A successful response means only that the accounting period is now closed, but does not mean that the trial balance has successfully completed.',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingPeriodsApIdPendingClose = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-periods/{ap-id}/pending-close',
+    tags: ['Accounting Periods'],
+    summary: 'Set an accounting period to pending close',
+    description:
+      'Sets an accounting period to pending close.\n\n\nPrerequisites\n-------------\n\n* You must have Zuora Finance enabled on your tenant.\n* You must have the Manage Close Process and Run Trial Balance user permissions.\n\n            \nLimitations \n -----------\n \n * The accounting period cannot be closed or pending close.\n \n * The accounting period cannot be in the process of running a trial balance.\n \n * All earlier accounting periods must be closed.\n \n \nNotes\n-----\nWhen you set an accounting period to pending close in Zuora, a trial balance is automatically run for that period. A response of `{ "success": true }`  means only that the accounting period status is now pending close, but does not mean that the trial balance has successfully completed. You can use the Get Accounting Period REST API call to view details about the outcome of the trial balance.\n',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingPeriodsApIdReopen = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-periods/{ap-id}/reopen',
+    tags: ['Accounting Periods'],
+    summary: 'Reopen an accounting period',
+    description:
+      'Re-opens an accounting period.\nPrerequisites\n-------------\n* You must have Zuora Finance enabled on your tenant.\n* You must have the Manage Close Process and Run Trial Balance user permissions.\n\nLimitations\n-----------\n* The accounting period must be closed or pending close.\n* You can only re-open an accounting period that is immediately previous to an open period.',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountingPeriodsApIdRunTrialBalance = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounting-periods/{ap-id}/run-trial-balance',
+    tags: ['Accounting Periods'],
+    summary: 'Run trial balance',
+    description:
+      'Runs the trial balance for an accounting period. \n\nPrerequisites\n-------------\n\n* You must have Zuora Finance enabled on your tenant.\n\n* You must have the Manage Close Process and Run Trial Balance user permissions. See [Finance Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/f_Finance_Roles).\n\n          \nLimitations \n-----------\n \n * The accounting period must be open.\n \n * The accounting period cannot already be in the process of running a trial balance.\n \nNotes\n-----\nThe trial balance is run asynchronously. A response of `{ "success": true }` means only that the trial balance has started processing, but does not mean that the trial balance has successfully completed. You can use the [Get Accounting Period](https://www.zuora.com/developer/api-reference/#operation/GET_AccountingPeriod) REST API call to view details about the outcome of the trial balance.\n',
+  })
+  .input(z.object({ 'ap-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Accounts = os
+  .route({
+    method: 'POST',
+    path: '/v1/accounts',
+    tags: ['Accounts'],
+    summary: 'Create an account',
+    description:
+      "Creates a customer account with a payment method, a bill-to contact, and an optional sold-to contact. Request and response field descriptions and sample code are provided. Use this operation to optionally create a subscription, invoice for that subscription, and collect payment through the default payment method. The transaction is atomic; if any part fails for any reason, the entire transaction is rolled back.\n\nThis operation is CORS Enabled, so you can use client-side Javascript to invoke the call. \n\n## Notes\n1. The account is created in active status.  \n2. If the `autoPay` field is set to `true` in the request, you must provide one of the `paymentMethod`, `creditCard`, or `hpmCreditCardPaymentMethodId` field, but not multiple. The one provided becomes the default payment method for this account. If the credit card information is declined or cannot be verified, no account is created.\n3. Customer accounts created with this call are automatically be set to Auto Pay.\n4. If either the `workEmail` or `personalEmail` field is specified, then the account's email delivery preference is automatically set to `true`. (In that case, emails go to the `workEmail` address, if it exists, or else the `personalEmail`.) If neither field is specified, the email delivery preference is automatically set to `false`.\n\n## Defaults for customerAcceptanceDate and serviceActivationDate\nDefault values for **customerAcceptanceDate** and **serviceActivationDate** are set as follows.\n\n|        | serviceActivationDate(SA) specified          | serviceActivationDate (SA) NOT specified  |\n| ------------- |:-------------:| -----:|\n| customerAcceptanceDate (CA) specified      | SA uses value in the request call; CA uses value in the request call| CA uses value in the request call;SA uses CE as default |\n| customerAcceptanceDate (CA) NOT specified      | SA uses value in the request call; CA uses SA as default |   SA and CA use CE as default |\n",
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AccountsBillingDocumentsFilesDeletionJobs = os
+  .route({
+    method: 'POST',
+    path: '/v1/accounts/billing-documents/files/deletion-jobs',
+    tags: ['Billing Documents'],
+    summary: 'Create a job to hard delete billing document files',
+    description:
+      'Creates an asynchronous job to permanently delete all billing document PDF files for specific accounts. \n\nAfter the deletion job is completed, all billing document PDF files are permanently deleted. To retrieve the status of a deletion job, call [Retrieve a job of hard deleting billing document files](https://www.zuora.com/developer/api-reference/#operation/GET_BillingDocumentFilesDeletionJob).\n\n**Note**: This operation can be used only if you have the Billing user permission "Hard Delete Billing Document Files" enabled. \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountsBillingDocumentsFilesDeletionJobsJobId = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounts/billing-documents/files/deletion-jobs/{jobId}',
+    tags: ['Billing Documents'],
+    summary: 'Retrieve a job of hard deleting billing document files',
+    description:
+      'Retrieves information about an asynchronous job of permanently deleting all billing document PDF files for specific accounts.\n\n**Note**: This operation can be used only if you have the Billing user permission "Hard Delete Billing Document Files" enabled. \n',
+  })
+  .input(z.object({ jobId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounts/{account-key}',
+    tags: ['Accounts'],
+    summary: 'Retrieve an account',
+    description:
+      "Retrieves basic information about a customer account.\n\nThis operation is a quick retrieval that doesn't include the account's subscriptions, invoices, payments, or usage details. Use Get account summary to get more detailed information about an account.\n",
+  })
+  .input(z.object({ 'account-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AccountsAccountKey = os
+  .route({
+    method: 'PUT',
+    path: '/v1/accounts/{account-key}',
+    tags: ['Accounts'],
+    summary: 'Update an account',
+    description:
+      'Updates a customer account by specifying the account-key.\n\n## Notes\n1. Only the fields to be changed should be specified.  Any field that is not included in the request body will not be changed.\n2. If an empty field is submitted with this operation, the corresponding field in the account is emptied.\n3. Email addresses: If no email addresses are specified, no change is made to the email addresses on file or to the email delivery preference. If either the **personalEmail** or **workEmail** is specified (or both), the system updates the corresponding email address(es) on file and the email delivery preference is set to `true`. (In that case, emails go to the **workEmail** address, if it exists, or else the **personalEmail**.) On the other hand, if as a result of this call both of the email addresses for the account are empty, the email delivery preference is set to `false`.\n4. The bill-to and sold-to contacts are separate data entities. If you select the **Same as Bill To Contact** check box during account creation, both the Bill To and Sold To contacts are updated upon updating either one because they point to the same contact record. In this case, if you want to update only one of them, you have to first create another contact and update the Bill To or Sold To contact of the customer account to be the newly created one.\n\nFor a use case of this operation, see [Configure payment methods](https://www.zuora.com/developer/api-guides/#Configure-payment-methods).\n',
+  })
+  .input(z.object({ 'account-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AccountsAccountKeySummary = os
+  .route({
+    method: 'GET',
+    path: '/v1/accounts/{account-key}/summary',
+    tags: ['Accounts'],
+    summary: 'Retrieve an account summary',
+    description:
+      'Retrieves detailed information about the specified customer account.\n\nThe response includes the account information and a summary of the account’s subscriptions, invoices, payments, and usages for the last six recently updated subscriptions.\n\n## Notes \nReturns only the six most recent subscriptions based on the subscription updatedDate. Within those subscriptions, there may be many rate plans and many rate plan charges. These items are subject to the maximum limit on the array size. \n',
+  })
+  .input(z.object({ 'account-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AccountsIdBillingDocumentsGenerate = os
+  .route({
+    method: 'POST',
+    path: '/v1/accounts/{id}/billing-documents/generate',
+    tags: ['Billing Documents'],
+    summary: 'Generate billing documents by account ID',
+    description:
+      'Generates draft or posted billing documents for a specified account. You can also generate billing documents for specified subscriptions of a specified account. The billing documents contain invoices and credit memos. To generate credit memos, you must have the Invoice Settlement feature enabled.\n\n**Note**: You cannot generate billing documents for cancelled or suspended subscriptions.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionAmend = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/amend',
+    tags: ['Actions'],
+    summary: 'Amend',
+    description:
+      'Modifies a subscription by creating Amendment objects. However, to modify a subscription, Zuora recommends that you use [Update subscription](https://www.zuora.com/developer/api-reference/#operation/PUT_Subscription) instead of this action. \n\nThe Amend action cannot modify the custom fields on the Subscription object. You must use [Update subscription](https://www.zuora.com/developer/api-reference/#operation/PUT_Subscription) or [Update subscription custom fields of a specified subscription version](https://www.zuora.com/developer/api-reference/#operation/PUT_UpdateSubscriptionCustomFieldsOfASpecifiedVersion) to modify the custom fields on the Subscription object.\n\nYou can use this action to create up to 10 Amendment objects. \n\nYou must specify the following fields for each Amendment object:\n\n* `ContractEffectiveDate`\n* `Name`\n* `SubscriptionId`\n* `Type`\n\nAdditionally, the value of `SubscriptionId` must be the same for each Amendment object. You cannot use this operation to update multiple subscriptions.\n\n**Note:** When you call this operation, Zuora modifies the subscription in the order that you specify Amendment objects in the request body.\n\nIf Zuora is unable to create an Amendment object when you call this operation, the entire call fails.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionCreate = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/create',
+    tags: ['Actions'],
+    summary: 'Create',
+    description:
+      'Use the create call to create one or more objects of a specific type. You can specify different types in different create calls, but each create call must apply to only one type of object.\n\n## Limitations \n\nThis call has the following limitations:\n\n* A maximum of 50 objects are supported in a single call.\n* The Invoice Settlement feature is not supported. This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement.\n* The default WSDL version for Actions is 79. To create objects according to a different WSDL version, set the `X-Zuora-WSDL-Version` header. To find out in which WSDL version a particular object or field was introduced, see [Zuora SOAP API Version History](https://knowledgecenter.zuora.com/DC_Developers/G_SOAP_API/Zuora_SOAP_API_Version_History).\n\n\n## How to Use this Call\n\nYou can call create on an array of one or more zObjects. It returns an array of SaveResults, indicating the success or failure of creating each object. The following information applies to this call:\n\n* You cannot pass in null zObjects.\n* You can pass in a maximum of 50 zObjects at a time.\n* All objects must be of the same type.\n\nFor a use case of this call, see [Upload usage records](https://www.zuora.com/developer/api-guides/#Upload-usage-records).\n\n### Using Create and Subscribe Calls \nBoth the create and subscribe calls will create a new account. However, there are differences between the calls.\n\nUse the create call to create an account independent of a subscription.\n\nUse the subscribe call to create the account with the subscription and the initial payment information.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionDelete = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/delete',
+    tags: ['Actions'],
+    summary: 'Delete',
+    description:
+      'Deletes one or more objects of the same type. You can specify different types in different delete calls, but each delete call must apply only to one type of object.\n\nThe following information applies to this call:\n\n* You will need to first determine the IDs for the objects you wish to delete.\n* You cannot pass in any null IDs.\n* All objects in a specific delete call must be of the same type.\n\n\n### Objects per Call\n50 objects are supported in a single call.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionExecute = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/execute',
+    tags: ['Actions'],
+    summary: 'Execute',
+    description:
+      'Use the execute call to execute a process to split an invoice into multiple invoices. The original invoice must be in draft status. The resulting invoices are called split invoices.\n\n**Note:** This feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com). \n\nTo split a draft invoice into multiple split invoices:\n\n1. Use the create call to create a separate InvoiceSplitItem object for each split invoice that you want to create from the original draft invoice.\n2. Use the create call to create a single InvoiceSplit object to collect all of the InvoiceSplitItem objects.\n3. Use the execute call to split the draft invoice into multiple split invoices.\n\nYou need to create InvoiceSplitItem objects and an InvoiceSplit object before you can use the execute call. \n\n* Supported objects: InvoiceSplit\n* Asynchronous process: yes\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionGenerate = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/generate',
+    tags: ['Actions'],
+    summary: 'Generate',
+    description:
+      'Generates an on-demand invoice for a specific customer. This is similar to creating an ad-hoc bill run for a specific customer account in the Zuora UI.\n\n* Supported objects: Invoice\n* Asynchronous process: yes\n\nThe ID of the generated invoice is returned in the response. If multiple invoices are generated, only the id of the first invoice generated is returned. This occurs when an account has multiple subscriptions with the [invoice subscription separately](https://knowledgecenter.zuora.com/BC_Subscription_Management/Subscriptions/B_Creating_Subscriptions/Invoicing_Subscriptions_Separately) option enabled.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionQuery = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/query',
+    tags: ['Actions'],
+    summary: 'Query',
+    description:
+      'The query call sends a query expression by specifying the object to query, the fields to retrieve from that object, and any filters to determine whether a given object should be queried.\n\n\nYou can use [Zuora Object Query Language](https://knowledgecenter.zuora.com/DC_Developers/K_Zuora_Object_Query_Language) (ZOQL) to construct those queries, passing them through the `queryString`.\n\n\nOnce the call is made, the API executes the query against the specified object and returns a query response object to your application. Your application can then iterate through rows in the query response to retrieve information.\n\n## Limitations \n\nThis call has the following limitations:\n\n* All ZOQL keywords must be in lower case.\n* The number of records returned is limited to 2000 records\n* The Invoice Settlement feature is not supported. This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement.\n* The default WSDL version for Actions is 79. To query objects or fields according to a different WSDL version, set the `X-Zuora-WSDL-Version` header. To find out in which WSDL version a particular object or field was introduced, see [Zuora SOAP API Version History](https://knowledgecenter.zuora.com/DC_Developers/G_SOAP_API/Zuora_SOAP_API_Version_History).\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionQueryMore = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/queryMore',
+    tags: ['Actions'],
+    summary: 'QueryMore',
+    description:
+      'Use queryMore to request additional results from a previous query call. If your initial query call returns more than 2000 results, you can use queryMore to query for the additional results.\n\n\nAny `queryLocator` results greater than 2,000, will only be stored by Zuora for 5 days before it is deleted.\n\n\n This call sends a request for additional results from an initial query call. If the initial query call returns more than 2000 results, you can use the `queryLocator` returned from query to request the next set of results.\n\n\n**Note:** Zuora expires queryMore cursors after 15 minutes of activity.\n\n\nTo use queryMore, you first construct a query call. By default, the query call will return up to 2000 results. If there are more than 2000 results, query will return a boolean `done`, which will be marked as `false`, and a `queryLocator`, which is a marker you will pass to queryMore to get the next set of results.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionSubscribe = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/subscribe',
+    tags: ['Actions'],
+    summary: 'Subscribe',
+    description:
+      'This call performs many actions.  Use the subscribe call to bundle information required to create at least one new subscription.\n\nThe call takes in an array of SubscribeRequests. Because it takes an array, you can submit a batch of subscription requests at once. You can create up to 50 different subscriptions in a single subscribe call.\n\nThis is a combined call that you can use to perform all of the following tasks in a single call:\n\n* Create accounts\n* Create contacts\n* Create payment methods, including external payment options\n* Create an invoice for the subscription\n* Apply the first payment to a subscription\n\n## Object Limits \n50 objects are supported in a single call.\n\n\n\n## Effective Date\nIf the effective date is in the future, the invoices will not be generated, and there will be no invoice number.\n\n## Subscription Name, Number, and ID \n### Subscription Name and Number \nThe subscription name is a unique identifier for the subscription. If you do not specify a value for the name, Zuora will create one automatically. The automatically generated value is known as the subscription number, such as `A-S00000080`. You cannot change the subscription name or number after creating the subscription. \n\n* **Subscription name**: The name that you set for the subscription.\n* **Subscription number**: The value generated by Zuora automatically if you do not specify a subscription name. \n\nBoth the subscription name and number must be unique. If they are not, an error will occur.\n\n### Subscription ID \nThe subscription ID is a 32-digit ID in the format 4028xxxx. This is also the unique identifier for a subscription. This value is automatically generated by the system and cannot be edited or updated, but it can be queried. One subscription can have only one subscription name or number, but it can have multiple IDs: Each version of a subscription has a different ID.\n\nThe Subscription object contains the fields `OriginalId` and `PreviousSubscriptionId`. `OriginalId` is the ID for the first version of a subscription. `PreviousSubscriptionId` is the ID of the version created immediately prior to the current version.\n\n## Subscription Preview \nYou can preview invoices that would be generated by the subscribe call. \n\nWhen previewing invoices with the subscribe call, the correspondinig Contract Effective, Service Activation, or Customer Acceptance date is required if the subscription contains a charge with its trigger event being set as `ContractEffectiveDate`, `ServiceActivationDate`, or `CustomerAcceptanceDate`.\n\n\n## Invoice Subscriptions Separately\nIf you have enabled the invoice subscriptions separately feature, a subscribe call will generate an invoice for each subscription for every subscription where the field `IsInvoiceSeparate` is set to `true`.\n\nIf the invoice subscriptions separately feature is disabled, a subscribe call will generate a single invoice for all subscriptions.\n\nSee [Invoicing Subscriptions Separately](https://knowledgecenter.zuora.com/BC_Subscription_Management/Subscriptions/B_Creating_Subscriptions/Invoicing_Subscriptions_Separately) for more information.\n\n## Subscriptions and Draft Invoices \nIf a draft invoice that includes charges exists in a customer account, using the subscribe call to create a new subscription and generate an invoice will cause the new subscription to be added to the existing draft invoice. Zuora will then post the invoice. \n\n## When to Use Subscribe and Create Calls \nYou can use either the subscribe call or the create call to create the objects associated with a subscription (accounts, contacts, and so on). There are differences between these calls, however, and some situations are better for one or the other.\n\n### Use the Subscribe Call \nThe subscribe call bundles up all the information you need for a subscription. Use the subscribe call to create new subscriptions when you have all the information you need.\n\nSubscribe calls cannot update BillTo, SoldTo, and Account objects. Payment information objects cannot be updated if there is an existing account ID in the call. These objects are not supported in a subscribe call.\n\n### Use the Create Call \nThe create call is more useful when you want to develop in stages. For example, if you want to first create an account, then a contact, and so on. If you do not have all information available, use the create call. To create a subscription, you must activate the account from Draft status to Active by calling the subscribe call.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ActionUpdate = os
+  .route({
+    method: 'POST',
+    path: '/v1/action/update',
+    tags: ['Actions'],
+    summary: 'Update',
+    description:
+      "\nUpdates the information in one or more objects of the same type. You can specify different types of objects in different update calls, but each specific update call must apply to only one type of object.\n\nYou can update an array of one or more zObjects. It returns an array of SaveResults, indicating the success or failure of updating each object. The following information applies to this call:\n\n* You cannot pass in null zObjects.\n* You can pass in a maximum of 50 zObjects at a time.\n* All objects must be of the same type.\n* For each field in each object, you must determine that object's ID. Then populate the fields that you want update with the new information.\n* Zuora ignores unrecognized fields in update calls. For example, if an optional field is spelled incorrectly or a field that does not exist is specified, Zuora ignores the field and continues to process the call. No error message is returned for unrecognized fields.\n\n## Limitations \n\nThis call has the following limitations:\n\n* A maximum of 50 objects are supported in a single call.\n* The Invoice Settlement feature is not supported. This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement.\n* The default WSDL version for Actions is 79. To update objects or fields according to a different WSDL version, set the `X-Zuora-WSDL-Version` header. To find out in which WSDL version a particular object or field was introduced, see [Zuora SOAP API Version History](https://knowledgecenter.zuora.com/DC_Developers/G_SOAP_API/Zuora_SOAP_API_Version_History).\n",
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AmendmentsSubscriptionsSubscriptionId = os
+  .route({
+    method: 'GET',
+    path: '/v1/amendments/subscriptions/{subscription-id}',
+    tags: ['Amendments'],
+    summary: 'List all amendments of a subscription',
+    description:
+      'Retrieves detailed information about the amendment with the specified subscription.',
+  })
+  .input(z.object({ 'subscription-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AmendmentsAmendmentKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/amendments/{amendment-key}',
+    tags: ['Amendments'],
+    summary: 'Retrieve an amendment',
+    description: 'Retrieves detailed information about the specified subscription amendment.',
+  })
+  .input(z.object({ 'amendment-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AsyncJobsJobId = os
+  .route({
+    method: 'GET',
+    path: '/v1/async-jobs/{jobId}',
+    tags: ['Orders'],
+    summary: 'Retrieve the status and response of a job',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nGet the status and response of an asynchronous job. Currently, an asynchronous job created by "Create an order asynchronously" or "Preview an order asynchronously" is supported.\n',
+  })
+  .input(z.object({ jobId: z.uuid() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AsyncOrders = os
+  .route({
+    method: 'POST',
+    path: '/v1/async/orders',
+    tags: ['Orders'],
+    summary: 'Create an order asynchronously',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n\nIn the case where a normal "Create an order" operation call will time out, use this operation instead to create an order asynchronously. A job will be creating the order in the back end; the job ID will be returned for tracking the job status and result. \n\nThe limit of orders allowed on a subscription is 1000.\n\nThe limit of order line items allowed in an order is 100.\n\nZuora has the following limits on the Orders synchronous API to prevent performance degradation: \n* Up to 50 subscriptions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed on a single subscription in a [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n\nIf you have an Order that exceeds any limits of the above, Zuora recommends you use the following asynchronous API operations:\n* [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously)\n* [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously)\n\nZuora has the following limits on the Orders asynchronous API operations to prevent performance degradation:\n* Up to 300 subscriptions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed on a single subscription in a [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n\nIf you have a need for a large order that exceeds any limits of the above, you can request a limit increase for the Orders asynchronous API by submitting a request at [Zuora Global Support](https://support.zuora.com).\n',
+    successStatus: 202,
+    successDescription: 'Accepted',
+  })
+  .input(z.object({ returnIds: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1AsyncOrdersPreview = os
+  .route({
+    method: 'POST',
+    path: '/v1/async/orders/preview',
+    tags: ['Orders'],
+    summary: 'Preview an order asynchronously',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).       \n\nIn the case where a normal "Preview an order" operation call will time out, use this operation instead to preview an order asynchronously. A job will be previewing the order in the back end; the job ID will be returned for tracking the job status and result.\n\nThe limit of orders allowed on a subscription is 1000.\n\nThe limit of order line items allowed in an order is 100.\n\nZuora has the following limits on the Orders synchronous API to prevent performance degradation: \n* Up to 50 subscriptions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed on a single subscription in a [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n\nIf you have an Order that exceeds any limits of the above, Zuora recommends you use the following asynchronous API operations:\n* [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously)\n* [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously)\n\nZuora has the following limits on the Orders asynchronous API operations to prevent performance degradation:\n* Up to 300 subscriptions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed on a single subscription in a [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n\nIf you have a need for a large order that exceeds any limits of the above, you can request a limit increase for the Orders asynchronous API by submitting a request at [Zuora Global Support](https://support.zuora.com).\n',
+    successStatus: 202,
+    successDescription: 'Accepted',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Attachments = os
+  .route({
+    method: 'POST',
+    path: '/v1/attachments',
+    tags: ['Attachments'],
+    summary: 'Create an attachment',
+    description:
+      'Use the Add Attachment REST request with a multipart/form-data to attach a document file to an Account, a Subscription, an Invoice, a Credit Memo, or a Debit Memo.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(
+    z.object({
+      description: z.string().exactOptional(),
+      associatedObjectType: z.enum([
+        'Account',
+        'Invoice',
+        'Subscription',
+        'CreditMemo',
+        'DebitMemo',
+      ]),
+      associatedObjectKey: z.string(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AttachmentsAttachmentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/attachments/{attachment-id}',
+    tags: ['Attachments'],
+    summary: 'Retrieve an attachment',
+    description:
+      'Use the View Attachment REST request to retrieve information about an attachment document.\n',
+  })
+  .input(z.object({ 'attachment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1AttachmentsAttachmentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/attachments/{attachment-id}',
+    tags: ['Attachments'],
+    summary: 'Update an attachment',
+    description:
+      'Use the Edit Attachment REST request to make changes to the descriptive fields of an attachment, such as the description and the file name. You cannot change the actual content of the attached file in Zuora. If you need to change the actual content, you need to delete the attachment and add the updated file as a new attachment.',
+  })
+  .input(z.object({ 'attachment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1AttachmentsAttachmentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/attachments/{attachment-id}',
+    tags: ['Attachments'],
+    summary: 'Delete an attachment',
+    description:
+      'Use the Delete Attachment REST request to delete an attachment from a Zuora object.',
+  })
+  .input(z.object({ 'attachment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1AttachmentsObjectTypeObjectKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/attachments/{object-type}/{object-key}',
+    tags: ['Attachments'],
+    summary: 'List attachments by object type and key',
+    description:
+      'Use the View Attachment REST request to get a list of attachments on an account, an invoice, a subscription, a credit memo, or a debit memo.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(
+    z.object({
+      'object-type': z.enum(['account', 'invoice', 'subscription', 'creditmemo', 'debitmemo']),
+      'object-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1BillRunsBillRunIdEmails = os
+  .route({
+    method: 'POST',
+    path: '/v1/bill-runs/{billRunId}/emails',
+    tags: ['Bill Run'],
+    summary: 'Email billing documents generated from a bill run',
+    description:
+      'Manually emails all the billing documents that are generated from a specified bill run to your customers. \n\n\nBill runs can generate invoices and credit memos based on your [invoice and credit memo generation rule](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/Credit_and_Debit_Memos/Rules_for_Generating_Invoices_and_Credit_Memos). Credit memos are only available if you have the Invoice Settlement feature enabled.\n\n\nUsing this API operation, the billing documents are sent to the email addresses specified in the **To Email** field of the email templates. The email template used for each billing document is set in the **Delivery Options** panel of the **Edit notification** dialog from the Zuora UI. See [Edit Email Templates](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/Create_Email_Templates) for more information about how to edit the **To Email** field in the email template.\n\n\n\n\n\n## Notes\n  - Even though no field is required in the Request body, you still need to specify `{}` in the request. Otherwise, an error will be returned.\n\n\n  - You can only email posted billing documents.\n  \n  \n  - You must activate the following notifications before emailing invoices and credit memos:\n    - **Manual Email For Invoice | Manual Email For Invoice** \n    - **Email Credit Memo | Manually email Credit Memo**\n \n  \n  - To include the invoice PDF in the email, select the **Include Invoice PDF** check box in the **Edit notification** dialog from the Zuora UI. To include the credit memo PDF in the email, select the **Include Credit Memo PDF** check box in the **Edit notification** dialog from the Zuora UI. See [Create and Edit Notifications](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/C_Create_Notifications#section_2) for more information.\n\n\n\n  - Zuora sends the email messages based on the email template you set. You can set the email template to use in the **Delivery Options** panel of the **Edit notification** dialog from the Zuora UI. By default, the following templates are used for billing documents:\n    - Invoices: **Invoice Posted Default Email Template**\n    - Credit memos: **Manual Email for Credit Memo Default Template**  \n\n    See [Create and Edit Email Templates](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/Create_Email_Templates) for more information.\n  \n  \n',
+  })
+  .input(z.object({ billRunId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1BillingDocuments = os
+  .route({
+    method: 'GET',
+    path: '/v1/billing-documents',
+    tags: ['Billing Documents'],
+    summary: 'List billing documents for an account',
+    description:
+      'Retrieves the information about all billing documents associated with a specified account. The billing documents contain invoices, credit memos, and debit memos. \n\nTo retrieve information about credit memos and debit memos, you must have the Invoice Settlement feature enabled. \n\nYou can use query parameters to restrict the data returned in the response.\n\nExamples:\n- /billing-documents?accountId=4028905f5e4feb38015e50af9aa002d1&sort=+documentDate\n- /billing-documents?accountId=4028905f5e4feb38015e50af9aa002d1&status=Posted\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      accountId: z.uuid(),
+      documentDate: z.iso.date().exactOptional(),
+      status: z.enum(['Draft', 'Posted', 'Canceled', 'Error']).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1BillingPreviewRuns = os
+  .route({
+    method: 'POST',
+    path: '/v1/billing-preview-runs',
+    tags: ['Billing Preview Run'],
+    summary: 'Create a billing preview run',
+    description:
+      'Creates a billing preview run for multiple customer accounts.\n\nYou can run up to 20 billing preview runs in batches concurrently. A single batch of customer accounts can only have one billing preview run at a time. So you can have up to 20 batches running at the same time. If you create a billing preview run for all customer batches, you cannot create another billing preview run until this preview run is completed.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1BillingPreviewRunsBillingPreviewRunId = os
+  .route({
+    method: 'GET',
+    path: '/v1/billing-preview-runs/{billingPreviewRunId}',
+    tags: ['Billing Preview Run'],
+    summary: 'Retrieve a billing preview run',
+    description:
+      'Retrieves a preview of future invoice items for multiple customer accounts through a billing preview run. If you have the Invoice Settlement feature enabled,  you can also retrieve a preview of future credit memo items. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nA billing preview run asynchronously generates a downloadable CSV file containing a preview of invoice item data and credit memo item data for a batch of customer accounts.\n',
+  })
+  .input(z.object({ billingPreviewRunId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Bulk = os
+  .route({
+    method: 'POST',
+    path: '/v1/bulk',
+    tags: ['Mass Updater'],
+    summary: 'Perform a mass action',
+    description:
+      'Describes how to perform a mass action through the REST API. \n\nUsing this API method, you send a multipart/form-data request containing a `.csv` file with data about the mass action you want to perform. Zuora returns a key and then asynchronously processes the mass action. You can use the key to get details about the result of the mass action.\n\nIf you want to use this operation to perform the Mass Payment Upload (MPU) mass action, see [Mass Payment Upload](https://knowledgecenter.zuora.com/Billing/Finance/Mass_Updater/Mass_Payment_Upload) for more information.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1BulkBulkKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/bulk/{bulk-key}',
+    tags: ['Mass Updater'],
+    summary: 'List all results of a mass action',
+    description:
+      'Describes how to get information about the result of a mass action through the REST API. \n',
+  })
+  .input(z.object({ 'bulk-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1BulkBulkKeyStop = os
+  .route({
+    method: 'PUT',
+    path: '/v1/bulk/{bulk-key}/stop',
+    tags: ['Mass Updater'],
+    summary: 'Stop a mass action',
+    description:
+      'Describes how to stop a mass action through the REST API. You can stop a mass action when its status is Pending or Processing. After you have stopped a mass action, you can get the mass action result to see details of the mass action.\n\n- If you stop a mass action when its status is Pending, no response file is generated because no records have been processed.\n\n- If you stop a mass action when its status is Processing, a response file is generated. You can check the response file to see which records have been processed and which have not. In the response file, the **Success** column has the value `Y` (successful) or `N` (failed) for processed records, and a blank value for unprocessed records.\n\nRecords that have already been processed when a mass action is stopped are not rolled back.\n',
+  })
+  .input(z.object({ 'bulk-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CatalogProductProductId = os
+  .route({
+    method: 'GET',
+    path: '/v1/catalog/product/{product-id}',
+    tags: ['Catalog'],
+    summary: 'Retrieve a product',
+    description:
+      'Retrieves detailed information about a specific product, including information about its product rate plans and charges. \n',
+  })
+  .input(z.object({ 'product-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CatalogProducts = os
+  .route({
+    method: 'GET',
+    path: '/v1/catalog/products',
+    tags: ['Catalog'],
+    summary: 'List all products',
+    description:
+      'Retrieves the entire product catalog, including all products, features, and their corresponding product rate plans, charges. Products are returned in reverse chronological order on the `UpdatedDate` field. \n\nWith product rate plans and rate plan charges, the REST API has a maximum array size. \n\nFor a use case of this operation, see [Retrieve the product catalog](https://www.zuora.com/developer/api-guides/#Retrieve-the-product-catalog).\n',
+  })
+  .input(
+    z.object({
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(10)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CatalogProductsProductIdShare = os
+  .route({
+    method: 'POST',
+    path: '/v1/catalog/products/{product-id}/share',
+    tags: ['Catalog'],
+    summary: 'Multi-entity: Share a product with an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nShares a product with a target entity. Zuora synchronizes the shared products to the target entity after sharing. For more information about product sharing, see [Products Sharing Across Entities](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/Multi-entity/C_Business_Objects_Sharing_Across_Entities/B_Products_Sharing_Across_Entities).\n\nNote that:\n\n- You must finish all the [prerequisites](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/Multi-entity/C_Business_Objects_Sharing_Across_Entities/B_Products_Sharing_Across_Entities/Share_Products) before sharing products with other entities. \n\n- Only source entity administrators have permission to share products with other entities. You must make the call as a source entity administrator.\n\n- Currently, you can only share a product with one entity at a time. An error occurs if you try to share a product to more than one entity.\n',
+  })
+  .input(z.object({ 'product-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ChargeRevenueSummariesSubscriptionChargesChargeKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/charge-revenue-summaries/subscription-charges/{charge-key}',
+    tags: ['Charge Revenue Summaries'],
+    summary: 'Retrieve a charge revenue summary by charge ID',
+    description:
+      'Retrieves the details of a charge revenue summary by specifying the subscription charge ID. This response retrieves all revenue items associated with a charge revenue summary.\n',
+  })
+  .input(z.object({ 'charge-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ChargeRevenueSummariesCrsNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/charge-revenue-summaries/{crs-number}',
+    tags: ['Charge Revenue Summaries'],
+    summary: 'List all details of a charge revenue summary',
+    description:
+      'Retrieves the details of a charge revenue summary by specifying the charge revenue summary number. The response includes all revenue items associated with the charge revenue summary.\n',
+  })
+  .input(z.object({ 'crs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Connections = os
+  .route({
+    method: 'POST',
+    path: '/v1/connections',
+    tags: ['Connections'],
+    summary: 'Establish a connection to Zuora REST API',
+    description:
+      "Establishes a connection to the Zuora REST API service based on a valid user credentials. \n\n**Note:**This is a legacy REST API. Zuora recommends you to use [OAuth](https://www.zuora.com/developer/api-reference/#section/Authentication/OAuth-v2.0) for authentication instead. \n\nThis call authenticates the user and returns an API session cookie that's used to authorize subsequent calls to the REST API. The credentials must belong to a user account that has permission to access the API service.\n\nAs noted elsewhere, it's strongly recommended that an account used for Zuora API activity is never used to log into the Zuora UI.  Once an account is used to log into the UI, it may be subject to periodic forced password changes, which may eventually lead to authentication failures when using the API.\n",
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ContactsContactIdScrub = os
+  .route({
+    method: 'PUT',
+    path: '/v1/contacts/{contactId}/scrub',
+    tags: ['Contacts'],
+    summary: 'Scrub a contact',
+    description:
+      '\nScrubs the sensitive data of a specific contact. \n\nYou can use this operation to replace all sensitive data in a contact and its related contact snapshot with dummy values that will be stored in Zuora databases. \n\nAfter scrubbing a contact, it is good practice to delete it. Otherwise, it might cause errors in subsequent operations.\n\n**Note**: To use this operation, you must ensure that the "Scrub Sensitive Data of Contact" billing permission is enabled in your user role. Contact your tenant administrator if you want to enable this permission. See [Scrub Contacts](https://knowledgecenter.zuora.com/BC_Subscription_Management/Customer_Accounts/A_How_to_Manage_Customer_Accounts/B_Key_Contacts/Scrub_Contacts) for more information.\n',
+  })
+  .input(z.object({ contactId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Creditmemos = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos',
+    tags: ['Credit Memos'],
+    summary: 'List credit memos',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all credit memos. \n\nFor a use case of this operation, see [Get credit memo](https://www.zuora.com/developer/api-guides/#Get-credit-memo).\n\n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`. \n  \nExamples:\n\n- /v1/creditmemos?status=Posted\n\n- /v1/creditmemos?referredInvoiceId=null&status=Draft\n\n- /v1/creditmemos?status=Posted&type=External&sort=+number\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      accountId: z.string().exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      appliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      autoApplyUponPosting: z.stringbool().exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      creditMemoDate: z.iso.date().exactOptional(),
+      currency: z.string().exactOptional(),
+      excludeFromAutoApplyRules: z.stringbool().exactOptional(),
+      number: z.string().exactOptional(),
+      referredInvoiceId: z.string().exactOptional(),
+      refundAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      status: z
+        .enum([
+          'Draft',
+          'Posted',
+          'Canceled',
+          'Error',
+          'PendingForTax',
+          'Generating',
+          'CancelInProgress',
+        ])
+        .exactOptional(),
+      targetDate: z.iso.date().exactOptional(),
+      taxAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      totalTaxExemptAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      transferredToAccounting: z
+        .enum(['Processing', 'Yes', 'No', 'Error', 'Ignore'])
+        .exactOptional(),
+      unappliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Creditmemos = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos',
+    tags: ['Credit Memos'],
+    summary: 'Create a credit memo from a charge',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates an ad-hoc credit memo from a product rate plan charge. Zuora supports the creation of credit memos from any type of product rate plan charge. The charges can also have any amount and any charge model, except for discout charge models. \n\nWhen credit memos are created from product rate plan charges, the specified amount with decimal places is now validated based on the decimal places supported by each currency.\n\nYou can create a credit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nFor a use case of this operation, see [Create credit memo](https://www.zuora.com/developer/api-guides/#Create-credit-memo).\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoId = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}',
+    tags: ['Credit Memos'],
+    summary: 'Retrieve a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific credit memo.\n\nFor a use case of this operation, see [Get credit memo](https://www.zuora.com/developer/api-guides/#Get-credit-memo).\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}',
+    tags: ['Credit Memos'],
+    summary: 'Update a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUpdates the basic and finance information about a credit memo. Currently, Zuora supports updating tax-exclusive memo items, but does not support updating tax-inclusive memo items. \n\nIf the amount of a memo item is updated, the tax will be recalculated in the following conditions:\n  - The memo is created from a product rate plan charge and you use Avalara to calculate the tax.\n  - The memo is created from an invoice and you use Avalara or Zuora Tax to calculate the tax.\n\nYou can update a credit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1CreditmemosCreditMemoId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/creditmemos/{creditMemoId}',
+    tags: ['Credit Memos'],
+    summary: 'Delete a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nDeletes a credit memo. Only credit memos with the Cancelled status can be deleted. \n\nYou can delete a credit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoIdApply = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}/apply',
+    tags: ['Credit Memos'],
+    summary: 'Apply a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nApplies a posted credit memo to one or more invoices and debit memos. \n\nYou can apply a credit memo to an invoice or a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nWhen you apply a credit memo, the total number of credit memo items and the items that credit memo items to be applied to must be less than or equal to 10,000.\n\nIf the limit is hit, you can follow the following instructions:\n\n- If you want to apply one credit memo to multiple invoices or debit memos, decrease the number of invoices or debit memos in the request.\n- If you want to apply one credit memo to a single invoice or debit memo with a large volume of items, you have to specify invoice items or debit memo items in the request. The maximum number of invoice items or debit memo items that you can specify in the request is 1,000.\n- If a credit memo has a large volume of items, you have to specify credit memo items in the request. The maximum number of credit memo items that you can specify in the request is 1,000.\n        \nIf the Proration application rule is used, when applying credit memos, the following quantity must be less than or equal to 10,000: \n\n(number of invoice items + number of debit memo items) * number of credit memo items\n\nOtherwise, the First In First Out rule will be used instead of the Proration rule.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoIdCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}/cancel',
+    tags: ['Credit Memos'],
+    summary: 'Cancel a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCancels a credit memo. Only credit memos with the Draft status can be cancelled. \n\nYou can cancel a credit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CreditmemosCreditMemoIdEmails = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos/{creditMemoId}/emails',
+    tags: ['Credit Memos'],
+    summary: 'Email a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nSends a posted credit memo to the specified email addresses manually.\n\n\n\n## Notes\n  - You must activate the **Email Credit Memo | Manually email Credit Memo** notification before emailing credit memos. To include the credit memo PDF in the email, select the **Include Credit Memo PDF** check box in the **Edit notification** dialog from the Zuora UI. See [Create and Edit Notifications](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/C_Create_Notifications#section_2) for more information.\n\n\n  - Zuora sends the email messages based on the email template you set. You can set the email template to use in the **Delivery Options** panel of the **Edit notification** dialog from the Zuora UI. By default, the **Manual Email for Credit Memo Default Template** template is used. See [Create and Edit Email Templates](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/Create_Email_Templates) for more information.\n\n\n  - The credit memos are sent only to the work email addresses or personal email addresses of the Bill To contact if the following conditions are all met:\n\n    * The `useEmailTemplateSetting` field is set to `false`.\n    * The email addresses are not specified in the `emailAddresses` field.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CreditmemosCreditMemoIdFiles = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos/{creditMemoId}/files',
+    tags: ['Credit Memos'],
+    summary: 'Upload a file for a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUploads an externally generated PDF file for a credit memo that is in Draft or Posted status.\n\nTo use this operation, you must enable the Modify Modify Credit Memo permission. See [Billing Permissions](https://knowledgecenter.zuora.com/Billing/Tenant_Management/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nThis operation has the following restrictions:\n- Only the PDF file format is supported.\n- The maximum size of the PDF file to upload is 4 MB.\n- A maximum of 50 PDF files can be uploaded for one credit memo.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/items',
+    tags: ['Credit Memos'],
+    summary: 'List credit memo items',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all items of a credit memo. A credit memo item is a single line item in a credit memo. \n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`. \n\nExamples:\n    \n  - /v1/creditmemos/402890245c7ca371015c7cb40ac30015/items?amount=100\n  \n  - /v1/creditmemos/402890245c7ca371015c7cb40ac30015/items?amount=100&sort=createdDate\n    \n',
+  })
+  .input(
+    z.object({
+      creditMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      appliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      id: z.string().exactOptional(),
+      refundAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      serviceEndDate: z.iso.date().exactOptional(),
+      serviceStartDate: z.iso.date().exactOptional(),
+      sku: z.string().exactOptional(),
+      skuName: z.string().exactOptional(),
+      sourceItemId: z.string().exactOptional(),
+      subscriptionId: z.string().exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdItemsCmitemid = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/items/{cmitemid}',
+    tags: ['Credit Memos'],
+    summary: 'Retrieve a credit memo item',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the information about a specific item of a credit memo. A credit memo item is a single line item in a credit memo.\n',
+  })
+  .input(z.object({ cmitemid: z.string(), creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdItemsCmitemidTaxationItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/items/{cmitemid}/taxation-items',
+    tags: ['Credit Memos'],
+    summary: 'List all taxation items of a credit memo item',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves information about the taxation items of a specific credit memo item. \n',
+  })
+  .input(
+    z.object({
+      cmitemid: z.string(),
+      creditMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdParts = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/parts',
+    tags: ['Credit Memos'],
+    summary: 'List all parts of a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all parts of a credit memo. A credit memo can consist of an unapplied part, and several parts applied to invoices and debit memos. You can use this operation to get all the applied and unapplied portions of a credit memo.\n',
+  })
+  .input(
+    z.object({
+      creditMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdPartsPartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/parts/{partid}',
+    tags: ['Credit Memos'],
+    summary: 'Retrieve a credit memo part',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific credit memo part. A credit memo can consist of an unapplied part, and several parts applied to invoices and debit memos.\n',
+  })
+  .input(z.object({ partid: z.string(), creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdPartsPartidItemparts = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/parts/{partid}/itemparts',
+    tags: ['Credit Memos'],
+    summary: 'List all credit memo part items',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all items of a credit memo part. A credit memo part item is a single line item in a credit memo part. A credit memo part can consist of several different types of items.\n',
+  })
+  .input(
+    z.object({
+      partid: z.string(),
+      creditMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CreditmemosCreditMemoIdPartsPartidItempartsItempartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/creditmemos/{creditMemoId}/parts/{partid}/itemparts/{itempartid}',
+    tags: ['Credit Memos'],
+    summary: 'Retrieve a credit memo part item',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the information about a specific credit memo part item.  A credit memo part item is a single line item in a credit memo part. A credit memo part can consist of several different types of items.\n',
+  })
+  .input(z.object({ partid: z.string(), itempartid: z.string(), creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CreditmemosCreditMemoIdPdfs = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos/{creditMemoId}/pdfs',
+    tags: ['Credit Memos'],
+    summary: 'Generate a credit memo PDF file',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates a PDF file for a specified credit memo. To access the generated PDF file, you can download it by clicking **View PDF** on the detailed credit memo page through the Zuora UI.\n\nThis REST API operation can be used only if you have the billing document file generation feature and the Billing user permission "Regenerate PDF" enabled.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoIdPost = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}/post',
+    tags: ['Credit Memos'],
+    summary: 'Post a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nPosts a credit memo to activate it. You can post credit memos only if you have the [Billing permissions](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles#Billing_Permissions).\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CreditmemosCreditMemoIdTaxationitems = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos/{creditMemoId}/taxationitems',
+    tags: ['Credit Memos'],
+    summary: 'Create taxation items for a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates taxation items for a credit memo.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoIdUnapply = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}/unapply',
+    tags: ['Credit Memos'],
+    summary: 'Unapply a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nUnapplies an applied credit memo from one or more invoices and debit memos. The full applied amount from invoices and debit memos is transferred into the unapplied amount of the credit memo. \n\nYou can unapply a credit memo from an invoice or a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nWhen you unapply a credit memo, the total number of credit memo items and the items that credit memo items to be unapplied from must be less than or equal to 10,000.\n\nIf the limit is hit, you can follow the following instructions:\n\n- If you want to unapply one credit memo without specifying invoices or debit memos, you have to specify the invoices or debit memos in the request.\n- If you want to unapply one credit memo from multiple specified invoices or debit memos, decrease the number of invoices or debit memos in the request.\n- If you want to unapply one credit memo from a single invoice or debit memo with a large volume of items, you have to specify invoice items or debit memo items in the request. The maximum number of invoice items or debit memo items that you can specify in the request is 1,000.\n- If a credit memo has a large volume of items, you have to specify credit memo items in the request. The maximum number of credit memo items that you can specify in the request is 1,000.\n\n\nIf the Proration application rule is used, when unapplying credit memos, the following quantity must be less than or equal to 10,000: \n\n(number of invoice items + number of debit memo items) * number of credit memo items\n\nOtherwise, the First In First Out rule will be used instead of the Proration rule.\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1CreditmemosCreditMemoIdUnpost = os
+  .route({
+    method: 'PUT',
+    path: '/v1/creditmemos/{creditMemoId}/unpost',
+    tags: ['Credit Memos'],
+    summary: 'Unpost a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUnposts a credit memo that is in Posted status. If a credit memo has been applied or refunded, you are not allowed to unpost it. After a credit memo is unposted, its status becomes Draft. \n\nYou can unpost credit memos only if you have the [Billing permissions](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles#Billing_Permissions).\n',
+  })
+  .input(z.object({ creditMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1CreditmemosCreditmemoIdRefunds = os
+  .route({
+    method: 'POST',
+    path: '/v1/creditmemos/{creditmemoId}/refunds',
+    tags: ['Credit Memos'],
+    summary: 'Refund a credit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRefunds a full or partial posted credit memo to your customers. Only the amount of unapplied part could be refunded. \n\nYou can refund a credit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nWhen you refund a credit memo, the total number of credit memo items to be refunded must be less than or equal to 10,000.\n\nFor a use case of this operation, see [Refund processing](https://www.zuora.com/developer/api-guides/#Refund-processing).\n',
+  })
+  .input(z.object({ creditmemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1CustomExchangeRatesCurrency = os
+  .route({
+    method: 'GET',
+    path: '/v1/custom-exchange-rates/{currency}',
+    tags: ['Custom Exchange Rates'],
+    summary: 'List custom exchange rates by currency',
+    description:
+      'This feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nThis reference describes how to query custom foreign exchange rates from Zuora. You can use this API method to query exchange rates only if you use a custom exchange rate provider and upload rates with the Import Foreign Exchange Rates mass action. \n',
+  })
+  .input(z.object({ currency: z.string(), startDate: z.string(), endDate: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Debitmemos = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos',
+    tags: ['Debit Memos'],
+    summary: 'List debit memos',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the information about all debit memos associated with all customer accounts.\n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`. \n\nExamples:\n\n- /v1/debitmemos?status=Posted\n\n- /v1/debitmemos?referredInvoiceId=null&status=Draft\n\n- /v1/debitmemos?status=Posted&type=External&sort=+number\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      accountId: z.string().exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      balance: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      beAppliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      currency: z.string().exactOptional(),
+      debitMemoDate: z.iso.date().exactOptional(),
+      dueDate: z.iso.date().exactOptional(),
+      number: z.string().exactOptional(),
+      referredInvoiceId: z.string().exactOptional(),
+      status: z
+        .enum([
+          'Draft',
+          'Posted',
+          'Canceled',
+          'Error',
+          'PendingForTax',
+          'Generating',
+          'CancelInProgress',
+        ])
+        .exactOptional(),
+      targetDate: z.iso.date().exactOptional(),
+      taxAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      totalTaxExemptAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Debitmemos = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos',
+    tags: ['Debit Memos'],
+    summary: 'Create a debit memo from a charge',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates an ad-hoc debit memo from a product rate plan charge. Zuora supports the creation of debit memos from any type of product rate plan charge. The charges can also have any amount and any charge model, except for discout charge models.\n\nWhen debit memos are created from product rate plan charges, the specified amount with decimal places is now validated based on the decimal places supported by each currency.\n\nYou can create a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1Debitmemos = os
+  .route({
+    method: 'PUT',
+    path: '/v1/debitmemos',
+    tags: ['Debit Memos'],
+    summary: 'Update debit memos',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nUpdates the due date for multiple debit memos in batches with one call. \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DebitmemosDebitMemoId = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos/{debitMemoId}',
+    tags: ['Debit Memos'],
+    summary: 'Retrieve a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific debit memo.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DebitmemosDebitMemoId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/debitmemos/{debitMemoId}',
+    tags: ['Debit Memos'],
+    summary: 'Update a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUpdates the basic and finance information about a debit memo. Currently, Zuora supports updating tax-exclusive memo items, but does not support updating tax-inclusive memo items. \n\nIf the amount of a memo item is updated, the tax will be recalculated in the following conditions:\n  - The memo is created from a product rate plan charge and you use Avalara to calculate the tax.\n  - The memo is created from an invoice and you use Avalara or Zuora Tax to calculate the tax.\n\nYou can update a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DebitmemosDebitMemoId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/debitmemos/{debitMemoId}',
+    tags: ['Debit Memos'],
+    summary: 'Delete a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nDeletes a debit memo. Only debit memos with the Cancelled status can be deleted. \n\nYou can delete a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DebitmemosDebitMemoIdApplicationParts = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos/{debitMemoId}/application-parts',
+    tags: ['Debit Memos'],
+    summary: 'List all application parts of a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves information about the payments or credit memos that are applied to a specified debit memo.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DebitmemosDebitMemoIdCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/debitmemos/{debitMemoId}/cancel',
+    tags: ['Debit Memos'],
+    summary: 'Cancel a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCancels a debit memo. Only debit memos with the Draft status can be cancelled. \n\nYou can cancel a debit memo only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DebitmemosDebitMemoIdCollect = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos/{debitMemoId}/collect',
+    tags: ['Debit Memos'],
+    summary: 'Collect a posted debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nThis API operation provides an easy way to let the client-side to collect an existing posted debit memo.\nIt supports the following steps:\n  1. Apply unapplied credit memos to the posted debit memo by Oldest-First-Largest-First rule if there are more than one unapplied credit memos.\n  2. Apply unapplied payments to the posted debit memo by Oldest-First-Largest-First rule if there are more than one unapplied payments.\n  3. Process payment to the posted debit memo if there is an open-balance on it.\n\n**Reistrictions**\n\nSince this API will do lots of works, and some of them are resource consuming, we need to resitrict the usage of this API by the following conditions:\n  1. If the target debit memo gets more than 10 debit memo items, the request will be rejected.\n  2. If `CreditMemo` is specified in `applicationOrder`, when there are more than 25 credit memos will be used to apply to the debit memo, the request will be rejected.\n  3. If `CreditMemo` is specified in `applicationOrder`, when there are more than 100 credit memo items will be used to apply to the debit memo, the request will be rejected.\n  4. If `UnappliedPayment` is specified in `applicationOrder`, when there are more than 25 payments will be used to apply to the debit memo, the request will be rejected.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DebitmemosDebitMemoIdEmails = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos/{debitMemoId}/emails',
+    tags: ['Debit Memos'],
+    summary: 'Email a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nSends a posted debit memo to the specified email addresses manually.\n\n\n\n## Notes\n  - You must activate the **Email Debit Memo | Manually email Debit Memo** notification before emailing debit memos. To include the debit memo PDF in the email, select the **Include Debit Memo PDF** check box in the **Edit notification** dialog from the Zuora UI. See [Create and Edit Notifications](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/C_Create_Notifications#section_2) for more information.\n\n\n  - Zuora sends the email messages based on the email template you set. You can set the email template to use in the **Delivery Options** panel of the **Edit notification** dialog from the Zuora UI. By default, the **Manual Email for Debit Memo Default Template** template is used. See [Create and Edit Email Templates](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/Create_Email_Templates) for more information.\n\n\n  - The debit memos are sent only to the work email addresses or personal email addresses of the Bill To contact if the following conditions are all met:\n\n    * The `useEmailTemplateSetting` field is set to `false`.\n    * The email addresses are not specified in the `emailAddresses` field.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DebitmemosDebitMemoIdFiles = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos/{debitMemoId}/files',
+    tags: ['Debit Memos'],
+    summary: 'Upload a file for a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUploads an externally generated PDF file for a debit memo that is in Draft or Posted status.\n\nTo use this operation, you must enable the Modify Debit Memo permission. See [Billing Permissions](https://knowledgecenter.zuora.com/Billing/Tenant_Management/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nThis operation has the following restrictions:\n- Only the PDF file format is supported.\n- The maximum size of the PDF file to upload is 4 MB.\n- A maximum of 50 PDF files can be uploaded for one debit memo.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DebitmemosDebitMemoIdItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos/{debitMemoId}/items',
+    tags: ['Debit Memos'],
+    summary: 'List debit memo items',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all items of a debit memo. A debit memo item is a single line item in a debit memo. \n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`. \n\nExamples:\n\n- /v1/debitmemos/402890245c7ca371015c7cb40b28001f/items?amount=100\n\n- /v1/debitmemos/402890245c7ca371015c7cb40b28001f/items?amount=100&sort=createdDate\n',
+  })
+  .input(
+    z.object({
+      debitMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      beAppliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      id: z.string().exactOptional(),
+      serviceEndDate: z.iso.date().exactOptional(),
+      serviceStartDate: z.iso.date().exactOptional(),
+      sku: z.string().exactOptional(),
+      skuName: z.string().exactOptional(),
+      sourceItemId: z.string().exactOptional(),
+      subscriptionId: z.string().exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DebitmemosDebitMemoIdItemsDmitemid = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos/{debitMemoId}/items/{dmitemid}',
+    tags: ['Debit Memos'],
+    summary: 'Retrieve a debit memo item',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves information about a specific item of a debit memo. A debit memo item is a single line item in a debit memo.\n',
+  })
+  .input(z.object({ dmitemid: z.string(), debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DebitmemosDebitMemoIdItemsDmitemidTaxationItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/debitmemos/{debitMemoId}/items/{dmitemid}/taxation-items',
+    tags: ['Debit Memos'],
+    summary: 'List all taxation items of a debit memo item',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves information about the taxation items of a specific debit memo item.\n',
+  })
+  .input(
+    z.object({
+      dmitemid: z.string(),
+      debitMemoId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DebitmemosDebitMemoIdPdfs = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos/{debitMemoId}/pdfs',
+    tags: ['Debit Memos'],
+    summary: 'Generate a debit memo PDF file',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates a PDF file for a specified debit memo. To access the generated PDF file, you can download it by clicking **View PDF** on the detailed debit memo page through the Zuora UI.\n\nThis REST API operation can be used only if you have the billing document file generation feature and the Billing user permission "Regenerate PDF" enabled.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DebitmemosDebitMemoIdPost = os
+  .route({
+    method: 'PUT',
+    path: '/v1/debitmemos/{debitMemoId}/post',
+    tags: ['Debit Memos'],
+    summary: 'Post a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nPosts a debit memo to activate it. You can post debit memos only if you have the [Billing permissions](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles#Billing_Permissions).\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DebitmemosDebitMemoIdTaxationitems = os
+  .route({
+    method: 'POST',
+    path: '/v1/debitmemos/{debitMemoId}/taxationitems',
+    tags: ['Debit Memos'],
+    summary: 'Create taxation items for a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates taxation items for a debit memo.\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DebitmemosDebitMemoIdUnpost = os
+  .route({
+    method: 'PUT',
+    path: '/v1/debitmemos/{debitMemoId}/unpost',
+    tags: ['Debit Memos'],
+    summary: 'Unpost a debit memo',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUnposts a debit memo that is in Posted status. If any credit memo or payment has been applied to a debit memo, you are not allowed to unpost the debit memo. After a debit memo is unposted, its status becomes Draft.\n\nYou can unpost debit memos only if you have the [Billing permissions](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles#Billing_Permissions).\n',
+  })
+  .input(z.object({ debitMemoId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DescribeObject = os
+  .route({
+    method: 'GET',
+    path: '/v1/describe/{object}',
+    tags: ['Describe'],
+    summary: 'Describe an object',
+    description:
+      'Provides a reference listing of each object that is available in your Zuora tenant.\n\nThe information returned by this call is useful if you are using [CRUD: Create Export](https://www.zuora.com/developer/api-reference/#operation/Object_POSTExport) or the [AQuA API](https://knowledgecenter.zuora.com/DC_Developers/T_Aggregate_Query_API) to create a data source export. See [Export ZOQL](https://knowledgecenter.zuora.com/DC_Developers/M_Export_ZOQL) for more information.\n\n## Response\nThe response contains an XML document that lists the fields of the specified object. Each of the object\'s fields is represented by a `<field>` element in the XML document.\n    \nEach `<field>` element contains the following elements:\n\n| Element      | Description                                                                                                                                                                                                                                                                                  |\n|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| `<name>`     | API name of the field.                                                                                                                                                                                                                                                                       |\n| `<label>`    | Name of the field in the Zuora user interface.                                                                                                                                                                                                                                               |\n| `<type>`     | Data type of the field. The possible data types are: `boolean`, `date`, `datetime`, `decimal`, `integer`, `picklist`, `text`, `timestamp`, and `ZOQL`. If the data type is `picklist`, the `<field>` element contains an `<options>` element that lists the possible values of the field.    |\n| `<contexts>` | Specifies the availability of the field. If the `<contexts>` element lists the `export` context, the field is available for use in data source exports.                                                                                                                                                |\n\nThe `<field>` element contains other elements that provide legacy information about the field. This information is not directly related to the REST API.\n\nResponse sample:\n```xml\n<?xml version="1.0" encoding="UTF-8"?>\n<object>\n  <name>ProductRatePlanCharge</name>\n  <label>Product Rate Plan Charge</label>\n  <fields>\n    ...\n    <field>\n      <name>TaxMode</name>\n      <label>Tax Mode</label>\n      <type>picklist</type>\n      <options>\n        <option>TaxExclusive</option>\n        <option>TaxInclusive</option>\n      </options>\n      <contexts>\n        <context>export</context>\n      </contexts>\n      ...\n    </field>\n    ...\n  </fields>\n</object>\n```\n\nIt is strongly recommended that your integration checks `<contexts>` elements in the response. If your integration does not check `<contexts>` elements, your integration may process fields that are not available for use in data source exports. See [Changes to the Describe API](https://knowledgecenter.zuora.com/DC_Developers/M_Export_ZOQL/Changes_to_the_Describe_API) for more information.\n',
+    successDescription: 'Returns an XML document that lists the fields of the specified object\n',
+  })
+  .input(z.object({ object: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DocumentProperties = os
+  .route({
+    method: 'POST',
+    path: '/v1/document-properties',
+    tags: ['Document Properties'],
+    summary: 'Create document properties',
+    description:
+      '**Note:** This feature is available only if you have the Billing Document Properties Setup feature enabled. The Billing Document Properties Setup feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nCreates custom document properties for a billing document. For example, a document property can be a custom name used for files generated for billing documents. Billing documents include invoices, credit memos, and debit memos.\n\nIf you want to configure custom file names for billing documents created through API operations, you have to call this operation before posting the billing documents. \n\n**Note:** You can create document properties for credit and debit memos only if you have the Invoice Settlement feature enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DocumentPropertiesDocumentPropertiesId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/document-properties/{documentPropertiesId}',
+    tags: ['Document Properties'],
+    summary: 'Update document properties',
+    description:
+      '**Note:** This feature is available only if you have the Billing Document Properties Setup feature enabled. The Billing Document Properties Setup feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nUpdates document properties with a specific ID for a billing document. Billing documents include invoices, credit memos, and debit memos.\n\n**Note:** You can update document properties for credit and debit memos only if you have the Invoice Settlement feature enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n',
+  })
+  .input(z.object({ documentPropertiesId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DocumentPropertiesDocumentPropertiesId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/document-properties/{documentPropertiesId}',
+    tags: ['Document Properties'],
+    summary: 'Delete document properties',
+    description:
+      '**Note:** This feature is available only if you have the Billing Document Properties Setup feature enabled. The Billing Document Properties Setup feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nDeletes document properties with a specific ID for a billing document. Billing documents include invoices, credit memos, and debit memos.\n\n**Note:** You can delete document properties for credit and debit memos only if you have the Invoice Settlement feature enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n',
+  })
+  .input(z.object({ documentPropertiesId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DocumentPropertiesDocumentTypeDocumentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/document-properties/{documentType}/{documentId}',
+    tags: ['Document Properties'],
+    summary: 'List all properties of a billing document',
+    description:
+      '**Note:** This feature is available only if you have the Billing Document Properties Setup feature enabled. The Billing Document Properties Setup feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\n Retrieve information about document properties of a billing document. Billing documents include invoices, credit memos, and debit memos.\n \n **Note:** You can retrieve information about document properties of credit and debit memos only if you have the Invoice Settlement feature enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n',
+  })
+  .input(
+    z.object({
+      documentType: z.enum(['Invoice', 'CreditMemo', 'DebitMemo']),
+      documentId: z.string(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Entities = os
+  .route({
+    method: 'GET',
+    path: '/v1/entities',
+    tags: ['Entities'],
+    summary: 'Multi-entity: List entities',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\n\nRetrieves detailed information of certain entities in a multi-entity hierarchy.\n\n\nYou can retrieve:\n\n - Provisioned entities\n  \n - Unprovisioned entities\n  \n - Both provisioned and unprovisioned entities\n\n## User Access Permission\n\nYou can make the call as any entity user.\n',
+  })
+  .input(z.object({ provisioned: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Entities = os
+  .route({
+    method: 'POST',
+    path: '/v1/entities',
+    tags: ['Entities'],
+    summary: 'Multi-entity: Create an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nCreates an entity in a multi-entity hierarchy.\n\n## User Access Permission\nYou must make the call as a global entity administrator.\n\n## Notes\n* We recommend that you assign only one administrator to manage the entity hierarchy, because an administrator of the global entity by default can only access to the entities that are created by themselves.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1EntitiesId = os
+  .route({
+    method: 'GET',
+    path: '/v1/entities/{id}',
+    tags: ['Entities'],
+    summary: 'Multi-entity: Retrieve an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nRetrieves detailed information about a specified entity.\n\n## User Access Permission\nYou can make the call as any entity user.     \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1EntitiesId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/entities/{id}',
+    tags: ['Entities'],
+    summary: 'Multi-entity: Update an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nEdits the following information about an unprovisioned entity:\n\n - Name\n \n - Display name\n \n - Locale\n \n - Timezone\n\n## User Access Permission\nYou must make the call as a global entity administrator.\n\n## Notes\n* You are not allowed to edit the locale and time zone of the provisioned entities through the REST API.\n* You are not allowed to edit the display name of the global entity.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1EntitiesId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/entities/{id}',
+    tags: ['Entities'],
+    summary: 'Multi-entity: Delete an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nRemoves an entity and its sub-entities from a multi-entity hierarchy. You can only remove unprovisioned entities. An error occurred when you remove a provisioned entity.\n\n## User Access Permission\nYou must make the call as a global entity administrator.   \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1EntitiesIdProvision = os
+  .route({
+    method: 'PUT',
+    path: '/v1/entities/{id}/provision',
+    tags: ['Entities'],
+    summary: 'Multi-entity: Provision an entity',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nProvisions an entity. You can only provision an entity if its parent entity is provisioned.\n\n## User Access Permission\nYou must make the call as a global entity administrator. \n\n## Notes\n* Zuora does not allow you to remove a provisioned entity from the multi-entity hierarchy. So before you provision an entity, make sure that you put the entity in the correct place in the multi-entity hierarchy. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1EntityConnections = os
+  .route({
+    method: 'GET',
+    path: '/v1/entity-connections',
+    tags: ['Entity Connections'],
+    summary: 'Multi-entity: List connections',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nRetrieves information about certain connections for a specified entity. You can specify the entity to retrieve in the `Zuora-Entity-Ids` request header.\n\nYou can retrieve:\n - Inbound connections\n - Outbound connections\n - Both inbound and outbound connections\n\n## User Access Permission\nYou can make the call as any entity user. \n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(30)
+        .exactOptional(),
+      type: z.enum(['inbound', 'outbound']).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1EntityConnections = os
+  .route({
+    method: 'POST',
+    path: '/v1/entity-connections',
+    tags: ['Entity Connections'],
+    summary: 'Multi-entity: Initiate a connection request',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nInitiates a connection request from a source entity to a target entity.\n\n## User Access Permission\nYou must make the call as a source entity administrator. Also, this administrator must have permission to access to the target entity.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1EntityConnectionsConnectionIdAccept = os
+  .route({
+    method: 'PUT',
+    path: '/v1/entity-connections/{connection-id}/accept',
+    tags: ['Entity Connections'],
+    summary: 'Multi-entity: Accept a connection request',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nAccepts a connection request.\n\n## User Access Permission\nYou must make the call as an entity administrator to accept a connection request.\n',
+  })
+  .input(z.object({ 'connection-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1EntityConnectionsConnectionIdDeny = os
+  .route({
+    method: 'PUT',
+    path: '/v1/entity-connections/{connection-id}/deny',
+    tags: ['Entity Connections'],
+    summary: 'Multi-entity: Deny a connection request',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nDenies a connection request.\n\n## User Access Permission\nYou must make the call as an entity administrator to deny a connection request.\n',
+  })
+  .input(z.object({ 'connection-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1EntityConnectionsConnectionIdDisconnect = os
+  .route({
+    method: 'PUT',
+    path: '/v1/entity-connections/{connection-id}/disconnect',
+    tags: ['Entity Connections'],
+    summary: 'Multi-entity: Disconnect a connection',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nDisconnects an established connection. If you have shared objects from a global entity to a target entity, disconnecting the connection will break the mapping relationship between these entities and cannot be recovered later.\n\n## User Access Permission\nYou must make the call as an administrator of the target entity or source entity.\n',
+  })
+  .input(z.object({ 'connection-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1FilesFileId = os
+  .route({
+    method: 'GET',
+    path: '/v1/files/{file-id}',
+    tags: ['Files'],
+    summary: 'Retrieve a file',
+    description:
+      'Retrieve files such as export results, invoices, and accounting period reports.\n\nThe response content type depends on the type of file that you retrieve.\nFor example, if you retrieve an invoice PDF, the value of the `Content-Type`\nheader in the response is `application/pdf;charset=UTF-8`.\n\nOther content types include:\n\n- `text/csv` for CSV files\n- `application/msword` for Microsoft Word files\n- `application/vnd.ms-excel` and `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`\n  for Microsoft Excel files (*.xls* and *.xlsx* respectively)\n- `application/zip` and `application/x-gzip` for ZIP and Gzip files respectively\n- `text/html` for HTML files\n- `text/plain` for text files\n\nThe response always contains character encoding information in the `Content-Type` header.\nFor example, `Content-Type: application/zip;charset=UTF-8`.\n\n**Note:** The maximum file size is 2,047 MB. If you have a data request that exceeds this limit, Zuora returns the following 403 response: `<security:max-object-size>2047MB</security:max-object-size>`. Submit a request at <a href="http://support.zuora.com/" target="_blank">Zuora Global Support</a> to determine if large file optimization is an option for you.\n',
+  })
+  .input(z.object({ 'file-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1GatewaySettlementPaymentsPaymentIdChargeback = os
+  .route({
+    method: 'POST',
+    path: '/v1/gateway-settlement/payments/{payment-id}/chargeback',
+    tags: ['Payment Gateway Reconciliation'],
+    summary: 'Reverse a payment',
+    description:
+      'Sets the Payment status to "Reversed", creates a refund for the amount specified in the request, and returns the Refund object as response.\n',
+  })
+  .input(z.object({ 'payment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1GatewaySettlementPaymentsPaymentIdReject = os
+  .route({
+    method: 'POST',
+    path: '/v1/gateway-settlement/payments/{payment-id}/reject',
+    tags: ['Payment Gateway Reconciliation'],
+    summary: 'Reject a payment',
+    description:
+      'Sets the Payment status to "Rejected", creates a refund for the payment amount, and returns the Refund object as response.\n',
+  })
+  .input(z.object({ 'payment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1GatewaySettlementPaymentsPaymentIdSettle = os
+  .route({
+    method: 'POST',
+    path: '/v1/gateway-settlement/payments/{payment-id}/settle',
+    tags: ['Payment Gateway Reconciliation'],
+    summary: 'Settle a payment',
+    description:
+      'Sets the Payment status to "Settled" and returns the Payment object as response.\n',
+  })
+  .input(z.object({ 'payment-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1HmacSignatures = os
+  .route({
+    method: 'POST',
+    path: '/v1/hmac-signatures',
+    tags: ['HMAC Signatures'],
+    summary: 'Generate an HMAC signature',
+    description:
+      'This REST API reference describes how to return unique signature and token values that used to process a CORS enabled API call.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Hostedpages = os
+  .route({
+    method: 'GET',
+    path: '/v1/hostedpages',
+    tags: ['Hosted Pages'],
+    summary: 'List hosted pages',
+    description:
+      'Returns the Payment Pages configuration metadata,\nspecifically, page ID, page version, payment method type.\n\nThe following are the version-specific and general REST requests for Payment Pages:\n\n* The request for Payment Pages 1.0 configuration information: `GET <BaseURL>/hostedpages?version=1`\n* The request for Payment Pages 2.0 configuration information: `GET <BaseURL>/hostedpages?version=2`\n* The request for all versions of Payment Pages configuration information: `GET <BaseURL>/hostedpages`\n\n## Notes\nIf you do not have the corresponding tenant setting enabled, e.g., the request `version` parameter set to 2 with the Payment Pages 2.0 setting disabled, you will receive an error.\n',
+  })
+  .input(z.object({ versionNumber: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Invoices = os
+  .route({
+    method: 'POST',
+    path: '/v1/invoices',
+    tags: ['Invoices'],
+    summary: 'Create a standalone invoice',
+    description:
+      '**Note:** This operation is only available if you have Unified Invoicing enabled. The Unified Invoicing feature is in the Early Adopter phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nCreates a standalone invoice for selling physical goods, services or other items on a non-recurring basis to your subscription customers.\n\nTo use this operation, you must have the Create Standalone Invoice and Modify Invoice user permissions. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1Invoices = os
+  .route({
+    method: 'PUT',
+    path: '/v1/invoices',
+    tags: ['Invoices'],
+    summary: 'Update invoices',
+    description:
+      'Updates multiple invoices in batches with one call. \n\n## Limitations \n\nThis operation has the following limitations:\n\n* You can update a maximum of 50 invoices by one call.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1InvoicesInvoiceId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/invoices/{invoiceId}',
+    tags: ['Invoices'],
+    summary: 'Update an invoice',
+    description: 'Updates a specific invoice. \n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1InvoicesInvoiceIdApplicationParts = os
+  .route({
+    method: 'GET',
+    path: '/v1/invoices/{invoiceId}/application-parts',
+    tags: ['Invoices'],
+    summary: 'List all application parts of an invoice',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves information about the payments or credit memos that are applied to a specified invoice.\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1InvoicesInvoiceIdCreditmemos = os
+  .route({
+    method: 'POST',
+    path: '/v1/invoices/{invoiceId}/creditmemos',
+    tags: ['Invoices'],
+    summary: 'Create a credit memo from an invoice',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates an ad-hoc credit memo from an invoice.\n\nYou can create a credit memo from an invoice only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nFor a use case of this operation, see [Create credit memo](https://www.zuora.com/developer/api-guides/#Create-credit-memo).\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1InvoicesInvoiceIdDebitmemos = os
+  .route({
+    method: 'POST',
+    path: '/v1/invoices/{invoiceId}/debitmemos',
+    tags: ['Invoices'],
+    summary: 'Create a debit memo from an invoice',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates an ad-hoc debit memo from an invoice.\n\nYou can create a debit memo from an invoice only if you have the user permission. See [Billing Roles](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1InvoicesInvoiceIdEmails = os
+  .route({
+    method: 'POST',
+    path: '/v1/invoices/{invoiceId}/emails',
+    tags: ['Invoices'],
+    summary: 'Email an invoice',
+    description:
+      'Sends a posted invoice to the specified email addresses manually.\n\n\n\n## Notes\n  - You must activate the **Manual Email For Invoice | Manual Email For Invoice** notification before emailing invoices. To include the invoice PDF in the email, select the **Include Invoice PDF** check box in the **Edit notification** dialog from the Zuora UI. See [Create and Edit Notifications](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/C_Create_Notifications#section_2) for more information.\n\n\n  - Zuora sends the email messages based on the email template you set. You can set the email template to use in the **Delivery Options** panel of the **Edit notification** dialog from the Zuora UI. By default, the **Invoice Posted Default Email Template** template is used. See [Create and Edit Email Templates](https://knowledgecenter.zuora.com/CF_Users_and_Administrators/Notifications/Create_Email_Templates) for more information.\n\n\n  - The invoices are sent only to the work email addresses or personal email addresses of the Bill To contact if the following conditions are all met:\n\n    * The `useEmailTemplateSetting` field is set to `false`.\n    * The email addresses are not specified in the `emailAddresses` field.\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1InvoicesInvoiceIdFiles = os
+  .route({
+    method: 'GET',
+    path: '/v1/invoices/{invoiceId}/files',
+    tags: ['Invoices'],
+    summary: 'List all files of an invoice',
+    description:
+      'Retrieves the information about all PDF files of a specified invoice. \n\nInvoice PDF files are returned in reverse chronological order by the value of the `versionNumber` field.\n\n**Note**: This API only retrieves the PDF files that have been generated. If the latest PDF file is being generated, it will not be included in the response.\n\nYou can use the [Query](https://www.zuora.com/developer/api-reference/#operation/Action_POSTquery) action to get the latest PDF file, for example: `"select Body from Invoice where Id = \'2c93808457d787030157e0324aea5158\'"`.\n\nSee [Query an Invoice Body](https://knowledgecenter.zuora.com/Central_Platform/API/G_SOAP_API/E1_SOAP_API_Object_Reference/Invoice/Query_an_Invoice_Body_Field) for more information.\n',
+  })
+  .input(
+    z.object({
+      invoiceId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1InvoicesInvoiceIdFiles = os
+  .route({
+    method: 'POST',
+    path: '/v1/invoices/{invoiceId}/files',
+    tags: ['Invoices'],
+    summary: 'Upload a file for an invoice',
+    description:
+      'Uploads an externally generated invoice PDF file for an invoice that is in Draft or Posted status.\n\nTo use this operation, you must enable the Modify Invoice permission. See [Billing Permissions](https://knowledgecenter.zuora.com/Billing/Tenant_Management/A_Administrator_Settings/User_Roles/d_Billing_Roles) for more information.\n\nThis operation has the following restrictions:\n- Only the PDF file format is supported.\n- The maximum size of the PDF file to upload is 4 MB.\n- A maximum of 50 PDF files can be uploaded for one invoice.\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1InvoicesInvoiceIdItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/invoices/{invoiceId}/items',
+    tags: ['Invoices'],
+    summary: 'List all items of an invoice',
+    description: 'Retrieves the information about all items of a specified invoice. \n',
+  })
+  .input(
+    z.object({
+      invoiceId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1InvoicesInvoiceIdItemsItemIdTaxationItems = os
+  .route({
+    method: 'GET',
+    path: '/v1/invoices/{invoiceId}/items/{itemId}/taxation-items',
+    tags: ['Invoices'],
+    summary: 'List all taxation items of an invoice item',
+    description: 'Retrieves information about the taxation items of a specific invoice item. \n',
+  })
+  .input(
+    z.object({
+      invoiceId: z.string(),
+      itemId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1InvoicesInvoiceIdReverse = os
+  .route({
+    method: 'PUT',
+    path: '/v1/invoices/{invoiceId}/reverse',
+    tags: ['Invoices'],
+    summary: 'Reverse an invoice',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nReverses a posted invoice. \n\n**Restrictions**\n\nYou are not allowed to reverse an invoice if any of the following restrictions is met:\n\n* Payments and credit memos are applied to the invoice.\n* The invoice is split.\n* The invoice is not in Posted status.\n* The total amount of the invoice is less than 0 (a negative invoice).\n* Using Tax Connector for Extension Platform to calculate taxes.\n* An invoice contains more than 2,000 items in total, including invoice items, discount items, and taxation items.\n\nSee [Invoice Reversal](https://knowledgecenter.zuora.com/CB_Billing/IA_Invoices/Reverse_Posted_Invoices) for more information.\n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1InvoicesInvoiceIdWriteOff = os
+  .route({
+    method: 'PUT',
+    path: '/v1/invoices/{invoiceId}/write-off',
+    tags: ['Invoices'],
+    summary: 'Write off an invoice',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nWrites off a posted invoice. \n\nBy writing off an invoice, a credit memo is created and applied to the invoice. The generated credit memo items and credit memo taxation items are applied to invoice items and invoice taxation items based on the configured default application rule. If an invoice is written off, the balance of each invoice item and invoice taxation item must be zero.\n\nIf you set the **Create credit memos mirroring invoice items billing rule** to **Yes**, you can write off an invoice even if all its items have zero balance.\n\n**Restrictions**\n\nYou cannot write off an invoice if any of the following restrictions is met:\n\n* The balance of an invoice has been changed before Invoice Settlement is enabled.\n\n  For example, before Invoice Settlement is enabled, any credit balance adjustments, invoice item adjustments, or invoice adjustments have been applied to an invoice.\n\n* An invoice contains more than 2,000 items in total, including invoice items, discount items, and taxation items.\n\nSee [Invoice Write-off](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/IA_Invoices/Invoice_Write-Off) for more information.        \n',
+  })
+  .input(z.object({ invoiceId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1JournalEntries = os
+  .route({
+    method: 'POST',
+    path: '/v1/journal-entries',
+    tags: ['Summary Journal Entries'],
+    summary: 'Create a summary journal entry',
+    description:
+      'This REST API reference describes how to manually create a summary journal entry. Request and response field descriptions and sample code are provided.\n## Requirements\n1.The sum of debits must equal the sum of credits in the summary journal entry.\n\n2.The following applies only if you use foreign currency conversion:\n  * If you have configured Aggregate transactions with different currencies during a Journal Run to "Yes", the value of the **currency** field must be the same as your tenant\'s home currency. That is, you must create journal entries using your home currency.\n  * All journal entries in an accounting period must either all be aggregated or all be unaggregated. You cannot have a mix of aggregated and unaggregated journal entries in the same accounting period.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1JournalEntriesJournalRunsJrNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/journal-entries/journal-runs/{jr-number}',
+    tags: ['Summary Journal Entries'],
+    summary: 'List all summary journal entries in a journal run',
+    description:
+      '\nThis REST API reference describes how to retrieve information about all summary journal entries in a journal run.\n',
+  })
+  .input(
+    z.object({
+      'jr-number': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(8)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1JournalEntriesJeNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/journal-entries/{je-number}',
+    tags: ['Summary Journal Entries'],
+    summary: 'Retrieve a summary journal entry',
+    description:
+      'This REST API reference describes how to get information about a summary journal entry by its journal entry number.\n',
+  })
+  .input(z.object({ 'je-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1JournalEntriesJeNumber = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/journal-entries/{je-number}',
+    tags: ['Summary Journal Entries'],
+    summary: 'Delete a summary journal entry',
+    description:
+      'This reference describes how to delete a summary journal entry using the REST API.\n\nYou must have the "Delete Cancelled Journal Entry" user permission enabled to delete summary journal entries.\n\nA summary journal entry must be canceled before it can be deleted.\n',
+  })
+  .input(z.object({ 'je-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1JournalEntriesJeNumberBasicInformation = os
+  .route({
+    method: 'PUT',
+    path: '/v1/journal-entries/{je-number}/basic-information',
+    tags: ['Summary Journal Entries'],
+    summary: 'Update a summary journal entry',
+    description:
+      '\nThis REST API reference describes how to update the basic information of a summary journal entry. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'je-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1JournalEntriesJeNumberCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/journal-entries/{je-number}/cancel',
+    tags: ['Summary Journal Entries'],
+    summary: 'Cancel a summary journal entry',
+    description:
+      '\nThis reference describes how to cancel a summary journal entry using the REST API.\n    \nYou must have the "Cancel Journal Entry" user permission enabled to cancel summary journal entries.\n    \nA summary journal entry cannot be canceled if its Transferred to Accounting status is "Yes" or "Processing".\n',
+  })
+  .input(z.object({ 'je-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1JournalRuns = os
+  .route({
+    method: 'POST',
+    path: '/v1/journal-runs',
+    tags: ['Journal Runs'],
+    summary: 'Create a journal run',
+    description:
+      'This REST API reference describes how to create a journal run. Request and response field descriptions and sample code are provided.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1JournalRunsJrNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/journal-runs/{jr-number}',
+    tags: ['Journal Runs'],
+    summary: 'Retrieve a journal run',
+    description:
+      'This REST API reference describes how to get information about a journal run. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'jr-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1JournalRunsJrNumber = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/journal-runs/{jr-number}',
+    tags: ['Journal Runs'],
+    summary: 'Delete a journal run',
+    description:
+      'This reference describes how to delete a journal run using the REST API.\n                      \n You can only delete journal runs that have already been canceled.\n                      \n You must have the "Delete Cancelled Journal Run" Zuora Finance user permission enabled to delete journal runs.\n',
+  })
+  .input(z.object({ 'jr-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1JournalRunsJrNumberCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/journal-runs/{jr-number}/cancel',
+    tags: ['Journal Runs'],
+    summary: 'Cancel a journal run',
+    description:
+      'This reference describes how to cancel a journal run using the REST API.\n          \nThe summary journal entries in the journal run are canceled asynchronously. See the "Example" section below for details.\n          \nYou must have the "Cancel Journal Run" Zuora Finance user permission enabled to cancel journal runs.\n\n## Notes\nWhen you cancel a journal run, the summary journal entries associated with that journal run are canceled asynchronously. A response of `{ "success": true }` means only that the specified journal run has a status of "Pending", "Error", or "Completed" and therefore can be canceled, but does not mean that the whole journal run was successfully canceled.\n\nFor example, let\'s say you want to cancel journal run JR-00000075. The journal run status is "Completed" and it contains ten journal entries. One of the journal entries has its Transferred to Accounting status set to "Yes", meaning that the entry cannot be canceled. The workflow might go as follows:\n1. You make an API call to cancel the journal run.\n2. The journal run status is "Completed", so you receive a response of `{ "success": true }`.\n3. Zuora begins asynchronously canceling journal entries associated with the journal run. The journal entry whose Transferred to Accounting status is "Yes" fails to be canceled. The cancelation process continues, and the other journal entries are successfully canceled.\n4. The journal run status remains as "Completed". The status does not change to "Canceled" because the journal run still contains a journey entry that is not canceled.\n',
+  })
+  .input(z.object({ 'jr-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1NotificationHistoryCallout = os
+  .route({
+    method: 'GET',
+    path: '/v1/notification-history/callout',
+    tags: ['Notifications'],
+    summary: 'List callout notification histories',
+    description: 'Describes how to get a notification history for callouts.\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      endTime: z.iso.datetime({ offset: true }).exactOptional(),
+      startTime: z.iso.datetime({ offset: true }).exactOptional(),
+      objectId: z.string().exactOptional(),
+      failedOnly: z.stringbool().exactOptional(),
+      eventCategory: z.string().exactOptional(),
+      includeResponseContent: z.stringbool().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1NotificationHistoryEmail = os
+  .route({
+    method: 'GET',
+    path: '/v1/notification-history/email',
+    tags: ['Notifications'],
+    summary: 'List email notification histories',
+    description:
+      'Describes how to get a notification history for notification emails.\n\n\n## Notes\nRequest parameters and their values may be appended with a "?" following the HTTPS GET request.  Additional request parameter are separated by "&". \n\nFor example:\n\n`GET https://rest.zuora.com/v1/notification-history/email?startTime=2015-01-12T00:00:00&endTime=2015-01-15T00:00:00&failedOnly=false&eventCategory=1000&pageSize=1`\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      endTime: z.iso.datetime({ offset: true }).exactOptional(),
+      startTime: z.iso.datetime({ offset: true }).exactOptional(),
+      objectId: z.string().exactOptional(),
+      failedOnly: z.stringbool().exactOptional(),
+      eventCategory: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectAccount = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/account',
+    tags: ['Accounts'],
+    summary: 'CRUD: Create an account',
+    description:
+      'Creates an account without creating any associated objects such as subscriptions.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectAccountId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/account/{id}',
+    tags: ['Accounts'],
+    summary: 'CRUD: Retrieve an account',
+    description: 'Retrieves the information about one specific account.\n',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectAccountId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/account/{id}',
+    tags: ['Accounts'],
+    summary: 'CRUD: Update an account',
+    description: 'Updates an account.\n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectAccountId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/account/{id}',
+    tags: ['Accounts'],
+    summary: 'CRUD: Delete an account',
+    description:
+      'Deletes a specific account asynchronously. \n\n**Note:** When [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) is enabled, before deleting a customer account, you must delete all related orders and subscriptions where this account has been referenced as a subscription owner or invoice owner.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectAmendmentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/amendment/{id}',
+    tags: ['Amendments'],
+    summary: 'CRUD: Retrieve an amendment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectAmendmentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/amendment/{id}',
+    tags: ['Amendments'],
+    summary: 'CRUD: Update an amendment',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectAmendmentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/amendment/{id}',
+    tags: ['Amendments'],
+    summary: 'CRUD: Delete an amendment',
+    description:
+      '\nInvoiced amendments cannot usually be deleted. One exception to this rule is auto-renew amendments. You can delete the last auto-renew amendment even if an invoice has been generated.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectBillRun = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/bill-run',
+    tags: ['Bill Run'],
+    summary: 'CRUD: Create a bill run',
+    description:
+      'Creates an ad hoc bill run or a single account or multiple customer accounts.\n\nWhen creating a single account ad hoc bill run, your request must include `AccountId` and must not include `Batch` or `BillCycleDay`. \n\nIf more than 500 bill runs created by using this operation are in Pending status, no more bill runs can be created by using this operation.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectBillRunId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/bill-run/{id}',
+    tags: ['Bill Run'],
+    summary: 'CRUD: Retrieve a bill run',
+    description:
+      'Retrieves information about a bill run. \n\n\nBusiness operations depending on the completion of the bill run will not be available while the bill run query returns `PostInProgress`. Upon completion of the bill run, a query will return `Posted`.\n',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectBillRunId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/bill-run/{id}',
+    tags: ['Bill Run'],
+    summary: 'CRUD: Post or cancel a bill run',
+    description:
+      'Posts or cancels a bill run. \n\n\n## Post a Bill Run\n\nPosting a bill run is an asynchronous operation. To post a bill run, the current bill run must have a status of `Completed`.\n\nWhen a bill run is posted, its status is changed to `PostInProgress`. Once all invoices for this bill run are posted then its status is changed to `Posted`.   \n\nWhen you post a bill run and query the status of a bill run, you will get one of the following results `PostInProgress`, `Completed`, or `Posted`. If all invoices in the bill run are posted, then the status of the bill run is `Posted`. If one or more invoices fail to post, the status will change back to `Completed` and you will need to post the bill run again.\n\n## Cancel a Bill Run\n\nCanceling a bill run is an asynchronous operation. When canceling a bill run, the logic is the same as when using the UI to cancel a bill run. You need to provide the `BillRunId`, and set the Status to `Canceled`. \n\nWhen canceling a bill run, consider the following:\n\n* Canceling a bill run with a `Completed` status.\n  * Only the current bill run will be canceled.\n* Canceling a bill run with a `Pending` status.\n  * When canceling an Ad-hoc bill run, only the current bill run will be canceled.\n  * When canceling a scheduled bill, all scheduled bill runs will be canceled.\n\nThe Cancel operation may not be successful. Its success depends on its current business validation. Only a bill run that has no posted invoices can be canceled. If any posted invoices belong to the bill run then an invalid value exception will be thrown with the message, "The Bill Run cannot be Cancelled, There are Posted invoices."\n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectBillRunId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/bill-run/{id}',
+    tags: ['Bill Run'],
+    summary: 'CRUD: Delete a bill run',
+    description:
+      'Deletes a bill run. \n\n\nWhen deleting a bill run, the logic is the same as when using the UI to delete a bill run. The only required parameter is `BillRunId`. The Status for the bill run must be `Canceled` in order to delete a bill run.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectCommunicationProfileId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/communication-profile/{id}',
+    tags: ['Communication Profiles'],
+    summary: 'CRUD: Retrieve a communication profile',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectContact = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/contact',
+    tags: ['Contacts'],
+    summary: 'CRUD: Create a contact',
+    description: 'Creates a contact for a specified account.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectContactId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/contact/{id}',
+    tags: ['Contacts'],
+    summary: 'CRUD: Retrieve a contact',
+    description: 'Retrieves detailed information about a specific contact.\n',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectContactId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/contact/{id}',
+    tags: ['Contacts'],
+    summary: 'CRUD: Update a contact',
+    description:
+      'Updates a contact for a specified account.\n\nYou can update contacts for cancelled accounts.\n\nFor a use case of this operation, see [Edit the contact information for an account](https://www.zuora.com/developer/api-guides/#Edit-the-contact-information-for-an-account).\n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectContactId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/contact/{id}',
+    tags: ['Contacts'],
+    summary: 'CRUD: Delete a contact',
+    description: 'Deletes a contact.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectCreditBalanceAdjustment = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/credit-balance-adjustment',
+    tags: ['Credit Balance Adjustments'],
+    summary: 'CRUD: Create a credit balance adjustment',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectCreditBalanceAdjustmentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/credit-balance-adjustment/{id}',
+    tags: ['Credit Balance Adjustments'],
+    summary: 'CRUD: Retrieve a credit balance adjustment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectCreditBalanceAdjustmentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/credit-balance-adjustment/{id}',
+    tags: ['Credit Balance Adjustments'],
+    summary: 'CRUD: Update a credit balance adjustment',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectExport = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/export',
+    tags: ['Exports'],
+    summary: 'CRUD: Create an export',
+    description:
+      'Use this operation to create a data source export. After you have created a data source export, use [CRUD: Retrieve an export](https://www.zuora.com/developer/api-reference/#operation/Object_GETExport) to check the status of the data source export and access the exported data.\n\n## Limits\n\nZuora system enforces the following limits on data source exports:\n\n* The maximum processing time per export is 3 hours. If an export is executed for longer than 3 hours, it will be killed automatically.\n* The maximum number of concurrent exports is 50 per tenant. Exports in `Pending` and `Processing` status are counted towards the concurrent export limit. Zuora system will reject the subsequent data source export requests once the concurrent export limit is reached.\n\nWhen you export data from Zuora, each exported file is available for download for 7 days. Data source exports (Export objects) older than 90 days are automatically deleted.\n\n**Note:** This operation supports the [Export ZOQL](https://knowledgecenter.zuora.com/DC_Developers/M_Export_ZOQL) query language. However, this operation does not support some data sources, objects, and fields in Export ZOQL queries. For full compatibility with Export ZOQL, Zuora recommends that you use the [AQuA API](https://knowledgecenter.zuora.com/DC_Developers/T_Aggregate_Query_API) instead of this operation.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectExportId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/export/{id}',
+    tags: ['Exports'],
+    summary: 'CRUD: Retrieve an export',
+    description:
+      'Use this operation to check the status of a data source export and access the exported data.\n\nWhen you export data from Zuora, each exported file is available for download for 7 days. Data source exports (Export objects) older than 90 days are automatically deleted.\n',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectFeature = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/feature',
+    tags: ['Features'],
+    summary: 'CRUD: Create a feature',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectFeatureId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/feature/{id}',
+    tags: ['Features'],
+    summary: 'CRUD: Retrieve a feature',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectFeatureId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/feature/{id}',
+    tags: ['Features'],
+    summary: 'CRUD: Update a feature',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectFeatureId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/feature/{id}',
+    tags: ['Features'],
+    summary: 'CRUD: Delete a feature',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectImport = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/import',
+    tags: ['Imports'],
+    summary: 'CRUD: Create an import',
+    description: 'Creates a data import.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectImportId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/import/{id}',
+    tags: ['Imports'],
+    summary: 'CRUD: Retrieve an import',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectInvoiceAdjustment = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/invoice-adjustment',
+    tags: ['Invoice Adjustments'],
+    summary: 'CRUD: Create an invoice adjustment',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceAdjustmentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-adjustment/{id}',
+    tags: ['Invoice Adjustments'],
+    summary: 'CRUD: Retrieve an invoice adjustment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectInvoiceAdjustmentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/invoice-adjustment/{id}',
+    tags: ['Invoice Adjustments'],
+    summary: 'CRUD: Update an invoice adjustment',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectInvoiceAdjustmentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/invoice-adjustment/{id}',
+    tags: ['Invoice Adjustments'],
+    summary: 'CRUD: Delete an invoice adjustment',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceItemAdjustmentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-item-adjustment/{id}',
+    tags: ['Invoice Item Adjustments'],
+    summary: 'CRUD: Retrieve an invoice item adjustment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectInvoiceItemAdjustmentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/invoice-item-adjustment/{id}',
+    tags: ['Invoice Item Adjustments'],
+    summary: 'CRUD: Delete an invoice item adjustment',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-item/{id}',
+    tags: ['Invoice Items'],
+    summary: 'CRUD: Retrieve an invoice item',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectInvoicePayment = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/invoice-payment',
+    tags: ['Invoice Payments'],
+    summary: 'CRUD: Create an invoice payment',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoicePaymentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-payment/{id}',
+    tags: ['Invoice Payments'],
+    summary: 'CRUD: Retrieve an invoice payment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectInvoicePaymentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/invoice-payment/{id}',
+    tags: ['Invoice Payments'],
+    summary: 'CRUD: Update an invoice payment',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceSplitItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-split-item/{id}',
+    tags: ['Invoice Split Items'],
+    summary: 'CRUD: Retrieve an invoice split item',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceSplitId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice-split/{id}',
+    tags: ['Invoice Splits'],
+    summary: 'CRUD: Retrieve an invoice split',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectInvoiceId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/invoice/{id}',
+    tags: ['Invoices'],
+    summary: 'CRUD: Retrieve an invoice',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectInvoiceId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/invoice/{id}',
+    tags: ['Invoices'],
+    summary: 'CRUD: Update an invoice',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectInvoiceId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/invoice/{id}',
+    tags: ['Invoices'],
+    summary: 'CRUD: Delete an invoice',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectPayment = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/payment',
+    tags: ['Payments'],
+    summary: 'CRUD: Create a payment',
+    description: 'Creates a payment for one or multiple invoices.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectPaymentMethod = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/payment-method',
+    tags: ['Payment Methods'],
+    summary: 'CRUD: Create a payment method',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectPaymentMethodSnapshotId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/payment-method-snapshot/{id}',
+    tags: ['Payment Method Snapshots'],
+    summary: 'CRUD: Retrieve a payment method snapshot',
+    description:
+      'This REST API reference describes how to retrieve a Payment Method Snapshot.\n\nA Payment Method Snapshot is a copy of the particular Payment Method used in a transaction. If the Payment Method is deleted, the Payment Method Snapshot continues to retain the data used in each of the past transactions.\n\n## Notes\nThe following Payment Method fields are not available in Payment Method Snapshots:\n\n* `Active`\n* `AchAddress1`\n* `AchAddress2`\n* `CreatedById`\n* `CreatedDate`\n* `UpdatedById`\n* `UpdatedDate`\n\nThe Payment Method Snapshot field `PaymentMethodId` is not available in Payment Methods.\n',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectPaymentMethodTransactionLogId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/payment-method-transaction-log/{id}',
+    tags: ['Payment Method Transaction Logs'],
+    summary: 'CRUD: Retrieve a payment method transaction log',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectPaymentMethodId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/payment-method/{id}',
+    tags: ['Payment Methods'],
+    summary: 'CRUD: Retrieve a payment method',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectPaymentMethodId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/payment-method/{id}',
+    tags: ['Payment Methods'],
+    summary: 'CRUD: Update a payment method',
+    description:
+      'For a use case of this operation, see [Configure Payment Methods](https://www.zuora.com/developer/api-guides/#Configure-payment-methods).',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectPaymentMethodId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/payment-method/{id}',
+    tags: ['Payment Methods'],
+    summary: 'CRUD: Delete a payment method',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectPaymentTransactionLogId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/payment-transaction-log/{id}',
+    tags: ['Payment Transaction Logs'],
+    summary: 'CRUD: Retrieve a payment transaction log',
+    description: 'Retrieves information about a specific payment transaction log.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectPaymentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/payment/{id}',
+    tags: ['Payments'],
+    summary: 'CRUD: Retrieve a payment',
+    description: 'Retrieves the information about one specific payment. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectPaymentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/payment/{id}',
+    tags: ['Payments'],
+    summary: 'CRUD: Update a payment',
+    description: 'Updates a payment. \n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectPaymentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/payment/{id}',
+    tags: ['Payments'],
+    summary: 'CRUD: Delete a payment',
+    description: 'Deletes a payment. Only payments with the Cancelled status can be deleted. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectProduct = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/product',
+    tags: ['Products'],
+    summary: 'CRUD: Create a product',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectProductFeatureId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/product-feature/{id}',
+    tags: ['Product Features'],
+    summary: 'CRUD: Retrieve a product feature',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectProductFeatureId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/product-feature/{id}',
+    tags: ['Product Features'],
+    summary: 'CRUD: Delete a product feature',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectProductRatePlan = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/product-rate-plan',
+    tags: ['Product Rate Plans'],
+    summary: 'CRUD: Create a product rate plan',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectProductRatePlanCharge = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/product-rate-plan-charge',
+    tags: ['Product Rate Plan Charges'],
+    summary: 'CRUD: Create a product rate plan charge',
+    description:
+      'Creates a product rate plan charge for a specified rate plan charge. \n\nProduct rate plan charges can be of three types, one-time fees, recurring fees, and usage fees. \n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectProductRatePlanChargeTierId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/product-rate-plan-charge-tier/{id}',
+    tags: ['Product Rate Plan Charge Tiers'],
+    summary: 'CRUD: Retrieve a product rate plan charge tier',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectProductRatePlanChargeTierId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/product-rate-plan-charge-tier/{id}',
+    tags: ['Product Rate Plan Charge Tiers'],
+    summary: 'CRUD: Update a product rate plan charge tier',
+    description:
+      'Updates the price of a product rate plan charge tier.\n\nTo make other updates to product rate plan charge tiers, use [CRUD: Update a product rate plan charge](https://www.zuora.com/developer/api-reference/#operation/Object_PUTProductRatePlanCharge) and specify `ProductRatePlanChargeTierData` in the request body.\n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectProductRatePlanChargeId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/product-rate-plan-charge/{id}',
+    tags: ['Product Rate Plan Charges'],
+    summary: 'CRUD: Retrieve a product rate plan charge',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectProductRatePlanChargeId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/product-rate-plan-charge/{id}',
+    tags: ['Product Rate Plan Charges'],
+    summary: 'CRUD: Update a product rate plan charge',
+    description: 'Updates the information about a product rate plan charge.\n',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectProductRatePlanChargeId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/product-rate-plan-charge/{id}',
+    tags: ['Product Rate Plan Charges'],
+    summary: 'CRUD: Delete a product rate plan charge',
+    description: 'Deletes a product rate plan charge.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectProductRatePlanId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/product-rate-plan/{id}',
+    tags: ['Product Rate Plans'],
+    summary: 'CRUD: Retrieve a product rate plan',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectProductRatePlanId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/product-rate-plan/{id}',
+    tags: ['Product Rate Plans'],
+    summary: 'CRUD: Update a product rate plan',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectProductRatePlanId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/product-rate-plan/{id}',
+    tags: ['Product Rate Plans'],
+    summary: 'CRUD: Delete a product rate plan',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectProductId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/product/{id}',
+    tags: ['Products'],
+    summary: 'CRUD: Retrieve a product',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectProductId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/product/{id}',
+    tags: ['Products'],
+    summary: 'CRUD: Update a product',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectProductId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/product/{id}',
+    tags: ['Products'],
+    summary: 'CRUD: Delete a product',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRatePlanChargeTierId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/rate-plan-charge-tier/{id}',
+    tags: ['Rate Plan Charge Tiers'],
+    summary: 'CRUD: Retrieve a rate plan charge tier',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRatePlanChargeId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/rate-plan-charge/{id}',
+    tags: ['Rate Plan Charges'],
+    summary: 'CRUD: Retrieve a rate plan charge',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectRatePlanChargeId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/rate-plan-charge/{id}',
+    tags: ['Rate Plan Charges'],
+    summary: 'CRUD: Update a rate plan charge',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRatePlanId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/rate-plan/{id}',
+    tags: ['Rate Plans'],
+    summary: 'CRUD: Retrieve a rate plan',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectRefund = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/refund',
+    tags: ['Refunds'],
+    summary: 'CRUD: Create a refund',
+    description:
+      'Creates a refund. \n\nIf you have the Invoice Settlement feature enabled, you can use this operation to unapply the payment from an invoice or multiple invoices, and refund the payment. \n\nIf the unapplied payment is left in the following scenarios, you have to reapply the unapplied payment to the original invoices:\n\n- An electronic refund in Processing status is handled to change to Error. An unapplied payment is left. \n- An electronic refund gets to Error, and payment reapplying fails due to the concurrent issue. \n- The refund canceling operation updates the status of a refund from Processed to Canceled. When it is successful, an unapplied payment is left.\n',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRefundInvoicePaymentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/refund-invoice-payment/{id}',
+    tags: ['Refund Invoice Payments'],
+    summary: 'CRUD: Retrieve a refund invoice payment',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRefundTransactionLogId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/refund-transaction-log/{id}',
+    tags: ['Refund Transaction Logs'],
+    summary: 'CRUD: Retrieve a refund transaction log',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectRefundId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/refund/{id}',
+    tags: ['Refunds'],
+    summary: 'CRUD: Retrieve a refund',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectRefundId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/refund/{id}',
+    tags: ['Refunds'],
+    summary: 'CRUD: Update a refund',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectRefundId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/refund/{id}',
+    tags: ['Refunds'],
+    summary: 'CRUD: Delete a refund',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectSubscriptionProductFeatureId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/subscription-product-feature/{id}',
+    tags: ['Subscription Product Features'],
+    summary: 'CRUD: Retrieve a subscription product feature',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectSubscriptionId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/subscription/{id}',
+    tags: ['Subscriptions'],
+    summary: 'CRUD: Retrieve a subscription',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectSubscriptionId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/subscription/{id}',
+    tags: ['Subscriptions'],
+    summary: 'CRUD: Update a subscription',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectSubscriptionId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/subscription/{id}',
+    tags: ['Subscriptions'],
+    summary: 'CRUD: Delete a subscription',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectTaxationItem = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/taxation-item',
+    tags: ['Taxation Items'],
+    summary: 'CRUD: Create a taxation item',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectTaxationItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/taxation-item/{id}',
+    tags: ['Taxation Items'],
+    summary: 'CRUD: Retrieve a taxation item',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectTaxationItemId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/taxation-item/{id}',
+    tags: ['Taxation Items'],
+    summary: 'CRUD: Update a taxation item',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectTaxationItemId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/taxation-item/{id}',
+    tags: ['Taxation Items'],
+    summary: 'CRUD: Delete a taxation item',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectUnitOfMeasure = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/unit-of-measure',
+    tags: ['Unit Of Measure'],
+    summary: 'CRUD: Create a unit of measure',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectUnitOfMeasureId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/unit-of-measure/{id}',
+    tags: ['Unit Of Measure'],
+    summary: 'CRUD: Retrieve a unit of measure',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectUnitOfMeasureId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/unit-of-measure/{id}',
+    tags: ['Unit Of Measure'],
+    summary: 'CRUD: Update a unit of measure',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectUnitOfMeasureId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/unit-of-measure/{id}',
+    tags: ['Unit Of Measure'],
+    summary: 'CRUD: Delete a unit of measure',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ObjectUsage = os
+  .route({
+    method: 'POST',
+    path: '/v1/object/usage',
+    tags: ['Usage'],
+    summary: 'CRUD: Create a usage record',
+  })
+  .input(z.object({ rejectUnknownFields: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ObjectUsageId = os
+  .route({
+    method: 'GET',
+    path: '/v1/object/usage/{id}',
+    tags: ['Usage'],
+    summary: 'CRUD: Retrieve a usage record',
+  })
+  .input(z.object({ id: z.string(), fields: z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1ObjectUsageId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/object/usage/{id}',
+    tags: ['Usage'],
+    summary: 'CRUD: Update a usage record',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      rejectUnknownFields: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1ObjectUsageId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/object/usage/{id}',
+    tags: ['Usage'],
+    summary: 'CRUD: Delete a usage record',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1OperationsBillingPreview = os
+  .route({
+    method: 'POST',
+    path: '/v1/operations/billing-preview',
+    tags: ['Operations'],
+    summary: 'Generate a billing preview',
+    description:
+      "**Note:** The Billing Preview feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\n\nGenerates a preview of future invoice items for one customer account. Use the BillingPreview call to calculate how much a single customer will be invoiced from the most recent invoice to a specific end of term date in the future.\n\nAdditionally, you can use the BillingPreview service to access real-time data on an individual customer's usage consumption. \n\nThe BillingPreview call does not calculate taxes for charges in the subscription.\n\nIf you have the Invoice Settlement feature enabled, you can also generate a preview of future credit memo items for one customer account. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n",
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1OperationsInvoiceCollect = os
+  .route({
+    method: 'POST',
+    path: '/v1/operations/invoice-collect',
+    tags: ['Operations'],
+    summary: 'Invoice and collect',
+    description:
+      "Generates and posts invoices and credit memos and collects payments for posted invoices. Credit memos are only available if you have the Invoice Settlement feature enabled and negative charges exist. Credit memos will not be applied to invoices. If draft invoices and credit memos exist when you run this operation, this operation will post the invoices and credit memos. Note that draft credit memos created from an invoice or a product rate plan charge will not be posted.\n\nYou can use this operation to generate invoices and collect payments on the posted invoices,\n or else simply collect payment on a specified existing\ninvoice. The customer's default payment method is used, and the full\namount due is collected. The operation depends on the parameters you\nspecify.\n\n- To generate one or more new invoices for that customer and collect\npayment on the generated and other unpaid invoice(s), leave the **invoiceId** field empty. \n\n- To collect payment on an existing invoice, specify the invoice ID. \n\n\nThe operation is atomic; if any part is unsuccessful, the entire\noperation is rolled back.\n\nWhen an error occurs, gateway reason codes and error messages are returned the error response of this operation. The following items are some gateway response code examples.\n\n- Orbital: `05 Do Not Honor`; `14 Invalid Credit Card Number`\n- Vantiv: `301 Invalid Account Number`; `304 Lost/Stolen Card`  \n- CyberSource2: `202 Expired card`; `231 Invalid account number`\n\nFor more reason code information, see the corresponding payment gateway documentation. \n\n\n## Notes\n\nTimeouts may occur when using this method on an account that\nhas an extremely high number of subscriptions.\n",
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1OrderLineItemsBulk = os
+  .route({
+    method: 'POST',
+    path: '/v1/order-line-items/bulk',
+    tags: ['Order Line Items'],
+    summary: 'Update order line items',
+    description:
+      '**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** You also need to enable the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature to access the Order Line Items feature. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nBulk-updates multiple order line items. You can also choose to generate an invoice for these updated order line items.\n\nThe maximum number of order line items allowable to update in a call is 100.          \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrderLineItemsItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/order-line-items/{itemId}',
+    tags: ['Order Line Items'],
+    summary: 'Retrieve an order line item',
+    description:
+      '**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** You also need to enable the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature to access the Order Line Items feature. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nRetrieves the detailed information about a specified order line item.\n',
+  })
+  .input(z.object({ itemId: z.uuid() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1OrderLineItemsItemId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/order-line-items/{itemId}',
+    tags: ['Order Line Items'],
+    summary: 'Update an order line item',
+    description:
+      '**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** You also need to enable the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature to access the Order Line Items feature. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nUpdates a specified order line item.\n',
+  })
+  .input(z.object({ itemId: z.uuid() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Orders = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders',
+    tags: ['Orders'],
+    summary: 'List orders',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n\nRetrieves information about all orders in your tenant. By default, it returns the first page of the orders. \n',
+  })
+  .input(
+    z.object({
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .default(1)
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      dateFilterOption: z.string().exactOptional(),
+      startDate: z.iso.date().exactOptional(),
+      endDate: z.iso.date().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Orders = os
+  .route({
+    method: 'POST',
+    path: '/v1/orders',
+    tags: ['Orders'],
+    summary: 'Create an order',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nYou can use this operation to create subscriptions and make changes to subscriptions by creating orders. You can also use this operation to create order line items by creating orders. The following tutorials demonstrate how to use this operation:\n\n * [Create a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/A_Create_a_Subscription)\n * [Add a Product to a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/A_Add_a_Product_to_a_Subscription)\n * [Create a Ramp Deal](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/B_Create_a_Ramp_Deal)\n * [Add a Product Mid-Interval Update on a Ramp Deal](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/E_Update_a_Product_in_a_Ramp_Deal)\n * [Add a Product in a Ramp Deal](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/C_Add_a_Product_in_a_Ramp_Deal)\n * [Change the Terms and Conditions of a Ramp Deal](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/D_Change_the_Terms_and_Conditions_of_a_Ramp_Deal_and_Update_the_Ramp)\n * [Change the Owner of a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Change_the_Owner_of_a_Subscription)\n * [Change the Terms and Conditions of a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Change_the_Terms_and_Conditions_of_a_Subscription)\n * [Renew a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Renew_a_Subscription)\n * [Renew a Subscription and Upgrade a Product](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Renew_a_Subscription_and_Upgrade_a_Product)\n * [Replace a Product in a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Replace_a_Product_in_a_Subscription)\n * [Update a Product in a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/C_Update_a_Product_in_a_Subscription)\n * [Cancel a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/D_Cancel_a_Subscription)\n * [Remove a Product from a Subscription](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AC_Orders_Tutorials/D_Remove_a_Product_from_a_Subscription)\n * [Create an order line item](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/Create_an_order_line_item)\n * [Create an order line item with a new subscription](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/Create_an_order_line_item_with_a_new_subscription)\n\nYou can also see the [API Guides](https://www.zuora.com/developer/api-guides/) for more use cases of the "Create an order" operation.\n\nCreating a draft order is currently not supported. See [Known Limitations in Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/C_Known_Limitations_in_Orders) for additional limitations.\n\nThe limit of orders allowed on a subscription is 1000.\n\nThe limit of order line items allowed in an order is 100.\n\nZuora has the following limits on the Orders synchronous API to prevent performance degradation: \n* Up to 50 subscriptions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed on a single subscription in a [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n\nIf you have an Order that exceeds any limits of the above, Zuora recommends you use the following asynchronous API operations:\n* [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously)\n* [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously)\n\nZuora has the following limits on the Orders asynchronous API operations to prevent performance degradation:\n* Up to 300 subscriptions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed on a single subscription in a [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n\nIf you have a need for a large order that exceeds any limits of the above, you can request a limit increase for the Orders asynchronous API by submitting a request at [Zuora Global Support](https://support.zuora.com).        \n\n**Note:** When you are to suspend a subcription (via the `suspend` order action), if in the same "Create an order" call you are to perform other subsequent order actions on the supscription to suspend, you must first resume the subscription (via a `resume` order action). \n\n**Note:** When using this operation to create an account, create a subscription, run billing, and collect payment in a single call, if any error occurs during the call, such as a payment processing failure and a tax engine failure, then all the other steps will be rolled back. This means that the invoice will not be generated, the subscription will not be created, and the account will not be created.\n',
+  })
+  .input(z.object({ returnIds: z.stringbool().default(false).exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersInvoiceOwnerAccountNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/invoiceOwner/{accountNumber}',
+    tags: ['Orders'],
+    summary: 'List orders of an invoice owner',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nRetrieves the detailed information about all orders for a specified invoice owner.\n',
+  })
+  .input(
+    z.object({
+      accountNumber: z.string(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      dateFilterOption: z.string().exactOptional(),
+      startDate: z.iso.date().exactOptional(),
+      endDate: z.iso.date().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1OrdersPreview = os
+  .route({
+    method: 'POST',
+    path: '/v1/orders/preview',
+    tags: ['Orders'],
+    summary: 'Preview an order',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).        \n\nRetrieves the preview of the charge metrics and invoice items of a specified order. Preview for subscriptions and order line items are both supported. This operation is only an order preview and no order is created.  \n\nSee [Preview a Subscription Creation Order](https://www.zuora.com/developer/api-guides/#Create-a-subscription-for-a-new-customer) for a use case of the "Preview an order" operation.\n\nThe limit of orders allowed on a subscription is 1000.\n\nThe limit of order line items allowed in an order is 100.\n\nZuora has the following limits on the Orders synchronous API to prevent performance degradation: \n* Up to 50 subscriptions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed in a single [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n* Up to 50 order actions are allowed on a single subscription in a [Create an order](https://www.zuora.com/developer/api-reference/#operation/POST_Order) or [Preview an order](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrder) operation call.\n\nIf you have an Order that exceeds any limits of the above, Zuora recommends you use the following asynchronous API operations:\n* [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously)\n* [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously)\n\nZuora has the following limits on the Orders asynchronous API operations to prevent performance degradation:\n* Up to 300 subscriptions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed in a single [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n* Up to 300 order actions are allowed on a single subscription in a [Create an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_CreateOrderAsynchronously) or [Preview an order asynchronously](https://www.zuora.com/developer/api-reference/#operation/POST_PreviewOrderAsynchronously) operation call.\n\nIf you have a need for a large order that exceeds any limits of the above, you can request a limit increase for the Orders asynchronous API by submitting a request at [Zuora Global Support](https://support.zuora.com).\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersSubscriptionSubscriptionNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/subscription/{subscriptionNumber}',
+    tags: ['Orders'],
+    summary: 'List orders by subscription number',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nRetrieves the detailed information about all orders for a specified subscription. Any orders containing the changes on the specified subscription are returned.\n',
+  })
+  .input(
+    z.object({
+      subscriptionNumber: z.string(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      dateFilterOption: z.string().exactOptional(),
+      startDate: z.iso.date().exactOptional(),
+      endDate: z.iso.date().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersSubscriptionOwnerAccountNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/subscriptionOwner/{accountNumber}',
+    tags: ['Orders'],
+    summary: 'List orders of a subscription owner',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nRetrieves the detailed information about all orders for a specified subscription owner. Any orders containing the changes on the subscriptions owned by this account are returned.\n',
+  })
+  .input(
+    z.object({
+      accountNumber: z.string(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      dateFilterOption: z.string().exactOptional(),
+      startDate: z.iso.date().exactOptional(),
+      endDate: z.iso.date().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersTermSubscriptionNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/term/{subscriptionNumber}',
+    tags: ['Orders'],
+    summary: 'List subscription terms',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\nRetrieves the terms of the specified subscription.\n',
+  })
+  .input(
+    z.object({
+      subscriptionNumber: z.string(),
+      version: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .default(1)
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersOrderNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/{orderNumber}',
+    tags: ['Orders'],
+    summary: 'Retrieve an order',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n        \nRetrieves the detailed information about a specified order.\n',
+  })
+  .input(z.object({ orderNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1OrdersOrderNumber = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/orders/{orderNumber}',
+    tags: ['Orders'],
+    summary: 'Delete an order',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\n**Note:** The [Order Line Items](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Line_Items/AA_Overview_of_Order_Line_Items) feature is in the **Early Adopter** phase. We are actively soliciting feedback from a small set of early adopters before releasing it as generally available. If you want to join this early adopter program, submit a request at [Zuora Global Support](https://support.zuora.com/).\n       \nDeletes a specified order. \n\n* All the subscriptions changed by this order are deleted. After the deletion, the subscriptions are rolled back to the previous version. \n\n* All the order line items created in this order are deleted.\n\nYou are not allowed to delete an order if the charges that are affected by this order are invoiced.\n',
+  })
+  .input(z.object({ orderNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1OrdersOrderNumberCustomFields = os
+  .route({
+    method: 'PUT',
+    path: '/v1/orders/{orderNumber}/customFields',
+    tags: ['Orders'],
+    summary: 'Update order custom fields',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** To update the custom fields of an order line item, you must use the "Update an order line item" or "Update order line items" operation.\n\nUpdates the custom fields of a specified order.\n',
+  })
+  .input(z.object({ orderNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersOrderNumberEvergreenMetricsSubscriptionNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/{orderNumber}/evergreenMetrics/{subscriptionNumber}',
+    tags: ['Orders'],
+    summary: 'List order metrics for an evergreen subscription',
+    description:
+      '**Note:** This feature is only available if you have the [Order Metrics](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Order_Metrics) feature enabled. As of Zuora Billing Release 284, Orders is generally available and the Order Metrics feature is no longer available as a standalone feature. If you are an existing Subscribe and Amend customer and want Order Metrics only, you must turn on [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization). You can still keep the existing Subscribe and Amend API integrations to create and manage subscriptions.\n\n**Note:** As of Zuora Billing Release 306, Zuora has upgraded the methodologies for calculating metrics in [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders). The new methodologies are reflected in the following Order Delta Metrics objects. \n* [Order Delta Mrr](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Delta_Metrics/Order_Delta_Mrr)\n* [Order Delta Tcv](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Delta_Metrics/Order_Delta_Tcv)\n* [Order Delta Tcb](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Delta_Metrics/Order_Delta_Tcb)\n\nIt is recommended that all customers use the new [Order Delta Metrics](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Order_Delta_Metrics/AA_Overview_of_Order_Delta_Metrics). If you are an existing [Order Metrics](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders/Key_Metrics_for_Orders) customer and want to migrate to Order Delta Metrics, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nWhereas new customers, and existing customers not currently on [Order Metrics](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders/Key_Metrics_for_Orders), will no longer have access to Order Metrics, existing customers currently using Order Metrics will continue to be supported.\n\n**Note:** As of Zuora Billing Release 306, any new customers who onboard on [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) or [Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization) will no longer get this operation.\n\n\nRetrieves the metrics of an evergreen subscription in a specified order.\n',
+  })
+  .input(
+    z.object({
+      orderNumber: z.string(),
+      subscriptionNumber: z.string(),
+      startDate: z.iso.date(),
+      endDate: z.iso.date(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1OrdersOrderNumberRampMetrics = os
+  .route({
+    method: 'GET',
+    path: '/v1/orders/{orderNumber}/ramp-metrics',
+    tags: ['Ramps'],
+    summary: 'List ramp metrics by order number',
+    description:
+      '**Note**: This operation is only available if you have the Ramps feature enabled. The [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) feature must be enabled before you can access the [Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/A_Overview_of_Ramps_and_Ramp_Metrics) feature. The Ramps feature is available for customers with Enterprise and Nine editions by default. If you are a Growth customer, see [Zuora Editions](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/C_Zuora_Editions) for pricing information coming October 2020.\n\nRetrieves key ramp metrics about a specified order, including the following metrics:\n\n* TCB, TCV in the Ramp level\n* TCB, TCV in the Interval level\n* TCB, TCV, Quantity, and MRR in Interval Metrics\n* Delta TCB, Delta TCV, Delta Quantity, and Delta MRR in Interval Delta Metrics\n\nSee [Key metrics for Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/F_Key_metrics_for_Ramps) for more information.\n',
+  })
+  .input(z.object({ orderNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1OrdersOrderNumberTriggerDates = os
+  .route({
+    method: 'PUT',
+    path: '/v1/orders/{orderNumber}/triggerDates',
+    tags: ['Orders'],
+    summary: 'Update order action trigger dates',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nUpdates the triggering dates for either of the following order actions:\n * CreateSubscription\n * AddProduct\n * UpdateProduct\n * RemoveProduct\n * RenewSubscription\n * TermsAndConditions\n',
+  })
+  .input(z.object({ orderNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethods = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods',
+    tags: ['Payment Methods'],
+    summary: 'Create a payment method',
+    description:
+      'You can use this operation to create either a payment method associated with a specific customer account, or an orphan payment method that is not associated with any customer account. The orphan payment method must be associated with a customer account within 10 days. Otherwise, it will be deleted.\n\nThis operation supports the payment methods listed below.\n\n### PayPal Express Checkout\nThe following request body fields are specific to this payment method:\n* `BAID` (required)\n* `email` (required)\n\n### PayPal Native Express Checkout\nThe following request body fields are specific to this payment method:\n* `BAID` (required)\n* `email` (optional)\n\n### PayPal Adaptive\nThe following request body fields are specific to this payment method:\n* `preapprovalKey` (required)\n* `email` (required)\n\n### Credit Card\nThe following request body fields are specific to this payment method:\n* `cardHolderInfo` (`cardHolderName` required)\n* `cardNumber` (required)\n* `cardType` (required)\n* `expirationMonth` (required)\n* `expirationYear` (required)\n* `mitConsentAgreementRef`\n* `mitConsentAgreementSrc`\n* `mitNetworkTransactionId`\n* `mitProfileAction`\n* `mitProfileType`\n* `mitProfileAgreedOn`\n* `securityCode`\n* `checkDuplicated`\n\n\n\n### ACH\nThe following request body fields are applicable to this payment method:\n* `bankABACode` (required)\n* `bankAccountName` (required)\n* `bankAccountNumber` (required)\n* `bankAccountType` (required)\n* `bankName` (required)\n* `addressLine1`\n* `addressLine2`\n* `phone`\n* `email`\n* `city`\n* `country`\n* `state`\n* `zipCode`\n\n### SEPA\nThe following request body fields are applicable to this payment method:\n* `IBAN` (required)\n* `accountHolderInfo` (required)\n* `businessIdentificationCode`\n\n\n### Betalingsservice (Direct Debit DK)\nThe following request body fields are applicable to this payment method:\n* `accountNumber` (required)\n* `identityNumber` (required)\n* `bankCode` (required)\n* `accountHolderInfo` (required)\n\n\n### Autogiro (Direct Debit SE)\nThe following request body fields are applicable to this payment method:        \n* `accountNumber` (required)\n* `identityNumber` (required)\n* `branchCode` (required)\n* `accountHolderInfo` (required) \n\n\n### Bacs (Direct Debit UK)\nThe following request body fields are applicable to this payment method:        \n* `accountNumber` (required)\n* `bankCode` (required)\n* `accountHolderInfo` (required)\n\n\n### Becs (Direct Entry AU)\nThe following request body fields are applicable to this payment method:        \n* `accountNumber` (required)\n* `branchCode` (required)\n* `accountHolderInfo` (required)\n\n\n### Becsnz (Direct Debit NZ)\nThe following request body fields are applicable to this payment method:        \n* `accountNumber` (required)\n* `bankCode` (required)\n* `branchCode` (required)\n* `accountHolderInfo` (required)\n\n\n### PAD (Pre-Authorized Debit)\nThe following request body fields are applicable to this payment method:        \n* `accountNumber` (required)\n* `bankCode` (required)\n* `branchCode` (required)\n* `accountHolderInfo` (required)\n\n\n### Custom payment methods\nNote: This feature is in the Early Adopter phase. If you want to use this feature, submit a request at [Zuora Global Support](http://support.zuora.com/) to enable the Universal Payment Connector and Open Payment Method services that support this feature.\n\nWith the support of Universal Payment Connector (UPC) and Open Payment Method (OPM) services, you can create custom payment methods by using the fields defined in a definition file for this type of custom payment method. See [Set up custom payment gateways and payment methods](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/MB_Set_up_custom_payment_gateways_and_payment_methods) for details.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsCreditCards = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/credit-cards',
+    tags: ['Payment Methods'],
+    summary: 'Create a credit card payment method',
+    description:
+      'You can create a credit card payment method for a customer account or an orphan credit card payment method that is not associated with any customer account. The orphan payment method must be associated with a customer account within 10 days. Otherwise, it will be deleted.\n\nThis API call is CORS Enabled. Use client-side JavaScript to invoke the call. \n\n**Note**: If you use this operation to create credit card payment methods instead of using the [iFrame of Hosted Payment Pages](https://knowledgecenter.zuora.com/CB_Billing/LA_Hosted_Payment_Pages/C_Hosted_Payment_Pages/B_Implementing_Hosted_Payment_Pages_on_Your_Website/C_Embed_and_Submit_the_iFrame), you are subject to PCI-compliance audit requirements.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentMethodsCreditCardsAccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-methods/credit-cards/accounts/{account-key}',
+    tags: ['Payment Methods'],
+    summary: 'List all credit card payment methods of an account',
+    description:
+      'This REST API reference describes how to retrieve all credit card\ninformation for the specified customer account. \n\n## Notes\nThe response includes details of credit or debit cards for the specified customer account. Card numbers are masked, e.g., "************1234". Cards are returned in reverse chronological order of last update.\n\nThough you can also send requests for bank transfer, ACH, or other supported payment methods, the response will not include effective details of these payment methods.\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentMethodsCreditCardsPaymentMethodId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payment-methods/credit-cards/{payment-method-id}',
+    tags: ['Payment Methods'],
+    summary: 'Update a credit card payment method',
+    description: 'Updates an existing credit card payment method.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsDecryption = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/decryption',
+    tags: ['Payment Methods'],
+    summary: 'Create an Apple Pay payment method',
+    description:
+      'The decryption API endpoint can conditionally perform 3 tasks in one atomic call:\n  * Decrypt Apple Pay Payment token\n  * Create Credit Card Payment Method in Zuora with decrypted Apple Pay information\n  * Process Payment on a specified Invoice (optional)\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentMethodsPaymentMethodId = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-methods/{payment-method-id}',
+    tags: ['Payment Methods'],
+    summary: 'Retrieve a payment method',
+    description:
+      'This operation allows you to get the detailed information about a payment method.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentMethodsPaymentMethodId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payment-methods/{payment-method-id}',
+    tags: ['Payment Methods'],
+    summary: 'Update a payment method',
+    description:
+      'This operation allows you to update an existing payment method. \n\nThe following request body fields can be updated regardless of payment method types:\n* `authGateway`\n* `gatewayOptions`\n* `accountHolderInfo`\n* Custom fields\n\nThe following request body fields can be updated only for the Credit Card payment method:\n* `expirationMonth` \n* `expirationYear`\n* `securityCode`\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1PaymentMethodsPaymentMethodId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/payment-methods/{payment-method-id}',
+    tags: ['Payment Methods'],
+    summary: 'Delete a payment method',
+    description:
+      "Deletes a credit card payment method.\n\nIf the specified payment method is the account's default payment\nmethod, the request will fail.  In that case, you must first designate a\ndifferent payment method for that customer to be the default.\n\nFor a use case of this operation, see [Configure Payment Methods](https://www.zuora.com/developer/api-guides/#Configure-payment-methods).\n",
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsPaymentMethodIdAuthorize = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/{payment-method-id}/authorize',
+    tags: ['Payment Methods'],
+    summary: 'Create authorization',
+    description:
+      '**Note:** If you want to enable this feature, submit a request at [Zuora Global Support](http://support.zuora.com/).\n\nEnables you to authorize the availability of funds for a transaction but delay the capture of funds until a later time. Subsequently, use [CRUD: Create a payment](https://www.zuora.com/developer/api-reference/#operation/Object_POSTPayment) or [Create a payment](https://www.zuora.com/developer/api-reference/#operation/POST_CreatePayment) to capture the authorized funds, or use [Cancel authorization](https://www.zuora.com/developer/api-reference/#operation/POST_CancelAuthorization) to cancel the authorization. \n\nThe payment gateways that support this operation include:\n\n* Adyen integration v2.0 - This gateway does not support [Cancel authorization](https://www.zuora.com/developer/api-reference/#operation/POST_CancelAuthorization).\n* CyberSource 1.28\n* CyberSource 1.97\n* CyberSource 2.0 - This gateway does not support [Cancel authorization](https://www.zuora.com/developer/api-reference/#operation/POST_CancelAuthorization).\n* Chase Paymentech Orbital\n* Ingenico ePayments\n* Verifi - This gateway does not support [Cancel authorization](https://www.zuora.com/developer/api-reference/#operation/POST_CancelAuthorization).\n\nNote that CyberSource 2.0 supports the Delayed Capture feature for both Credit Cards and Credit Card Reference payment methods.\n\nIf you have the Invoice Settlement feature enabled, use the [Create payment](https://www.zuora.com/developer/api-reference/#operation/POST_CreatePayment) operation to capture the funds instead of the [CRUD: Create payment](https://www.zuora.com/developer/api-reference/#operation/Object_POSTPayment) operation.\n      \n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentMethodsPaymentMethodIdProfiles = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-methods/{payment-method-id}/profiles',
+    tags: ['Payment Methods'],
+    summary: 'List stored credential profiles of a payment method',
+    description:
+      'Retrieves the stored credential profiles within a payment method.\n\n**Note:** This feature is in the **Early Adopters** phase. We are actively soliciting feedback from a small set of early adopters before releasing as generally available.\n',
+  })
+  .input(
+    z.object({
+      'payment-method-id': z.string(),
+      includeAll: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsPaymentMethodIdProfiles = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/{payment-method-id}/profiles',
+    tags: ['Payment Methods'],
+    summary: 'Create a stored credential profile',
+    description:
+      'Creates a stored credential profile within a payment method.\n\nThe stored credential profile represents a consent agreement that you have established with a customer. When you use the payment method in a transaction, Zuora may include information from the stored credential profile to inform the payment processor that the transaction is related to your pre-existing consent agreement with the customer.\n\n**Note:** This feature is in the **Early Adopters** phase. We are actively soliciting feedback from a small set of early adopters before releasing as generally available.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsPaymentMethodIdProfilesProfileNumberCancel = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/{payment-method-id}/profiles/{profile-number}/cancel',
+    tags: ['Payment Methods'],
+    summary: 'Cancel a stored credential profile',
+    description:
+      'Cancels a stored credential profile within a payment method.\n\nCancelling the stored credential profile indicates that the stored credentials are no longer valid, per a customer request. You cannot reactivate the stored credential profile after you have cancelled it.\n\n**Note:** This feature is in the **Early Adopters** phase. We are actively soliciting feedback from a small set of early adopters before releasing as generally available.\n',
+  })
+  .input(
+    z.object({
+      'payment-method-id': z.string(),
+      'profile-number': z.preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsPaymentMethodIdProfilesProfileNumberExpire = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/{payment-method-id}/profiles/{profile-number}/expire',
+    tags: ['Payment Methods'],
+    summary: 'Expire a stored credential profile',
+    description:
+      'Expires a stored credential profile within a payment method.\n\nExpiring the stored credential profile indicates that the stored credentials are no longer valid, per an expiration policy in the stored credential transaction framework. You cannot reactivate the stored credential profile after you have expired it.\n\n**Note:** This feature is in the **Early Adopters** phase. We are actively soliciting feedback from a small set of early adopters before releasing as generally available.\n',
+  })
+  .input(
+    z.object({
+      'payment-method-id': z.string(),
+      'profile-number': z.preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentMethodsPaymentMethodIdScrub = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payment-methods/{payment-method-id}/scrub',
+    tags: ['Payment Methods'],
+    summary: 'Scrub a payment method',
+    description:
+      '\nThis operation enables you to replace all sensitive data in a payment method, related payment method snapshot table, and four related log tables with dummy values that will be stored in Zuora databases. \n\nThis operation will scrub the sensitive data and soft-delete the specified payment method at the same time. \n\nIf you want to delete or anonymize personal data in Zuora, you must scrub the payment method before anonymizing the associated account and contact. See [Delete or anonymize personal data](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/Responding_to_individual_requests_for_access%2C_correction%2C_and_deletion_of_data_under_applicable_privacy_laws#Edit_and_correct_personal_data) for more information.\n\n**Note:** In order to use this operation, you must ensure that the **Scrub Sensitive Data of Specific Payment Method payments** permission is enabled in your user role. Contact your tenant administrator if you want to enable this permission. See [Scrub Payment Methods](https://knowledgecenter.zuora.com/CB_Billing/L_Payment_Methods/Scrub_Payment_Methods) for more information.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentMethodsPaymentMethodIdVerify = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payment-methods/{payment-method-id}/verify',
+    tags: ['Payment Methods'],
+    summary: 'Verify a payment method',
+    description:
+      'Sends an authorization request to the corresponding payment gateway to verify the payment method, even though no changes are made for the payment method. Supported payment methods are Credit Cards and Paypal.\n\nZuora now supports performing a standalone zero dollar verification or one dollar authorization for credit cards. It also supports a billing agreement status check on PayPal payment methods.\n\nIf a payment method is created by Hosted Payment Pages and is not assigned to any billing account, the payment method cannot be verified through this operation.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentMethodsPaymentMethodIdVoidAuthorize = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-methods/{payment-method-id}/voidAuthorize',
+    tags: ['Payment Methods'],
+    summary: 'Cancel authorization',
+    description:
+      '**Note:** If you wish to enable this feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nAllows you to cancel an authorization. The payment gateways that support this operation include Verifi, CyberSource 1.28, CyberSource 1.97, Chase Paymentech Orbital, and Ingenico ePayments.\n',
+  })
+  .input(z.object({ 'payment-method-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentRuns = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-runs',
+    tags: ['Payment Runs'],
+    summary: 'List payment runs',
+    description:
+      'Retrieves the information about all payment runs. You can define filterable fields to restrict the data returned in the response.\n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`. \n\nExamples:\n\n- /v1/payment-runs?status=Processed\n\n- /v1/payment-runs?targetDate=2017-10-10&status=Pending\n\n- /v1/payment-runs?status=Completed&sort=+updatedDate\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      status: z.enum(['Pending', 'Processing', 'Completed', 'Error', 'Canceled']).exactOptional(),
+      targetDate: z.iso.date().exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .output(GETPaymentRunCollectionTypeSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentRuns = os
+  .route({
+    method: 'POST',
+    path: '/v1/payment-runs',
+    tags: ['Payment Runs'],
+    summary: 'Create a payment run',
+    description:
+      'Creates a payment run. You can create a payment run to be executed immediately after it is created, or a scheduled payment run to be executed in future.\n\nTo filter the payments to be collected for a payment run, you can use either of the following methods but not both:\n\n  - Use the `accountId`, `batch`, `billCycleDay`, `currency`, `paymentGatewayId`, and `billingRunId` fields to define the billing documents to be collected.\n  - Use the `data` field to specify the records of accounts and billing documents to be collected, in a more flexible manner.\n\nIf no filter criteria are specified in the request body, the payment run collects payments for all accounts.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentRunsPaymentRunId = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-runs/{paymentRunId}',
+    tags: ['Payment Runs'],
+    summary: 'Retrieve a payment run',
+    description: 'Retrives the information about a specific payment run.\n',
+  })
+  .input(z.object({ paymentRunId: z.string() }))
+  .output(GETPaymentRunTypeSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentRunsPaymentRunId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payment-runs/{paymentRunId}',
+    tags: ['Payment Runs'],
+    summary: 'Update a payment run',
+    description:
+      'Updates the information about an unexecuted payment run. Only pending payment runs can be updated.\n\nIf none of the **accountId**, **batch**, **billCycleDay**, **currency**, **paymentGatewayId**, and **billingRunId** fields is specified in the request body, the corresponding payment run collects payments for all accounts.\n',
+  })
+  .input(z.object({ paymentRunId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1PaymentRunsPaymentRunId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/payment-runs/{paymentRunId}',
+    tags: ['Payment Runs'],
+    summary: 'Delete a payment run',
+    description:
+      'Deletes a payment run. Only payment runs with the Canceled or Error status can be deleted.\n',
+  })
+  .input(z.object({ paymentRunId: z.string() }))
+  .output(CommonResponseTypeSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentRunsPaymentRunIdData = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-runs/{paymentRunId}/data',
+    tags: ['Payment Runs'],
+    summary: 'Retrieve payment run data',
+    description:
+      'Retrieves payment run data and the processing result with details, if the `data` field was specified in the Create payment run operation.\n   \n',
+  })
+  .input(z.object({ paymentRunId: z.string() }))
+  .output(GETPaymentRunDataArrayResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentRunsPaymentRunIdSummary = os
+  .route({
+    method: 'GET',
+    path: '/v1/payment-runs/{paymentRunId}/summary',
+    tags: ['Payment Runs'],
+    summary: 'Retrieve a payment run summary',
+    description: 'Retrives the summary of a payment run.\n',
+  })
+  .input(z.object({ paymentRunId: z.string() }))
+  .output(GETPaymentRunSummaryResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Paymentgateways = os
+  .route({
+    method: 'GET',
+    path: '/v1/paymentgateways',
+    tags: ['Payment Gateways'],
+    summary: 'List all payment gateways',
+    description: 'Retrieves the basic information about all the payment gateways.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Payments = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments',
+    tags: ['Payments'],
+    summary: 'List payments',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all payments from all your customer accounts.\n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`.\n\nExamples:\n\n- /v1/payments?status=Processed\n\n- /v1/payments?currency=USD&status=Processed\n\n- /v1/payments?status=Processed&type=External&sort=+number\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      accountId: z.string().exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      appliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      creditBalanceAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      currency: z.string().exactOptional(),
+      effectiveDate: z.iso.datetime({ offset: true }).exactOptional(),
+      number: z.string().exactOptional(),
+      refundAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      status: z
+        .enum(['Draft', 'Processing', 'Processed', 'Error', 'Canceled', 'Posted'])
+        .exactOptional(),
+      type: z.enum(['External', 'Electronic']).exactOptional(),
+      unappliedAmount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Payments = os
+  .route({
+    method: 'POST',
+    path: '/v1/payments',
+    tags: ['Payments'],
+    summary: 'Create a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCreates a payment in the following scenarios:\n\n- A full or partial payment on an invoice or a debit memo\n- A full or partial payment on several invoices and debit memos\n- An unapplied payment in the following situations:\n  - You do not know which customer account the payment belongs to.\n  - You know which customer account the payment belongs to, but you do not know which invoice the payment is applied to.\n  - You receive a payment from your customer that exceeds the balance on the invoice.\n  - You receive a payment from your customer before the invoice has been created.\n  - You intend to create a payment without any invoices or debit memos.\n- A standalone payment. If you only need to create and process an electronic payment in Zuora through a Zuora gateway integration but settle the payment outside of Zuora, you can create a standalone payment. For a standalone payment, you can specify a currency different from the payment currency in the customer account settings. \n\n  The support for standalone payments is in the Early Adopter phase. If you want to use this feature, submit a request at [Zuora Global Support](http://support.zuora.com/) to enable it.\n\nIf you do not know to which customer account the payment belongs, you can create a payment without specifying a customer account.\n\nWhen you create a payment, the total number of invoice items and debit memo items that the payment will apply to should be less than or equal to 10,000.\n\nFor more information, see [Create Payments](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/AA_Create_Payments) and [Create Payments Without Specifying Customer Accounts](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/AA_Create_Payments_Without_Specifying_Customer_Accounts).\n    \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPaymentId = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/{paymentId}',
+    tags: ['Payments'],
+    summary: 'Retrieve a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about one specific payment.\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentsPaymentId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payments/{paymentId}',
+    tags: ['Payments'],
+    summary: 'Update a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUpdates a payment.\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1PaymentsPaymentId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/payments/{paymentId}',
+    tags: ['Payments'],
+    summary: 'Delete a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nDeletes a payment. Only payments with the Cancelled status can be deleted. \n\nIf you have the Invoice Settlement feature enabled, overpayments applied to credit balance cannot be deleted.\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentsPaymentIdApply = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payments/{paymentId}/apply',
+    tags: ['Payments'],
+    summary: 'Apply a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nApplies an unapplied payment to invoices and debit memos.\n\nWhen you apply a payment, the total number of invoice items and debit memo items that the payment will apply to must be less than or equal to 10,000.\n        \nIf the limit is hit, you can follow the instructions:\n- If you want to apply one payment to multiple invoices or debit memos, decrease the number of invoices or debit memos in the request.\n- If you want to apply one payment to a single invoice or debit memo with a large volume of items, you have to specify invoice items in the request. The maximum number of invoice items that you can specify in the request is 1,000.\n\nFor more information, see [Apply Unapplied Payments to Invoices and Debit Memos](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/Apply_Unapplied_Payments_to_Invoices_and_Debit_Memos).\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentsPaymentIdCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payments/{paymentId}/cancel',
+    tags: ['Payments'],
+    summary: 'Cancel a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCancels a payment. \n\nIf you have the Invoice Settlement feature enabled, overpayments applied to credit balance cannot be cancelled.\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPaymentIdParts = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/{paymentId}/parts',
+    tags: ['Payments'],
+    summary: 'List all parts of a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all parts of a payment. A payment can consist of an unapplied part, and several parts applied to invoices and debit memos. You can use this operation to get all the applied and unapplied portions of a payment.\n',
+  })
+  .input(
+    z.object({
+      paymentId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPaymentIdPartsPartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/{paymentId}/parts/{partid}',
+    tags: ['Payments'],
+    summary: 'Retrieve a payment part',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific payment part. A payment can consist of an unapplied part, and several parts applied to invoices and debit memos.\n',
+  })
+  .input(z.object({ partid: z.string(), paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPaymentIdPartsPartidItemparts = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/{paymentId}/parts/{partid}/itemparts',
+    tags: ['Payments'],
+    summary: 'List all payment part items',
+    description:
+      '**Note:** This operation is only available if you have the [Invoice Item Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/C_Invoice_Item_Settlement) feature enabled. Invoice Item Settlement must be used together with other Invoice Settlement features (Unapplied Payments, and Credit and Debit memos).  If you wish to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all items of a payment part. A payment part item is a single line item in a payment part. A payment part can consist of several different types of items.\n',
+  })
+  .input(
+    z.object({
+      partid: z.string(),
+      paymentId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPaymentIdPartsPartidItempartsItempartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/{paymentId}/parts/{partid}/itemparts/{itempartid}',
+    tags: ['Payments'],
+    summary: 'Retrieve a payment part item',
+    description:
+      '**Note:** This operation is only available if you have the [Invoice Item Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/C_Invoice_Item_Settlement) feature enabled. Invoice Item Settlement must be used together with other Invoice Settlement features (Unapplied Payments, and Credit and Debit memos).  If you wish to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the information about a specific payment part item. A payment part item is a single line item in a payment part. A payment part can consist of several different types of items.\n',
+  })
+  .input(z.object({ partid: z.string(), itempartid: z.string(), paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentsPaymentIdRefunds = os
+  .route({
+    method: 'POST',
+    path: '/v1/payments/{paymentId}/refunds',
+    tags: ['Payments'],
+    summary: 'Refund a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRefunds a full or partial unapplied payment to your customers. To refund applied payments, you must unapply the applied payments from the invoices or debit memos, and then refund the unapplied payments to customers.\n\nFor more information, see [Refund Payments](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/Z_Refund_Payments).\n\nFor a use case of this operation, see [Refund processing](https://www.zuora.com/developer/api-guides/#Refund-processing).\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentsPaymentIdTransfer = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payments/{paymentId}/transfer',
+    tags: ['Payments'],
+    summary: 'Transfer a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nTransfers an unapplied payment.\n\nFor more information, see [Transfer Unapplied Payments](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/Transfer_Unapplied_Payments).\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PaymentsPaymentIdUnapply = os
+  .route({
+    method: 'PUT',
+    path: '/v1/payments/{paymentId}/unapply',
+    tags: ['Payments'],
+    summary: 'Unapply a payment',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUnapplies an applied payment from invoices and debit memos.\n\nWhen you unapply a payment, the total number of invoice items and debit memo items that the payment will unapply from must be less than or equal to 10,000.\n\nIf the limit is hit, you can follow the instructions:\n- If you want to unapply one payment without specifying invoices or debit memos, you have to specify the invoices or debit memos in the request.\n- If you want to unapply one payment from multiple specified invoices or debit memos, decrease the number of invoices or debit memos in the request.\n- If you want to unapply one payment from a single invoice or debit memo with a large volume of items, you have to specify invoice items in the request. The maximum number of invoice items that you can specify in the request is 1,000.\n\nFor more information, see [Unapply Payments from Invoices and Debit Memos](https://knowledgecenter.zuora.com/CB_Billing/Invoice_Settlement/A_Unapplied_Payments/Management_of_Unapplied_Payments/Unapply_Payments_from_Invoices_and_Debit_Memos).\n',
+  })
+  .input(z.object({ paymentId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1QuotesDocument = os
+  .route({
+    method: 'POST',
+    path: '/v1/quotes/document',
+    tags: ['Quotes Document'],
+    summary: 'Generate a quote document',
+    description:
+      'The `document` call generates a quote document and returns the generated document URL. You can directly access the generated quote file through the returned URL.\n\nThe `document` call should be only used from Zuora Quotes. \n\n## File Size Limitation \nThe maximum export file size is 2047MB. If you have large data requests that go over this limit, you will get the following 403 HTTP response code from Zuora:\n`security:max-object-size>2047MB</security:max-object-size>`\n\nSubmit a request at [Zuora Global Support](http://support.zuora.com/) if you require additional assistance.\n\nWe can work with you to determine if large file optimization is an option for you.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RampsRampNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/ramps/{rampNumber}',
+    tags: ['Ramps'],
+    summary: 'Retrieve a ramp',
+    description:
+      '**Note**: This operation is only available if you have the Ramps feature enabled. The [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) feature must be enabled before you can access the [Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/A_Overview_of_Ramps_and_Ramp_Metrics) feature. The Ramps feature is available for customers with Enterprise and Nine editions by default. If you are a Growth customer, see [Zuora Editions](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/C_Zuora_Editions) for pricing information coming October 2020.\n\nRetrieves the latest definition of a specified ramp.\n',
+  })
+  .input(z.object({ rampNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RampsRampNumberRampMetrics = os
+  .route({
+    method: 'GET',
+    path: '/v1/ramps/{rampNumber}/ramp-metrics',
+    tags: ['Ramps'],
+    summary: 'List all ramp metrics of a ramp',
+    description:
+      '**Note**: This operation is only available if you have the Ramps feature enabled. The [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) feature must be enabled before you can access the [Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/A_Overview_of_Ramps_and_Ramp_Metrics) feature. The Ramps feature is available for customers with Enterprise and Nine editions by default. If you are a Growth customer, see [Zuora Editions](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/C_Zuora_Editions) for pricing information coming October 2020.\n\nRetrieves key metrics about a specified ramp, including the following metrics:\n\n* TCB, TCV in the Ramp level\n* TCB, TCV in the Interval level\n* TCB, TCV, Quantity, and MRR in Interval Metrics\n* Delta TCB, Delta TCV, Delta Quantity, and Delta MRR in Interval Delta Metrics\n\nSee [Key metrics for Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/F_Key_metrics_for_Ramps) for more information.\n',
+  })
+  .input(z.object({ rampNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RateplanProductIdProductRatePlan = os
+  .route({
+    method: 'GET',
+    path: '/v1/rateplan/{product_id}/productRatePlan',
+    tags: ['Product Rate Plans'],
+    summary: 'List all product rate plans of a product',
+    description:
+      'Retrieves information about all product rate plans of a specific product.\n\nFor a use case of this operation, see [Retrieve the product catalog](https://www.zuora.com/developer/api-guides/#Retrieve-the-product-catalog).\n',
+  })
+  .input(
+    z.object({
+      product_id: z.string(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Refunds = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds',
+    tags: ['Refunds'],
+    summary: 'List refunds',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all refunds. Two types of refunds are available, electronic refunds and external refunds.\n\n### Filtering\n\nYou can use query parameters to restrict the data returned in the response. Each query parameter corresponds to one field in the response body.\n\nIf the value of a filterable field is string, you can set the corresponding query parameter to `null` when filtering. Then, you can get the response data with this field value being `null`.\n\nExamples:\n\n- /v1/refunds?status=Processed\n\n- /v1/refunds?amount=4&status=Processed\n\n- /v1/refunds?status=Processed&type=External&sort=+number\n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      accountId: z.string().exactOptional(),
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      createdById: z.string().exactOptional(),
+      createdDate: z.iso.datetime({ offset: true }).exactOptional(),
+      methodType: z
+        .enum([
+          'ACH',
+          'Cash',
+          'Check',
+          'CreditCard',
+          'PayPal',
+          'WireTransfer',
+          'DebitCard',
+          'CreditCardReferenceTransaction',
+          'BankTransfer',
+          'Other',
+        ])
+        .exactOptional(),
+      number: z.string().exactOptional(),
+      paymentId: z.string().exactOptional(),
+      refundDate: z.iso.date().exactOptional(),
+      status: z.enum(['Processed', 'Canceled', 'Error', 'Processing']).exactOptional(),
+      type: z.enum(['External', 'Electronic']).exactOptional(),
+      updatedById: z.string().exactOptional(),
+      updatedDate: z.iso.datetime({ offset: true }).exactOptional(),
+      sort: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RefundsRefundIdReconcile = os
+  .route({
+    method: 'POST',
+    path: '/v1/refunds/{refund-id}/reconcile',
+    tags: ['Payment Gateway Reconciliation'],
+    summary: 'Reconcile a refund',
+    description:
+      'Reconciles a refund when receiving the gateway reconciliation request or event.\n',
+  })
+  .input(z.object({ 'refund-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RefundsRefundId = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds/{refundId}',
+    tags: ['Refunds'],
+    summary: 'Retrieve a refund',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific refund.\n',
+  })
+  .input(z.object({ refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RefundsRefundId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/refunds/{refundId}',
+    tags: ['Refunds'],
+    summary: 'Update a refund',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nUpdates the basic and finance information about a refund.\n',
+  })
+  .input(z.object({ refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1RefundsRefundId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/refunds/{refundId}',
+    tags: ['Refunds'],
+    summary: 'Delete a refund',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nDeletes a refund. You can delete a refund with the Canceled or Error status. \n\nIf you have the Invoice Settlement feature enabled, refunds applied to credit balance cannot be deleted.\n',
+  })
+  .input(z.object({ refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RefundsRefundIdCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/refunds/{refundId}/cancel',
+    tags: ['Refunds'],
+    summary: 'Cancel a refund',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nCancels a refund.\n\nIf you have the Invoice Settlement feature enabled, refunds applied to credit balance cannot be cancelled.\n',
+  })
+  .input(z.object({ refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RefundsRefundIdParts = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds/{refundId}/parts',
+    tags: ['Refunds'],
+    summary: 'List all parts of a refund',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about all parts of a refund.\n',
+  })
+  .input(z.object({ refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RefundsRefundIdPartsRefundpartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds/{refundId}/parts/{refundpartid}',
+    tags: ['Refunds'],
+    summary: 'Retrieve a refund part',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the information about a specific refund part.\n',
+  })
+  .input(z.object({ refundpartid: z.string(), refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RefundsRefundIdPartsRefundpartidItemparts = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds/{refundId}/parts/{refundpartid}/itemparts',
+    tags: ['Refunds'],
+    summary: 'List all refund part items',
+    description:
+      '**Note:** This operation is only available if you have the [Invoice Item Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/C_Invoice_Item_Settlement) feature enabled. Invoice Item Settlement must be used together with other Invoice Settlement features (Unapplied Payments, and Credit and Debit memos).  If you wish to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the information about all items of a refund part. A refund part item is a single line item in a refund part. A refund part can consist of several different types of items.\n',
+  })
+  .input(
+    z.object({
+      refundpartid: z.string(),
+      refundId: z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RefundsRefundIdPartsRefundpartidItempartsItempartid = os
+  .route({
+    method: 'GET',
+    path: '/v1/refunds/{refundId}/parts/{refundpartid}/itemparts/{itempartid}',
+    tags: ['Refunds'],
+    summary: 'Retrieve a refund part item',
+    description:
+      '**Note:** This operation is only available if you have the [Invoice Item Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/C_Invoice_Item_Settlement) feature enabled. Invoice Item Settlement must be used together with other Invoice Settlement features (Unapplied Payments, and Credit and Debit memos).  If you wish to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.  \n\nRetrieves the information about a specific refund part item. A refund part item is a single line item in a refund part. A refund part can consist of several different types of items.\n',
+  })
+  .input(z.object({ itempartid: z.string(), refundpartid: z.string(), refundId: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueEventsRevenueSchedulesRsNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-events/revenue-schedules/{rs-number}',
+    tags: ['Revenue Events'],
+    summary: 'List all revenue events of a revenue schedule',
+    description:
+      '\nThis REST API reference describes how to get all revenue events in a revenue schedule by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(
+    z.object({
+      'rs-number': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(8)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueEventsEventNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-events/{event-number}',
+    tags: ['Revenue Events'],
+    summary: 'Retrieve a revenue event',
+    description:
+      'This REST API reference describes how to get revenue event details by specifying the revenue event number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'event-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueItemsChargeRevenueSummariesCrsNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-items/charge-revenue-summaries/{crs-number}',
+    tags: ['Revenue Items'],
+    summary: 'List revenue items by charge revenue summary number',
+    description:
+      'This REST API reference describes how to get the details for each revenue item in a charge revenue summary by specifying the charge revenue summary number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(
+    z.object({
+      'crs-number': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(300)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueItemsRevenueEventsEventNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-items/revenue-events/{event-number}',
+    tags: ['Revenue Items'],
+    summary: 'List revenue items by revenue event number',
+    description:
+      'This REST API reference describes how to get the details of each revenue item in a revenue event by specifying the revenue event number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(
+    z.object({
+      'event-number': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(300)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueItemsRevenueEventsEventNumber = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-items/revenue-events/{event-number}',
+    tags: ['Revenue Items'],
+    summary: 'Update custom fields on revenue items by revenue event number',
+    description:
+      'This REST API reference describes how to update custom fields on revenue items by specifying the revenue event number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'event-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueItemsRevenueSchedulesRsNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-items/revenue-schedules/{rs-number}',
+    tags: ['Revenue Items'],
+    summary: 'List all revenue items of a revenue schedule',
+    description:
+      'This REST API reference describes how to get the details for each revenue items in a revenue schedule by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(
+    z.object({
+      'rs-number': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(300)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueItemsRevenueSchedulesRsNumber = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-items/revenue-schedules/{rs-number}',
+    tags: ['Revenue Items'],
+    summary: 'Update custom fields on revenue items by revenue schedule number',
+    description:
+      'This REST API reference describes how to update custom fields on revenue Items by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueRecognitionRulesProductChargesChargeKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-recognition-rules/product-charges/{charge-key}',
+    tags: ['Revenue Rules'],
+    summary: 'Retrieve a revenue recognition rule by product rate plan charge ID',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n\nRetrieves the revenue recognition rule associated with a production rate plan charge by specifying the charge ID.\n',
+  })
+  .input(z.object({ 'charge-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueRecognitionRulesSubscriptionChargesChargeKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-recognition-rules/subscription-charges/{charge-key}',
+    tags: ['Revenue Rules'],
+    summary: 'Retrieve a revenue recognition rule by subscription charge ID',
+    description:
+      'Retrieves the revenue recognition rule associated with a subscription charge by specifying the charge ID. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'charge-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesCreditMemoItemsCmiId = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/credit-memo-items/{cmi-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Retrieve a revenue schedule by credit memo item ID\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the details about a revenue schedule by specifying a valid credit memo item ID.\n',
+  })
+  .input(z.object({ 'cmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesCreditMemoItemsCmiId = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/credit-memo-items/{cmi-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for a credit memo item (manual distribution)\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates a revenue schedule for a credit memo item, and manually distribute the revenue.\n',
+  })
+  .input(z.object({ 'cmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesCreditMemoItemsCmiIdDistributeRevenueWithDateRange = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/credit-memo-items/{cmi-id}/distribute-revenue-with-date-range',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for a credit memo item (distribute by date range)\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates a revenue schedule for a credit memo item, and automatically distribute the revenue by specifying the recognition start and end dates.\n',
+  })
+  .input(z.object({ 'cmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesDebitMemoItemsDmiId = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/debit-memo-items/{dmi-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Retrieve a revenue schedule by debit memo item ID\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the details about a revenue schedule by specifying a valid debit memo item ID.\n',
+  })
+  .input(z.object({ 'dmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesDebitMemoItemsDmiId = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/debit-memo-items/{dmi-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for a debit memo item (distribute by date range)\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates a revenue schedule for a debit memo item, and manually distribute the revenue.\n',
+  })
+  .input(z.object({ 'dmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesDebitMemoItemsDmiIdDistributeRevenueWithDateRange = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/debit-memo-items/{dmi-id}/distribute-revenue-with-date-range',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for a debit memo item (distribute by date range)\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nCreates a revenue schedule for a debit memo item, and automatically distribute the revenue by specifying the recognition start and end dates.\n',
+  })
+  .input(z.object({ 'dmi-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesInvoiceItemAdjustmentsInvoiceItemAdjKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/invoice-item-adjustments/{invoice-item-adj-key}',
+    tags: ['Revenue Schedules'],
+    summary: 'Retrieve a revenue schedule by invoice item adjustment key',
+    description:
+      'Retrieves the details of a revenue schedule by specifying a valid invoice item adjustment identifier. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'invoice-item-adj-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesInvoiceItemAdjustmentsInvoiceItemAdjKey = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/invoice-item-adjustments/{invoice-item-adj-key}',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for an invoice item adjustment (manual distribution)',
+    description:
+      'Creates a revenue schedule for an Invoice Item Adjustment and manually distribute the revenue.\n',
+  })
+  .input(z.object({ 'invoice-item-adj-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesInvoiceItemAdjustmentsInvoiceItemAdjKeyDistributeRevenueWithDateRange =
+  os
+    .route({
+      method: 'POST',
+      path: '/v1/revenue-schedules/invoice-item-adjustments/{invoice-item-adj-key}/distribute-revenue-with-date-range',
+      tags: ['Revenue Schedules'],
+      summary:
+        'Create a revenue schedule for an invoice item adjustment (distribute by date range)',
+      description:
+        'Creates a revenue schedule for an Invoice Item Adjustment and distribute the revenue by specifying the recognition start and end dates.\n',
+    })
+    .input(z.object({ 'invoice-item-adj-key': z.string() }))
+    .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesInvoiceItemsInvoiceItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/invoice-items/{invoice-item-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Retrieve a revenue schedule by invoice item ID',
+    description: 'Retrieves the details of a revenue schedule by specifying the invoice item ID.\n',
+  })
+  .input(z.object({ 'invoice-item-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesInvoiceItemsInvoiceItemId = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/invoice-items/{invoice-item-id}',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for an invoice item (manual distribution)',
+    description:
+      'Creates a revenue schedule for an Invoice Item and manually distribute the revenue.\n',
+  })
+  .input(z.object({ 'invoice-item-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesInvoiceItemsInvoiceItemIdDistributeRevenueWithDateRange = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/invoice-items/{invoice-item-id}/distribute-revenue-with-date-range',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule for an invoice item (distribute by date range)',
+    description:
+      'Creates a revenue schedule for an Invoice Item and distribute the revenue by specifying the recognition start and end dates.\n',
+  })
+  .input(z.object({ 'invoice-item-id': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesProductChargesChargeKeyAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/product-charges/{charge-key}/{account-key}',
+    tags: ['Revenue Schedules'],
+    summary: 'List revenue schedules of a product charge by charge ID and account key\n',
+    description:
+      '**Note:** This operation is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information.\n\nRetrieves the details about all revenue schedules of a product rate plan charge by specifying the charge ID and billing account ID.\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      'charge-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(8)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesSubscriptionChargesChargeKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/subscription-charges/{charge-key}',
+    tags: ['Revenue Schedules'],
+    summary: 'List revenue schedules by subscription charge key',
+    description:
+      'Retrieves the revenue schedule details by specifying subscription charge ID. Request and response field descriptions and sample code are provided\n',
+  })
+  .input(
+    z.object({
+      'charge-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(300),
+        )
+        .default(8)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RevenueSchedulesSubscriptionChargesChargeKey = os
+  .route({
+    method: 'POST',
+    path: '/v1/revenue-schedules/subscription-charges/{charge-key}',
+    tags: ['Revenue Schedules'],
+    summary: 'Create a revenue schedule by subscription charge key',
+    description:
+      'Creates a revenue schedule by specifying the subscription charge. This method is for custom unlimited revenue recognition only.\n\n**Note**: You can create a maximum of 3,000 revenue schedules for a subscription charge.\n',
+  })
+  .input(z.object({ 'charge-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1RevenueSchedulesRsNumber = os
+  .route({
+    method: 'GET',
+    path: '/v1/revenue-schedules/{rs-number}',
+    tags: ['Revenue Schedules'],
+    summary: 'List all details of a revenue schedule',
+    description:
+      'Retrieves the details of a revenue schedule by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1RevenueSchedulesRsNumber = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/revenue-schedules/{rs-number}',
+    tags: ['Revenue Schedules'],
+    summary: 'Delete a revenue schedule',
+    description:
+      'Deletes a revenue schedule by specifying its revenue schedule number\n## Prerequisites\nYou must have the Delete Custom Revenue Schedule permissions in Zuora Finance.\n\nThe revenue schedule must not be associated with any invoice item, invoice item adjustment, or credit/debit memo item in Zuora Billing.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueSchedulesRsNumberBasicInformation = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-schedules/{rs-number}/basic-information',
+    tags: ['Revenue Schedules'],
+    summary: 'Update a revenue schedule',
+    description:
+      'Retrieves basic information of a revenue schedule by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueSchedulesRsNumberDistributeRevenueAcrossAccountingPeriods = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-schedules/{rs-number}/distribute-revenue-across-accounting-periods',
+    tags: ['Revenue Schedules'],
+    summary: 'Distribute revenue across accounting periods',
+    description:
+      'Distributes revenue by specifying the revenue schedule number. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueSchedulesRsNumberDistributeRevenueOnSpecificDate = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-schedules/{rs-number}/distribute-revenue-on-specific-date',
+    tags: ['Revenue Schedules'],
+    summary: 'Distribute revenue on a specific date',
+    description:
+      'Distributes revenue on a specific recognition date. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevenueSchedulesRsNumberDistributeRevenueWithDateRange = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revenue-schedules/{rs-number}/distribute-revenue-with-date-range',
+    tags: ['Revenue Schedules'],
+    summary: 'Distribute revenue in a recognition period',
+    description:
+      'Distributes revenue by specifying the recognition start and end dates. Request and response field descriptions and sample code are provided.\n',
+  })
+  .input(z.object({ 'rs-number': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1RevproAccountingCodes = os
+  .route({
+    method: 'PUT',
+    path: '/v1/revpro-accounting-codes',
+    tags: ['Zuora Revenue Integration'],
+    summary: 'Update a Zuora Revenue accounting code',
+    description:
+      'Update the Zuora Revenue accounting code that corresponds to a specific Product Rate Plan Charge Id in Zuora Billing.',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RsaSignatures = os
+  .route({
+    method: 'POST',
+    path: '/v1/rsa-signatures',
+    tags: ['RSA Signatures'],
+    summary: 'Generate an RSA signature',
+    description:
+      'The REST API used in Payment Pages 2.0 are CORS (Cross-Origin Resource Sharing) enabled and therefore requires a digital signature. The POST rsa_signatures call generates and returns the required digital signature and token for a Payment Pages 2.0 form. You need to pass the generated signature to your client for it to access Payment Pages 2.0. \n    \nThis REST service should be used only when you implement Payment Pages 2.0. \n\n**Note:** To avoid potential credit card fraud attacks, you should secure your Payment Pages from being accessed by fraudulent users before you issue client-side digital signatures and tokens. See [Manage Token Issuance](https://knowledgecenter.zuora.com/CB_Billing/LA_Hosted_Payment_Pages/B_Payment_Pages_2.0/F_Generate_the_Digital_Signature_for_Payment_Pages_2.0#Manage_Token_Issuance) for more information.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1RsaSignaturesDecrypt = os
+  .route({
+    method: 'POST',
+    path: '/v1/rsa-signatures/decrypt',
+    tags: ['RSA Signatures'],
+    summary: 'Decrypt an RSA signature',
+    description:
+      'The REST API used in Payment Pages 2.0 are CORS (Cross-Origin Resource Sharing) enabled and therefore requires a digital signature. You use rsa_signatures to generate the required digital signature and token for a Payment Pages 2.0 form, and then you use the decrypt REST service to decrypt the signature to validate the signature and key.\n\nThis REST service should be used only when you implement Payment Pages 2.0. \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SequenceSets = os
+  .route({
+    method: 'GET',
+    path: '/v1/sequence-sets',
+    tags: ['Sequence Sets'],
+    summary: 'List sequence sets',
+    description:
+      'Retrieves information about all sequence sets configured for billing documents, payments, and refunds. Billing documents include invoices, credit memos, and debit memos.\n\nYou can use query parameters to restrict the data returned in the response.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(
+    z.object({
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        )
+        .default(1)
+        .exactOptional(),
+      name: z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1SequenceSets = os
+  .route({
+    method: 'POST',
+    path: '/v1/sequence-sets',
+    tags: ['Sequence Sets'],
+    summary: 'Create sequence sets',
+    description:
+      'Creates sequence sets, allowing distinct numbering sequences for billing documents, payments, and refunds. Billing documents include invoices, credit memos, and debit memos.\n\nYou can create a maximum of 100 sequence sets in one single request. A sequence set comprises a set of custom prefixes and starting numbers that are used for billing documents to generate, and payments and refunds to create.\n\nSee [Prefix and Numbering Configuration for Billing Documents](https://knowledgecenter.zuora.com/CB_Billing/Billing_Settings/Prefix_and_Numbering_Configuration_for_Billing_Documents) for more information about limitations.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SequenceSetsId = os
+  .route({
+    method: 'GET',
+    path: '/v1/sequence-sets/{id}',
+    tags: ['Sequence Sets'],
+    summary: 'Retrieve a sequence set',
+    description:
+      'Retrieves information about a specific sequence set configured for billing documents, payments, and refunds. Billing documents include invoices, credit memos, and debit memos\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SequenceSetsId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/sequence-sets/{id}',
+    tags: ['Sequence Sets'],
+    summary: 'Update a sequence set',
+    description:
+      'Updates a specific sequence set configured for billing documents, payments, and refunds. Billing documents include invoices, credit memos, and debit memos.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1SequenceSetsId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/sequence-sets/{id}',
+    tags: ['Sequence Sets'],
+    summary: 'Delete a sequence set',
+    description:
+      'Deletes a specific sequence set configured for billing documents, payments, and refunds. Billing documents include invoices, credit memos, and debit memos.\n\n**Note**: The Credit and Debit Memos feature is only available if you have [Invoice Settlement](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement) enabled. The Invoice Settlement feature is generally available as of Zuora Billing Release 296 (March 2021). This feature includes Unapplied Payments, Credit and Debit Memo, and Invoice Item Settlement. If you want to enable Invoice Settlement, see [Invoice Settlement Enablement and Checklist Guide](https://knowledgecenter.zuora.com/Billing/Billing_and_Payments/Invoice_Settlement/Invoice_Settlement_Migration_Checklist_and_Guide) for more information. \n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SettingsFinanceRevenueAutomationStartDate = os
+  .route({
+    method: 'GET',
+    path: '/v1/settings/finance/revenue-automation-start-date',
+    tags: ['Revenue Rules'],
+    summary: 'Retrieve a revenue automation start date',
+    description:
+      'Describes how to get the revenue automation start date. Request and response field descriptions and sample code are provided.\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Subscriptions = os
+  .route({
+    method: 'POST',
+    path: '/v1/subscriptions',
+    tags: ['Subscriptions'],
+    summary: 'Create a subscription',
+    description:
+      'This REST API reference describes how to create a new subscription for an existing customer account.\n\n## Notes\n\nIf you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n\nIf `invoiceCollect` is `true`, the call will not return `success` = `true` unless the subscription, invoice, and payment are all successful.\n\nDefault values for **customerAcceptanceDate** and **serviceActivationDate** are set as follows. This API operation does not support creating a pending subscription.\n\n|        | serviceActivationDate(SA) specified          | serviceActivationDate (SA) NOT specified  |\n| ------------- |:-------------:| -----:|\n| customerAcceptanceDate (CA) specified| SA uses value in the request call; CA uses value in the request call| CA uses value in the request call;SA uses CE as default |\n| customerAcceptanceDate (CA) NOT specified      | SA uses value in the request call; CA uses SA as default |   SA and CA use CE as default |\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SubscriptionsAccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/subscriptions/accounts/{account-key}',
+    tags: ['Subscriptions'],
+    summary: 'List subscriptions by account key',
+    description:
+      'Retrieves all subscriptions associated with the specified account. Zuora only returns the latest version of the subscriptions.\n\nSubscription data is returned in reverse chronological order based on `updatedDate`.\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+      'charge-detail': z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1SubscriptionsPreview = os
+  .route({
+    method: 'POST',
+    path: '/v1/subscriptions/preview',
+    tags: ['Subscriptions'],
+    summary: 'Preview a subscription',
+    description:
+      'The REST API reference describes how to create a new subscription in preview mode. This call does not require a valid customer account. It can be used to show potential new customers a preview of a subscription with complete details and charges before creating an account, or to let existing customers preview a subscription with all charges before committing.\n\n## Notes\n- The response of the Preview Subscription call is based on the REST API minor version you set in the request header. The response structure might be different if you use different minor version numbers. \n\n- If you have the Invoice Settlement feature enabled, we recommend that you set the `zuora-version` parameter to `207.0` or later. Otherwise, an error is returned.\n\n\n- Default values for **customerAcceptanceDate** and **serviceActivationDate** are set as follows.\n\n|        | serviceActivationDate (SA) specified          | serviceActivationDate (SA) NOT specified  |\n| ------------- |:-------------:| -----:|\n| customerAcceptanceDate (CA) specified      | SA uses value in the request call; CA uses value in the request call| CA uses value in the request call;SA uses CE as default |\n| customerAcceptanceDate (CA) NOT specified      | SA uses value in the request call; CA uses SA as default |   SA and CA use CE as default |\n',
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SubscriptionsSubscriptionKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/subscriptions/{subscription-key}',
+    tags: ['Subscriptions'],
+    summary: 'Retrieve a subscription by key',
+    description:
+      'This REST API reference describes how to retrieve detailed information about a specified subscription in the latest version.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string(), 'charge-detail': z.string().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionKey = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscription-key}',
+    tags: ['Subscriptions'],
+    summary: 'Update a subscription',
+    description:
+      'Use this call to make the following kinds of changes to a subscription:\n  * Add a note\n  * Change the renewal term or auto-renewal flag\n  * Change the term length or change between evergreen and termed\n  * Add a new product rate plan\n  * Remove an existing subscription rate plan\n  * Change the quantity or price of an existing subscription rate plan\n\n## Notes\n* The Update Subscription call creates a new subscription, which has the old subscription number but a new subscription ID.  The old subscription is canceled but remains in the system.\n* In one request, this call can make:\n  * Up to 9 combined add, update, and remove changes\n  * No more than 1 change to terms & conditions\n* Updates are performed in the following sequence:\n  1. First change the notes on the existing subscription, if requested.\n  2. Then change the terms and conditions, if requested.\n  3. Then perform the remaining amendments based upon the effective dates specified. If multiple amendments have the same contract-effective dates, then execute adds before updates, and updates before removes.\n* The update operation is atomic. If any of the updates fails, the entire operation is rolled back.\n* The response of the Update Subscription call is based on the REST API minor version you set in the request header. The response structure might be different if you use different minor version numbers. \n* If you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n\n## Override a Tiered Price\nThere are two ways you override a tiered price:\n\n* Override a specific tier number\nFor example: `tiers[{tier:1,price:8},{tier:2,price:6}]`\n\n* Override the entire tier structure\nFor example:  `tiers[{tier:1,price:8,startingUnit:1,endingUnit:100,priceFormat:"FlatFee"},\n{tier:2,price:6,startingUnit:101,priceFormat:"FlatFee"}]`\n\nIf you just override a specific tier, do not include the `startingUnit` field in the request.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionKeyCancel = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscription-key}/cancel',
+    tags: ['Subscriptions'],
+    summary: 'Cancel a subscription',
+    description:
+      'This REST API reference describes how to cancel an active subscription.\n\n**Note**: If you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionKeyRenew = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscription-key}/renew',
+    tags: ['Subscriptions'],
+    summary: 'Renew a subscription',
+    description:
+      'Renews a termed subscription using existing renewal terms.\n\n**Note**: If you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionKeyResume = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscription-key}/resume',
+    tags: ['Subscriptions'],
+    summary: 'Resume a subscription',
+    description:
+      'This REST API reference describes how to resume a suspended subscription.  \n\n**Note**: If you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionKeySuspend = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscription-key}/suspend',
+    tags: ['Subscriptions'],
+    summary: 'Suspend a subscription',
+    description:
+      'This REST API reference describes how to suspend an active subscription. \n\n**Note**: If you have the Invoice Settlement feature enabled, it is best practice to set the `zuora-version` parameter to `211.0` or later. Otherwise, an error occurs.\n',
+  })
+  .input(z.object({ 'subscription-key': z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SubscriptionsSubscriptionKeyVersionsVersion = os
+  .route({
+    method: 'GET',
+    path: '/v1/subscriptions/{subscription-key}/versions/{version}',
+    tags: ['Subscriptions'],
+    summary: 'Retrieve a subscription by key and version',
+    description:
+      'This REST API reference describes how to retrieve detailed information about a specified subscription in a specified version. When you create a subscription amendment, you create a new version of the subscription. You can use this method to retrieve information about a subscription in any version.\n',
+  })
+  .input(
+    z.object({
+      'subscription-key': z.string(),
+      version: z.string(),
+      'charge-detail': z.string().exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SubscriptionsSubscriptionKeyRampMetrics = os
+  .route({
+    method: 'GET',
+    path: '/v1/subscriptions/{subscriptionKey}/ramp-metrics',
+    tags: ['Ramps'],
+    summary: 'List ramp metrics by subscription key',
+    description:
+      '**Note**: This operation is only available if you have the Ramps feature enabled. The [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) feature must be enabled before you can access the [Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/A_Overview_of_Ramps_and_Ramp_Metrics) feature. The Ramps feature is available for customers with Enterprise and Nine editions by default. If you are a Growth customer, see [Zuora Editions](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/C_Zuora_Editions) for pricing information coming October 2020.\n\nRetrieves key ramp metrics about a specified subscription, including the following metrics:\n\n* TCB, TCV in the Ramp level\n* TCB, TCV in the Interval level\n* TCB, TCV, Quantity, and MRR in Interval Metrics\n* Delta TCB, Delta TCV, Delta Quantity, and Delta MRR in Interval Delta Metrics\n\nSee [Key metrics for Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/F_Key_metrics_for_Ramps) for more information.\n',
+  })
+  .input(z.object({ subscriptionKey: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1SubscriptionsSubscriptionKeyRamps = os
+  .route({
+    method: 'GET',
+    path: '/v1/subscriptions/{subscriptionKey}/ramps',
+    tags: ['Ramps'],
+    summary: 'Retrieve a ramp by subscription key',
+    description:
+      '**Note**: This operation is only available if you have the Ramps feature enabled. The [Orders](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/AA_Overview_of_Orders) feature must be enabled before you can access the [Ramps](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Ramps_and_Ramp_Metrics/A_Overview_of_Ramps_and_Ramp_Metrics) feature. The Ramps feature is available for customers with Enterprise and Nine editions by default. If you are a Growth customer, see [Zuora Editions](https://knowledgecenter.zuora.com/BB_Introducing_Z_Business/C_Zuora_Editions) for pricing information coming October 2020.\n\n Retrieves the definition of the ramp associated with a specified subscription.\n',
+  })
+  .input(z.object({ subscriptionKey: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionNumberCustomFields = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscriptionNumber}/customFields',
+    tags: ['Orders'],
+    summary: 'Update subscription custom fields',
+    description:
+      '**Note:** This operation is only available if you have the [Orders](https://knowledgecenter.zuora.com/BC_Subscription_Management/Orders/AA_Overview_of_Orders#Orders) feature enabled. Orders is now generally available as of Zuora Billing Release 284 (August 2020). If you are an existing Zuora Subscribe and Amend customer and want to adopt Orders, see [What is Orders Harmonization](https://knowledgecenter.zuora.com/Billing/Subscriptions/Orders/Orders_Harmonization/Orders_Harmonization#What_is_Orders_Harmonization.3F) and join the [Orders Harmonization community group](https://community.zuora.com/t5/Orders-Harmonization/gp-p/Orders-Harmonization) for more information. If you want to enable Orders, submit a request at [Zuora Global Support](https://support.zuora.com/).\n\nUpdates the custom fields of a specified subscription.\n',
+  })
+  .input(z.object({ subscriptionNumber: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1SubscriptionsSubscriptionNumberVersionsVersionCustomFields = os
+  .route({
+    method: 'PUT',
+    path: '/v1/subscriptions/{subscriptionNumber}/versions/{version}/customFields',
+    tags: ['Subscriptions'],
+    summary: 'Update subscription custom fields of a subscription version',
+    description: 'Updates the custom fields of a specified subscription version.\n',
+  })
+  .input(z.object({ subscriptionNumber: z.string(), version: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1TaxationitemsId = os
+  .route({
+    method: 'GET',
+    path: '/v1/taxationitems/{id}',
+    tags: ['Taxation Items'],
+    summary: 'Retrieve a taxation item\n',
+    description: 'Retrieves the information about a specific taxation item by ID.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1TaxationitemsId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/taxationitems/{id}',
+    tags: ['Taxation Items'],
+    summary: 'Update a taxation item',
+    description: 'Updates a specific taxation item by ID.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1TaxationitemsId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/taxationitems/{id}',
+    tags: ['Taxation Items'],
+    summary: 'Delete a taxation item',
+    description: 'Deletes a specific taxation item by ID.\n',
+  })
+  .input(z.object({ id: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1TransactionsInvoicesAccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/transactions/invoices/accounts/{account-key}',
+    tags: ['Transactions'],
+    summary: 'List all invoices for an account',
+    description:
+      'Retrieves invoices for a specified account. \nInvoices are returned in reverse chronological order by **updatedDate**.\n\nFor a use case of this operation, see [View invoices](https://www.zuora.com/developer/api-guides/#View-invoices).\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1TransactionsPaymentsAccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/transactions/payments/accounts/{account-key}',
+    tags: ['Transactions'],
+    summary: 'List all payments for an account',
+    description:
+      'Retrieves payments for a specified account. Payments are returned in\nreverse chronological order by **updatedDate**.\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Usage = os
+  .route({
+    method: 'POST',
+    path: '/v1/usage',
+    tags: ['Usage'],
+    summary: 'Upload a usage file',
+    description:
+      "This REST API reference describes how to post or import usage data for one or more accounts in the CSV format. There are no path or query parameters. The data is uploaded using the HTTP multipart/form-data POST method and applied to the user's tenant. \n\nFor a use case of this operation, see [Upload usage records](https://www.zuora.com/developer/api-guides/#Upload-usage-records).\n\n## How this REST API Call Works\nThe content of the uploaded usage file must follow the format used by the UI import tool. It must be a comma-separated (CSV) file with a corresponding .csv extension. The length of the file name must not exceed 50 characters. The file size must not exceed 4MB. See [Downloading the Usage Template](https://knowledgecenter.zuora.com/CB_Billing/J_Billing_Operations/Usage/C_Import_Usage_Data#Downloading_the_Usage_Template) to learn about how to download the usage file template.\n\nAt the completion of the upload, before the file contents are actually being processed, the API returns a response containing the byte count of the received file and a URL for checking the status of the import process.  Of the five possible results displayed at that URL (Pending, Processing, Completed, Canceled, and Failed) only a Completed status indicates that the import was successful.  The operation is atomic; if any record fails, the file is rejected. In that case, the entire import is rolled back and all stored data is returned to its original state.\n\nTo view the actual import status, enter the resulting status URL from the checkImportStatus response using a tool such as POSTMAN. This additional step provides more information about why the import has failed.\n\nTo manage the information after a successful upload, use the web-based UI.\n\n## Usage File Format\nThe usage file uses the following headings: \n\n| Heading         | Description   | Required |\n|-----------------|--------|----------|\n| ACCOUNT_ID      | Enter the account number, e.g., the default account number, such as A00000001, or your custom account number. Although this field is labeled as Account_Id, it is not the actual Account ID nor Account Name.  | Yes      |\n| UOM             | Enter the unit of measure. This must match the UOM for the usage. | Yes      |\n| QTY             | Enter the quantity.  | Yes      |\n| STARTDATE       | Enter the start date of the usage. This date determines the invoice item service period the associated usage is billed to. Date format is based on locale of the current user. Default date format: `MM/DD/YYYY`. | Yes |\n| ENDDATE         | Enter the end date of the usage. This is not used in calculations for usage billing and is optional. Date format is based on locale of the current user. Default date format: `MM/DD/YYYY`. <p>**Note:** The value of this column is optional, but the column header is required.</p> | No |\n| SUBSCRIPTION_ID | Enter the subscription number or subscription name. If you created the subscription in the Zuora application, Zuora created a number automatically in a format similar to A-S00000001. If you do not provide a value for this field, the associated usage will be added to all subscriptions for the specified Account that use this Unit Of Measure. If your Accounts can have multiple subscriptions and you do not want double or triple counting of usage, you must specify the Subscription or Charge ID in each usage record.  <p>**Note:** The value of this column is optional, but the column header is required.</p>  | No   |\n| CHARGE_ID       | Enter the charge number (not the charge name). You can see the charge ID, e.g., C-00000001, when you add your rate plan to your subscription and view your individual charges. If your Accounts can have multiple subscriptions and you do not want double or triple counting of usage, you must specify the specific Subscription or Charge ID in each usage record. This field is related to the Charge Number on the subscription rate plan.  <p>**Note:** The value of this column is optional, but the column header is required.</p>  | No      |\n| DESCRIPTION     | Enter a description for the charge. | No       |\n",
+  })
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1UsageAccountsAccountKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/usage/accounts/{account-key}',
+    tags: ['Usage'],
+    summary: 'Retrieve a usage record',
+    description:
+      'This REST API reference describes how to retrieve usage details for an account. Usage data is returned in reverse chronological order.\n',
+  })
+  .input(
+    z.object({
+      'account-key': z.string(),
+      pageSize: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().max(40),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1UsersUsernameAcceptAccess = os
+  .route({
+    method: 'PUT',
+    path: '/v1/users/{username}/accept-access',
+    tags: ['Users'],
+    summary: 'Multi-entity: Accept user access',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nAccepts user access to an entity.\n\n## User Access Permission\nYou must make the calls as an administrator of the entity that you want to accept the user access to. \n',
+  })
+  .input(z.object({ username: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1UsersUsernameAccessibleEntities = os
+  .route({
+    method: 'GET',
+    path: '/v1/users/{username}/accessible-entities',
+    tags: ['Users'],
+    summary: 'Multi-entity: List all entities that a user can access',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nRetrieves detailed information about all the entities that a user has permission to access.\n\n## User Access Permission\nYou can make the call as any entity user.\n',
+  })
+  .input(z.object({ username: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1UsersUsernameDenyAccess = os
+  .route({
+    method: 'PUT',
+    path: '/v1/users/{username}/deny-access',
+    tags: ['Users'],
+    summary: 'Multi-entity: Deny user access',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nDenies a user access to an entity. \n\n## User Access Permission\nYou must make the calls as an administrator of the entity that you want to deny the user access to.\n',
+  })
+  .input(z.object({ username: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1UsersUsernameRequestAccess = os
+  .route({
+    method: 'PUT',
+    path: '/v1/users/{username}/request-access',
+    tags: ['Users'],
+    summary: 'Multi-entity: Send user access requests',
+    description:
+      '**Note:** The Multi-entity feature is in **Limited Availability**. If you wish to have access to the feature, submit a request at [Zuora Global Support](http://support.zuora.com/). \n\nSends access requests to the entities that a user wants to access.\n\n## User Access Permission\nYou must make the call as an administrator of the entity, in which the request user is created. Also, this administrator must have the permission to access the entities that the request user wants to access.\n',
+  })
+  .input(z.object({ username: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

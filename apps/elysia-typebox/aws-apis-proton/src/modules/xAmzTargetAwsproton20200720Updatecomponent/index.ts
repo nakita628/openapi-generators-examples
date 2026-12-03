@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ClientTokenSchema,
+  ComponentSchema,
+  ComponentArnSchema,
+  ComponentDeploymentUpdateTypeSchema,
+  ConflictExceptionSchema,
+  DeploymentStatusSchema,
+  DescriptionSchema,
+  InternalServerExceptionSchema,
+  ResourceNameSchema,
+  ResourceNameOrEmptySchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  SpecContentsSchema,
+  StatusMessageSchema,
+  StringSchema,
+  TemplateFileContentsSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UpdateComponentInputSchema,
+  UpdateComponentOutputSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsproton20200720UpdatecomponentModel } from './model'
+
+export const xAmzTargetAwsproton20200720Updatecomponent = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ClientToken: ClientTokenSchema,
+    Component: ComponentSchema,
+    ComponentArn: ComponentArnSchema,
+    ComponentDeploymentUpdateType: ComponentDeploymentUpdateTypeSchema,
+    ConflictException: ConflictExceptionSchema,
+    DeploymentStatus: DeploymentStatusSchema,
+    Description: DescriptionSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNameOrEmpty: ResourceNameOrEmptySchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    SpecContents: SpecContentsSchema,
+    StatusMessage: StatusMessageSchema,
+    String: StringSchema,
+    TemplateFileContents: TemplateFileContentsSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    UpdateComponentInput: UpdateComponentInputSchema,
+    UpdateComponentOutput: UpdateComponentOutputSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AwsProton20200720.UpdateComponent', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsproton20200720UpdatecomponentModel.UpdateComponentHeaders,
+    body: 'UpdateComponentInput',
+    response: {
+      200: 'UpdateComponentOutput',
+      480: 'ServiceQuotaExceededException',
+      481: 'ValidationException',
+      482: 'AccessDeniedException',
+      483: 'ThrottlingException',
+      484: 'ConflictException',
+      485: 'ResourceNotFoundException',
+      486: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Update a component.</p> <p>There are a few modes for updating a component. The <code>deploymentType</code> field defines the mode.</p> <note> <p>You can\'t update a component while its deployment status, or the deployment status of a service instance attached to it, is <code>IN_PROGRESS</code>.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>',
+      operationId: 'UpdateComponent',
+    },
+  })

@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeSchema,
+  AttributeListSchema,
+  AttributeNameSchema,
+  BoundedLengthStringSchema,
+  DetectPHIRequestSchema,
+  DetectPHIResponseSchema,
+  EntitySchema,
+  EntityListSchema,
+  EntitySubTypeSchema,
+  EntityTypeSchema,
+  FloatSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  InvalidEncodingExceptionSchema,
+  InvalidRequestExceptionSchema,
+  RelationshipTypeSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  TextSizeLimitExceededExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  TraitSchema,
+  TraitListSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehendmedical20181030DetectphiModel } from './model'
+
+export const xAmzTargetComprehendmedical20181030Detectphi = new Elysia()
+  .model({
+    Attribute: AttributeSchema,
+    AttributeList: AttributeListSchema,
+    AttributeName: AttributeNameSchema,
+    BoundedLengthString: BoundedLengthStringSchema,
+    DetectPHIRequest: DetectPHIRequestSchema,
+    DetectPHIResponse: DetectPHIResponseSchema,
+    Entity: EntitySchema,
+    EntityList: EntityListSchema,
+    EntitySubType: EntitySubTypeSchema,
+    EntityType: EntityTypeSchema,
+    Float: FloatSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidEncodingException: InvalidEncodingExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    RelationshipType: RelationshipTypeSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    TextSizeLimitExceededException: TextSizeLimitExceededExceptionSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    Trait: TraitSchema,
+    TraitList: TraitListSchema,
+  })
+  .post('/#X-Amz-Target=ComprehendMedical_20181030.DetectPHI', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetComprehendmedical20181030DetectphiModel.DetectPHIHeaders,
+    body: 'DetectPHIRequest',
+    response: {
+      200: 'DetectPHIResponse',
+      480: 'InternalServerException',
+      481: 'ServiceUnavailableException',
+      482: 'TooManyRequestsException',
+      483: 'InvalidRequestException',
+      484: 'InvalidEncodingException',
+      485: 'TextSizeLimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        ' Inspects the clinical text for protected health information (PHI) entities and returns the entity category, location, and confidence score for each entity. Amazon Comprehend Medical only detects entities in English language texts.',
+      operationId: 'DetectPHI',
+    },
+  })

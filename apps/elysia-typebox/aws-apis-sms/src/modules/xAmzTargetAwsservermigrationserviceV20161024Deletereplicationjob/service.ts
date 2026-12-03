@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAwsservermigrationserviceV20161024Deletereplicationjob {}

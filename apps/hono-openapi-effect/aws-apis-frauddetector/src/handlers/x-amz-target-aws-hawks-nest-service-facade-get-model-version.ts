@@ -1,0 +1,87 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  ValidationExceptionSchema,
+  InternalServerExceptionSchema,
+  ThrottlingExceptionSchema,
+  AccessDeniedExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  GetModelVersionResultSchema,
+  GetModelVersionRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsHawksNestServiceFacadeGetModelVersionHandler = new Hono().post(
+  '/#X-Amz-Target=AWSHawksNestServiceFacade.GetModelVersion',
+  describeRoute({
+    operationId: 'GetModelVersion',
+    description: 'Gets the details of the specified model version.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(GetModelVersionResultSchema)),
+          },
+        },
+      },
+      '480': {
+        description: 'ValidationException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ValidationExceptionSchema)),
+          },
+        },
+      },
+      '481': {
+        description: 'ResourceNotFoundException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ResourceNotFoundExceptionSchema)),
+          },
+        },
+      },
+      '482': {
+        description: 'InternalServerException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InternalServerExceptionSchema)),
+          },
+        },
+      },
+      '483': {
+        description: 'ThrottlingException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ThrottlingExceptionSchema)),
+          },
+        },
+      },
+      '484': {
+        description: 'AccessDeniedException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(AccessDeniedExceptionSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('AWSHawksNestServiceFacade.GetModelVersion'),
+      }),
+    ),
+  ),
+  validator('json', Schema.toStandardSchemaV1(GetModelVersionRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

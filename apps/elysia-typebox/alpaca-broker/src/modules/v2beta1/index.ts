@@ -1,0 +1,26 @@
+import { Elysia, t } from 'elysia'
+import { V2beta1Model } from './model'
+
+export const v2beta1 = new Elysia()
+  .get('/v2beta1/accounts/:account_id/events/activities/:event_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V2beta1Model.getAccountActivityEventParams,
+    response: { 200: t.Void() },
+    detail: {
+      tags: ['Accounts'],
+      summary: 'Get a single activity (V2) event by event_id ULID.',
+      description:
+        'Returns a single account activity (V2) event for the specified account by ULID `event_id`, delivered as a server-sent event message.\n\nThis is the single-event counterpart to the `subscribeToActivitiesSSE` streaming endpoint, intended for re-fetching an individual activity that was previously observed on the activities stream.',
+      operationId: 'getAccountActivityEvent',
+    },
+  })
+  .get('/v2beta1/events/activities', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V2beta1Model.subscribeToActivitiesSSEQuery,
+    response: { 200: t.Void() },
+    detail: {
+      tags: ['Events'],
+      summary: 'Subscribe to Activity Events (SSE)',
+      description:
+        'The Events API sends the real-time events and provides historical queries with SSE (Server Sent Events).\n\nThis endpoint streams events on account activities.\n\nHistorical events are streamed immediately if queried, and updates are pushed as events occur.\n\nQuery parameter rules:\n- If `until` is specified, `since` is required.\n- If `until_id` is specified, `since_id` is required.\n- You cannot use `since` and `since_id` together.\nBehavior:\n- If `since` or `since_id` is not specified, this will not return any historic data.\n- If `until` or `until_id` is specified, stream will end at the specified point with status 200.\n\n---\n\nWarning: Currently, OAS-3 does not fully support responses from an SSE API.\n\nIn case the client code is generated from this OAS spec, please do not specify `since` and `until`, as the generated client may hang forever waiting for the response to end.\n\nIf you require the streaming capabilities, we recommend not using the generated clients for this specific endpoint until the OAS-3 standards define how to represent this behavior.\n\n---\n\n###  Comment messages\nAccording to the SSE specification, any line that starts with a colon is a comment which does not contain data.  It is typically a free text that does not follow any data schema. A few examples mentioned below for comment messages.\n\n#####  Slow client\n\nThe server sends a comment when the client is not consuming messages fast enough. Example: `: you are reading too slowly, dropped 10000 messages`\n\n##### Internal server error\n\nAn error message is sent as a comment when the server closes the connection on an internal server error (only sent by the v2 and v2beta1 endpoints). Example: `: internal server error`\n\n---',
+      operationId: 'subscribeToActivitiesSSE',
+    },
+  })

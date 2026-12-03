@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  CreatePermissionResponseSchema,
+  DateTimeSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  InvalidClientTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidPolicyExceptionSchema,
+  MalformedPolicyTemplateExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  PermissionAlreadyExistsExceptionSchema,
+  PermissionFeatureSetSchema,
+  PermissionLimitExceededExceptionSchema,
+  PermissionTypeSchema,
+  ResourceSharePermissionSummarySchema,
+  ServerInternalExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+} from '../../components/schemas'
+import { CreatepermissionModel } from './model'
+
+export const createpermission = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    CreatePermissionResponse: CreatePermissionResponseSchema,
+    DateTime: DateTimeSchema,
+    IdempotentParameterMismatchException: IdempotentParameterMismatchExceptionSchema,
+    InvalidClientTokenException: InvalidClientTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidPolicyException: InvalidPolicyExceptionSchema,
+    MalformedPolicyTemplateException: MalformedPolicyTemplateExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    PermissionAlreadyExistsException: PermissionAlreadyExistsExceptionSchema,
+    PermissionFeatureSet: PermissionFeatureSetSchema,
+    PermissionLimitExceededException: PermissionLimitExceededExceptionSchema,
+    PermissionType: PermissionTypeSchema,
+    ResourceSharePermissionSummary: ResourceSharePermissionSummarySchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+  })
+  .post('/createpermission', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CreatepermissionModel.CreatePermissionHeaders,
+    body: CreatepermissionModel.CreatePermissionBody,
+    response: {
+      200: 'CreatePermissionResponse',
+      480: 'InvalidParameterException',
+      481: 'InvalidPolicyException',
+      482: 'OperationNotPermittedException',
+      483: 'ServerInternalException',
+      484: 'ServiceUnavailableException',
+      485: 'PermissionAlreadyExistsException',
+      486: 'MalformedPolicyTemplateException',
+      487: 'InvalidClientTokenException',
+      488: 'PermissionLimitExceededException',
+      489: 'IdempotentParameterMismatchException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a customer managed permission for a specified resource type that you can attach to resource shares. It is created in the Amazon Web Services Region in which you call the operation.',
+      operationId: 'CreatePermission',
+    },
+  })

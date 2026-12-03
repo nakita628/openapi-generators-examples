@@ -1,0 +1,217 @@
+import { Elysia } from 'elysia'
+import {
+  AlbumResponseDtoSchema,
+  AlbumUserResponseDtoSchema,
+  AlbumUserRoleSchema,
+  AssetOrderSchema,
+  AssetResponseDtoSchema,
+  AssetStackResponseDtoSchema,
+  AssetTypeEnumSchema,
+  AssetVisibilitySchema,
+  BoolFilterSchema,
+  ContributorCountResponseDtoSchema,
+  DateFilterSchema,
+  DateFilterNullableSchema,
+  EnumFilterAssetTypeSchema,
+  EnumFilterAssetVisibilitySchema,
+  ExifResponseDtoSchema,
+  IdFilterSchema,
+  IdFilterNullableSchema,
+  IdsFilterSchema,
+  MetadataSearchDtoSchema,
+  NumberFilterSchema,
+  NumberFilterNullableSchema,
+  PeopleUserResponseDtoSchema,
+  PersonOtherResponseDtoSchema,
+  PersonResponseDtoSchema,
+  PersonUserRoleSchema,
+  PlacesResponseDtoSchema,
+  RandomSearchDtoSchema,
+  SearchAlbumResponseDtoSchema,
+  SearchAssetResponseDtoSchema,
+  SearchExploreItemSchema,
+  SearchExploreResponseDtoSchema,
+  SearchFacetCountResponseDtoSchema,
+  SearchFacetResponseDtoSchema,
+  SearchFilterSchema,
+  SearchFilterBranchSchema,
+  SearchOrderSchema,
+  SearchOrderFieldSchema,
+  SearchResponseDtoSchema,
+  SearchStatisticsResponseDtoSchema,
+  SmartSearchDtoSchema,
+  StatisticsSearchDtoSchema,
+  StringFilterSchema,
+  StringFilterNullableSchema,
+  StringPatternFilterSchema,
+  StringSimilarityFilterSchema,
+  TagResponseDtoSchema,
+  UserAvatarColorSchema,
+  UserResponseDtoSchema,
+} from '../../components/schemas'
+import { SearchModel } from './model'
+
+export const search = new Elysia()
+  .model({
+    AlbumResponseDto: AlbumResponseDtoSchema,
+    AlbumUserResponseDto: AlbumUserResponseDtoSchema,
+    AlbumUserRole: AlbumUserRoleSchema,
+    AssetOrder: AssetOrderSchema,
+    AssetResponseDto: AssetResponseDtoSchema,
+    AssetStackResponseDto: AssetStackResponseDtoSchema,
+    AssetTypeEnum: AssetTypeEnumSchema,
+    AssetVisibility: AssetVisibilitySchema,
+    BoolFilter: BoolFilterSchema,
+    ContributorCountResponseDto: ContributorCountResponseDtoSchema,
+    DateFilter: DateFilterSchema,
+    DateFilterNullable: DateFilterNullableSchema,
+    EnumFilterAssetType: EnumFilterAssetTypeSchema,
+    EnumFilterAssetVisibility: EnumFilterAssetVisibilitySchema,
+    ExifResponseDto: ExifResponseDtoSchema,
+    IdFilter: IdFilterSchema,
+    IdFilterNullable: IdFilterNullableSchema,
+    IdsFilter: IdsFilterSchema,
+    MetadataSearchDto: MetadataSearchDtoSchema,
+    NumberFilter: NumberFilterSchema,
+    NumberFilterNullable: NumberFilterNullableSchema,
+    PeopleUserResponseDto: PeopleUserResponseDtoSchema,
+    PersonOtherResponseDto: PersonOtherResponseDtoSchema,
+    PersonResponseDto: PersonResponseDtoSchema,
+    PersonUserRole: PersonUserRoleSchema,
+    PlacesResponseDto: PlacesResponseDtoSchema,
+    RandomSearchDto: RandomSearchDtoSchema,
+    SearchAlbumResponseDto: SearchAlbumResponseDtoSchema,
+    SearchAssetResponseDto: SearchAssetResponseDtoSchema,
+    SearchExploreItem: SearchExploreItemSchema,
+    SearchExploreResponseDto: SearchExploreResponseDtoSchema,
+    SearchFacetCountResponseDto: SearchFacetCountResponseDtoSchema,
+    SearchFacetResponseDto: SearchFacetResponseDtoSchema,
+    SearchFilter: SearchFilterSchema,
+    SearchFilterBranch: SearchFilterBranchSchema,
+    SearchOrder: SearchOrderSchema,
+    SearchOrderField: SearchOrderFieldSchema,
+    SearchResponseDto: SearchResponseDtoSchema,
+    SearchStatisticsResponseDto: SearchStatisticsResponseDtoSchema,
+    SmartSearchDto: SmartSearchDtoSchema,
+    StatisticsSearchDto: StatisticsSearchDtoSchema,
+    StringFilter: StringFilterSchema,
+    StringFilterNullable: StringFilterNullableSchema,
+    StringPatternFilter: StringPatternFilterSchema,
+    StringSimilarityFilter: StringSimilarityFilterSchema,
+    TagResponseDto: TagResponseDtoSchema,
+    UserAvatarColor: UserAvatarColorSchema,
+    UserResponseDto: UserResponseDtoSchema,
+  })
+  .get('/search/cities', () => { throw new Error('Not implemented') }, {
+    response: { 200: SearchModel.getAssetsByCityResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Retrieve assets by city',
+      description:
+        'Retrieve a list of assets with each asset belonging to a different city. This endpoint is used on the places pages to show a single thumbnail for each city the user has assets in.',
+      operationId: 'getAssetsByCity',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .get('/search/explore', () => { throw new Error('Not implemented') }, {
+    response: { 200: SearchModel.getExploreDataResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Retrieve explore data',
+      description: 'Retrieve data for the explore section, such as popular people and places.',
+      operationId: 'getExploreData',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .post('/search/large-assets', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.searchLargeAssetsQuery,
+    response: { 200: SearchModel.searchLargeAssetsResponse200 },
+    detail: {
+      tags: ['Search', 'Deprecated'],
+      summary: 'Search large assets',
+      description: 'Search for assets that are considered large based on specified criteria.',
+      operationId: 'searchLargeAssets',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .post('/search/metadata', ({ query, body }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.searchAssetsQuery,
+    body: 'MetadataSearchDto',
+    response: { 200: 'SearchResponseDto' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search assets by metadata',
+      description: 'Search for assets based on various metadata criteria.',
+      operationId: 'searchAssets',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .get('/search/person', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.searchPersonQuery,
+    response: { 200: SearchModel.searchPersonResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search people',
+      description: 'Search for people by name.',
+      operationId: 'searchPerson',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .get('/search/places', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.searchPlacesQuery,
+    response: { 200: SearchModel.searchPlacesResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search places',
+      description: 'Search for places by name.',
+      operationId: 'searchPlaces',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .post('/search/random', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'RandomSearchDto',
+    response: { 200: SearchModel.searchRandomResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search random assets',
+      description: 'Retrieve a random selection of assets based on the provided criteria.',
+      operationId: 'searchRandom',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .post('/search/smart', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'SmartSearchDto',
+    response: { 200: 'SearchResponseDto' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Smart asset search',
+      description:
+        'Perform a smart search for assets by using machine learning vectors to determine relevance.',
+      operationId: 'searchSmart',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .post('/search/statistics', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'StatisticsSearchDto',
+    response: { 200: 'SearchStatisticsResponseDto' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search asset statistics',
+      description:
+        'Retrieve statistical data about assets based on search criteria, such as the total matching count.',
+      operationId: 'searchAssetStatistics',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })
+  .get('/search/suggestions', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.getSearchSuggestionsQuery,
+    response: { 200: SearchModel.getSearchSuggestionsResponse200 },
+    detail: {
+      tags: ['Search'],
+      summary: 'Retrieve search suggestions',
+      description:
+        'Retrieve search suggestions based on partial input. This endpoint is used for typeahead search features.',
+      operationId: 'getSearchSuggestions',
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+    },
+  })

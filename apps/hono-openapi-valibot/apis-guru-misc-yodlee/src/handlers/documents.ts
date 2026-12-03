@@ -1,0 +1,99 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  DocumentDownloadResponseSchema,
+  DocumentResponseSchema,
+  YodleeErrorSchema,
+} from '../components'
+
+export const documentsHandler = new Hono()
+  .get(
+    '/documents',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get documents service allows customers to search or retrieve metadata related to documents. <br>The API returns the document as per the input parameters passed. If no date range is provided then all downloaded documents will be retrieved. Details of deleted documents or documents associated to closed providerAccount will not be returned. <br>This API is a premium service which requires subscription in advance to use.  Please contact Yodlee Client Services for more information. <br>',
+      operationId: 'getDocuments',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': { schema: resolver(DocumentResponseSchema) },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y800 : Invalid value for accountId<br>Y800 : Invalid value for fromDate<br>Y800 : Invalid value for toDate<br>Y800 : Invalid value for docType',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Documents',
+      tags: ['Documents'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          Keyword: v.string(),
+          accountId: v.string(),
+          docType: v.string(),
+          fromDate: v.string(),
+          toDate: v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/documents/:documentId',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get document details service allows consumers to download a document. The document is provided in base64.<br>This API is a premium service which requires subscription in advance to use.  Please contact Yodlee Client Services for more information. <br>',
+      operationId: 'downloadDocument',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': { schema: resolver(DocumentDownloadResponseSchema) },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description: 'Y800 : Invalid value for documentId',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Download a Document',
+      tags: ['Documents'],
+    }),
+    validator('param', v.object({ documentId: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/documents/:documentId',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The delete document service allows the consumer to delete a document. The deleted document will not be returned in the get documents API. The HTTP response code is 204 (success without content).<br>Documents can be deleted only if the document related dataset attributes are subscribed.<br>',
+      operationId: 'deleteDocument',
+      responses: {
+        '204': { content: {}, description: 'OK' },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y800 : Invalid value for documentId<br>Y868 : No action is allowed, as the data is being migrated to the Open Banking provider<br>',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Delete Document',
+      tags: ['Documents'],
+    }),
+    validator('param', v.object({ documentId: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

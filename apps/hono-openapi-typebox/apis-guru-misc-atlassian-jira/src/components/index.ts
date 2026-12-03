@@ -1,0 +1,14421 @@
+import { Type, type Static } from 'typebox'
+
+export const ActorInputBeanSchema = Type.Object(
+  {
+    group: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The name of the group to add as a default actor. This parameter cannot be used with the `groupId` parameter. As a group\'s name can change,use of `groupId` is recommended. This parameter accepts a comma-separated list. For example, `"group":["project-admin", "jira-developers"]`.',
+      }),
+    ),
+    groupId: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The ID of the group to add as a default actor. This parameter cannot be used with the `group` parameter This parameter accepts a comma-separated list. For example, `"groupId":["77f6ab39-e755-4570-a6ae-2d7a8df0bcb8", "0c011f85-69ed-49c4-a801-3b18d0f771bc"]`.',
+      }),
+    ),
+    user: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The account IDs of the users to add as default actors. This parameter accepts a comma-separated list. For example, `"user":["5b10a2844c20165700ede21g", "5b109f2e9729b51b54dc274d"]`.',
+      }),
+    ),
+  },
+  { ref: 'ActorInputBean', additionalProperties: false },
+)
+
+export type ActorInputBean = Static<typeof ActorInputBeanSchema>
+
+export const ActorsMapSchema = Type.Object(
+  {
+    group: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          "The name of the group to add. This parameter cannot be used with the `groupId` parameter. As a group's name can change, use of `groupId` is recommended.",
+      }),
+    ),
+    groupId: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The ID of the group to add. This parameter cannot be used with the `group` parameter.',
+      }),
+    ),
+    user: Type.Optional(
+      Type.Array(Type.String(), { description: 'The user account ID of the user to add.' }),
+    ),
+  },
+  { ref: 'ActorsMap', additionalProperties: false },
+)
+
+export type ActorsMap = Static<typeof ActorsMapSchema>
+
+export const AddFieldBeanSchema = Type.Object(
+  { fieldId: Type.String({ description: 'The ID of the field to add.' }) },
+  { ref: 'AddFieldBean', additionalProperties: false },
+)
+
+export type AddFieldBean = Static<typeof AddFieldBeanSchema>
+
+export const AddGroupBeanSchema = Type.Object(
+  { name: Type.String({ description: 'The name of the group.' }) },
+  { ref: 'AddGroupBean' },
+)
+
+export type AddGroupBean = Static<typeof AddGroupBeanSchema>
+
+export const NotificationSchemeEventTypeIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the notification scheme event.', writeOnly: true }) },
+  {
+    ref: 'NotificationSchemeEventTypeId',
+    description: 'The ID of an event that is being mapped to notifications.',
+    writeOnly: true,
+  },
+)
+
+export type NotificationSchemeEventTypeId = Static<typeof NotificationSchemeEventTypeIdSchema>
+
+export const NotificationSchemeNotificationDetailsSchema = Type.Object(
+  {
+    notificationType: Type.String({
+      description: 'The notification type, e.g `CurrentAssignee`, `Group`, `EmailAddress`.',
+      writeOnly: true,
+    }),
+    parameter: Type.Optional(
+      Type.String({
+        description: 'The value corresponding to the specified notification type.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'NotificationSchemeNotificationDetails',
+    description: 'Details of a notification within a notification scheme.',
+    writeOnly: true,
+  },
+)
+
+export type NotificationSchemeNotificationDetails = Static<
+  typeof NotificationSchemeNotificationDetailsSchema
+>
+
+export const NotificationSchemeEventDetailsSchema = Type.Object(
+  {
+    event: NotificationSchemeEventTypeIdSchema,
+    notifications: Type.Array(NotificationSchemeNotificationDetailsSchema, {
+      description: 'The list of notifications mapped to a specified event.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'NotificationSchemeEventDetails',
+    description: 'Details of a notification scheme event.',
+    writeOnly: true,
+  },
+)
+
+export type NotificationSchemeEventDetails = Static<typeof NotificationSchemeEventDetailsSchema>
+
+export const AddNotificationsDetailsSchema = Type.Object(
+  {
+    notificationSchemeEvents: Type.Array(NotificationSchemeEventDetailsSchema, {
+      description: 'The list of notifications which should be added to the notification scheme.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'AddNotificationsDetails',
+    description: 'Details of notifications which should be added to the notification scheme.',
+  },
+)
+
+export type AddNotificationsDetails = Static<typeof AddNotificationsDetailsSchema>
+
+export const AnnouncementBannerConfigurationSchema = Type.Object(
+  {
+    hashId: Type.Optional(
+      Type.String({
+        description: 'Hash of the banner data. The client detects updates by comparing hash IDs.',
+        readOnly: true,
+      }),
+    ),
+    isDismissible: Type.Optional(
+      Type.Boolean({
+        description: 'Flag indicating if the announcement banner can be dismissed by the user.',
+        readOnly: true,
+      }),
+    ),
+    isEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Flag indicating if the announcement banner is enabled or not.',
+        readOnly: true,
+      }),
+    ),
+    message: Type.Optional(
+      Type.String({ description: 'The text on the announcement banner.', readOnly: true }),
+    ),
+    visibility: Type.Optional(
+      Type.Union([Type.Literal('PUBLIC'), Type.Literal('PRIVATE')], {
+        description: 'Visibility of the announcement banner.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'AnnouncementBannerConfiguration',
+    additionalProperties: false,
+    description: 'Announcement banner configuration.',
+  },
+)
+
+export type AnnouncementBannerConfiguration = Static<typeof AnnouncementBannerConfigurationSchema>
+
+export const AnnouncementBannerConfigurationUpdateSchema = Type.Object(
+  {
+    isDismissible: Type.Optional(
+      Type.Boolean({
+        description: 'Flag indicating if the announcement banner can be dismissed by the user.',
+      }),
+    ),
+    isEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Flag indicating if the announcement banner is enabled or not.',
+      }),
+    ),
+    message: Type.Optional(Type.String({ description: 'The text on the announcement banner.' })),
+    visibility: Type.Optional(
+      Type.String({
+        description: 'Visibility of the announcement banner. Can be public or private.',
+      }),
+    ),
+  },
+  {
+    ref: 'AnnouncementBannerConfigurationUpdate',
+    additionalProperties: false,
+    description: 'Configuration of the announcement banner.',
+    writeOnly: true,
+  },
+)
+
+export type AnnouncementBannerConfigurationUpdate = Static<
+  typeof AnnouncementBannerConfigurationUpdateSchema
+>
+
+export const ApplicationSchema = Type.Object(
+  {
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the application. Used in conjunction with the (remote) object icon title to display a tooltip for the link\'s icon. The tooltip takes the format "\\[application name\\] icon title". Blank items are excluded from the tooltip title. If both items are blank, the icon tooltop displays as "Web Link". Grouping and sorting of links may place links without an application name last.',
+      }),
+    ),
+    type: Type.Optional(
+      Type.String({
+        description: 'The name-spaced type of the application, used by registered rendering apps.',
+      }),
+    ),
+  },
+  { ref: 'Application', description: 'The application the linked item is in.' },
+)
+
+export type Application = Static<typeof ApplicationSchema>
+
+export const ApplicationPropertySchema = Type.Object(
+  {
+    allowedValues: Type.Optional(
+      Type.Array(Type.String(), { description: 'The allowed values, if applicable.' }),
+    ),
+    defaultValue: Type.Optional(
+      Type.String({ description: 'The default value of the application property.' }),
+    ),
+    desc: Type.Optional(
+      Type.String({ description: 'The description of the application property.' }),
+    ),
+    example: Type.Optional(Type.String()),
+    id: Type.Optional(
+      Type.String({
+        description: 'The ID of the application property. The ID and key are the same.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description: 'The key of the application property. The ID and key are the same.',
+      }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the application property.' })),
+    type: Type.Optional(Type.String({ description: 'The data type of the application property.' })),
+    value: Type.Optional(Type.String({ description: 'The new value.' })),
+  },
+  {
+    ref: 'ApplicationProperty',
+    additionalProperties: false,
+    description: 'Details of an application property.',
+  },
+)
+
+export type ApplicationProperty = Static<typeof ApplicationPropertySchema>
+
+export const GroupNameSchema = Type.Object(
+  {
+    groupId: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The ID of the group, which uniquely identifies the group across all Atlassian products. For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of group.' })),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL for these group details.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'GroupName', additionalProperties: false, description: 'Details about a group.' },
+)
+
+export type GroupName = Static<typeof GroupNameSchema>
+
+export const ApplicationRoleSchema = Type.Object(
+  {
+    defaultGroups: Type.Optional(
+      Type.Array(Type.String(), {
+        uniqueItems: true,
+        description:
+          "The groups that are granted default access for this application role. As a group's name can change, use of `defaultGroupsDetails` is recommended to identify a groups.",
+      }),
+    ),
+    defaultGroupsDetails: Type.Optional(
+      Type.Array(GroupNameSchema, {
+        description: 'The groups that are granted default access for this application role.',
+      }),
+    ),
+    defined: Type.Optional(Type.Boolean({ description: 'Deprecated.' })),
+    groupDetails: Type.Optional(
+      Type.Array(GroupNameSchema, {
+        description: 'The groups associated with the application role.',
+      }),
+    ),
+    groups: Type.Optional(
+      Type.Array(Type.String(), {
+        uniqueItems: true,
+        description:
+          "The groups associated with the application role. As a group's name can change, use of `groupDetails` is recommended to identify a groups.",
+      }),
+    ),
+    hasUnlimitedSeats: Type.Optional(Type.Boolean()),
+    key: Type.Optional(Type.String({ description: 'The key of the application role.' })),
+    name: Type.Optional(Type.String({ description: 'The display name of the application role.' })),
+    numberOfSeats: Type.Optional(
+      Type.Integer({ description: 'The maximum count of users on your license.' }),
+    ),
+    platform: Type.Optional(
+      Type.Boolean({
+        description: 'Indicates if the application role belongs to Jira platform (`jira-core`).',
+      }),
+    ),
+    remainingSeats: Type.Optional(
+      Type.Integer({ description: 'The count of users remaining on your license.' }),
+    ),
+    selectedByDefault: Type.Optional(
+      Type.Boolean({
+        description:
+          'Determines whether this application role should be selected by default on user creation.',
+      }),
+    ),
+    userCount: Type.Optional(
+      Type.Integer({ description: 'The number of users counting against your license.' }),
+    ),
+    userCountDescription: Type.Optional(
+      Type.String({
+        description:
+          'The [type of users](https://confluence.atlassian.com/x/lRW3Ng) being counted against your license.',
+      }),
+    ),
+  },
+  {
+    ref: 'ApplicationRole',
+    additionalProperties: false,
+    description: 'Details of an application role.',
+  },
+)
+
+export type ApplicationRole = Static<typeof ApplicationRoleSchema>
+
+export const FieldConfigurationToIssueTypeMappingSchema = Type.Object(
+  {
+    fieldConfigurationId: Type.String({
+      description: 'The ID of the field configuration.',
+      writeOnly: true,
+    }),
+    issueTypeId: Type.String({
+      description:
+        'The ID of the issue type or *default*. When set to *default* this field configuration issue type item applies to all issue types without a field configuration. An issue type can be included only once in a request.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'FieldConfigurationToIssueTypeMapping',
+    additionalProperties: false,
+    description: 'The field configuration to issue type mapping.',
+    writeOnly: true,
+  },
+)
+
+export type FieldConfigurationToIssueTypeMapping = Static<
+  typeof FieldConfigurationToIssueTypeMappingSchema
+>
+
+export const AssociateFieldConfigurationsWithIssueTypesRequestSchema = Type.Object(
+  {
+    mappings: Type.Array(FieldConfigurationToIssueTypeMappingSchema, {
+      uniqueItems: true,
+      description: 'Field configuration to issue type mappings.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'AssociateFieldConfigurationsWithIssueTypesRequest',
+    additionalProperties: false,
+    description: 'Details of a field configuration to issue type mappings.',
+  },
+)
+
+export type AssociateFieldConfigurationsWithIssueTypesRequest = Static<
+  typeof AssociateFieldConfigurationsWithIssueTypesRequestSchema
+>
+
+export const AssociatedItemBeanSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the associated record.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the associated record.', readOnly: true }),
+    ),
+    parentId: Type.Optional(
+      Type.String({ description: 'The ID of the associated parent record.', readOnly: true }),
+    ),
+    parentName: Type.Optional(
+      Type.String({ description: 'The name of the associated parent record.', readOnly: true }),
+    ),
+    typeName: Type.Optional(
+      Type.String({ description: 'The type of the associated record.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'AssociatedItemBean',
+    additionalProperties: false,
+    description: 'Details of an item associated with the changed record.',
+  },
+)
+
+export type AssociatedItemBean = Static<typeof AssociatedItemBeanSchema>
+
+export const AvatarUrlsBeanSchema = Type.Object(
+  {
+    '16x16': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the item's 16x16 pixel avatar." }),
+    ),
+    '24x24': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the item's 24x24 pixel avatar." }),
+    ),
+    '32x32': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the item's 32x32 pixel avatar." }),
+    ),
+    '48x48': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the item's 48x48 pixel avatar." }),
+    ),
+  },
+  { ref: 'AvatarUrlsBean', additionalProperties: false },
+)
+
+export type AvatarUrlsBean = Static<typeof AvatarUrlsBeanSchema>
+
+export const UserDetailsSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+      }),
+    ),
+    accountType: Type.Optional(
+      Type.String({
+        description:
+          "The type of account represented by this user. This will be one of 'atlassian' (normal users), 'app' (application user) or 'customer' (Jira Service Desk customer user)",
+        readOnly: true,
+      }),
+    ),
+    active: Type.Optional(
+      Type.Boolean({ description: 'Whether the user is active.', readOnly: true }),
+    ),
+    avatarUrls: Type.Optional(AvatarUrlsBeanSchema),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name of the user. Depending on the user’s privacy settings, this may return an alternative value.',
+        readOnly: true,
+      }),
+    ),
+    emailAddress: Type.Optional(
+      Type.String({
+        description:
+          'The email address of the user. Depending on the user’s privacy settings, this may be returned as null.',
+        readOnly: true,
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(Type.String({ description: 'The URL of the user.', readOnly: true })),
+    timeZone: Type.Optional(
+      Type.String({
+        description:
+          "The time zone specified in the user's profile. Depending on the user’s privacy settings, this may be returned as null.",
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'UserDetails',
+    additionalProperties: false,
+    description:
+      "User details permitted by the user's Atlassian Account privacy settings. However, be aware of these exceptions:\n\n *  User record deleted from Atlassian: This occurs as the result of a right to be forgotten request. In this case, `displayName` provides an indication and other parameters have default values or are blank (for example, email is blank).\n *  User record corrupted: This occurs as a results of events such as a server import and can only happen to deleted users. In this case, `accountId` returns *unknown* and all other parameters have fallback values.\n *  User record unavailable: This usually occurs due to an internal service outage. In this case, all parameters have fallback values.",
+  },
+)
+
+export type UserDetails = Static<typeof UserDetailsSchema>
+
+export const AttachmentSchema = Type.Object(
+  {
+    author: Type.Optional(UserDetailsSchema),
+    content: Type.Optional(
+      Type.String({ description: 'The content of the attachment.', readOnly: true }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The datetime the attachment was created.',
+        readOnly: true,
+      }),
+    ),
+    filename: Type.Optional(
+      Type.String({ description: 'The file name of the attachment.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the attachment.', readOnly: true })),
+    mimeType: Type.Optional(
+      Type.String({ description: 'The MIME type of the attachment.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the attachment details response.', readOnly: true }),
+    ),
+    size: Type.Optional(
+      Type.Integer({ description: 'The size of the attachment.', readOnly: true }),
+    ),
+    thumbnail: Type.Optional(
+      Type.String({
+        description: 'The URL of a thumbnail representing the attachment.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Attachment', description: 'Details about an attachment.' },
+)
+
+export type Attachment = Static<typeof AttachmentSchema>
+
+export const AttachmentArchiveEntrySchema = Type.Object(
+  {
+    abbreviatedName: Type.Optional(Type.String()),
+    entryIndex: Type.Optional(Type.Integer()),
+    mediaType: Type.Optional(Type.String()),
+    name: Type.Optional(Type.String()),
+    size: Type.Optional(Type.Integer()),
+  },
+  { ref: 'AttachmentArchiveEntry', additionalProperties: false },
+)
+
+export type AttachmentArchiveEntry = Static<typeof AttachmentArchiveEntrySchema>
+
+export const AttachmentArchiveSchema = Type.Object(
+  {
+    entries: Type.Optional(Type.Array(AttachmentArchiveEntrySchema)),
+    moreAvailable: Type.Optional(Type.Boolean()),
+    totalEntryCount: Type.Optional(Type.Integer()),
+    totalNumberOfEntriesAvailable: Type.Optional(Type.Integer()),
+  },
+  { ref: 'AttachmentArchive', additionalProperties: false },
+)
+
+export type AttachmentArchive = Static<typeof AttachmentArchiveSchema>
+
+export const AttachmentArchiveImplSchema = Type.Object(
+  {
+    entries: Type.Optional(
+      Type.Array(AttachmentArchiveEntrySchema, {
+        description: 'The list of the items included in the archive.',
+      }),
+    ),
+    totalEntryCount: Type.Optional(
+      Type.Integer({ description: 'The number of items in the archive.' }),
+    ),
+  },
+  { ref: 'AttachmentArchiveImpl', additionalProperties: false },
+)
+
+export type AttachmentArchiveImpl = Static<typeof AttachmentArchiveImplSchema>
+
+export const AttachmentArchiveItemReadableSchema = Type.Object(
+  {
+    index: Type.Optional(
+      Type.Integer({ description: 'The position of the item within the archive.', readOnly: true }),
+    ),
+    label: Type.Optional(
+      Type.String({ description: 'The label for the archive item.', readOnly: true }),
+    ),
+    mediaType: Type.Optional(
+      Type.String({ description: 'The MIME type of the archive item.', readOnly: true }),
+    ),
+    path: Type.Optional(
+      Type.String({ description: 'The path of the archive item.', readOnly: true }),
+    ),
+    size: Type.Optional(
+      Type.String({ description: 'The size of the archive item.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'AttachmentArchiveItemReadable',
+    additionalProperties: false,
+    description: 'Metadata for an item in an attachment archive.',
+  },
+)
+
+export type AttachmentArchiveItemReadable = Static<typeof AttachmentArchiveItemReadableSchema>
+
+export const AttachmentArchiveMetadataReadableSchema = Type.Object(
+  {
+    entries: Type.Optional(
+      Type.Array(AttachmentArchiveItemReadableSchema, {
+        description: 'The list of the items included in the archive.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the attachment.', readOnly: true })),
+    mediaType: Type.Optional(
+      Type.String({ description: 'The MIME type of the attachment.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the archive file.', readOnly: true }),
+    ),
+    totalEntryCount: Type.Optional(
+      Type.Integer({ description: 'The number of items included in the archive.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'AttachmentArchiveMetadataReadable',
+    additionalProperties: false,
+    description: 'Metadata for an archive (for example a zip) and its contents.',
+  },
+)
+
+export type AttachmentArchiveMetadataReadable = Static<
+  typeof AttachmentArchiveMetadataReadableSchema
+>
+
+export const ListWrapperCallbackApplicationRoleSchema = Type.Object(
+  {},
+  { ref: 'ListWrapperCallbackApplicationRole', additionalProperties: false },
+)
+
+export type ListWrapperCallbackApplicationRole = Static<
+  typeof ListWrapperCallbackApplicationRoleSchema
+>
+
+export const SimpleListWrapperApplicationRoleSchema = Type.Object(
+  {
+    callback: Type.Optional(ListWrapperCallbackApplicationRoleSchema),
+    items: Type.Optional(Type.Array(ApplicationRoleSchema)),
+    'max-results': Type.Optional(Type.Integer()),
+    pagingCallback: Type.Optional(ListWrapperCallbackApplicationRoleSchema),
+    size: Type.Optional(Type.Integer()),
+  },
+  { ref: 'SimpleListWrapperApplicationRole', additionalProperties: false },
+)
+
+export type SimpleListWrapperApplicationRole = Static<typeof SimpleListWrapperApplicationRoleSchema>
+
+export const ListWrapperCallbackGroupNameSchema = Type.Object(
+  {},
+  { ref: 'ListWrapperCallbackGroupName', additionalProperties: false },
+)
+
+export type ListWrapperCallbackGroupName = Static<typeof ListWrapperCallbackGroupNameSchema>
+
+export const SimpleListWrapperGroupNameSchema = Type.Object(
+  {
+    callback: Type.Optional(ListWrapperCallbackGroupNameSchema),
+    items: Type.Optional(Type.Array(GroupNameSchema)),
+    'max-results': Type.Optional(Type.Integer()),
+    pagingCallback: Type.Optional(ListWrapperCallbackGroupNameSchema),
+    size: Type.Optional(Type.Integer()),
+  },
+  { ref: 'SimpleListWrapperGroupName', additionalProperties: false },
+)
+
+export type SimpleListWrapperGroupName = Static<typeof SimpleListWrapperGroupNameSchema>
+
+export const UserSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Required in requests.',
+      }),
+    ),
+    accountType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('atlassian'),
+          Type.Literal('app'),
+          Type.Literal('customer'),
+          Type.Literal('unknown'),
+        ],
+        {
+          description:
+            'The user account type. Can take the following values:\n\n *  `atlassian` regular Atlassian user account\n *  `app` system account used for Connect applications and OAuth to represent external systems\n *  `customer` Jira Service Desk account representing an external service desk',
+          readOnly: true,
+        },
+      ),
+    ),
+    active: Type.Optional(
+      Type.Boolean({ description: 'Whether the user is active.', readOnly: true }),
+    ),
+    applicationRoles: Type.Optional(SimpleListWrapperApplicationRoleSchema),
+    avatarUrls: Type.Optional(AvatarUrlsBeanSchema),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name of the user. Depending on the user’s privacy setting, this may return an alternative value.',
+        readOnly: true,
+      }),
+    ),
+    emailAddress: Type.Optional(
+      Type.String({
+        description:
+          'The email address of the user. Depending on the user’s privacy setting, this may be returned as null.',
+        readOnly: true,
+      }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional user details in the response.',
+        readOnly: true,
+      }),
+    ),
+    groups: Type.Optional(SimpleListWrapperGroupNameSchema),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    locale: Type.Optional(
+      Type.String({
+        description:
+          'The locale of the user. Depending on the user’s privacy setting, this may be returned as null.',
+        readOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the user.', readOnly: true }),
+    ),
+    timeZone: Type.Optional(
+      Type.String({
+        description:
+          "The time zone specified in the user's profile. Depending on the user’s privacy setting, this may be returned as null.",
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'User',
+    additionalProperties: false,
+    description:
+      "A user with details as permitted by the user's Atlassian Account privacy settings. However, be aware of these exceptions:\n\n *  User record deleted from Atlassian: This occurs as the result of a right to be forgotten request. In this case, `displayName` provides an indication and other parameters have default values or are blank (for example, email is blank).\n *  User record corrupted: This occurs as a results of events such as a server import and can only happen to deleted users. In this case, `accountId` returns *unknown* and all other parameters have fallback values.\n *  User record unavailable: This usually occurs due to an internal service outage. In this case, all parameters have fallback values.",
+  },
+)
+
+export type User = Static<typeof UserSchema>
+
+export const AttachmentMetadataSchema = Type.Object(
+  {
+    author: Type.Optional(UserSchema),
+    content: Type.Optional(
+      Type.String({ description: 'The URL of the attachment.', readOnly: true }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The datetime the attachment was created.',
+        readOnly: true,
+      }),
+    ),
+    filename: Type.Optional(
+      Type.String({ description: 'The name of the attachment file.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the attachment.', readOnly: true })),
+    mimeType: Type.Optional(
+      Type.String({ description: 'The MIME type of the attachment.', readOnly: true }),
+    ),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'Additional properties of the attachment.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the attachment metadata details.',
+        readOnly: true,
+      }),
+    ),
+    size: Type.Optional(
+      Type.Integer({ description: 'The size of the attachment.', readOnly: true }),
+    ),
+    thumbnail: Type.Optional(
+      Type.String({
+        description: 'The URL of a thumbnail representing the attachment.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'AttachmentMetadata',
+    additionalProperties: false,
+    description: 'Metadata for an issue attachment.',
+  },
+)
+
+export type AttachmentMetadata = Static<typeof AttachmentMetadataSchema>
+
+export const AttachmentSettingsSchema = Type.Object(
+  {
+    enabled: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the ability to add attachments is enabled.',
+        readOnly: true,
+      }),
+    ),
+    uploadLimit: Type.Optional(
+      Type.Integer({
+        description: 'The maximum size of attachments permitted, in bytes.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'AttachmentSettings',
+    additionalProperties: false,
+    description: "Details of the instance's attachment settings.",
+  },
+)
+
+export type AttachmentSettings = Static<typeof AttachmentSettingsSchema>
+
+export const ChangedValueBeanSchema = Type.Object(
+  {
+    changedFrom: Type.Optional(
+      Type.String({ description: 'The value of the field before the change.', readOnly: true }),
+    ),
+    changedTo: Type.Optional(
+      Type.String({ description: 'The value of the field after the change.', readOnly: true }),
+    ),
+    fieldName: Type.Optional(
+      Type.String({ description: 'The name of the field changed.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ChangedValueBean',
+    additionalProperties: false,
+    description: 'Details of names changed in the record event.',
+  },
+)
+
+export type ChangedValueBean = Static<typeof ChangedValueBeanSchema>
+
+export const AuditRecordBeanSchema = Type.Object(
+  {
+    associatedItems: Type.Optional(
+      Type.Array(AssociatedItemBeanSchema, {
+        description: 'The list of items associated with the changed record.',
+        readOnly: true,
+      }),
+    ),
+    authorKey: Type.Optional(
+      Type.String({
+        description:
+          'Deprecated, use `authorAccountId` instead. The key of the user who created the audit record.',
+        readOnly: true,
+      }),
+    ),
+    category: Type.Optional(
+      Type.String({
+        description:
+          'The category of the audit record. For a list of these categories, see the help article [Auditing in Jira applications](https://confluence.atlassian.com/x/noXKM).',
+        readOnly: true,
+      }),
+    ),
+    changedValues: Type.Optional(
+      Type.Array(ChangedValueBeanSchema, {
+        description: 'The list of values changed in the record event.',
+        readOnly: true,
+      }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date and time on which the audit record was created.',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the audit record.', readOnly: true }),
+    ),
+    eventSource: Type.Optional(
+      Type.String({ description: 'The event the audit record originated from.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the audit record.', readOnly: true })),
+    objectItem: Type.Optional(AssociatedItemBeanSchema),
+    remoteAddress: Type.Optional(
+      Type.String({
+        description:
+          'The URL of the computer where the creation of the audit record was initiated.',
+        readOnly: true,
+      }),
+    ),
+    summary: Type.Optional(
+      Type.String({ description: 'The summary of the audit record.', readOnly: true }),
+    ),
+  },
+  { ref: 'AuditRecordBean', additionalProperties: false, description: 'An audit record.' },
+)
+
+export type AuditRecordBean = Static<typeof AuditRecordBeanSchema>
+
+export const AuditRecordsSchema = Type.Object(
+  {
+    limit: Type.Optional(
+      Type.Integer({
+        description: 'The requested or default limit on the number of audit items to be returned.',
+        readOnly: true,
+      }),
+    ),
+    offset: Type.Optional(
+      Type.Integer({
+        description: 'The number of audit items skipped before the first item in this list.',
+        readOnly: true,
+      }),
+    ),
+    records: Type.Optional(
+      Type.Array(AuditRecordBeanSchema, {
+        description: 'The list of audit items.',
+        readOnly: true,
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The total number of audit items returned.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'AuditRecords',
+    additionalProperties: false,
+    description: 'Container for a list of audit records.',
+  },
+)
+
+export type AuditRecords = Static<typeof AuditRecordsSchema>
+
+export const AutoCompleteSuggestionSchema = Type.Object(
+  {
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name of a suggested item. If `fieldValue` or `predicateValue` are provided, the matching text is highlighted with the HTML bold tag.',
+      }),
+    ),
+    value: Type.Optional(Type.String({ description: 'The value of a suggested item.' })),
+  },
+  {
+    ref: 'AutoCompleteSuggestion',
+    additionalProperties: false,
+    description: 'A field auto-complete suggestion.',
+  },
+)
+
+export type AutoCompleteSuggestion = Static<typeof AutoCompleteSuggestionSchema>
+
+export const AutoCompleteSuggestionsSchema = Type.Object(
+  {
+    results: Type.Optional(
+      Type.Array(AutoCompleteSuggestionSchema, { description: 'The list of suggested item.' }),
+    ),
+  },
+  {
+    ref: 'AutoCompleteSuggestions',
+    additionalProperties: false,
+    description: 'The results from a JQL query.',
+  },
+)
+
+export type AutoCompleteSuggestions = Static<typeof AutoCompleteSuggestionsSchema>
+
+export const AvailableDashboardGadgetSchema = Type.Object(
+  {
+    moduleKey: Type.Optional(
+      Type.String({ description: 'The module key of the gadget type.', readOnly: true }),
+    ),
+    title: Type.String({ description: 'The title of the gadget.', readOnly: true }),
+    uri: Type.Optional(Type.String({ description: 'The URI of the gadget type.', readOnly: true })),
+  },
+  {
+    ref: 'AvailableDashboardGadget',
+    additionalProperties: false,
+    description: 'The details of the available dashboard gadget.',
+  },
+)
+
+export type AvailableDashboardGadget = Static<typeof AvailableDashboardGadgetSchema>
+
+export const AvailableDashboardGadgetsResponseSchema = Type.Object(
+  {
+    gadgets: Type.Array(AvailableDashboardGadgetSchema, {
+      description: 'The list of available gadgets.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'AvailableDashboardGadgetsResponse',
+    additionalProperties: false,
+    description: 'The list of available gadgets.',
+  },
+)
+
+export type AvailableDashboardGadgetsResponse = Static<
+  typeof AvailableDashboardGadgetsResponseSchema
+>
+
+export const AvatarSchema = Type.Object(
+  {
+    fileName: Type.Optional(
+      Type.String({
+        description: 'The file name of the avatar icon. Returned for system avatars.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.String({ description: 'The ID of the avatar.' }),
+    isDeletable: Type.Optional(
+      Type.Boolean({ description: 'Whether the avatar can be deleted.', readOnly: true }),
+    ),
+    isSelected: Type.Optional(
+      Type.Boolean({
+        description:
+          "Whether the avatar is used in Jira. For example, shown as a project's avatar.",
+        readOnly: true,
+      }),
+    ),
+    isSystemAvatar: Type.Optional(
+      Type.Boolean({ description: 'Whether the avatar is a system avatar.', readOnly: true }),
+    ),
+    owner: Type.Optional(
+      Type.String({
+        description:
+          'The owner of the avatar. For a system avatar the owner is null (and nothing is returned). For non-system avatars this is the appropriate identifier, such as the ID for a project or the account ID for a user.',
+        readOnly: true,
+      }),
+    ),
+    urls: Type.Optional(
+      Type.Record(Type.String(), Type.String({ format: 'uri', readOnly: true }), {
+        description: 'The list of avatar icon URLs.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Avatar', description: 'Details of an avatar.' },
+)
+
+export type Avatar = Static<typeof AvatarSchema>
+
+export const AvatarsSchema = Type.Object(
+  {
+    custom: Type.Optional(
+      Type.Array(AvatarSchema, { description: 'Custom avatars list.', readOnly: true }),
+    ),
+    system: Type.Optional(
+      Type.Array(AvatarSchema, { description: 'System avatars list.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'Avatars',
+    additionalProperties: false,
+    description: 'Details about system and custom avatars.',
+  },
+)
+
+export type Avatars = Static<typeof AvatarsSchema>
+
+export const CustomFieldOptionCreateSchema = Type.Object(
+  {
+    disabled: Type.Optional(Type.Boolean({ description: 'Whether the option is disabled.' })),
+    optionId: Type.Optional(
+      Type.String({
+        description:
+          'For cascading options, the ID of the custom field object containing the cascading option.',
+      }),
+    ),
+    value: Type.String({ description: 'The value of the custom field option.' }),
+  },
+  {
+    ref: 'CustomFieldOptionCreate',
+    additionalProperties: false,
+    description: 'Details of a custom field option to create.',
+  },
+)
+
+export type CustomFieldOptionCreate = Static<typeof CustomFieldOptionCreateSchema>
+
+export const BulkCustomFieldOptionCreateRequestSchema = Type.Object(
+  {
+    options: Type.Optional(
+      Type.Array(CustomFieldOptionCreateSchema, { description: 'Details of options to create.' }),
+    ),
+  },
+  {
+    ref: 'BulkCustomFieldOptionCreateRequest',
+    additionalProperties: false,
+    description: 'Details of the options to create for a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type BulkCustomFieldOptionCreateRequest = Static<
+  typeof BulkCustomFieldOptionCreateRequestSchema
+>
+
+export const CustomFieldOptionUpdateSchema = Type.Object(
+  {
+    disabled: Type.Optional(Type.Boolean({ description: 'Whether the option is disabled.' })),
+    id: Type.String({ description: 'The ID of the custom field option.' }),
+    value: Type.Optional(Type.String({ description: 'The value of the custom field option.' })),
+  },
+  {
+    ref: 'CustomFieldOptionUpdate',
+    additionalProperties: false,
+    description: 'Details of a custom field option for a context.',
+  },
+)
+
+export type CustomFieldOptionUpdate = Static<typeof CustomFieldOptionUpdateSchema>
+
+export const BulkCustomFieldOptionUpdateRequestSchema = Type.Object(
+  {
+    options: Type.Optional(
+      Type.Array(CustomFieldOptionUpdateSchema, {
+        description: 'Details of the options to update.',
+      }),
+    ),
+  },
+  {
+    ref: 'BulkCustomFieldOptionUpdateRequest',
+    additionalProperties: false,
+    description: 'Details of the options to update for a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type BulkCustomFieldOptionUpdateRequest = Static<
+  typeof BulkCustomFieldOptionUpdateRequestSchema
+>
+
+export const BulkIssueIsWatchingSchema = Type.Object(
+  {
+    issuesIsWatching: Type.Optional(
+      Type.Record(Type.String(), Type.Boolean({ readOnly: true }), {
+        description: 'The map of issue ID to boolean watch status.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'BulkIssueIsWatching',
+    additionalProperties: false,
+    description: 'A container for the watch status of a list of issues.',
+  },
+)
+
+export type BulkIssueIsWatching = Static<typeof BulkIssueIsWatchingSchema>
+
+export const IssueFilterForBulkPropertySetSchema = Type.Object(
+  {
+    currentValue: Type.Optional(
+      Type.Any({ description: 'The value of properties to perform the bulk operation on.' }),
+    ),
+    entityIds: Type.Optional(
+      Type.Array(Type.Integer(), {
+        uniqueItems: true,
+        description: 'List of issues to perform the bulk operation on.',
+      }),
+    ),
+    hasProperty: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the bulk operation occurs only when the property is present on or absent from an issue.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssueFilterForBulkPropertySet',
+    additionalProperties: false,
+    description: 'Bulk operation filter details.',
+  },
+)
+
+export type IssueFilterForBulkPropertySet = Static<typeof IssueFilterForBulkPropertySetSchema>
+
+export const BulkIssuePropertyUpdateRequestSchema = Type.Object(
+  {
+    expression: Type.Optional(
+      Type.String({
+        description:
+          'EXPERIMENTAL. The Jira expression to calculate the value of the property. The value of the expression must be an object that can be converted to JSON, such as a number, boolean, string, list, or map. The context variables available to the expression are `issue` and `user`. Issues for which the expression returns a value whose JSON representation is longer than 32768 characters are ignored.',
+      }),
+    ),
+    filter: Type.Optional(IssueFilterForBulkPropertySetSchema),
+    value: Type.Optional(
+      Type.Any({
+        description:
+          'The value of the property. The value must be a [valid](https://tools.ietf.org/html/rfc4627), non-empty JSON blob. The maximum length is 32768 characters.',
+      }),
+    ),
+  },
+  {
+    ref: 'BulkIssuePropertyUpdateRequest',
+    additionalProperties: false,
+    description: 'Bulk issue property update request details.',
+  },
+)
+
+export type BulkIssuePropertyUpdateRequest = Static<typeof BulkIssuePropertyUpdateRequestSchema>
+
+export const ErrorCollectionSchema = Type.Object(
+  {
+    errorMessages: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The list of error messages produced by this operation. For example, "input parameter \'key\' must be provided"',
+      }),
+    ),
+    errors: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'The list of errors by parameter returned by the operation. For example,"projectKey": "Project keys must start with an uppercase letter, followed by one or more uppercase alphanumeric characters."',
+      }),
+    ),
+    status: Type.Optional(Type.Integer()),
+  },
+  {
+    ref: 'ErrorCollection',
+    additionalProperties: false,
+    description: 'Error messages from an operation.',
+  },
+)
+
+export type ErrorCollection = Static<typeof ErrorCollectionSchema>
+
+export const BulkOperationErrorResultSchema = Type.Object(
+  {
+    elementErrors: Type.Optional(ErrorCollectionSchema),
+    failedElementNumber: Type.Optional(Type.Integer()),
+    status: Type.Optional(Type.Integer()),
+  },
+  { ref: 'BulkOperationErrorResult', additionalProperties: false },
+)
+
+export type BulkOperationErrorResult = Static<typeof BulkOperationErrorResultSchema>
+
+export const BulkProjectPermissionGrantsSchema = Type.Object(
+  {
+    issues: Type.Array(Type.Integer(), {
+      uniqueItems: true,
+      description: 'IDs of the issues the user has the permission for.',
+    }),
+    permission: Type.String({ description: 'A project permission,' }),
+    projects: Type.Array(Type.Integer(), {
+      uniqueItems: true,
+      description: 'IDs of the projects the user has the permission for.',
+    }),
+  },
+  {
+    ref: 'BulkProjectPermissionGrants',
+    additionalProperties: false,
+    description:
+      'List of project permissions and the projects and issues those permissions grant access to.',
+  },
+)
+
+export type BulkProjectPermissionGrants = Static<typeof BulkProjectPermissionGrantsSchema>
+
+export const BulkPermissionGrantsSchema = Type.Object(
+  {
+    globalPermissions: Type.Array(Type.String(), {
+      uniqueItems: true,
+      description: 'List of permissions granted to the user.',
+    }),
+    projectPermissions: Type.Array(BulkProjectPermissionGrantsSchema, {
+      uniqueItems: true,
+      description:
+        'List of project permissions and the projects and issues those permissions provide access to.',
+    }),
+  },
+  {
+    ref: 'BulkPermissionGrants',
+    additionalProperties: false,
+    description: 'Details of global and project permissions granted to the user.',
+  },
+)
+
+export type BulkPermissionGrants = Static<typeof BulkPermissionGrantsSchema>
+
+export const BulkProjectPermissionsSchema = Type.Object(
+  {
+    issues: Type.Optional(
+      Type.Array(Type.Integer(), { uniqueItems: true, description: 'List of issue IDs.' }),
+    ),
+    permissions: Type.Array(Type.String(), {
+      uniqueItems: true,
+      description: 'List of project permissions.',
+    }),
+    projects: Type.Optional(
+      Type.Array(Type.Integer(), { uniqueItems: true, description: 'List of project IDs.' }),
+    ),
+  },
+  {
+    ref: 'BulkProjectPermissions',
+    additionalProperties: false,
+    description: 'Details of project permissions and associated issues and projects to look up.',
+  },
+)
+
+export type BulkProjectPermissions = Static<typeof BulkProjectPermissionsSchema>
+
+export const BulkPermissionsRequestBeanSchema = Type.Object(
+  {
+    accountId: Type.Optional(Type.String({ description: 'The account ID of a user.' })),
+    globalPermissions: Type.Optional(
+      Type.Array(Type.String(), {
+        uniqueItems: true,
+        description: 'Global permissions to look up.',
+      }),
+    ),
+    projectPermissions: Type.Optional(
+      Type.Array(BulkProjectPermissionsSchema, {
+        uniqueItems: true,
+        description: 'Project permissions with associated projects and issues to look up.',
+      }),
+    ),
+  },
+  {
+    ref: 'BulkPermissionsRequestBean',
+    additionalProperties: false,
+    description:
+      'Details of global permissions to look up and project permissions with associated projects and issues to look up.',
+  },
+)
+
+export type BulkPermissionsRequestBean = Static<typeof BulkPermissionsRequestBeanSchema>
+
+export const ChangeDetailsSchema = Type.Object(
+  {
+    field: Type.Optional(
+      Type.String({ description: 'The name of the field changed.', readOnly: true }),
+    ),
+    fieldId: Type.Optional(
+      Type.String({ description: 'The ID of the field changed.', readOnly: true }),
+    ),
+    fieldtype: Type.Optional(
+      Type.String({ description: 'The type of the field changed.', readOnly: true }),
+    ),
+    from: Type.Optional(
+      Type.String({ description: 'The details of the original value.', readOnly: true }),
+    ),
+    fromString: Type.Optional(
+      Type.String({
+        description: 'The details of the original value as a string.',
+        readOnly: true,
+      }),
+    ),
+    to: Type.Optional(
+      Type.String({ description: 'The details of the new value.', readOnly: true }),
+    ),
+  },
+  { ref: 'ChangeDetails', additionalProperties: false, description: 'A change item.' },
+)
+
+export type ChangeDetails = Static<typeof ChangeDetailsSchema>
+
+export const ChangeFilterOwnerSchema = Type.Object(
+  { accountId: Type.String({ description: 'The account ID of the new owner.' }) },
+  {
+    ref: 'ChangeFilterOwner',
+    additionalProperties: false,
+    description: 'The account ID of the new owner.',
+    writeOnly: true,
+  },
+)
+
+export type ChangeFilterOwner = Static<typeof ChangeFilterOwnerSchema>
+
+export const EntityPropertySchema = Type.Object(
+  {
+    key: Type.Optional(
+      Type.String({ description: 'The key of the property. Required on create and update.' }),
+    ),
+    value: Type.Optional(
+      Type.Any({ description: 'The value of the property. Required on create and update.' }),
+    ),
+  },
+  {
+    ref: 'EntityProperty',
+    additionalProperties: false,
+    description:
+      'An entity property, for more information see [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).',
+  },
+)
+
+export type EntityProperty = Static<typeof EntityPropertySchema>
+
+export const ChangedWorklogSchema = Type.Object(
+  {
+    properties: Type.Optional(
+      Type.Array(EntityPropertySchema, {
+        description: 'Details of properties associated with the change.',
+        readOnly: true,
+      }),
+    ),
+    updatedTime: Type.Optional(
+      Type.Integer({ description: 'The datetime of the change.', readOnly: true }),
+    ),
+    worklogId: Type.Optional(
+      Type.Integer({ description: 'The ID of the worklog.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ChangedWorklog',
+    additionalProperties: false,
+    description: 'Details of a changed worklog.',
+  },
+)
+
+export type ChangedWorklog = Static<typeof ChangedWorklogSchema>
+
+export const ChangedWorklogsSchema = Type.Object(
+  {
+    lastPage: Type.Optional(Type.Boolean()),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the next list of changed worklogs.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of this changed worklogs list.',
+        readOnly: true,
+      }),
+    ),
+    since: Type.Optional(
+      Type.Integer({
+        description: 'The datetime of the first worklog item in the list.',
+        readOnly: true,
+      }),
+    ),
+    until: Type.Optional(
+      Type.Integer({
+        description: 'The datetime of the last worklog item in the list.',
+        readOnly: true,
+      }),
+    ),
+    values: Type.Optional(
+      Type.Array(ChangedWorklogSchema, { description: 'Changed worklog list.', readOnly: true }),
+    ),
+  },
+  { ref: 'ChangedWorklogs', additionalProperties: false, description: 'List of changed worklogs.' },
+)
+
+export type ChangedWorklogs = Static<typeof ChangedWorklogsSchema>
+
+export const HistoryMetadataParticipantSchema = Type.Object(
+  {
+    avatarUrl: Type.Optional(
+      Type.String({
+        description:
+          'The URL to an avatar for the user or system associated with a history record.',
+      }),
+    ),
+    displayName: Type.Optional(
+      Type.String({
+        description: 'The display name of the user or system associated with a history record.',
+      }),
+    ),
+    displayNameKey: Type.Optional(
+      Type.String({
+        description:
+          'The key of the display name of the user or system associated with a history record.',
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description: 'The ID of the user or system associated with a history record.',
+      }),
+    ),
+    type: Type.Optional(
+      Type.String({
+        description: 'The type of the user or system associated with a history record.',
+      }),
+    ),
+    url: Type.Optional(
+      Type.String({
+        description: 'The URL of the user or system associated with a history record.',
+      }),
+    ),
+  },
+  {
+    ref: 'HistoryMetadataParticipant',
+    description: 'Details of user or system associated with a issue history metadata item.',
+  },
+)
+
+export type HistoryMetadataParticipant = Static<typeof HistoryMetadataParticipantSchema>
+
+export const HistoryMetadataSchema = Type.Object(
+  {
+    activityDescription: Type.Optional(
+      Type.String({ description: 'The activity described in the history record.' }),
+    ),
+    activityDescriptionKey: Type.Optional(
+      Type.String({ description: 'The key of the activity described in the history record.' }),
+    ),
+    actor: Type.Optional(HistoryMetadataParticipantSchema),
+    cause: Type.Optional(HistoryMetadataParticipantSchema),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the history record.' }),
+    ),
+    descriptionKey: Type.Optional(
+      Type.String({ description: 'The description key of the history record.' }),
+    ),
+    emailDescription: Type.Optional(
+      Type.String({
+        description: 'The description of the email address associated the history record.',
+      }),
+    ),
+    emailDescriptionKey: Type.Optional(
+      Type.String({
+        description: 'The description key of the email address associated the history record.',
+      }),
+    ),
+    extraData: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description: 'Additional arbitrary information about the history record.',
+      }),
+    ),
+    generator: Type.Optional(HistoryMetadataParticipantSchema),
+    type: Type.Optional(Type.String({ description: 'The type of the history record.' })),
+  },
+  { ref: 'HistoryMetadata', description: 'Details of issue history metadata.' },
+)
+
+export type HistoryMetadata = Static<typeof HistoryMetadataSchema>
+
+export const ChangelogSchema = Type.Object(
+  {
+    author: Type.Optional(UserDetailsSchema),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date on which the change took place.',
+        readOnly: true,
+      }),
+    ),
+    historyMetadata: Type.Optional(HistoryMetadataSchema),
+    id: Type.Optional(Type.String({ description: 'The ID of the changelog.', readOnly: true })),
+    items: Type.Optional(
+      Type.Array(ChangeDetailsSchema, {
+        description: 'The list of items changed.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Changelog', additionalProperties: false, description: 'A changelog.' },
+)
+
+export type Changelog = Static<typeof ChangelogSchema>
+
+export const ColumnItemSchema = Type.Object(
+  {
+    label: Type.Optional(Type.String({ description: 'The issue navigator column label.' })),
+    value: Type.Optional(Type.String({ description: 'The issue navigator column value.' })),
+  },
+  {
+    ref: 'ColumnItem',
+    additionalProperties: false,
+    description: 'Details of an issue navigator column item.',
+  },
+)
+
+export type ColumnItem = Static<typeof ColumnItemSchema>
+
+export const VisibilitySchema = Type.Object(
+  {
+    identifier: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The ID of the group or the name of the role that visibility of this item is restricted to.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    type: Type.Optional(
+      Type.Union([Type.Literal('group'), Type.Literal('role')], {
+        description: 'Whether visibility of this item is restricted to a group or role.',
+      }),
+    ),
+    value: Type.Optional(
+      Type.String({
+        description:
+          'The name of the group or role that visibility of this item is restricted to. Please note that the name of a group is mutable, to reliably identify a group use `identifier`.',
+      }),
+    ),
+  },
+  { ref: 'Visibility', description: 'The group or role to which this item is visible.' },
+)
+
+export type Visibility = Static<typeof VisibilitySchema>
+
+export const CommentSchema = Type.Object(
+  {
+    author: Type.Optional(UserDetailsSchema),
+    body: Type.Optional(
+      Type.Any({
+        description:
+          'The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/).',
+      }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date and time at which the comment was created.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the comment.', readOnly: true })),
+    jsdAuthorCanSeeRequest: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the comment was added from an email sent by a person who is not part of the issue. See [Allow external emails to be added as comments on issues](https://support.atlassian.com/jira-service-management-cloud/docs/allow-external-emails-to-be-added-as-comments-on-issues/)for information on setting up this feature.',
+        readOnly: true,
+      }),
+    ),
+    jsdPublic: Type.Optional(
+      Type.Boolean({
+        description:
+          "Whether the comment is visible in Jira Service Desk. Defaults to true when comments are created in the Jira Cloud Platform. This includes when the site doesn't use Jira Service Desk or the project isn't a Jira Service Desk project and, therefore, there is no Jira Service Desk for the issue to be visible on. To create a comment with its visibility in Jira Service Desk set to false, use the Jira Service Desk REST API [Create request comment](https://developer.atlassian.com/cloud/jira/service-desk/rest/#api-rest-servicedeskapi-request-issueIdOrKey-comment-post) operation.",
+        readOnly: true,
+      }),
+    ),
+    properties: Type.Optional(
+      Type.Array(EntityPropertySchema, {
+        description: 'A list of comment properties. Optional on create and update.',
+      }),
+    ),
+    renderedBody: Type.Optional(
+      Type.String({ description: 'The rendered version of the comment.', readOnly: true }),
+    ),
+    self: Type.Optional(Type.String({ description: 'The URL of the comment.', readOnly: true })),
+    updateAuthor: Type.Optional(UserDetailsSchema),
+    updated: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date and time at which the comment was updated last.',
+        readOnly: true,
+      }),
+    ),
+    visibility: Type.Optional(VisibilitySchema),
+  },
+  { ref: 'Comment', description: 'A comment.' },
+)
+
+export type Comment = Static<typeof CommentSchema>
+
+export const ComponentIssuesCountSchema = Type.Object(
+  {
+    issueCount: Type.Optional(
+      Type.Integer({ description: 'The count of issues assigned to a component.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL for this count of issues for a component.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ComponentIssuesCount',
+    additionalProperties: false,
+    description: 'Count of issues assigned to a component.',
+  },
+)
+
+export type ComponentIssuesCount = Static<typeof ComponentIssuesCountSchema>
+
+export const ComponentWithIssueCountSchema = Type.Object(
+  {
+    assignee: Type.Optional(UserSchema),
+    assigneeType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('PROJECT_DEFAULT'),
+          Type.Literal('COMPONENT_LEAD'),
+          Type.Literal('PROJECT_LEAD'),
+          Type.Literal('UNASSIGNED'),
+        ],
+        {
+          description:
+            'The nominal user type used to determine the assignee for issues created with this component. See `realAssigneeType` for details on how the type of the user, and hence the user, assigned to issues is determined. Takes the following values:\n\n *  `PROJECT_LEAD` the assignee to any issues created with this component is nominally the lead for the project the component is in.\n *  `COMPONENT_LEAD` the assignee to any issues created with this component is nominally the lead for the component.\n *  `UNASSIGNED` an assignee is not set for issues created with this component.\n *  `PROJECT_DEFAULT` the assignee to any issues created with this component is nominally the default assignee for the project that the component is in.',
+          readOnly: true,
+        },
+      ),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description for the component.', readOnly: true }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The unique identifier for the component.', readOnly: true }),
+    ),
+    isAssigneeTypeValid: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether a user is associated with `assigneeType`. For example, if the `assigneeType` is set to `COMPONENT_LEAD` but the component lead is not set, then `false` is returned.',
+        readOnly: true,
+      }),
+    ),
+    issueCount: Type.Optional(
+      Type.Integer({ description: 'Count of issues for the component.', readOnly: true }),
+    ),
+    lead: Type.Optional(UserSchema),
+    name: Type.Optional(
+      Type.String({ description: 'The name for the component.', readOnly: true }),
+    ),
+    project: Type.Optional(
+      Type.String({
+        description: 'The key of the project to which the component is assigned.',
+        readOnly: true,
+      }),
+    ),
+    projectId: Type.Optional(Type.Integer({ description: 'Not used.', readOnly: true })),
+    realAssignee: Type.Optional(UserSchema),
+    realAssigneeType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('PROJECT_DEFAULT'),
+          Type.Literal('COMPONENT_LEAD'),
+          Type.Literal('PROJECT_LEAD'),
+          Type.Literal('UNASSIGNED'),
+        ],
+        {
+          description:
+            'The type of the assignee that is assigned to issues created with this component, when an assignee cannot be set from the `assigneeType`. For example, `assigneeType` is set to `COMPONENT_LEAD` but no component lead is set. This property is set to one of the following values:\n\n *  `PROJECT_LEAD` when `assigneeType` is `PROJECT_LEAD` and the project lead has permission to be assigned issues in the project that the component is in.\n *  `COMPONENT_LEAD` when `assignee`Type is `COMPONENT_LEAD` and the component lead has permission to be assigned issues in the project that the component is in.\n *  `UNASSIGNED` when `assigneeType` is `UNASSIGNED` and Jira is configured to allow unassigned issues.\n *  `PROJECT_DEFAULT` when none of the preceding cases are true.',
+          readOnly: true,
+        },
+      ),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL for this count of the issues contained in the component.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ComponentWithIssueCount',
+    additionalProperties: false,
+    description: 'Details about a component with a count of the issues it contains.',
+  },
+)
+
+export type ComponentWithIssueCount = Static<typeof ComponentWithIssueCountSchema>
+
+export const JqlQueryFieldEntityPropertySchema = Type.Object(
+  {
+    entity: Type.String({
+      description: 'The object on which the property is set.',
+      examples: ['issue'],
+    }),
+    key: Type.String({ description: 'The key of the property.', examples: ['stats'] }),
+    path: Type.String({
+      description: 'The path in the property value to query.',
+      examples: ['comments.count'],
+    }),
+    type: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('number'),
+          Type.Literal('string'),
+          Type.Literal('text'),
+          Type.Literal('date'),
+          Type.Literal('user'),
+        ],
+        {
+          description:
+            'The type of the property value extraction. Not available if the extraction for the property is not registered on the instance with the [Entity property](https://developer.atlassian.com/cloud/jira/platform/modules/entity-property/) module.',
+          examples: ['number'],
+        },
+      ),
+    ),
+  },
+  { ref: 'JqlQueryFieldEntityProperty', description: 'Details of an entity property.' },
+)
+
+export type JqlQueryFieldEntityProperty = Static<typeof JqlQueryFieldEntityPropertySchema>
+
+export const JqlQueryFieldSchema = Type.Object(
+  {
+    encodedName: Type.Optional(
+      Type.String({
+        description: 'The encoded name of the field, which can be used directly in a JQL query.',
+      }),
+    ),
+    name: Type.String({ description: 'The name of the field.' }),
+    property: Type.Optional(
+      Type.Array(JqlQueryFieldEntityPropertySchema, {
+        description:
+          'When the field refers to a value in an entity property, details of the entity property value.',
+      }),
+    ),
+  },
+  {
+    ref: 'JqlQueryField',
+    additionalProperties: false,
+    description:
+      'A field used in a JQL query. See [Advanced searching - fields reference](https://confluence.atlassian.com/x/dAiiLQ) for more information about fields in JQL queries.',
+  },
+)
+
+export type JqlQueryField = Static<typeof JqlQueryFieldSchema>
+
+export const ValueOperandSchema = Type.Object(
+  {
+    encodedValue: Type.Optional(
+      Type.String({ description: 'Encoded value, which can be used directly in a JQL query.' }),
+    ),
+    value: Type.String({ description: 'The operand value.' }),
+  },
+  { ref: 'ValueOperand', description: 'An operand that is a user-provided value.' },
+)
+
+export type ValueOperand = Static<typeof ValueOperandSchema>
+
+export const FunctionOperandSchema = Type.Object(
+  {
+    arguments: Type.Array(Type.String(), { description: 'The list of function arguments.' }),
+    encodedOperand: Type.Optional(
+      Type.String({ description: 'Encoded operand, which can be used directly in a JQL query.' }),
+    ),
+    function: Type.String({ description: 'The name of the function.' }),
+  },
+  {
+    ref: 'FunctionOperand',
+    description:
+      'An operand that is a function. See [Advanced searching - functions reference](https://confluence.atlassian.com/x/dwiiLQ) for more information about JQL functions.',
+  },
+)
+
+export type FunctionOperand = Static<typeof FunctionOperandSchema>
+
+export const KeywordOperandSchema = Type.Object(
+  { keyword: Type.Literal('empty', { description: 'The keyword that is the operand value.' }) },
+  {
+    ref: 'KeywordOperand',
+    description:
+      'An operand that is a JQL keyword. See [Advanced searching - keywords reference](https://confluence.atlassian.com/jiracorecloud/advanced-searching-keywords-reference-765593717.html#Advancedsearching-keywordsreference-EMPTYEMPTY) for more information about operand keywords.',
+  },
+)
+
+export type KeywordOperand = Static<typeof KeywordOperandSchema>
+
+export const JqlQueryUnitaryOperandSchema = Type.Union(
+  [ValueOperandSchema, FunctionOperandSchema, KeywordOperandSchema],
+  { ref: 'JqlQueryUnitaryOperand', description: 'An operand that can be part of a list operand.' },
+)
+
+export type JqlQueryUnitaryOperand = Static<typeof JqlQueryUnitaryOperandSchema>
+
+export const ListOperandSchema = Type.Object(
+  {
+    encodedOperand: Type.Optional(
+      Type.String({ description: 'Encoded operand, which can be used directly in a JQL query.' }),
+    ),
+    values: Type.Array(JqlQueryUnitaryOperandSchema, {
+      description: 'The list of operand values.',
+    }),
+  },
+  { ref: 'ListOperand', description: 'An operand that is a list of values.' },
+)
+
+export type ListOperand = Static<typeof ListOperandSchema>
+
+export const JqlQueryClauseOperandSchema = Type.Union(
+  [ListOperandSchema, ValueOperandSchema, FunctionOperandSchema, KeywordOperandSchema],
+  { ref: 'JqlQueryClauseOperand', description: 'Details of an operand in a JQL clause.' },
+)
+
+export type JqlQueryClauseOperand = Static<typeof JqlQueryClauseOperandSchema>
+
+export const FieldValueClauseSchema = Type.Object(
+  {
+    field: JqlQueryFieldSchema,
+    operand: JqlQueryClauseOperandSchema,
+    operator: Type.Union(
+      [
+        Type.Literal('='),
+        Type.Literal('!='),
+        Type.Literal('>'),
+        Type.Literal('<'),
+        Type.Literal('>='),
+        Type.Literal('<='),
+        Type.Literal('in'),
+        Type.Literal('not in'),
+        Type.Literal('~'),
+        Type.Literal('~='),
+        Type.Literal('is'),
+        Type.Literal('is not'),
+      ],
+      { description: 'The operator between the field and operand.' },
+    ),
+  },
+  {
+    ref: 'FieldValueClause',
+    description:
+      'A clause that asserts the current value of a field. For example, `summary ~ test`.',
+  },
+)
+
+export type FieldValueClause = Static<typeof FieldValueClauseSchema>
+
+export const JqlQueryClauseTimePredicateSchema = Type.Object(
+  {
+    operand: JqlQueryClauseOperandSchema,
+    operator: Type.Union(
+      [
+        Type.Literal('before'),
+        Type.Literal('after'),
+        Type.Literal('from'),
+        Type.Literal('to'),
+        Type.Literal('on'),
+        Type.Literal('during'),
+        Type.Literal('by'),
+      ],
+      { description: 'The operator between the field and the operand.' },
+    ),
+  },
+  {
+    ref: 'JqlQueryClauseTimePredicate',
+    description: 'A time predicate for a temporal JQL clause.',
+  },
+)
+
+export type JqlQueryClauseTimePredicate = Static<typeof JqlQueryClauseTimePredicateSchema>
+
+export const FieldWasClauseSchema = Type.Object(
+  {
+    field: JqlQueryFieldSchema,
+    operand: JqlQueryClauseOperandSchema,
+    operator: Type.Union(
+      [
+        Type.Literal('was'),
+        Type.Literal('was in'),
+        Type.Literal('was not in'),
+        Type.Literal('was not'),
+      ],
+      { description: 'The operator between the field and operand.' },
+    ),
+    predicates: Type.Array(JqlQueryClauseTimePredicateSchema, {
+      description: 'The list of time predicates.',
+    }),
+  },
+  {
+    ref: 'FieldWasClause',
+    description:
+      'A clause that asserts a previous value of a field. For example, `status WAS "Resolved" BY currentUser() BEFORE "2019/02/02"`. See [WAS](https://confluence.atlassian.com/x/dgiiLQ#Advancedsearching-operatorsreference-WASWAS) for more information about the WAS operator.',
+  },
+)
+
+export type FieldWasClause = Static<typeof FieldWasClauseSchema>
+
+export const FieldChangedClauseSchema = Type.Object(
+  {
+    field: JqlQueryFieldSchema,
+    operator: Type.Literal('changed', { description: 'The operator applied to the field.' }),
+    predicates: Type.Array(JqlQueryClauseTimePredicateSchema, {
+      description: 'The list of time predicates.',
+    }),
+  },
+  {
+    ref: 'FieldChangedClause',
+    description:
+      'A clause that asserts whether a field was changed. For example, `status CHANGED AFTER startOfMonth(-1M)`.See [CHANGED](https://confluence.atlassian.com/x/dgiiLQ#Advancedsearching-operatorsreference-CHANGEDCHANGED) for more information about the CHANGED operator.',
+  },
+)
+
+export type FieldChangedClause = Static<typeof FieldChangedClauseSchema>
+
+export const CompoundClauseSchema = Type.Cyclic(
+  {
+    JqlQueryClauseSchema: Type.Union(
+      [
+        Type.Ref('CompoundClauseSchema'),
+        FieldValueClauseSchema,
+        FieldWasClauseSchema,
+        FieldChangedClauseSchema,
+      ],
+      { description: 'A JQL query clause.' },
+    ),
+    CompoundClauseSchema: Type.Object(
+      {
+        clauses: Type.Array(Type.Ref('JqlQueryClauseSchema'), {
+          description: 'The list of nested clauses.',
+        }),
+        operator: Type.Union([Type.Literal('and'), Type.Literal('or'), Type.Literal('not')], {
+          description: 'The operator between the clauses.',
+        }),
+      },
+      {
+        description:
+          'A JQL query clause that consists of nested clauses. For example, `(labels in (urgent, blocker) OR lastCommentedBy = currentUser()). Note that, where nesting is not defined, the parser nests JQL clauses based on the operator precedence. For example, "A OR B AND C" is parsed as "(A OR B) AND C". See Setting the precedence of operators for more information about precedence in JQL queries.`',
+      },
+    ),
+  },
+  'CompoundClauseSchema',
+  { ref: 'CompoundClause' },
+)
+
+export type CompoundClause = Static<typeof CompoundClauseSchema>
+
+export const JqlQueryClauseSchema = Type.Cyclic(
+  {
+    CompoundClauseSchema: Type.Object(
+      {
+        clauses: Type.Array(Type.Ref('JqlQueryClauseSchema'), {
+          description: 'The list of nested clauses.',
+        }),
+        operator: Type.Union([Type.Literal('and'), Type.Literal('or'), Type.Literal('not')], {
+          description: 'The operator between the clauses.',
+        }),
+      },
+      {
+        description:
+          'A JQL query clause that consists of nested clauses. For example, `(labels in (urgent, blocker) OR lastCommentedBy = currentUser()). Note that, where nesting is not defined, the parser nests JQL clauses based on the operator precedence. For example, "A OR B AND C" is parsed as "(A OR B) AND C". See Setting the precedence of operators for more information about precedence in JQL queries.`',
+      },
+    ),
+    JqlQueryClauseSchema: Type.Union(
+      [
+        Type.Ref('CompoundClauseSchema'),
+        FieldValueClauseSchema,
+        FieldWasClauseSchema,
+        FieldChangedClauseSchema,
+      ],
+      { description: 'A JQL query clause.' },
+    ),
+  },
+  'JqlQueryClauseSchema',
+  { ref: 'JqlQueryClause' },
+)
+
+export type JqlQueryClause = Static<typeof JqlQueryClauseSchema>
+
+export const TimeTrackingConfigurationSchema = Type.Object(
+  {
+    defaultUnit: Type.Union(
+      [Type.Literal('minute'), Type.Literal('hour'), Type.Literal('day'), Type.Literal('week')],
+      { description: 'The default unit of time applied to logged time.' },
+    ),
+    timeFormat: Type.Union([Type.Literal('pretty'), Type.Literal('days'), Type.Literal('hours')], {
+      description: "The format that will appear on an issue's *Time Spent* field.",
+    }),
+    workingDaysPerWeek: Type.Number({ description: 'The number of days in a working week.' }),
+    workingHoursPerDay: Type.Number({ description: 'The number of hours in a working day.' }),
+  },
+  {
+    ref: 'TimeTrackingConfiguration',
+    additionalProperties: false,
+    description: 'Details of the time tracking configuration.',
+  },
+)
+
+export type TimeTrackingConfiguration = Static<typeof TimeTrackingConfigurationSchema>
+
+export const ConfigurationSchema = Type.Object(
+  {
+    attachmentsEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the ability to add attachments to issues is enabled.',
+        readOnly: true,
+      }),
+    ),
+    issueLinkingEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the ability to link issues is enabled.',
+        readOnly: true,
+      }),
+    ),
+    subTasksEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the ability to create subtasks for issues is enabled.',
+        readOnly: true,
+      }),
+    ),
+    timeTrackingConfiguration: Type.Optional(TimeTrackingConfigurationSchema),
+    timeTrackingEnabled: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the ability to track time is enabled. This property is deprecated.',
+        readOnly: true,
+      }),
+    ),
+    unassignedIssuesAllowed: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the ability to create unassigned issues is enabled. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.',
+        readOnly: true,
+      }),
+    ),
+    votingEnabled: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the ability for users to vote on issues is enabled. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.',
+        readOnly: true,
+      }),
+    ),
+    watchingEnabled: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the ability for users to watch issues is enabled. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'Configuration',
+    additionalProperties: false,
+    description: 'Details about the configuration of Jira.',
+  },
+)
+
+export type Configuration = Static<typeof ConfigurationSchema>
+
+export const ConnectCustomFieldValueSchema = Type.Object(
+  {
+    _type: Type.Union(
+      [
+        Type.Literal('StringIssueField'),
+        Type.Literal('NumberIssueField'),
+        Type.Literal('RichTextIssueField'),
+        Type.Literal('SingleSelectIssueField'),
+        Type.Literal('MultiSelectIssueField'),
+        Type.Literal('TextIssueField'),
+      ],
+      { description: 'The type of custom field.', writeOnly: true },
+    ),
+    fieldID: Type.Integer({ description: 'The custom field ID.', writeOnly: true }),
+    issueID: Type.Integer({ description: 'The issue ID.', writeOnly: true }),
+    number: Type.Optional(
+      Type.Number({
+        description: 'The value of number type custom field when `_type` is `NumberIssueField`.',
+      }),
+    ),
+    optionID: Type.Optional(
+      Type.String({
+        description:
+          'The value of single select and multiselect custom field type when `_type` is `SingleSelectIssueField` or `MultiSelectIssueField`.',
+      }),
+    ),
+    richText: Type.Optional(
+      Type.String({
+        description:
+          'The value of richText type custom field when `_type` is `RichTextIssueField`.',
+      }),
+    ),
+    string: Type.Optional(
+      Type.String({
+        description: 'The value of string type custom field when `_type` is `StringIssueField`.',
+      }),
+    ),
+    text: Type.Optional(
+      Type.String({
+        description: 'The value of of text custom field type when `_type` is `TextIssueField`.',
+      }),
+    ),
+  },
+  {
+    ref: 'ConnectCustomFieldValue',
+    description: 'A list of custom field details.',
+    writeOnly: true,
+  },
+)
+
+export type ConnectCustomFieldValue = Static<typeof ConnectCustomFieldValueSchema>
+
+export const ConnectCustomFieldValuesSchema = Type.Object(
+  {
+    updateValueList: Type.Optional(
+      Type.Array(ConnectCustomFieldValueSchema, {
+        description: 'The list of custom field update details.',
+      }),
+    ),
+  },
+  {
+    ref: 'ConnectCustomFieldValues',
+    additionalProperties: false,
+    description: 'Details of updates for a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type ConnectCustomFieldValues = Static<typeof ConnectCustomFieldValuesSchema>
+
+export const ConnectModuleSchema = Type.Object(
+  {},
+  {
+    ref: 'ConnectModule',
+    description:
+      'A [Connect module](https://developer.atlassian.com/cloud/jira/platform/about-jira-modules/) in the same format as in the\n[app descriptor](https://developer.atlassian.com/cloud/jira/platform/app-descriptor/).',
+    examples: [
+      {
+        description: { value: 'field with team' },
+        extractions: [{ name: 'categoryName', path: 'category', type: 'text' }],
+        key: 'team-field',
+        name: { value: 'Team' },
+        type: 'single_select',
+      },
+    ],
+  },
+)
+
+export type ConnectModule = Static<typeof ConnectModuleSchema>
+
+export const ConnectModulesSchema = Type.Object(
+  {
+    modules: Type.Array(ConnectModuleSchema, {
+      description:
+        'A list of app modules in the same format as the `modules` property in the\n[app descriptor](https://developer.atlassian.com/cloud/jira/platform/app-descriptor/).',
+    }),
+  },
+  {
+    ref: 'ConnectModules',
+    examples: [
+      {
+        jiraEntityProperties: [
+          {
+            entityType: 'issue',
+            key: 'dynamic-attachment-entity-property',
+            keyConfigurations: [
+              {
+                extractions: [
+                  { alias: 'attachmentExtension', objectName: 'extension', type: 'text' },
+                ],
+                propertyKey: 'attachment',
+              },
+            ],
+            name: { value: 'Attachment Index Document' },
+          },
+        ],
+        jiraIssueFields: [
+          {
+            description: { value: 'A dynamically added single-select field' },
+            extractions: [{ name: 'categoryName', path: 'category', type: 'text' }],
+            key: 'dynamic-select-field',
+            name: { value: 'Dynamic single select' },
+            type: 'single_select',
+          },
+        ],
+      },
+    ],
+  },
+)
+
+export type ConnectModules = Static<typeof ConnectModulesSchema>
+
+export const RuleConfigurationSchema = Type.Object(
+  {
+    disabled: Type.Optional(
+      Type.Boolean({ description: 'EXPERIMENTAL: Whether the rule is disabled.', default: false }),
+    ),
+    tag: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description:
+          'EXPERIMENTAL: A tag used to filter rules in [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).',
+      }),
+    ),
+    value: Type.String({
+      description:
+        'Configuration of the rule, as it is stored by the Connect app on the rule configuration page.',
+    }),
+  },
+  { ref: 'RuleConfiguration', additionalProperties: false, description: 'A rule configuration.' },
+)
+
+export type RuleConfiguration = Static<typeof RuleConfigurationSchema>
+
+export const WorkflowTransitionSchema = Type.Object(
+  {
+    id: Type.Integer({ description: 'The transition ID.' }),
+    name: Type.String({ description: 'The transition name.' }),
+  },
+  { ref: 'WorkflowTransition', additionalProperties: false, description: 'A workflow transition.' },
+)
+
+export type WorkflowTransition = Static<typeof WorkflowTransitionSchema>
+
+export const ConnectWorkflowTransitionRuleSchema = Type.Object(
+  {
+    configuration: RuleConfigurationSchema,
+    id: Type.String({ description: 'The ID of the transition rule.' }),
+    key: Type.String({
+      description: 'The key of the rule, as defined in the Connect app descriptor.',
+      readOnly: true,
+    }),
+    transition: Type.Optional(WorkflowTransitionSchema),
+  },
+  {
+    ref: 'ConnectWorkflowTransitionRule',
+    additionalProperties: false,
+    description: 'A workflow transition rule.',
+  },
+)
+
+export type ConnectWorkflowTransitionRule = Static<typeof ConnectWorkflowTransitionRuleSchema>
+
+export const ProjectFeatureSchema = Type.Object(
+  {
+    feature: Type.Optional(Type.String({ description: 'The key of the feature.' })),
+    imageUri: Type.Optional(
+      Type.String({ description: 'URI for the image representing the feature.' }),
+    ),
+    localisedDescription: Type.Optional(
+      Type.String({ description: 'Localized display description for the feature.' }),
+    ),
+    localisedName: Type.Optional(
+      Type.String({ description: 'Localized display name for the feature.' }),
+    ),
+    prerequisites: Type.Optional(
+      Type.Array(Type.String(), {
+        description: 'List of keys of the features required to enable the feature.',
+      }),
+    ),
+    projectId: Type.Optional(Type.Integer({ description: 'The ID of the project.' })),
+    state: Type.Optional(
+      Type.Union([Type.Literal('ENABLED'), Type.Literal('DISABLED'), Type.Literal('COMING_SOON')], {
+        description:
+          'The state of the feature. When updating the state of a feature, only ENABLED and DISABLED are supported. Responses can contain all values',
+      }),
+    ),
+    toggleLocked: Type.Optional(
+      Type.Boolean({ description: 'Whether the state of the feature can be updated.' }),
+    ),
+  },
+  {
+    ref: 'ProjectFeature',
+    additionalProperties: false,
+    description: 'Details of a project feature.',
+  },
+)
+
+export type ProjectFeature = Static<typeof ProjectFeatureSchema>
+
+export const ContainerForProjectFeaturesSchema = Type.Object(
+  {
+    features: Type.Optional(
+      Type.Array(ProjectFeatureSchema, { description: 'The project features.' }),
+    ),
+  },
+  {
+    ref: 'ContainerForProjectFeatures',
+    additionalProperties: false,
+    description: 'The list of features on a project.',
+  },
+)
+
+export type ContainerForProjectFeatures = Static<typeof ContainerForProjectFeaturesSchema>
+
+export const RegisteredWebhookSchema = Type.Object(
+  {
+    createdWebhookId: Type.Optional(
+      Type.Integer({ description: 'The ID of the webhook. Returned if the webhook is created.' }),
+    ),
+    errors: Type.Optional(
+      Type.Array(
+        Type.String({ description: 'Error messages specifying why the webhook creation failed.' }),
+        { description: 'Error messages specifying why the webhook creation failed.' },
+      ),
+    ),
+  },
+  {
+    ref: 'RegisteredWebhook',
+    additionalProperties: false,
+    description:
+      "ID of a registered webhook or error messages explaining why a webhook wasn't registered.",
+  },
+)
+
+export type RegisteredWebhook = Static<typeof RegisteredWebhookSchema>
+
+export const ContainerForRegisteredWebhooksSchema = Type.Object(
+  {
+    webhookRegistrationResult: Type.Optional(
+      Type.Array(RegisteredWebhookSchema, { description: 'A list of registered webhooks.' }),
+    ),
+  },
+  {
+    ref: 'ContainerForRegisteredWebhooks',
+    additionalProperties: false,
+    description:
+      'Container for a list of registered webhooks. Webhook details are returned in the same order as the request.',
+  },
+)
+
+export type ContainerForRegisteredWebhooks = Static<typeof ContainerForRegisteredWebhooksSchema>
+
+export const ContainerForWebhookIDsSchema = Type.Object(
+  {
+    webhookIds: Type.Array(Type.Integer({ description: 'A list of webhook IDs.' }), {
+      description: 'A list of webhook IDs.',
+    }),
+  },
+  {
+    ref: 'ContainerForWebhookIDs',
+    additionalProperties: false,
+    description: 'Container for a list of webhook IDs.',
+  },
+)
+
+export type ContainerForWebhookIDs = Static<typeof ContainerForWebhookIDsSchema>
+
+export const UpdatedProjectCategorySchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The name of the project category.', readOnly: true }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the project category.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The description of the project category.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the project category.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'UpdatedProjectCategory',
+    additionalProperties: false,
+    description: 'A project category.',
+  },
+)
+
+export type UpdatedProjectCategory = Static<typeof UpdatedProjectCategorySchema>
+
+export const ProjectDetailsSchema = Type.Object(
+  {
+    avatarUrls: Type.Optional(AvatarUrlsBeanSchema),
+    id: Type.Optional(Type.String({ description: 'The ID of the project.' })),
+    key: Type.Optional(Type.String({ description: 'The key of the project.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the project.', readOnly: true })),
+    projectCategory: Type.Optional(UpdatedProjectCategorySchema),
+    projectTypeKey: Type.Optional(
+      Type.Union(
+        [Type.Literal('software'), Type.Literal('service_desk'), Type.Literal('business')],
+        {
+          description:
+            'The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes) of the project.',
+          readOnly: true,
+        },
+      ),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the project details.', readOnly: true }),
+    ),
+    simplified: Type.Optional(
+      Type.Boolean({ description: 'Whether or not the project is simplified.', readOnly: true }),
+    ),
+  },
+  { ref: 'ProjectDetails', additionalProperties: false, description: 'Details about a project.' },
+)
+
+export type ProjectDetails = Static<typeof ProjectDetailsSchema>
+
+export const ScopeSchema = Type.Object(
+  {
+    project: Type.Optional(ProjectDetailsSchema),
+    type: Type.Optional(
+      Type.Union([Type.Literal('PROJECT'), Type.Literal('TEMPLATE')], {
+        description: 'The type of scope.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'Scope',
+    description:
+      'The projects the item is associated with. Indicated for items associated with [next-gen projects](https://confluence.atlassian.com/x/loMyO).',
+  },
+)
+
+export type Scope = Static<typeof ScopeSchema>
+
+export const IssueTypeDetailsSchema = Type.Object(
+  {
+    avatarId: Type.Optional(
+      Type.Integer({ description: "The ID of the issue type's avatar.", readOnly: true }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue type.', readOnly: true }),
+    ),
+    entityId: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description: 'Unique ID for next-gen projects.',
+        readOnly: true,
+      }),
+    ),
+    hierarchyLevel: Type.Optional(
+      Type.Integer({ description: 'Hierarchy level of the issue type.', readOnly: true }),
+    ),
+    iconUrl: Type.Optional(
+      Type.String({ description: "The URL of the issue type's avatar.", readOnly: true }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the issue type.', readOnly: true })),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue type.', readOnly: true }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of these issue type details.', readOnly: true }),
+    ),
+    subtask: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this issue type is used to create subtasks.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueTypeDetails',
+    additionalProperties: false,
+    description: 'Details about an issue type.',
+  },
+)
+
+export type IssueTypeDetails = Static<typeof IssueTypeDetailsSchema>
+
+export const WorkflowSchemeSchema = Type.Object(
+  {
+    defaultWorkflow: Type.Optional(
+      Type.String({
+        description:
+          'The name of the default workflow for the workflow scheme. The default workflow has *All Unassigned Issue Types* assigned to it in Jira. If `defaultWorkflow` is not specified when creating a workflow scheme, it is set to *Jira Workflow (jira)*.',
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the workflow scheme.' }),
+    ),
+    draft: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the workflow scheme is a draft or not.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the workflow scheme.', readOnly: true }),
+    ),
+    issueTypeMappings: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'The issue type to workflow mappings, where each mapping is an issue type ID and workflow name pair. Note that an issue type can only be mapped to one workflow in a workflow scheme.',
+      }),
+    ),
+    issueTypes: Type.Optional(
+      Type.Record(Type.String(), IssueTypeDetailsSchema, {
+        description: 'The issue types available in Jira.',
+        readOnly: true,
+      }),
+    ),
+    lastModified: Type.Optional(
+      Type.String({
+        description:
+          'The date-time that the draft workflow scheme was last modified. A modification is a change to the issue type-project mappings only. This property does not apply to non-draft workflows.',
+        readOnly: true,
+      }),
+    ),
+    lastModifiedUser: Type.Optional(UserSchema),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the workflow scheme. The name must be unique. The maximum length is 255 characters. Required when creating a workflow scheme.',
+      }),
+    ),
+    originalDefaultWorkflow: Type.Optional(
+      Type.String({
+        description:
+          'For draft workflow schemes, this property is the name of the default workflow for the original workflow scheme. The default workflow has *All Unassigned Issue Types* assigned to it in Jira.',
+        readOnly: true,
+      }),
+    ),
+    originalIssueTypeMappings: Type.Optional(
+      Type.Record(Type.String(), Type.String({ readOnly: true }), {
+        description:
+          'For draft workflow schemes, this property is the issue type to workflow mappings for the original workflow scheme, where each mapping is an issue type ID and workflow name pair. Note that an issue type can only be mapped to one workflow in a workflow scheme.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(Type.String({ format: 'uri', readOnly: true })),
+    updateDraftIfNeeded: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether to create or update a draft workflow scheme when updating an active workflow scheme. An active workflow scheme is a workflow scheme that is used by at least one project. The following examples show how this property works:\n\n *  Update an active workflow scheme with `updateDraftIfNeeded` set to `true`: If a draft workflow scheme exists, it is updated. Otherwise, a draft workflow scheme is created.\n *  Update an active workflow scheme with `updateDraftIfNeeded` set to `false`: An error is returned, as active workflow schemes cannot be updated.\n *  Update an inactive workflow scheme with `updateDraftIfNeeded` set to `true`: The workflow scheme is updated, as inactive workflow schemes do not require drafts to update.\n\nDefaults to `false`.',
+      }),
+    ),
+  },
+  {
+    ref: 'WorkflowScheme',
+    additionalProperties: false,
+    description: 'Details about a workflow scheme.',
+  },
+)
+
+export type WorkflowScheme = Static<typeof WorkflowSchemeSchema>
+
+export const WorkflowSchemeAssociationsSchema = Type.Object(
+  {
+    projectIds: Type.Array(Type.String(), {
+      description: 'The list of projects that use the workflow scheme.',
+    }),
+    workflowScheme: WorkflowSchemeSchema,
+  },
+  {
+    ref: 'WorkflowSchemeAssociations',
+    additionalProperties: false,
+    description: 'A workflow scheme along with a list of projects that use it.',
+  },
+)
+
+export type WorkflowSchemeAssociations = Static<typeof WorkflowSchemeAssociationsSchema>
+
+export const ContainerOfWorkflowSchemeAssociationsSchema = Type.Object(
+  {
+    values: Type.Array(WorkflowSchemeAssociationsSchema, {
+      description: 'A list of workflow schemes together with projects they are associated with.',
+    }),
+  },
+  {
+    ref: 'ContainerOfWorkflowSchemeAssociations',
+    additionalProperties: false,
+    description:
+      'A container for a list of workflow schemes together with the projects they are associated with.',
+  },
+)
+
+export type ContainerOfWorkflowSchemeAssociations = Static<
+  typeof ContainerOfWorkflowSchemeAssociationsSchema
+>
+
+export const ContextSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the context.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the context.', readOnly: true })),
+    scope: Type.Optional(ScopeSchema),
+  },
+  { ref: 'Context', additionalProperties: false, description: 'A context.' },
+)
+
+export type Context = Static<typeof ContextSchema>
+
+export const ContextForProjectAndIssueTypeSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the custom field context.' }),
+    issueTypeId: Type.String({ description: 'The ID of the issue type.' }),
+    projectId: Type.String({ description: 'The ID of the project.' }),
+  },
+  {
+    ref: 'ContextForProjectAndIssueType',
+    additionalProperties: false,
+    description: 'The project and issue type mapping with a matching custom field context.',
+  },
+)
+
+export type ContextForProjectAndIssueType = Static<typeof ContextForProjectAndIssueTypeSchema>
+
+export const ContextualConfigurationSchema = Type.Object(
+  {
+    configuration: Type.Optional(Type.Any({ description: 'The field configuration.' })),
+    fieldContextId: Type.String({
+      description: 'The ID of the field context the configuration is associated with.',
+      readOnly: true,
+    }),
+    id: Type.String({ description: 'The ID of the configuration.' }),
+    schema: Type.Optional(Type.Any({ description: 'The field value schema.' })),
+  },
+  {
+    ref: 'ContextualConfiguration',
+    additionalProperties: false,
+    description: 'Details of the contextual configuration for a custom field.',
+  },
+)
+
+export type ContextualConfiguration = Static<typeof ContextualConfigurationSchema>
+
+export const JQLQueryWithUnknownUsersSchema = Type.Object(
+  {
+    convertedQuery: Type.Optional(
+      Type.String({
+        description:
+          "The converted query, with accountIDs instead of user identifiers, or 'unknown' for users that could not be found",
+      }),
+    ),
+    originalQuery: Type.Optional(Type.String({ description: 'The original query, for reference' })),
+  },
+  {
+    ref: 'JQLQueryWithUnknownUsers',
+    additionalProperties: false,
+    description: 'JQL queries that contained users that could not be found',
+  },
+)
+
+export type JQLQueryWithUnknownUsers = Static<typeof JQLQueryWithUnknownUsersSchema>
+
+export const ConvertedJQLQueriesSchema = Type.Object(
+  {
+    queriesWithUnknownUsers: Type.Optional(
+      Type.Array(JQLQueryWithUnknownUsersSchema, {
+        description:
+          'List of queries containing user information that could not be mapped to an existing user',
+      }),
+    ),
+    queryStrings: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The list of converted query strings with account IDs in place of user identifiers.',
+      }),
+    ),
+  },
+  {
+    ref: 'ConvertedJQLQueries',
+    additionalProperties: false,
+    description: 'The converted JQL queries.',
+  },
+)
+
+export type ConvertedJQLQueries = Static<typeof ConvertedJQLQueriesSchema>
+
+export const CreateCustomFieldContextSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the context.' })),
+    id: Type.Optional(Type.String({ description: 'The ID of the context.', readOnly: true })),
+    issueTypeIds: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The list of issue types IDs for the context. If the list is empty, the context refers to all issue types.',
+      }),
+    ),
+    name: Type.String({ description: 'The name of the context.' }),
+    projectIds: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The list of project IDs associated with the context. If the list is empty, the context is global.',
+      }),
+    ),
+  },
+  {
+    ref: 'CreateCustomFieldContext',
+    additionalProperties: false,
+    description: 'The details of a created custom field context.',
+  },
+)
+
+export type CreateCustomFieldContext = Static<typeof CreateCustomFieldContextSchema>
+
+export const CreateNotificationSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 4000,
+        description: 'The description of the notification scheme.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      maxLength: 255,
+      description: 'The name of the notification scheme. Must be unique (case-insensitive).',
+      writeOnly: true,
+    }),
+    notificationSchemeEvents: Type.Optional(
+      Type.Array(NotificationSchemeEventDetailsSchema, {
+        description: 'The list of notifications which should be added to the notification scheme.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  { ref: 'CreateNotificationSchemeDetails', description: 'Details of an notification scheme.' },
+)
+
+export type CreateNotificationSchemeDetails = Static<typeof CreateNotificationSchemeDetailsSchema>
+
+export const CreatePriorityDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The description of the priority.',
+        writeOnly: true,
+      }),
+    ),
+    iconUrl: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('/images/icons/priorities/blocker.png'),
+          Type.Literal('/images/icons/priorities/critical.png'),
+          Type.Literal('/images/icons/priorities/high.png'),
+          Type.Literal('/images/icons/priorities/highest.png'),
+          Type.Literal('/images/icons/priorities/low.png'),
+          Type.Literal('/images/icons/priorities/lowest.png'),
+          Type.Literal('/images/icons/priorities/major.png'),
+          Type.Literal('/images/icons/priorities/medium.png'),
+          Type.Literal('/images/icons/priorities/minor.png'),
+          Type.Literal('/images/icons/priorities/trivial.png'),
+        ],
+        {
+          description:
+            'The URL of an icon for the priority. Accepted protocols are HTTP and HTTPS. Built in icons can also be used.',
+          writeOnly: true,
+        },
+      ),
+    ),
+    name: Type.String({
+      maxLength: 60,
+      description: 'The name of the priority. Must be unique.',
+      writeOnly: true,
+    }),
+    statusColor: Type.String({
+      description: 'The status color of the priority in 3-digit or 6-digit hexadecimal format.',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'CreatePriorityDetails', description: 'Details of an issue priority.' },
+)
+
+export type CreatePriorityDetails = Static<typeof CreatePriorityDetailsSchema>
+
+export const CreateProjectDetailsSchema = Type.Object(
+  {
+    assigneeType: Type.Optional(
+      Type.Union([Type.Literal('PROJECT_LEAD'), Type.Literal('UNASSIGNED')], {
+        description: 'The default assignee when creating issues for this project.',
+      }),
+    ),
+    avatarId: Type.Optional(
+      Type.Integer({ description: "An integer value for the project's avatar." }),
+    ),
+    categoryId: Type.Optional(
+      Type.Integer({
+        description:
+          "The ID of the project's category. A complete list of category IDs is found using the [Get all project categories](#api-rest-api-3-projectCategory-get) operation.",
+      }),
+    ),
+    description: Type.Optional(Type.String({ description: 'A brief description of the project.' })),
+    fieldConfigurationScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the field configuration scheme for the project. Use the [Get all field configuration schemes](#api-rest-api-3-fieldconfigurationscheme-get) operation to get a list of field configuration scheme IDs. If you specify the field configuration scheme you cannot specify the project template key.',
+      }),
+    ),
+    issueSecurityScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the issue security scheme for the project, which enables you to control who can and cannot view issues. Use the [Get issue security schemes](#api-rest-api-3-issuesecurityschemes-get) resource to get all issue security scheme IDs.',
+      }),
+    ),
+    issueTypeScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the issue type scheme for the project. Use the [Get all issue type schemes](#api-rest-api-3-issuetypescheme-get) operation to get a list of issue type scheme IDs. If you specify the issue type scheme you cannot specify the project template key.',
+      }),
+    ),
+    issueTypeScreenScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the issue type screen scheme for the project. Use the [Get all issue type screen schemes](#api-rest-api-3-issuetypescreenscheme-get) operation to get a list of issue type screen scheme IDs. If you specify the issue type screen scheme you cannot specify the project template key.',
+      }),
+    ),
+    key: Type.String({
+      description:
+        'Project keys must be unique and start with an uppercase letter followed by one or more uppercase alphanumeric characters. The maximum length is 10 characters.',
+    }),
+    lead: Type.Optional(
+      Type.String({
+        description:
+          'This parameter is deprecated because of privacy changes. Use `leadAccountId` instead. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. The user name of the project lead. Either `lead` or `leadAccountId` must be set when creating a project. Cannot be provided with `leadAccountId`.',
+      }),
+    ),
+    leadAccountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the project lead. Either `lead` or `leadAccountId` must be set when creating a project. Cannot be provided with `lead`.',
+      }),
+    ),
+    name: Type.String({ description: 'The name of the project.' }),
+    notificationScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the notification scheme for the project. Use the [Get notification schemes](#api-rest-api-3-notificationscheme-get) resource to get a list of notification scheme IDs.',
+      }),
+    ),
+    permissionScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the permission scheme for the project. Use the [Get all permission schemes](#api-rest-api-3-permissionscheme-get) resource to see a list of all permission scheme IDs.',
+      }),
+    ),
+    projectTemplateKey: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('com.pyxis.greenhopper.jira:gh-simplified-agility-kanban'),
+          Type.Literal('com.pyxis.greenhopper.jira:gh-simplified-agility-scrum'),
+          Type.Literal('com.pyxis.greenhopper.jira:gh-simplified-basic'),
+          Type.Literal('com.pyxis.greenhopper.jira:gh-simplified-kanban-classic'),
+          Type.Literal('com.pyxis.greenhopper.jira:gh-simplified-scrum-classic'),
+          Type.Literal('com.atlassian.servicedesk:simplified-it-service-management'),
+          Type.Literal('com.atlassian.servicedesk:simplified-general-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-general-service-desk-it'),
+          Type.Literal('com.atlassian.servicedesk:simplified-general-service-desk-business'),
+          Type.Literal('com.atlassian.servicedesk:simplified-internal-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-external-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-hr-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-facilities-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-legal-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-marketing-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-finance-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-analytics-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-halp-service-desk'),
+          Type.Literal('com.atlassian.servicedesk:simplified-custom-project-service-desk'),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-content-management',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-document-approval',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-lead-tracking',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-process-control',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-procurement',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-project-management',
+          ),
+          Type.Literal(
+            'com.atlassian.jira-core-project-templates:jira-core-simplified-recruitment',
+          ),
+          Type.Literal('com.atlassian.jira-core-project-templates:jira-core-simplified-task-'),
+        ],
+        {
+          description:
+            'A predefined configuration for a project. The type of the `projectTemplateKey` must match with the type of the `projectTypeKey`.',
+        },
+      ),
+    ),
+    projectTypeKey: Type.Optional(
+      Type.Union(
+        [Type.Literal('software'), Type.Literal('service_desk'), Type.Literal('business')],
+        {
+          description:
+            "The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes), which defines the application-specific feature set. If you don't specify the project template you have to specify the project type.",
+        },
+      ),
+    ),
+    url: Type.Optional(
+      Type.String({
+        description: 'A link to information about this project, such as project documentation',
+      }),
+    ),
+    workflowScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the workflow scheme for the project. Use the [Get all workflow schemes](#api-rest-api-3-workflowscheme-get) operation to get a list of workflow scheme IDs. If you specify the workflow scheme you cannot specify the project template key.',
+      }),
+    ),
+  },
+  {
+    ref: 'CreateProjectDetails',
+    additionalProperties: false,
+    description: 'Details about the project.',
+  },
+)
+
+export type CreateProjectDetails = Static<typeof CreateProjectDetailsSchema>
+
+export const CreateResolutionDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The description of the resolution.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      maxLength: 60,
+      description: 'The name of the resolution. Must be unique (case-insensitive).',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'CreateResolutionDetails', description: 'Details of an issue resolution.' },
+)
+
+export type CreateResolutionDetails = Static<typeof CreateResolutionDetailsSchema>
+
+export const UiModificationContextDetailsSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the UI modification context.', readOnly: true }),
+    ),
+    isAvailable: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether a context is available. For example, when a project is deleted the context becomes unavailable.',
+        readOnly: true,
+      }),
+    ),
+    issueTypeId: Type.String({ description: 'The issue type ID of the context.' }),
+    projectId: Type.String({ description: 'The project ID of the context.' }),
+    viewType: Type.String({
+      description: 'The view type of the context. Only `GIC` (Global Issue Create) is supported.',
+    }),
+  },
+  {
+    ref: 'UiModificationContextDetails',
+    additionalProperties: false,
+    description:
+      "The details of a UI modification's context, which define where to activate the UI modification.",
+    writeOnly: true,
+  },
+)
+
+export type UiModificationContextDetails = Static<typeof UiModificationContextDetailsSchema>
+
+export const CreateUiModificationDetailsSchema = Type.Object(
+  {
+    contexts: Type.Optional(
+      Type.Array(UiModificationContextDetailsSchema, {
+        description:
+          'List of contexts of the UI modification. The maximum number of contexts is 1000.',
+        writeOnly: true,
+      }),
+    ),
+    data: Type.Optional(
+      Type.String({
+        description:
+          'The data of the UI modification. The maximum size of the data is 50000 characters.',
+        writeOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the UI modification. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      description: 'The name of the UI modification. The maximum length is 255 characters.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'CreateUiModificationDetails',
+    additionalProperties: false,
+    description: 'The details of a UI modification.',
+  },
+)
+
+export type CreateUiModificationDetails = Static<typeof CreateUiModificationDetailsSchema>
+
+export const CreateUpdateRoleRequestBeanSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description:
+          'A description of the project role. Required when fully updating a project role. Optional when creating or partially updating a project role.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the project role. Must be unique. Cannot begin or end with whitespace. The maximum length is 255 characters. Required when creating a project role. Optional when partially updating a project role.',
+      }),
+    ),
+  },
+  { ref: 'CreateUpdateRoleRequestBean', additionalProperties: false },
+)
+
+export type CreateUpdateRoleRequestBean = Static<typeof CreateUpdateRoleRequestBeanSchema>
+
+export const CreateWorkflowConditionSchema = Type.Cyclic(
+  {
+    CreateWorkflowConditionSchema: Type.Object(
+      {
+        conditions: Type.Optional(
+          Type.Array(Type.Ref('CreateWorkflowConditionSchema'), {
+            description: 'The list of workflow conditions.',
+          }),
+        ),
+        configuration: Type.Optional(
+          Type.Record(
+            Type.String(),
+            Type.Any({ description: 'EXPERIMENTAL. The configuration of the transition rule.' }),
+            { description: 'EXPERIMENTAL. The configuration of the transition rule.' },
+          ),
+        ),
+        operator: Type.Optional(
+          Type.Union([Type.Literal('AND'), Type.Literal('OR')], {
+            description: 'The compound condition operator.',
+          }),
+        ),
+        type: Type.Optional(Type.String({ description: 'The type of the transition rule.' })),
+      },
+      { additionalProperties: false, description: 'A workflow transition condition.' },
+    ),
+  },
+  'CreateWorkflowConditionSchema',
+  { ref: 'CreateWorkflowCondition' },
+)
+
+export type CreateWorkflowCondition = Static<typeof CreateWorkflowConditionSchema>
+
+export const CreateWorkflowStatusDetailsSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the status.' }),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.String(), { description: 'The properties of the status.' }),
+    ),
+  },
+  {
+    ref: 'CreateWorkflowStatusDetails',
+    additionalProperties: false,
+    description: 'The details of a transition status.',
+    writeOnly: true,
+  },
+)
+
+export type CreateWorkflowStatusDetails = Static<typeof CreateWorkflowStatusDetailsSchema>
+
+export const CreateWorkflowTransitionRuleSchema = Type.Object(
+  {
+    configuration: Type.Optional(
+      Type.Record(
+        Type.String(),
+        Type.Any({ description: 'EXPERIMENTAL. The configuration of the transition rule.' }),
+        { description: 'EXPERIMENTAL. The configuration of the transition rule.' },
+      ),
+    ),
+    type: Type.String({ description: 'The type of the transition rule.' }),
+  },
+  {
+    ref: 'CreateWorkflowTransitionRule',
+    additionalProperties: false,
+    description: 'A workflow transition rule.',
+  },
+)
+
+export type CreateWorkflowTransitionRule = Static<typeof CreateWorkflowTransitionRuleSchema>
+
+export const CreateWorkflowTransitionRulesDetailsSchema = Type.Object(
+  {
+    conditions: Type.Optional(CreateWorkflowConditionSchema),
+    postFunctions: Type.Optional(
+      Type.Array(CreateWorkflowTransitionRuleSchema, {
+        description:
+          'The workflow post functions.\n\n**Note:** The default post functions are always added to the *initial* transition, as in:\n\n    "postFunctions": [\n        {\n            "type": "IssueCreateFunction"\n        },\n        {\n            "type": "IssueReindexFunction"\n        },\n        {\n            "type": "FireIssueEventFunction",\n            "configuration": {\n                "event": {\n                    "id": "1",\n                    "name": "issue_created"\n                }\n            }\n        }\n    ]\n\n**Note:** The default post functions are always added to the *global* and *directed* transitions, as in:\n\n    "postFunctions": [\n        {\n            "type": "UpdateIssueStatusFunction"\n        },\n        {\n            "type": "CreateCommentFunction"\n        },\n        {\n            "type": "GenerateChangeHistoryFunction"\n        },\n        {\n            "type": "IssueReindexFunction"\n        },\n        {\n            "type": "FireIssueEventFunction",\n            "configuration": {\n                "event": {\n                    "id": "13",\n                    "name": "issue_generic"\n                }\n            }\n        }\n    ]',
+      }),
+    ),
+    validators: Type.Optional(
+      Type.Array(CreateWorkflowTransitionRuleSchema, {
+        description:
+          'The workflow validators.\n\n**Note:** The default permission validator is always added to the *initial* transition, as in:\n\n    "validators": [\n        {\n            "type": "PermissionValidator",\n            "configuration": {\n                "permissionKey": "CREATE_ISSUES"\n            }\n        }\n    ]',
+      }),
+    ),
+  },
+  {
+    ref: 'CreateWorkflowTransitionRulesDetails',
+    additionalProperties: false,
+    description: 'The details of a workflow transition rules.',
+    writeOnly: true,
+  },
+)
+
+export type CreateWorkflowTransitionRulesDetails = Static<
+  typeof CreateWorkflowTransitionRulesDetailsSchema
+>
+
+export const CreateWorkflowTransitionScreenDetailsSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the screen.' }) },
+  {
+    ref: 'CreateWorkflowTransitionScreenDetails',
+    additionalProperties: false,
+    description: 'The details of a transition screen.',
+    writeOnly: true,
+  },
+)
+
+export type CreateWorkflowTransitionScreenDetails = Static<
+  typeof CreateWorkflowTransitionScreenDetailsSchema
+>
+
+export const CreateWorkflowTransitionDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the transition. The maximum length is 1000 characters.',
+      }),
+    ),
+    from: Type.Optional(
+      Type.Array(Type.String(), { description: 'The statuses the transition can start from.' }),
+    ),
+    name: Type.String({
+      description: 'The name of the transition. The maximum length is 60 characters.',
+    }),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description: 'The properties of the transition.',
+      }),
+    ),
+    rules: Type.Optional(CreateWorkflowTransitionRulesDetailsSchema),
+    screen: Type.Optional(CreateWorkflowTransitionScreenDetailsSchema),
+    to: Type.String({ description: 'The status the transition goes to.' }),
+    type: Type.Union([Type.Literal('global'), Type.Literal('initial'), Type.Literal('directed')], {
+      description: 'The type of the transition.',
+    }),
+  },
+  {
+    ref: 'CreateWorkflowTransitionDetails',
+    additionalProperties: false,
+    description: 'The details of a workflow transition.',
+    writeOnly: true,
+  },
+)
+
+export type CreateWorkflowTransitionDetails = Static<typeof CreateWorkflowTransitionDetailsSchema>
+
+export const CreateWorkflowDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the workflow. The maximum length is 1000 characters.',
+      }),
+    ),
+    name: Type.String({
+      description:
+        'The name of the workflow. The name must be unique. The maximum length is 255 characters. Characters can be separated by a whitespace but the name cannot start or end with a whitespace.',
+    }),
+    statuses: Type.Array(CreateWorkflowStatusDetailsSchema, {
+      uniqueItems: true,
+      description:
+        'The statuses of the workflow. Any status that does not include a transition is added to the workflow without a transition.',
+    }),
+    transitions: Type.Array(CreateWorkflowTransitionDetailsSchema, {
+      description:
+        "The transitions of the workflow. For the request to be valid, these transitions must:\n\n *  include one *initial* transition.\n *  not use the same name for a *global* and *directed* transition.\n *  have a unique name for each *global* transition.\n *  have a unique 'to' status for each *global* transition.\n *  have unique names for each transition from a status.\n *  not have a 'from' status on *initial* and *global* transitions.\n *  have a 'from' status on *directed* transitions.\n\nAll the transition statuses must be included in `statuses`.",
+    }),
+  },
+  {
+    ref: 'CreateWorkflowDetails',
+    additionalProperties: false,
+    description: 'The details of a workflow.',
+    writeOnly: true,
+  },
+)
+
+export type CreateWorkflowDetails = Static<typeof CreateWorkflowDetailsSchema>
+
+export const WarningCollectionSchema = Type.Object(
+  { warnings: Type.Optional(Type.Array(Type.String())) },
+  { ref: 'WarningCollection', additionalProperties: false },
+)
+
+export type WarningCollection = Static<typeof WarningCollectionSchema>
+
+export const NestedResponseSchema = Type.Object(
+  {
+    errorCollection: Type.Optional(ErrorCollectionSchema),
+    status: Type.Optional(Type.Integer()),
+    warningCollection: Type.Optional(WarningCollectionSchema),
+  },
+  { ref: 'NestedResponse', additionalProperties: false },
+)
+
+export type NestedResponse = Static<typeof NestedResponseSchema>
+
+export const CreatedIssueSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the created issue or subtask.', readOnly: true }),
+    ),
+    key: Type.Optional(
+      Type.String({ description: 'The key of the created issue or subtask.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the created issue or subtask.', readOnly: true }),
+    ),
+    transition: Type.Optional(NestedResponseSchema),
+    watchers: Type.Optional(NestedResponseSchema),
+  },
+  {
+    ref: 'CreatedIssue',
+    additionalProperties: false,
+    description: 'Details about a created issue or subtask.',
+  },
+)
+
+export type CreatedIssue = Static<typeof CreatedIssueSchema>
+
+export const CreatedIssuesSchema = Type.Object(
+  {
+    errors: Type.Optional(
+      Type.Array(BulkOperationErrorResultSchema, {
+        description: 'Error details for failed issue creation requests.',
+        readOnly: true,
+      }),
+    ),
+    issues: Type.Optional(
+      Type.Array(CreatedIssueSchema, {
+        description: 'Details of the issues created.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'CreatedIssues',
+    additionalProperties: false,
+    description: 'Details about the issues created and the errors for requests that failed.',
+  },
+)
+
+export type CreatedIssues = Static<typeof CreatedIssuesSchema>
+
+export const UserContextVariableSchema = Type.Object(
+  {
+    accountId: Type.String({ description: 'The account ID of the user.' }),
+    type: Type.String({ description: 'Type of custom context variable.' }),
+  },
+  {
+    ref: 'UserContextVariable',
+    description:
+      'A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.',
+  },
+)
+
+export type UserContextVariable = Static<typeof UserContextVariableSchema>
+
+export const IssueContextVariableSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The issue ID.' })),
+    key: Type.Optional(Type.String({ description: 'The issue key.' })),
+    type: Type.String({ description: 'Type of custom context variable.' }),
+  },
+  {
+    ref: 'IssueContextVariable',
+    description:
+      'An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.',
+  },
+)
+
+export type IssueContextVariable = Static<typeof IssueContextVariableSchema>
+
+export const JsonContextVariableSchema = Type.Object(
+  {
+    type: Type.String({ description: 'Type of custom context variable.' }),
+    value: Type.Optional(
+      Type.Object({}, { description: 'A JSON object containing custom content.' }),
+    ),
+  },
+  { ref: 'JsonContextVariable', description: 'A JSON object with custom content.' },
+)
+
+export type JsonContextVariable = Static<typeof JsonContextVariableSchema>
+
+export const CustomContextVariableSchema = Type.Union(
+  [
+    Type.Intersect([UserContextVariableSchema, Type.Object({ type: Type.Literal('user') })]),
+    Type.Intersect([IssueContextVariableSchema, Type.Object({ type: Type.Literal('issue') })]),
+    Type.Intersect([JsonContextVariableSchema, Type.Object({ type: Type.Literal('json') })]),
+  ],
+  { ref: 'CustomContextVariable' },
+)
+
+export type CustomContextVariable = Static<typeof CustomContextVariableSchema>
+
+export const CustomFieldConfigurationsSchema = Type.Object(
+  {
+    configurations: Type.Array(ContextualConfigurationSchema, {
+      minItems: 1,
+      maxItems: 1000,
+      uniqueItems: true,
+      description: 'The list of custom field configuration details.',
+    }),
+  },
+  {
+    ref: 'CustomFieldConfigurations',
+    additionalProperties: false,
+    description: 'Details of configurations for a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type CustomFieldConfigurations = Static<typeof CustomFieldConfigurationsSchema>
+
+export const CustomFieldContextSchema = Type.Object(
+  {
+    description: Type.String({ description: 'The description of the context.' }),
+    id: Type.String({ description: 'The ID of the context.' }),
+    isAnyIssueType: Type.Boolean({ description: 'Whether the context apply to all issue types.' }),
+    isGlobalContext: Type.Boolean({ description: 'Whether the context is global.' }),
+    name: Type.String({ description: 'The name of the context.' }),
+  },
+  {
+    ref: 'CustomFieldContext',
+    additionalProperties: false,
+    description: 'The details of a custom field context.',
+  },
+)
+
+export type CustomFieldContext = Static<typeof CustomFieldContextSchema>
+
+export const CustomFieldContextDefaultValueCascadingOptionSchema = Type.Object(
+  {
+    cascadingOptionId: Type.Optional(
+      Type.String({ description: 'The ID of the default cascading option.' }),
+    ),
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    optionId: Type.String({ description: 'The ID of the default option.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueCascadingOption',
+    description: 'The default value for a cascading select custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueCascadingOption = Static<
+  typeof CustomFieldContextDefaultValueCascadingOptionSchema
+>
+
+export const CustomFieldContextDefaultValueMultipleOptionSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    optionIds: Type.Array(Type.String({ description: 'The list of IDs of the default options.' }), {
+      description: 'The list of IDs of the default options.',
+    }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueMultipleOption',
+    description: 'The default value for a multi-select custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueMultipleOption = Static<
+  typeof CustomFieldContextDefaultValueMultipleOptionSchema
+>
+
+export const CustomFieldContextDefaultValueSingleOptionSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    optionId: Type.String({ description: 'The ID of the default option.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueSingleOption',
+    description: 'The default value for a single select custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueSingleOption = Static<
+  typeof CustomFieldContextDefaultValueSingleOptionSchema
+>
+
+export const UserFilterSchema = Type.Object(
+  {
+    enabled: Type.Boolean({ description: 'Whether the filter is enabled.' }),
+    groups: Type.Optional(
+      Type.Array(
+        Type.String({
+          description:
+            'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
+        }),
+        {
+          uniqueItems: true,
+          description:
+            'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
+        },
+      ),
+    ),
+    roleIds: Type.Optional(
+      Type.Array(
+        Type.Integer({
+          description:
+            'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
+        }),
+        {
+          uniqueItems: true,
+          description:
+            'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
+        },
+      ),
+    ),
+  },
+  { ref: 'UserFilter', description: 'Filter for a User Picker (single) custom field.' },
+)
+
+export type UserFilter = Static<typeof UserFilterSchema>
+
+export const CustomFieldContextSingleUserPickerDefaultsSchema = Type.Object(
+  {
+    accountId: Type.String({ description: 'The ID of the default user.' }),
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    type: Type.String(),
+    userFilter: UserFilterSchema,
+  },
+  {
+    ref: 'CustomFieldContextSingleUserPickerDefaults',
+    description: 'Defaults for a User Picker (single) custom field.',
+  },
+)
+
+export type CustomFieldContextSingleUserPickerDefaults = Static<
+  typeof CustomFieldContextSingleUserPickerDefaultsSchema
+>
+
+export const CustomFieldContextDefaultValueMultiUserPickerSchema = Type.Object(
+  {
+    accountIds: Type.Array(Type.String({ description: 'The IDs of the default users.' }), {
+      description: 'The IDs of the default users.',
+    }),
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueMultiUserPicker',
+    description: 'The default value for a User Picker (multiple) custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueMultiUserPicker = Static<
+  typeof CustomFieldContextDefaultValueMultiUserPickerSchema
+>
+
+export const CustomFieldContextDefaultValueSingleGroupPickerSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    groupId: Type.String({ description: 'The ID of the the default group.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueSingleGroupPicker',
+    description: 'The default value for a group picker custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueSingleGroupPicker = Static<
+  typeof CustomFieldContextDefaultValueSingleGroupPickerSchema
+>
+
+export const CustomFieldContextDefaultValueMultipleGroupPickerSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    groupIds: Type.Array(Type.String({ description: 'The IDs of the default groups.' }), {
+      uniqueItems: true,
+      description: 'The IDs of the default groups.',
+    }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueMultipleGroupPicker',
+    description: 'The default value for a multiple group picker custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueMultipleGroupPicker = Static<
+  typeof CustomFieldContextDefaultValueMultipleGroupPickerSchema
+>
+
+export const CustomFieldContextDefaultValueDateSchema = Type.Object(
+  {
+    date: Type.Optional(
+      Type.String({
+        description: 'The default date in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    ),
+    type: Type.String(),
+    useCurrent: Type.Optional(
+      Type.Boolean({ description: 'Whether to use the current date.', default: false }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueDate',
+    description: 'The default value for a Date custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueDate = Static<
+  typeof CustomFieldContextDefaultValueDateSchema
+>
+
+export const CustomFieldContextDefaultValueDateTimeSchema = Type.Object(
+  {
+    dateTime: Type.Optional(
+      Type.String({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    ),
+    type: Type.String(),
+    useCurrent: Type.Optional(
+      Type.Boolean({ description: 'Whether to use the current date.', default: false }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueDateTime',
+    description: 'The default value for a date time custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueDateTime = Static<
+  typeof CustomFieldContextDefaultValueDateTimeSchema
+>
+
+export const CustomFieldContextDefaultValueURLSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    type: Type.String(),
+    url: Type.String({ description: 'The default URL.' }),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueURL',
+    description: 'The default value for a URL custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueURL = Static<
+  typeof CustomFieldContextDefaultValueURLSchema
+>
+
+export const CustomFieldContextDefaultValueProjectSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    projectId: Type.String({ description: 'The ID of the default project.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueProject',
+    description: 'The default value for a project custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueProject = Static<
+  typeof CustomFieldContextDefaultValueProjectSchema
+>
+
+export const CustomFieldContextDefaultValueFloatSchema = Type.Object(
+  {
+    number: Type.Number({ description: 'The default floating-point number.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueFloat',
+    description: 'Default value for a float (number) custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueFloat = Static<
+  typeof CustomFieldContextDefaultValueFloatSchema
+>
+
+export const CustomFieldContextDefaultValueLabelsSchema = Type.Object(
+  {
+    labels: Type.Array(Type.String({ description: 'The default labels value.' }), {
+      description: 'The default labels value.',
+    }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueLabels',
+    description: 'Default value for a labels custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueLabels = Static<
+  typeof CustomFieldContextDefaultValueLabelsSchema
+>
+
+export const CustomFieldContextDefaultValueTextFieldSchema = Type.Object(
+  {
+    text: Type.Optional(
+      Type.String({ description: 'The default text. The maximum length is 254 characters.' }),
+    ),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueTextField',
+    description: 'The default text for a text custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueTextField = Static<
+  typeof CustomFieldContextDefaultValueTextFieldSchema
+>
+
+export const CustomFieldContextDefaultValueTextAreaSchema = Type.Object(
+  {
+    text: Type.Optional(
+      Type.String({ description: 'The default text. The maximum length is 32767 characters.' }),
+    ),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueTextArea',
+    description: 'The default text for a text area custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueTextArea = Static<
+  typeof CustomFieldContextDefaultValueTextAreaSchema
+>
+
+export const CustomFieldContextDefaultValueReadOnlySchema = Type.Object(
+  {
+    text: Type.Optional(
+      Type.String({ description: 'The default text. The maximum length is 255 characters.' }),
+    ),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueReadOnly',
+    description: 'The default text for a read only custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueReadOnly = Static<
+  typeof CustomFieldContextDefaultValueReadOnlySchema
+>
+
+export const CustomFieldContextDefaultValueSingleVersionPickerSchema = Type.Object(
+  {
+    type: Type.String(),
+    versionId: Type.String({ description: 'The ID of the default version.' }),
+    versionOrder: Type.Optional(
+      Type.String({
+        description:
+          'The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueSingleVersionPicker',
+    description: 'The default value for a version picker custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueSingleVersionPicker = Static<
+  typeof CustomFieldContextDefaultValueSingleVersionPickerSchema
+>
+
+export const CustomFieldContextDefaultValueMultipleVersionPickerSchema = Type.Object(
+  {
+    type: Type.String(),
+    versionIds: Type.Array(Type.String({ description: 'The IDs of the default versions.' }), {
+      uniqueItems: true,
+      description: 'The IDs of the default versions.',
+    }),
+    versionOrder: Type.Optional(
+      Type.String({
+        description:
+          'The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueMultipleVersionPicker',
+    description: 'The default value for a multiple version picker custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueMultipleVersionPicker = Static<
+  typeof CustomFieldContextDefaultValueMultipleVersionPickerSchema
+>
+
+export const CustomFieldContextDefaultValueForgeStringFieldSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    text: Type.Optional(
+      Type.String({ description: 'The default text. The maximum length is 254 characters.' }),
+    ),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeStringField',
+    description: 'The default text for a Forge string custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeStringField = Static<
+  typeof CustomFieldContextDefaultValueForgeStringFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeMultiStringFieldSchema = Type.Object(
+  {
+    type: Type.String(),
+    values: Type.Optional(
+      Type.Array(
+        Type.String({
+          description: 'List of string values. The maximum length for a value is 254 characters.',
+        }),
+        { description: 'List of string values. The maximum length for a value is 254 characters.' },
+      ),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeMultiStringField',
+    description: 'The default text for a Forge collection of strings custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeMultiStringField = Static<
+  typeof CustomFieldContextDefaultValueForgeMultiStringFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeObjectFieldSchema = Type.Object(
+  {
+    object: Type.Optional(Type.Object({}, { description: 'The default JSON object.' })),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeObjectField',
+    description: 'The default value for a Forge object custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeObjectField = Static<
+  typeof CustomFieldContextDefaultValueForgeObjectFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeDateTimeFieldSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    dateTime: Type.Optional(
+      Type.String({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    ),
+    type: Type.String(),
+    useCurrent: Type.Optional(
+      Type.Boolean({ description: 'Whether to use the current date.', default: false }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeDateTimeField',
+    description: 'The default value for a Forge date time custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeDateTimeField = Static<
+  typeof CustomFieldContextDefaultValueForgeDateTimeFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeGroupFieldSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    groupId: Type.String({ description: 'The ID of the the default group.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeGroupField',
+    description: 'The default value for a Forge group custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeGroupField = Static<
+  typeof CustomFieldContextDefaultValueForgeGroupFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeMultiGroupFieldSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    groupIds: Type.Array(Type.String({ description: 'The IDs of the default groups.' }), {
+      uniqueItems: true,
+      description: 'The IDs of the default groups.',
+    }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeMultiGroupField',
+    description: 'The default value for a Forge collection of groups custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeMultiGroupField = Static<
+  typeof CustomFieldContextDefaultValueForgeMultiGroupFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeNumberFieldSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    number: Type.Number({ description: 'The default floating-point number.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeNumberField',
+    description: 'Default value for a Forge number custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeNumberField = Static<
+  typeof CustomFieldContextDefaultValueForgeNumberFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeUserFieldSchema = Type.Object(
+  {
+    accountId: Type.String({ description: 'The ID of the default user.' }),
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    type: Type.String(),
+    userFilter: UserFilterSchema,
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeUserField',
+    description: 'Defaults for a Forge user custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeUserField = Static<
+  typeof CustomFieldContextDefaultValueForgeUserFieldSchema
+>
+
+export const CustomFieldContextDefaultValueForgeMultiUserFieldSchema = Type.Object(
+  {
+    accountIds: Type.Array(Type.String({ description: 'The IDs of the default users.' }), {
+      description: 'The IDs of the default users.',
+    }),
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    type: Type.String(),
+  },
+  {
+    ref: 'CustomFieldContextDefaultValueForgeMultiUserField',
+    description: 'Defaults for a Forge collection of users custom field.',
+  },
+)
+
+export type CustomFieldContextDefaultValueForgeMultiUserField = Static<
+  typeof CustomFieldContextDefaultValueForgeMultiUserFieldSchema
+>
+
+export const CustomFieldContextDefaultValueSchema = Type.Union(
+  [
+    Type.Intersect([
+      CustomFieldContextDefaultValueCascadingOptionSchema,
+      Type.Object({ type: Type.Literal('option.cascading') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueMultipleOptionSchema,
+      Type.Object({ type: Type.Literal('option.multiple') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueSingleOptionSchema,
+      Type.Object({ type: Type.Literal('option.single') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextSingleUserPickerDefaultsSchema,
+      Type.Object({ type: Type.Literal('single.user.select') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueMultiUserPickerSchema,
+      Type.Object({ type: Type.Literal('multi.user.select') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueSingleGroupPickerSchema,
+      Type.Object({ type: Type.Literal('grouppicker.single') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueMultipleGroupPickerSchema,
+      Type.Object({ type: Type.Literal('grouppicker.multiple') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueDateSchema,
+      Type.Object({ type: Type.Literal('datepicker') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueDateTimeSchema,
+      Type.Object({ type: Type.Literal('datetimepicker') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueURLSchema,
+      Type.Object({ type: Type.Literal('url') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueProjectSchema,
+      Type.Object({ type: Type.Literal('project') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueFloatSchema,
+      Type.Object({ type: Type.Literal('float') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueLabelsSchema,
+      Type.Object({ type: Type.Literal('labels') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueTextFieldSchema,
+      Type.Object({ type: Type.Literal('textfield') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueTextAreaSchema,
+      Type.Object({ type: Type.Literal('textarea') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueReadOnlySchema,
+      Type.Object({ type: Type.Literal('readonly') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueSingleVersionPickerSchema,
+      Type.Object({ type: Type.Literal('version.single') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueMultipleVersionPickerSchema,
+      Type.Object({ type: Type.Literal('version.multiple') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeStringFieldSchema,
+      Type.Object({ type: Type.Literal('forge.string') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeMultiStringFieldSchema,
+      Type.Object({ type: Type.Literal('forge.string.list') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeObjectFieldSchema,
+      Type.Object({ type: Type.Literal('forge.object') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeDateTimeFieldSchema,
+      Type.Object({ type: Type.Literal('forge.datetime') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeGroupFieldSchema,
+      Type.Object({ type: Type.Literal('forge.group') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeMultiGroupFieldSchema,
+      Type.Object({ type: Type.Literal('forge.group.list') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeNumberFieldSchema,
+      Type.Object({ type: Type.Literal('forge.number') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeUserFieldSchema,
+      Type.Object({ type: Type.Literal('forge.user') }),
+    ]),
+    Type.Intersect([
+      CustomFieldContextDefaultValueForgeMultiUserFieldSchema,
+      Type.Object({ type: Type.Literal('forge.user.list') }),
+    ]),
+  ],
+  { ref: 'CustomFieldContextDefaultValue' },
+)
+
+export type CustomFieldContextDefaultValue = Static<typeof CustomFieldContextDefaultValueSchema>
+
+export const CustomFieldContextDefaultValueUpdateSchema = Type.Object(
+  { defaultValues: Type.Optional(Type.Array(CustomFieldContextDefaultValueSchema)) },
+  {
+    ref: 'CustomFieldContextDefaultValueUpdate',
+    additionalProperties: false,
+    description: 'Default values to update.',
+  },
+)
+
+export type CustomFieldContextDefaultValueUpdate = Static<
+  typeof CustomFieldContextDefaultValueUpdateSchema
+>
+
+export const CustomFieldContextOptionSchema = Type.Object(
+  {
+    disabled: Type.Boolean({ description: 'Whether the option is disabled.' }),
+    id: Type.String({ description: 'The ID of the custom field option.' }),
+    optionId: Type.Optional(
+      Type.String({
+        description:
+          'For cascading options, the ID of the custom field option containing the cascading option.',
+      }),
+    ),
+    value: Type.String({ description: 'The value of the custom field option.' }),
+  },
+  {
+    ref: 'CustomFieldContextOption',
+    additionalProperties: false,
+    description: 'Details of the custom field options for a context.',
+  },
+)
+
+export type CustomFieldContextOption = Static<typeof CustomFieldContextOptionSchema>
+
+export const CustomFieldContextProjectMappingSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.', readOnly: true }),
+    isGlobalContext: Type.Optional(
+      Type.Boolean({ description: 'Whether context is global.', readOnly: true }),
+    ),
+    projectId: Type.Optional(
+      Type.String({ description: 'The ID of the project.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextProjectMapping',
+    additionalProperties: false,
+    description: 'Details of a context to project association.',
+  },
+)
+
+export type CustomFieldContextProjectMapping = Static<typeof CustomFieldContextProjectMappingSchema>
+
+export const CustomFieldContextUpdateDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the custom field context. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the custom field context. The name must be unique. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldContextUpdateDetails',
+    additionalProperties: false,
+    description: 'Details of a custom field context.',
+  },
+)
+
+export type CustomFieldContextUpdateDetails = Static<typeof CustomFieldContextUpdateDetailsSchema>
+
+export const CustomFieldCreatedContextOptionsListSchema = Type.Object(
+  {
+    options: Type.Optional(
+      Type.Array(CustomFieldContextOptionSchema, {
+        description: 'The created custom field options.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldCreatedContextOptionsList',
+    additionalProperties: false,
+    description: 'A list of custom field options for a context.',
+  },
+)
+
+export type CustomFieldCreatedContextOptionsList = Static<
+  typeof CustomFieldCreatedContextOptionsListSchema
+>
+
+export const CustomFieldDefinitionJsonBeanSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the custom field, which is displayed in Jira.',
+      }),
+    ),
+    name: Type.String({
+      description:
+        'The name of the custom field, which is displayed in Jira. This is not the unique identifier.',
+    }),
+    searcherKey: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:cascadingselectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:daterange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:datetimerange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:exactnumber'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:exacttextsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:grouppickersearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:labelsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:multiselectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:numberrange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:projectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:textsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:userpickergroupsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:versionsearcher'),
+        ],
+        {
+          description:
+            "The searcher defines the way the field is searched in Jira. For example, *com.atlassian.jira.plugin.system.customfieldtypes:grouppickersearcher*.  \nThe search UI (basic search and JQL search) will display different operations and values for the field, based on the field searcher. You must specify a searcher that is valid for the field type, as listed below (abbreviated values shown):\n\n *  `cascadingselect`: `cascadingselectsearcher`\n *  `datepicker`: `daterange`\n *  `datetime`: `datetimerange`\n *  `float`: `exactnumber` or `numberrange`\n *  `grouppicker`: `grouppickersearcher`\n *  `importid`: `exactnumber` or `numberrange`\n *  `labels`: `labelsearcher`\n *  `multicheckboxes`: `multiselectsearcher`\n *  `multigrouppicker`: `multiselectsearcher`\n *  `multiselect`: `multiselectsearcher`\n *  `multiuserpicker`: `userpickergroupsearcher`\n *  `multiversion`: `versionsearcher`\n *  `project`: `projectsearcher`\n *  `radiobuttons`: `multiselectsearcher`\n *  `readonlyfield`: `textsearcher`\n *  `select`: `multiselectsearcher`\n *  `textarea`: `textsearcher`\n *  `textfield`: `textsearcher`\n *  `url`: `exacttextsearcher`\n *  `userpicker`: `userpickergroupsearcher`\n *  `version`: `versionsearcher`\n\nIf no searcher is provided, the field isn't searchable. However, [Forge custom fields](https://developer.atlassian.com/platform/forge/manifest-reference/modules/#jira-custom-field-type--beta-) have a searcher set automatically, so are always searchable.",
+        },
+      ),
+    ),
+    type: Type.String({
+      description:
+        'The type of the custom field. These built-in custom field types are available:\n\n *  `cascadingselect`: Enables values to be selected from two levels of select lists (value: `com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect`)\n *  `datepicker`: Stores a date using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:datepicker`)\n *  `datetime`: Stores a date with a time component (value: `com.atlassian.jira.plugin.system.customfieldtypes:datetime`)\n *  `float`: Stores and validates a numeric (floating point) input (value: `com.atlassian.jira.plugin.system.customfieldtypes:float`)\n *  `grouppicker`: Stores a user group using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:grouppicker`)\n *  `importid`: A read-only field that stores the ID the issue had in the system it was imported from (value: `com.atlassian.jira.plugin.system.customfieldtypes:importid`)\n *  `labels`: Stores labels (value: `com.atlassian.jira.plugin.system.customfieldtypes:labels`)\n *  `multicheckboxes`: Stores multiple values using checkboxes (value: ``)\n *  `multigrouppicker`: Stores multiple user groups using a picker control (value: ``)\n *  `multiselect`: Stores multiple values using a select list (value: `com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes`)\n *  `multiuserpicker`: Stores multiple users using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:multigrouppicker`)\n *  `multiversion`: Stores multiple versions from the versions available in a project using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:multiversion`)\n *  `project`: Stores a project from a list of projects that the user is permitted to view (value: `com.atlassian.jira.plugin.system.customfieldtypes:project`)\n *  `radiobuttons`: Stores a value using radio buttons (value: `com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons`)\n *  `readonlyfield`: Stores a read-only text value, which can only be populated via the API (value: `com.atlassian.jira.plugin.system.customfieldtypes:readonlyfield`)\n *  `select`: Stores a value from a configurable list of options (value: `com.atlassian.jira.plugin.system.customfieldtypes:select`)\n *  `textarea`: Stores a long text string using a multiline text area (value: `com.atlassian.jira.plugin.system.customfieldtypes:textarea`)\n *  `textfield`: Stores a text string using a single-line text box (value: `com.atlassian.jira.plugin.system.customfieldtypes:textfield`)\n *  `url`: Stores a URL (value: `com.atlassian.jira.plugin.system.customfieldtypes:url`)\n *  `userpicker`: Stores a user using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:userpicker`)\n *  `version`: Stores a version using a picker control (value: `com.atlassian.jira.plugin.system.customfieldtypes:version`)\n\nTo create a field based on a [Forge custom field type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/#jira-custom-field-type--beta-), use the ID of the Forge custom field type as the value. For example, `ari:cloud:ecosystem::extension/e62f20a2-4b61-4dbe-bfb9-9a88b5e3ac84/548c5df1-24aa-4f7c-bbbb-3038d947cb05/static/my-cf-type-key`.',
+    }),
+  },
+  { ref: 'CustomFieldDefinitionJsonBean', additionalProperties: false },
+)
+
+export type CustomFieldDefinitionJsonBean = Static<typeof CustomFieldDefinitionJsonBeanSchema>
+
+export const CustomFieldOptionSchema = Type.Object(
+  {
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of these custom field option details.',
+        readOnly: true,
+      }),
+    ),
+    value: Type.Optional(
+      Type.String({ description: 'The value of the custom field option.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'CustomFieldOption',
+    additionalProperties: false,
+    description: 'Details of a custom option for a field.',
+  },
+)
+
+export type CustomFieldOption = Static<typeof CustomFieldOptionSchema>
+
+export const CustomFieldReplacementSchema = Type.Object(
+  {
+    customFieldId: Type.Optional(
+      Type.Integer({
+        description: 'The ID of the custom field in which to replace the version number.',
+      }),
+    ),
+    moveTo: Type.Optional(
+      Type.Integer({
+        description: 'The version number to use as a replacement for the deleted version.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldReplacement',
+    additionalProperties: false,
+    description: 'Details about the replacement for a deleted version.',
+  },
+)
+
+export type CustomFieldReplacement = Static<typeof CustomFieldReplacementSchema>
+
+export const CustomFieldUpdatedContextOptionsListSchema = Type.Object(
+  {
+    options: Type.Optional(
+      Type.Array(CustomFieldOptionUpdateSchema, {
+        description: 'The updated custom field options.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldUpdatedContextOptionsList',
+    additionalProperties: false,
+    description: 'A list of custom field options for a context.',
+  },
+)
+
+export type CustomFieldUpdatedContextOptionsList = Static<
+  typeof CustomFieldUpdatedContextOptionsListSchema
+>
+
+export const CustomFieldValueUpdateSchema = Type.Object(
+  {
+    issueIds: Type.Array(Type.Integer({ writeOnly: true }), {
+      description: 'The list of issue IDs.',
+      writeOnly: true,
+    }),
+    value: Type.Any({
+      description:
+        'The value for the custom field. The value must be compatible with the [custom field type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field/#data-types) as follows:\n\n *  `string` the value must be a string.\n *  `number` the value must be a number.\n *  `datetime` the value must be a string that represents a date in the ISO format or the simplified extended ISO format. For example, `"2023-01-18T12:00:00-03:00"` or `"2023-01-18T12:00:00.000Z"`. However, the milliseconds part is ignored.\n *  `user` the value must be an object that contains the `accountId` field.\n *  `group` the value must be an object that contains the group `name` or `groupId` field. Because group names can change, we recommend using `groupId`.\n\nA list of appropriate values must be provided if the field is of the `list` [collection type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field/#collection-types).',
+    }),
+  },
+  {
+    ref: 'CustomFieldValueUpdate',
+    additionalProperties: false,
+    description: 'A list of issue IDs and the value to update a custom field to.',
+    writeOnly: true,
+  },
+)
+
+export type CustomFieldValueUpdate = Static<typeof CustomFieldValueUpdateSchema>
+
+export const CustomFieldValueUpdateDetailsSchema = Type.Object(
+  {
+    updates: Type.Optional(
+      Type.Array(CustomFieldValueUpdateSchema, {
+        description: 'The list of custom field update details.',
+      }),
+    ),
+  },
+  {
+    ref: 'CustomFieldValueUpdateDetails',
+    additionalProperties: false,
+    description: 'Details of updates for a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type CustomFieldValueUpdateDetails = Static<typeof CustomFieldValueUpdateDetailsSchema>
+
+export const ProjectComponentSchema = Type.Object(
+  {
+    assignee: Type.Optional(UserSchema),
+    assigneeType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('PROJECT_DEFAULT'),
+          Type.Literal('COMPONENT_LEAD'),
+          Type.Literal('PROJECT_LEAD'),
+          Type.Literal('UNASSIGNED'),
+        ],
+        {
+          description:
+            'The nominal user type used to determine the assignee for issues created with this component. See `realAssigneeType` for details on how the type of the user, and hence the user, assigned to issues is determined. Can take the following values:\n\n *  `PROJECT_LEAD` the assignee to any issues created with this component is nominally the lead for the project the component is in.\n *  `COMPONENT_LEAD` the assignee to any issues created with this component is nominally the lead for the component.\n *  `UNASSIGNED` an assignee is not set for issues created with this component.\n *  `PROJECT_DEFAULT` the assignee to any issues created with this component is nominally the default assignee for the project that the component is in.\n\nDefault value: `PROJECT_DEFAULT`.  \nOptional when creating or updating a component.',
+        },
+      ),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description for the component. Optional when creating or updating a component.',
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The unique identifier for the component.', readOnly: true }),
+    ),
+    isAssigneeTypeValid: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether a user is associated with `assigneeType`. For example, if the `assigneeType` is set to `COMPONENT_LEAD` but the component lead is not set, then `false` is returned.',
+        readOnly: true,
+      }),
+    ),
+    lead: Type.Optional(UserSchema),
+    leadAccountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          "The accountId of the component's lead user. The accountId uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.",
+        writeOnly: true,
+      }),
+    ),
+    leadUserName: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The unique name for the component in the project. Required when creating a component. Optional when updating a component. The maximum length is 255 characters.',
+      }),
+    ),
+    project: Type.Optional(
+      Type.String({
+        description:
+          "The key of the project the component is assigned to. Required when creating a component. Can't be updated.",
+      }),
+    ),
+    projectId: Type.Optional(
+      Type.Integer({
+        description: 'The ID of the project the component is assigned to.',
+        readOnly: true,
+      }),
+    ),
+    realAssignee: Type.Optional(UserSchema),
+    realAssigneeType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('PROJECT_DEFAULT'),
+          Type.Literal('COMPONENT_LEAD'),
+          Type.Literal('PROJECT_LEAD'),
+          Type.Literal('UNASSIGNED'),
+        ],
+        {
+          description:
+            'The type of the assignee that is assigned to issues created with this component, when an assignee cannot be set from the `assigneeType`. For example, `assigneeType` is set to `COMPONENT_LEAD` but no component lead is set. This property is set to one of the following values:\n\n *  `PROJECT_LEAD` when `assigneeType` is `PROJECT_LEAD` and the project lead has permission to be assigned issues in the project that the component is in.\n *  `COMPONENT_LEAD` when `assignee`Type is `COMPONENT_LEAD` and the component lead has permission to be assigned issues in the project that the component is in.\n *  `UNASSIGNED` when `assigneeType` is `UNASSIGNED` and Jira is configured to allow unassigned issues.\n *  `PROJECT_DEFAULT` when none of the preceding cases are true.',
+          readOnly: true,
+        },
+      ),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the component.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ProjectComponent',
+    additionalProperties: false,
+    description: 'Details about a project component.',
+  },
+)
+
+export type ProjectComponent = Static<typeof ProjectComponentSchema>
+
+export const ProjectInsightSchema = Type.Object(
+  {
+    lastIssueUpdateTime: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The last issue update time.',
+        readOnly: true,
+      }),
+    ),
+    totalIssueCount: Type.Optional(
+      Type.Integer({ description: 'Total issue count.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ProjectInsight',
+    additionalProperties: false,
+    description: 'Additional details about a project.',
+  },
+)
+
+export type ProjectInsight = Static<typeof ProjectInsightSchema>
+
+export const SimplifiedHierarchyLevelSchema = Type.Object(
+  {
+    aboveLevelId: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the level above this one in the hierarchy. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+    belowLevelId: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the level below this one in the hierarchy. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+    externalUuid: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description:
+          'The external UUID of the hierarchy level. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+    hierarchyLevelNumber: Type.Optional(Type.Integer()),
+    id: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the hierarchy level. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+    issueTypeIds: Type.Optional(
+      Type.Array(Type.Integer(), {
+        description: 'The issue types available in this hierarchy level.',
+      }),
+    ),
+    level: Type.Optional(Type.Integer({ description: 'The level of this item in the hierarchy.' })),
+    name: Type.Optional(Type.String({ description: 'The name of this hierarchy level.' })),
+    projectConfigurationId: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the project configuration. This property is deprecated, see [Change oticen: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+  },
+  { ref: 'SimplifiedHierarchyLevel', additionalProperties: false },
+)
+
+export type SimplifiedHierarchyLevel = Static<typeof SimplifiedHierarchyLevelSchema>
+
+export const HierarchySchema = Type.Object(
+  {
+    baseLevelId: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the base level. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+      }),
+    ),
+    levels: Type.Optional(
+      Type.Array(SimplifiedHierarchyLevelSchema, {
+        description: 'Details about the hierarchy level.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'Hierarchy',
+    additionalProperties: false,
+    description: 'The project issue type hierarchy.',
+  },
+)
+
+export type Hierarchy = Static<typeof HierarchySchema>
+
+export const ProjectLandingPageInfoSchema = Type.Object(
+  {
+    attributes: Type.Optional(Type.Record(Type.String(), Type.String())),
+    boardId: Type.Optional(Type.Integer()),
+    boardName: Type.Optional(Type.String()),
+    projectKey: Type.Optional(Type.String()),
+    projectType: Type.Optional(Type.String()),
+    queueCategory: Type.Optional(Type.String()),
+    queueId: Type.Optional(Type.Integer()),
+    queueName: Type.Optional(Type.String()),
+    simpleBoard: Type.Optional(Type.Boolean()),
+    simplified: Type.Optional(Type.Boolean()),
+    url: Type.Optional(Type.String()),
+  },
+  { ref: 'ProjectLandingPageInfo', additionalProperties: false },
+)
+
+export type ProjectLandingPageInfo = Static<typeof ProjectLandingPageInfoSchema>
+
+export const ProjectPermissionsSchema = Type.Object(
+  {
+    canEdit: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the logged user can edit the project.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ProjectPermissions',
+    additionalProperties: false,
+    description: 'Permissions which a user has on a project.',
+  },
+)
+
+export type ProjectPermissions = Static<typeof ProjectPermissionsSchema>
+
+export const ProjectCategorySchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the project category.' }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the project category.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description: 'The name of the project category. Required on create, optional on update.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the project category.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'ProjectCategory', additionalProperties: false, description: 'A project category.' },
+)
+
+export type ProjectCategory = Static<typeof ProjectCategorySchema>
+
+export const VersionIssuesStatusSchema = Type.Object(
+  {
+    done: Type.Optional(
+      Type.Integer({ description: 'Count of issues with status *done*.', readOnly: true }),
+    ),
+    inProgress: Type.Optional(
+      Type.Integer({ description: 'Count of issues with status *in progress*.', readOnly: true }),
+    ),
+    toDo: Type.Optional(
+      Type.Integer({ description: 'Count of issues with status *to do*.', readOnly: true }),
+    ),
+    unmapped: Type.Optional(
+      Type.Integer({
+        description: 'Count of issues with a status other than *to do*, *in progress*, and *done*.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'VersionIssuesStatus',
+    description: 'Counts of the number of issues in various statuses.',
+  },
+)
+
+export type VersionIssuesStatus = Static<typeof VersionIssuesStatusSchema>
+
+export const SimpleLinkSchema = Type.Object(
+  {
+    href: Type.Optional(Type.String()),
+    iconClass: Type.Optional(Type.String()),
+    id: Type.Optional(Type.String()),
+    label: Type.Optional(Type.String()),
+    styleClass: Type.Optional(Type.String()),
+    title: Type.Optional(Type.String()),
+    weight: Type.Optional(Type.Integer()),
+  },
+  {
+    ref: 'SimpleLink',
+    additionalProperties: false,
+    description: 'Details about the operations available in this version.',
+  },
+)
+
+export type SimpleLink = Static<typeof SimpleLinkSchema>
+
+export const VersionSchema = Type.Object(
+  {
+    archived: Type.Optional(
+      Type.Boolean({
+        description:
+          'Indicates that the version is archived. Optional when creating or updating a version.',
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the version. Optional when creating or updating a version.',
+      }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Use [expand](em>#expansion) to include additional information about version in the response. This parameter accepts a comma-separated list. Expand options include:\n\n *  `operations` Returns the list of operations available for this version.\n *  `issuesstatus` Returns the count of issues in this version for each of the status categories *to do*, *in progress*, *done*, and *unmapped*. The *unmapped* property contains a count of issues with a status other than *to do*, *in progress*, and *done*.\n\nOptional for create and update.',
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the version.', readOnly: true })),
+    issuesStatusForFixVersion: Type.Optional(VersionIssuesStatusSchema),
+    moveUnfixedIssuesTo: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          'The URL of the self link to the version to which all unfixed issues are moved when a version is released. Not applicable when creating a version. Optional when updating a version.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The unique name of the version. Required when creating a version. Optional when updating a version. The maximum length is 255 characters.',
+      }),
+    ),
+    operations: Type.Optional(
+      Type.Array(SimpleLinkSchema, {
+        description:
+          'If the expand option `operations` is used, returns the list of operations available for this version.',
+        readOnly: true,
+      }),
+    ),
+    overdue: Type.Optional(
+      Type.Boolean({ description: 'Indicates that the version is overdue.', readOnly: true }),
+    ),
+    project: Type.Optional(Type.String({ description: 'Deprecated. Use `projectId`.' })),
+    projectId: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the project to which this version is attached. Required when creating a version. Not applicable when updating a version.',
+      }),
+    ),
+    releaseDate: Type.Optional(
+      Type.String({
+        format: 'date',
+        description:
+          'The release date of the version. Expressed in ISO 8601 format (yyyy-mm-dd). Optional when creating or updating a version.',
+      }),
+    ),
+    released: Type.Optional(
+      Type.Boolean({
+        description:
+          'Indicates that the version is released. If the version is released a request to release again is ignored. Not applicable when creating a version. Optional when updating a version.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the version.', readOnly: true }),
+    ),
+    startDate: Type.Optional(
+      Type.String({
+        format: 'date',
+        description:
+          'The start date of the version. Expressed in ISO 8601 format (yyyy-mm-dd). Optional when creating or updating a version.',
+      }),
+    ),
+    userReleaseDate: Type.Optional(
+      Type.String({
+        description:
+          "The date on which work on this version is expected to finish, expressed in the instance's *Day/Month/Year Format* date format.",
+        readOnly: true,
+      }),
+    ),
+    userStartDate: Type.Optional(
+      Type.String({
+        description:
+          "The date on which work on this version is expected to start, expressed in the instance's *Day/Month/Year Format* date format.",
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Version', additionalProperties: false, description: 'Details about a project version.' },
+)
+
+export type Version = Static<typeof VersionSchema>
+
+export const ProjectSchema = Type.Object(
+  {
+    archived: Type.Optional(
+      Type.Boolean({ description: 'Whether the project is archived.', readOnly: true }),
+    ),
+    archivedBy: Type.Optional(UserSchema),
+    archivedDate: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date when the project was archived.',
+        readOnly: true,
+      }),
+    ),
+    assigneeType: Type.Optional(
+      Type.Union([Type.Literal('PROJECT_LEAD'), Type.Literal('UNASSIGNED')], {
+        description: 'The default assignee when creating issues for this project.',
+        readOnly: true,
+      }),
+    ),
+    avatarUrls: Type.Optional(AvatarUrlsBeanSchema),
+    components: Type.Optional(
+      Type.Array(ProjectComponentSchema, {
+        description: 'List of the components contained in the project.',
+        readOnly: true,
+      }),
+    ),
+    deleted: Type.Optional(
+      Type.Boolean({ description: 'Whether the project is marked as deleted.', readOnly: true }),
+    ),
+    deletedBy: Type.Optional(UserSchema),
+    deletedDate: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date when the project was marked as deleted.',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'A brief description of the project.', readOnly: true }),
+    ),
+    email: Type.Optional(
+      Type.String({ description: 'An email address associated with the project.' }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional project details in the response.',
+        readOnly: true,
+      }),
+    ),
+    favourite: Type.Optional(
+      Type.Boolean({ description: 'Whether the project is selected as a favorite.' }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the project.' })),
+    insight: Type.Optional(ProjectInsightSchema),
+    isPrivate: Type.Optional(
+      Type.Boolean({ description: 'Whether the project is private.', readOnly: true }),
+    ),
+    issueTypeHierarchy: Type.Optional(HierarchySchema),
+    issueTypes: Type.Optional(
+      Type.Array(IssueTypeDetailsSchema, {
+        description: 'List of the issue types available in the project.',
+        readOnly: true,
+      }),
+    ),
+    key: Type.Optional(Type.String({ description: 'The key of the project.', readOnly: true })),
+    landingPageInfo: Type.Optional(ProjectLandingPageInfoSchema),
+    lead: Type.Optional(UserSchema),
+    name: Type.Optional(Type.String({ description: 'The name of the project.', readOnly: true })),
+    permissions: Type.Optional(ProjectPermissionsSchema),
+    projectCategory: Type.Optional(ProjectCategorySchema),
+    projectTypeKey: Type.Optional(
+      Type.Union(
+        [Type.Literal('software'), Type.Literal('service_desk'), Type.Literal('business')],
+        {
+          description:
+            'The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes) of the project.',
+          readOnly: true,
+        },
+      ),
+    ),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'Map of project properties',
+        readOnly: true,
+      }),
+    ),
+    retentionTillDate: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date when the project is deleted permanently.',
+        readOnly: true,
+      }),
+    ),
+    roles: Type.Optional(
+      Type.Record(Type.String(), Type.String({ format: 'uri', readOnly: true }), {
+        description:
+          'The name and self URL for each role defined in the project. For more information, see [Create project role](#api-rest-api-3-role-post).',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the project details.',
+        readOnly: true,
+      }),
+    ),
+    simplified: Type.Optional(
+      Type.Boolean({ description: 'Whether the project is simplified.', readOnly: true }),
+    ),
+    style: Type.Optional(
+      Type.Union([Type.Literal('classic'), Type.Literal('next-gen')], {
+        description: 'The type of the project.',
+        readOnly: true,
+      }),
+    ),
+    url: Type.Optional(
+      Type.String({
+        description: 'A link to information about this project, such as project documentation.',
+        readOnly: true,
+      }),
+    ),
+    uuid: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description: 'Unique ID for next-gen projects.',
+        readOnly: true,
+      }),
+    ),
+    versions: Type.Optional(
+      Type.Array(VersionSchema, {
+        description:
+          'The versions defined in the project. For more information, see [Create version](#api-rest-api-3-version-post).',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Project', additionalProperties: false, description: 'Details about a project.' },
+)
+
+export type Project = Static<typeof ProjectSchema>
+
+export const ProjectRoleGroupSchema = Type.Object(
+  {
+    displayName: Type.Optional(Type.String({ description: 'The display name of the group.' })),
+    groupId: Type.Optional(Type.String({ description: 'The ID of the group.' })),
+    name: Type.Optional(
+      Type.String({
+        description:
+          "The name of the group. As a group's name can change, use of `groupId` is recommended to identify the group.",
+      }),
+    ),
+  },
+  {
+    ref: 'ProjectRoleGroup',
+    additionalProperties: false,
+    description: 'Details of the group associated with the role.',
+  },
+)
+
+export type ProjectRoleGroup = Static<typeof ProjectRoleGroupSchema>
+
+export const ProjectRoleUserSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Returns *unknown* if the record is deleted and corrupted, for example, as the result of a server import.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ProjectRoleUser',
+    additionalProperties: false,
+    description: 'Details of the user associated with the role.',
+  },
+)
+
+export type ProjectRoleUser = Static<typeof ProjectRoleUserSchema>
+
+export const RoleActorSchema = Type.Object(
+  {
+    actorGroup: Type.Optional(ProjectRoleGroupSchema),
+    actorUser: Type.Optional(ProjectRoleUserSchema),
+    avatarUrl: Type.Optional(
+      Type.String({ format: 'uri', description: 'The avatar of the role actor.', readOnly: true }),
+    ),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          "The display name of the role actor. For users, depending on the user’s privacy setting, this may return an alternative value for the user's name.",
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the role actor.', readOnly: true })),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      }),
+    ),
+    type: Type.Optional(
+      Type.Union(
+        [Type.Literal('atlassian-group-role-actor'), Type.Literal('atlassian-user-role-actor')],
+        { description: 'The type of role actor.', readOnly: true },
+      ),
+    ),
+  },
+  {
+    ref: 'RoleActor',
+    additionalProperties: false,
+    description: 'Details about a user assigned to a project role.',
+  },
+)
+
+export type RoleActor = Static<typeof RoleActorSchema>
+
+export const ProjectRoleSchema = Type.Object(
+  {
+    actors: Type.Optional(
+      Type.Array(RoleActorSchema, {
+        description: 'The list of users who act in this role.',
+        readOnly: true,
+      }),
+    ),
+    admin: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this role is the admin role for the project.',
+        readOnly: true,
+      }),
+    ),
+    currentUserRole: Type.Optional(
+      Type.Boolean({ description: 'Whether the calling user is part of this role.' }),
+    ),
+    default: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this role is the default role for the project',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the project role.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the project role.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the project role.' })),
+    roleConfigurable: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the roles are configurable for this project.',
+        readOnly: true,
+      }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL the project role details.',
+        readOnly: true,
+      }),
+    ),
+    translatedName: Type.Optional(
+      Type.String({ description: 'The translated name of the project role.' }),
+    ),
+  },
+  {
+    ref: 'ProjectRole',
+    additionalProperties: false,
+    description: 'Details about the roles in a project.',
+  },
+)
+
+export type ProjectRole = Static<typeof ProjectRoleSchema>
+
+export const UserBeanAvatarUrlsSchema = Type.Object(
+  {
+    '16x16': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the user's 16x16 pixel avatar." }),
+    ),
+    '24x24': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the user's 24x24 pixel avatar." }),
+    ),
+    '32x32': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the user's 32x32 pixel avatar." }),
+    ),
+    '48x48': Type.Optional(
+      Type.String({ format: 'uri', description: "The URL of the user's 48x48 pixel avatar." }),
+    ),
+  },
+  { ref: 'UserBeanAvatarUrls', additionalProperties: false },
+)
+
+export type UserBeanAvatarUrls = Static<typeof UserBeanAvatarUrlsSchema>
+
+export const UserBeanSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+      }),
+    ),
+    active: Type.Optional(Type.Boolean({ description: 'Whether the user is active.' })),
+    avatarUrls: Type.Optional(UserBeanAvatarUrlsSchema),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name of the user. Depending on the user’s privacy setting, this may return an alternative value.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is deprecated in favor of `accountId` because of privacy changes. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.  \nThe key of the user.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is deprecated in favor of `accountId` because of privacy changes. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.  \nThe username of the user.',
+      }),
+    ),
+    self: Type.Optional(Type.String({ format: 'uri', description: 'The URL of the user.' })),
+  },
+  { ref: 'UserBean', additionalProperties: false },
+)
+
+export type UserBean = Static<typeof UserBeanSchema>
+
+export const SharePermissionSchema = Type.Object(
+  {
+    group: Type.Optional(GroupNameSchema),
+    id: Type.Optional(
+      Type.Integer({
+        description: 'The unique identifier of the share permission.',
+        readOnly: true,
+      }),
+    ),
+    project: Type.Optional(ProjectSchema),
+    role: Type.Optional(ProjectRoleSchema),
+    type: Type.Union(
+      [
+        Type.Literal('user'),
+        Type.Literal('group'),
+        Type.Literal('project'),
+        Type.Literal('projectRole'),
+        Type.Literal('global'),
+        Type.Literal('loggedin'),
+        Type.Literal('authenticated'),
+        Type.Literal('project-unknown'),
+      ],
+      {
+        description:
+          'The type of share permission:\n\n *  `user` Shared with a user.\n *  `group` Shared with a group. If set in a request, then specify `sharePermission.group` as well.\n *  `project` Shared with a project. If set in a request, then specify `sharePermission.project` as well.\n *  `projectRole` Share with a project role in a project. This value is not returned in responses. It is used in requests, where it needs to be specify with `projectId` and `projectRoleId`.\n *  `global` Shared globally. If set in a request, no other `sharePermission` properties need to be specified.\n *  `loggedin` Shared with all logged-in users. Note: This value is set in a request by specifying `authenticated` as the `type`.\n *  `project-unknown` Shared with a project that the user does not have access to. Cannot be set in a request.',
+      },
+    ),
+    user: Type.Optional(UserBeanSchema),
+  },
+  {
+    ref: 'SharePermission',
+    additionalProperties: false,
+    description: 'Details of a share permission for the filter.',
+  },
+)
+
+export type SharePermission = Static<typeof SharePermissionSchema>
+
+export const DashboardSchema = Type.Object(
+  {
+    automaticRefreshMs: Type.Optional(
+      Type.Integer({
+        description: 'The automatic refresh interval for the dashboard in milliseconds.',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(Type.String()),
+    editPermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description: 'The details of any edit share permissions for the dashboard.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the dashboard.', readOnly: true })),
+    isFavourite: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the dashboard is selected as a favorite by the user.',
+        readOnly: true,
+      }),
+    ),
+    isWritable: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the current user has permission to edit the dashboard.',
+        readOnly: true,
+      }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the dashboard.', readOnly: true })),
+    owner: Type.Optional(UserBeanSchema),
+    popularity: Type.Optional(
+      Type.Integer({
+        description: 'The number of users who have this dashboard as a favorite.',
+        readOnly: true,
+      }),
+    ),
+    rank: Type.Optional(
+      Type.Integer({ description: 'The rank of this dashboard.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of these dashboard details.',
+        readOnly: true,
+      }),
+    ),
+    sharePermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description: 'The details of any view share permissions for the dashboard.',
+        readOnly: true,
+      }),
+    ),
+    systemDashboard: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the current dashboard is system dashboard.',
+        readOnly: true,
+      }),
+    ),
+    view: Type.Optional(Type.String({ description: 'The URL of the dashboard.', readOnly: true })),
+  },
+  { ref: 'Dashboard', additionalProperties: false, description: 'Details of a dashboard.' },
+)
+
+export type Dashboard = Static<typeof DashboardSchema>
+
+export const DashboardDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the dashboard.' })),
+    editPermissions: Type.Array(SharePermissionSchema, {
+      description: 'The edit permissions for the dashboard.',
+    }),
+    name: Type.String({ description: 'The name of the dashboard.' }),
+    sharePermissions: Type.Array(SharePermissionSchema, {
+      description: 'The share permissions for the dashboard.',
+    }),
+  },
+  { ref: 'DashboardDetails', additionalProperties: false, description: 'Details of a dashboard.' },
+)
+
+export type DashboardDetails = Static<typeof DashboardDetailsSchema>
+
+export const DashboardGadgetPositionSchema = Type.Object(
+  {
+    'The column position of the gadget.': Type.Integer(),
+    'The row position of the gadget.': Type.Integer(),
+  },
+  {
+    ref: 'DashboardGadgetPosition',
+    additionalProperties: false,
+    description: 'Details of a gadget position.',
+    writeOnly: true,
+  },
+)
+
+export type DashboardGadgetPosition = Static<typeof DashboardGadgetPositionSchema>
+
+export const DashboardGadgetSchema = Type.Object(
+  {
+    color: Type.Union(
+      [
+        Type.Literal('blue'),
+        Type.Literal('red'),
+        Type.Literal('yellow'),
+        Type.Literal('green'),
+        Type.Literal('cyan'),
+        Type.Literal('purple'),
+        Type.Literal('gray'),
+        Type.Literal('white'),
+      ],
+      {
+        description:
+          'The color of the gadget. Should be one of `blue`, `red`, `yellow`, `green`, `cyan`, `purple`, `gray`, or `white`.',
+        readOnly: true,
+      },
+    ),
+    id: Type.Integer({ description: 'The ID of the gadget instance.', readOnly: true }),
+    moduleKey: Type.Optional(
+      Type.String({ description: 'The module key of the gadget type.', readOnly: true }),
+    ),
+    position: DashboardGadgetPositionSchema,
+    title: Type.String({ description: 'The title of the gadget.', readOnly: true }),
+    uri: Type.Optional(Type.String({ description: 'The URI of the gadget type.', readOnly: true })),
+  },
+  { ref: 'DashboardGadget', additionalProperties: false, description: 'Details of a gadget.' },
+)
+
+export type DashboardGadget = Static<typeof DashboardGadgetSchema>
+
+export const DashboardGadgetResponseSchema = Type.Object(
+  {
+    gadgets: Type.Array(DashboardGadgetSchema, {
+      description: 'The list of gadgets.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'DashboardGadgetResponse',
+    additionalProperties: false,
+    description: 'The list of gadgets on the dashboard.',
+  },
+)
+
+export type DashboardGadgetResponse = Static<typeof DashboardGadgetResponseSchema>
+
+export const DashboardGadgetSettingsSchema = Type.Object(
+  {
+    color: Type.Optional(
+      Type.String({
+        description:
+          'The color of the gadget. Should be one of `blue`, `red`, `yellow`, `green`, `cyan`, `purple`, `gray`, or `white`.',
+        writeOnly: true,
+      }),
+    ),
+    ignoreUriAndModuleKeyValidation: Type.Optional(
+      Type.Boolean({
+        description:
+          "Whether to ignore the validation of module key and URI. For example, when a gadget is created that is a part of an application that isn't installed.",
+        writeOnly: true,
+      }),
+    ),
+    moduleKey: Type.Optional(
+      Type.String({
+        description: "The module key of the gadget type. Can't be provided with `uri`.",
+        writeOnly: true,
+      }),
+    ),
+    position: Type.Optional(DashboardGadgetPositionSchema),
+    title: Type.Optional(Type.String({ description: 'The title of the gadget.', writeOnly: true })),
+    uri: Type.Optional(
+      Type.String({
+        description: "The URI of the gadget type. Can't be provided with `moduleKey`.",
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'DashboardGadgetSettings',
+    additionalProperties: false,
+    description: 'Details of the settings for a dashboard gadget.',
+  },
+)
+
+export type DashboardGadgetSettings = Static<typeof DashboardGadgetSettingsSchema>
+
+export const DashboardGadgetUpdateRequestSchema = Type.Object(
+  {
+    color: Type.Optional(
+      Type.String({
+        description:
+          'The color of the gadget. Should be one of `blue`, `red`, `yellow`, `green`, `cyan`, `purple`, `gray`, or `white`.',
+        writeOnly: true,
+      }),
+    ),
+    position: Type.Optional(DashboardGadgetPositionSchema),
+    title: Type.Optional(Type.String({ description: 'The title of the gadget.', writeOnly: true })),
+  },
+  {
+    ref: 'DashboardGadgetUpdateRequest',
+    additionalProperties: false,
+    description: 'The details of the gadget to update.',
+  },
+)
+
+export type DashboardGadgetUpdateRequest = Static<typeof DashboardGadgetUpdateRequestSchema>
+
+export const DefaultShareScopeSchema = Type.Object(
+  {
+    scope: Type.Union(
+      [Type.Literal('GLOBAL'), Type.Literal('AUTHENTICATED'), Type.Literal('PRIVATE')],
+      {
+        description:
+          'The scope of the default sharing for new filters and dashboards:\n\n *  `AUTHENTICATED` Shared with all logged-in users.\n *  `GLOBAL` Shared with all logged-in users. This shows as `AUTHENTICATED` in the response.\n *  `PRIVATE` Not shared with any users.',
+      },
+    ),
+  },
+  {
+    ref: 'DefaultShareScope',
+    additionalProperties: false,
+    description: 'Details of the scope of the default sharing for new filters and dashboards.',
+  },
+)
+
+export type DefaultShareScope = Static<typeof DefaultShareScopeSchema>
+
+export const DefaultWorkflowSchema = Type.Object(
+  {
+    updateDraftIfNeeded: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether a draft workflow scheme is created or updated when updating an active workflow scheme. The draft is updated with the new default workflow. Defaults to `false`.',
+      }),
+    ),
+    workflow: Type.String({
+      description: 'The name of the workflow to set as the default workflow.',
+    }),
+  },
+  {
+    ref: 'DefaultWorkflow',
+    additionalProperties: false,
+    description: 'Details about the default workflow.',
+  },
+)
+
+export type DefaultWorkflow = Static<typeof DefaultWorkflowSchema>
+
+export const DeleteAndReplaceVersionBeanSchema = Type.Object(
+  {
+    customFieldReplacementList: Type.Optional(
+      Type.Array(CustomFieldReplacementSchema, {
+        description:
+          'An array of custom field IDs (`customFieldId`) and version IDs (`moveTo`) to update when the fields contain the deleted version.',
+      }),
+    ),
+    moveAffectedIssuesTo: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the version to update `affectedVersion` to when the field contains the deleted version.',
+      }),
+    ),
+    moveFixIssuesTo: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the version to update `fixVersion` to when the field contains the deleted version.',
+      }),
+    ),
+  },
+  { ref: 'DeleteAndReplaceVersionBean', additionalProperties: false },
+)
+
+export type DeleteAndReplaceVersionBean = Static<typeof DeleteAndReplaceVersionBeanSchema>
+
+export const DeprecatedWorkflowSchema = Type.Object(
+  {
+    default: Type.Optional(Type.Boolean()),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the workflow.', readOnly: true }),
+    ),
+    lastModifiedDate: Type.Optional(
+      Type.String({ description: 'The datetime the workflow was last modified.', readOnly: true }),
+    ),
+    lastModifiedUser: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      }),
+    ),
+    lastModifiedUserAccountId: Type.Optional(
+      Type.String({
+        description: 'The account ID of the user that last modified the workflow.',
+        readOnly: true,
+      }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the workflow.', readOnly: true })),
+    scope: Type.Optional(ScopeSchema),
+    steps: Type.Optional(
+      Type.Integer({
+        description: 'The number of steps included in the workflow.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'DeprecatedWorkflow',
+    additionalProperties: false,
+    description: 'Details about a workflow.',
+  },
+)
+
+export type DeprecatedWorkflow = Static<typeof DeprecatedWorkflowSchema>
+
+export const EntityPropertyDetailsSchema = Type.Object(
+  {
+    entityId: Type.Number({ description: 'The entity property ID.', examples: [123] }),
+    key: Type.String({ description: 'The entity property key.', examples: ['mykey'] }),
+    value: Type.String({
+      description: 'The new value of the entity property.',
+      examples: ['newValue'],
+    }),
+  },
+  { ref: 'EntityPropertyDetails' },
+)
+
+export type EntityPropertyDetails = Static<typeof EntityPropertyDetailsSchema>
+
+export const ErrorMessageSchema = Type.Object(
+  { message: Type.String({ description: 'The error message.' }) },
+  {
+    ref: 'ErrorMessage',
+    additionalProperties: false,
+    examples: [{ message: 'The request is not from a Connect app.' }],
+  },
+)
+
+export type ErrorMessage = Static<typeof ErrorMessageSchema>
+
+export const JsonTypeBeanSchema = Type.Object(
+  {
+    configuration: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'If the field is a custom field, the configuration of the field.',
+        readOnly: true,
+      }),
+    ),
+    custom: Type.Optional(
+      Type.String({
+        description: 'If the field is a custom field, the URI of the field.',
+        readOnly: true,
+      }),
+    ),
+    customId: Type.Optional(
+      Type.Integer({
+        description: 'If the field is a custom field, the custom ID of the field.',
+        readOnly: true,
+      }),
+    ),
+    items: Type.Optional(
+      Type.String({
+        description:
+          'When the data type is an array, the name of the field items within the array.',
+        readOnly: true,
+      }),
+    ),
+    system: Type.Optional(
+      Type.String({
+        description: 'If the field is a system field, the name of the field.',
+        readOnly: true,
+      }),
+    ),
+    type: Type.String({ description: 'The data type of the field.', readOnly: true }),
+  },
+  { ref: 'JsonTypeBean', additionalProperties: false, description: 'The schema of a field.' },
+)
+
+export type JsonTypeBean = Static<typeof JsonTypeBeanSchema>
+
+export const FieldDetailsSchema = Type.Object(
+  {
+    clauseNames: Type.Optional(
+      Type.Array(Type.String(), {
+        uniqueItems: true,
+        description:
+          'The names that can be used to reference the field in an advanced search. For more information, see [Advanced searching - fields reference](https://confluence.atlassian.com/x/gwORLQ).',
+      }),
+    ),
+    custom: Type.Optional(Type.Boolean({ description: 'Whether the field is a custom field.' })),
+    id: Type.Optional(Type.String({ description: 'The ID of the field.' })),
+    key: Type.Optional(Type.String({ description: 'The key of the field.' })),
+    name: Type.Optional(Type.String({ description: 'The name of the field.' })),
+    navigable: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the field can be used as a column on the issue navigator.',
+      }),
+    ),
+    orderable: Type.Optional(
+      Type.Boolean({ description: 'Whether the content of the field can be used to order lists.' }),
+    ),
+    schema: Type.Optional(JsonTypeBeanSchema),
+    scope: Type.Optional(ScopeSchema),
+    searchable: Type.Optional(
+      Type.Boolean({ description: 'Whether the content of the field can be searched.' }),
+    ),
+  },
+  { ref: 'FieldDetails', additionalProperties: false, description: 'Details about a field.' },
+)
+
+export type FieldDetails = Static<typeof FieldDetailsSchema>
+
+export const EventNotificationSchema = Type.Object(
+  {
+    emailAddress: Type.Optional(Type.String({ description: 'The email address.' })),
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional event notification details in the response.',
+      }),
+    ),
+    field: Type.Optional(FieldDetailsSchema),
+    group: Type.Optional(GroupNameSchema),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the notification.' })),
+    notificationType: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('CurrentAssignee'),
+          Type.Literal('Reporter'),
+          Type.Literal('CurrentUser'),
+          Type.Literal('ProjectLead'),
+          Type.Literal('ComponentLead'),
+          Type.Literal('User'),
+          Type.Literal('Group'),
+          Type.Literal('ProjectRole'),
+          Type.Literal('EmailAddress'),
+          Type.Literal('AllWatchers'),
+          Type.Literal('UserCustomField'),
+          Type.Literal('GroupCustomField'),
+        ],
+        { description: 'Identifies the recipients of the notification.' },
+      ),
+    ),
+    parameter: Type.Optional(
+      Type.String({
+        description:
+          "As a group's name can change, use of `recipient` is recommended. The identifier associated with the `notificationType` value that defines the receiver of the notification, where the receiver isn't implied by `notificationType` value. So, when `notificationType` is:\n\n *  `User` The `parameter` is the user account ID.\n *  `Group` The `parameter` is the group name.\n *  `ProjectRole` The `parameter` is the project role ID.\n *  `UserCustomField` The `parameter` is the ID of the custom field.\n *  `GroupCustomField` The `parameter` is the ID of the custom field.",
+      }),
+    ),
+    projectRole: Type.Optional(ProjectRoleSchema),
+    recipient: Type.Optional(
+      Type.String({
+        description:
+          "The identifier associated with the `notificationType` value that defines the receiver of the notification, where the receiver isn't implied by the `notificationType` value. So, when `notificationType` is:\n\n *  `User`, `recipient` is the user account ID.\n *  `Group`, `recipient` is the group ID.\n *  `ProjectRole`, `recipient` is the project role ID.\n *  `UserCustomField`, `recipient` is the ID of the custom field.\n *  `GroupCustomField`, `recipient` is the ID of the custom field.",
+      }),
+    ),
+    user: Type.Optional(UserDetailsSchema),
+  },
+  {
+    ref: 'EventNotification',
+    additionalProperties: false,
+    description: 'Details about a notification associated with an event.',
+  },
+)
+
+export type EventNotification = Static<typeof EventNotificationSchema>
+
+export const FailedWebhookSchema = Type.Object(
+  {
+    body: Type.Optional(Type.String({ description: 'The webhook body.' })),
+    failureTime: Type.Integer({
+      description:
+        'The time the webhook was added to the list of failed webhooks (that is, the time of the last failed retry).',
+    }),
+    id: Type.String({
+      description:
+        'The webhook ID, as sent in the `X-Atlassian-Webhook-Identifier` header with the webhook.',
+    }),
+    url: Type.String({ description: 'The original webhook destination.' }),
+  },
+  {
+    ref: 'FailedWebhook',
+    additionalProperties: false,
+    description: 'Details about a failed webhook.',
+  },
+)
+
+export type FailedWebhook = Static<typeof FailedWebhookSchema>
+
+export const FailedWebhooksSchema = Type.Object(
+  {
+    maxResults: Type.Integer({
+      description:
+        'The maximum number of items on the page. If the list of values is shorter than this number, then there are no more pages.',
+    }),
+    next: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          'The URL to the next page of results. Present only if the request returned at least one result.The next page may be empty at the time of receiving the response, but new failed webhooks may appear in time. You can save the URL to the next page and query for new results periodically (for example, every hour).',
+      }),
+    ),
+    values: Type.Array(FailedWebhookSchema, { description: 'The list of webhooks.' }),
+  },
+  { ref: 'FailedWebhooks', additionalProperties: false, description: 'A page of failed webhooks.' },
+)
+
+export type FailedWebhooks = Static<typeof FailedWebhooksSchema>
+
+export const FieldLastUsedSchema = Type.Object(
+  {
+    type: Type.Optional(
+      Type.Union(
+        [Type.Literal('TRACKED'), Type.Literal('NOT_TRACKED'), Type.Literal('NO_INFORMATION')],
+        {
+          description:
+            'Last used value type:\n\n *  *TRACKED*: field is tracked and a last used date is available.\n *  *NOT\\_TRACKED*: field is not tracked, last used date is not available.\n *  *NO\\_INFORMATION*: field is tracked, but no last used date is available.',
+        },
+      ),
+    ),
+    value: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The date when the value of the field last changed.',
+      }),
+    ),
+  },
+  {
+    ref: 'FieldLastUsed',
+    additionalProperties: false,
+    description: 'Information about the most recent use of a field.',
+  },
+)
+
+export type FieldLastUsed = Static<typeof FieldLastUsedSchema>
+
+export const FieldSchema = Type.Object(
+  {
+    contextsCount: Type.Optional(
+      Type.Integer({ description: 'Number of contexts where the field is used.' }),
+    ),
+    description: Type.Optional(Type.String({ description: 'The description of the field.' })),
+    id: Type.String({ description: 'The ID of the field.' }),
+    isLocked: Type.Optional(Type.Boolean({ description: 'Whether the field is locked.' })),
+    isUnscreenable: Type.Optional(
+      Type.Boolean({ description: 'Whether the field is shown on screen or not.' }),
+    ),
+    key: Type.Optional(Type.String({ description: 'The key of the field.' })),
+    lastUsed: Type.Optional(FieldLastUsedSchema),
+    name: Type.String({ description: 'The name of the field.' }),
+    projectsCount: Type.Optional(
+      Type.Integer({ description: 'Number of projects where the field is used.' }),
+    ),
+    schema: JsonTypeBeanSchema,
+    screensCount: Type.Optional(
+      Type.Integer({ description: 'Number of screens where the field is used.' }),
+    ),
+    searcherKey: Type.Optional(
+      Type.String({ description: 'The searcher key of the field. Returned for custom fields.' }),
+    ),
+  },
+  { ref: 'Field', additionalProperties: false, description: 'Details of a field.' },
+)
+
+export type Field = Static<typeof FieldSchema>
+
+export const FieldConfigurationSchema = Type.Object(
+  {
+    description: Type.String({ description: 'The description of the field configuration.' }),
+    id: Type.Integer({ description: 'The ID of the field configuration.' }),
+    isDefault: Type.Optional(
+      Type.Boolean({ description: 'Whether the field configuration is the default.' }),
+    ),
+    name: Type.String({ description: 'The name of the field configuration.' }),
+  },
+  {
+    ref: 'FieldConfiguration',
+    additionalProperties: false,
+    description: 'Details of a field configuration.',
+  },
+)
+
+export type FieldConfiguration = Static<typeof FieldConfigurationSchema>
+
+export const FieldConfigurationDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The description of the field configuration.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      maxLength: 255,
+      description: 'The name of the field configuration. Must be unique.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'FieldConfigurationDetails',
+    additionalProperties: false,
+    description: 'Details of a field configuration.',
+  },
+)
+
+export type FieldConfigurationDetails = Static<typeof FieldConfigurationDetailsSchema>
+
+export const FieldConfigurationIssueTypeItemSchema = Type.Object(
+  {
+    fieldConfigurationId: Type.String({ description: 'The ID of the field configuration.' }),
+    fieldConfigurationSchemeId: Type.String({
+      description: 'The ID of the field configuration scheme.',
+    }),
+    issueTypeId: Type.String({
+      description:
+        'The ID of the issue type or *default*. When set to *default* this field configuration issue type item applies to all issue types without a field configuration.',
+    }),
+  },
+  {
+    ref: 'FieldConfigurationIssueTypeItem',
+    additionalProperties: false,
+    description: 'The field configuration for an issue type.',
+  },
+)
+
+export type FieldConfigurationIssueTypeItem = Static<typeof FieldConfigurationIssueTypeItemSchema>
+
+export const FieldConfigurationItemSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the field within the field configuration.' }),
+    ),
+    id: Type.String({ description: 'The ID of the field within the field configuration.' }),
+    isHidden: Type.Optional(
+      Type.Boolean({ description: 'Whether the field is hidden in the field configuration.' }),
+    ),
+    isRequired: Type.Optional(
+      Type.Boolean({ description: 'Whether the field is required in the field configuration.' }),
+    ),
+    renderer: Type.Optional(
+      Type.String({
+        description: 'The renderer type for the field within the field configuration.',
+      }),
+    ),
+  },
+  {
+    ref: 'FieldConfigurationItem',
+    additionalProperties: false,
+    description: 'A field within a field configuration.',
+  },
+)
+
+export type FieldConfigurationItem = Static<typeof FieldConfigurationItemSchema>
+
+export const FieldConfigurationItemsDetailsSchema = Type.Object(
+  {
+    fieldConfigurationItems: Type.Array(FieldConfigurationItemSchema, {
+      description: 'Details of fields in a field configuration.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'FieldConfigurationItemsDetails',
+    additionalProperties: false,
+    description: 'Details of field configuration items.',
+  },
+)
+
+export type FieldConfigurationItemsDetails = Static<typeof FieldConfigurationItemsDetailsSchema>
+
+export const FieldConfigurationSchemeSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the field configuration scheme.' }),
+    ),
+    id: Type.String({ description: 'The ID of the field configuration scheme.' }),
+    name: Type.String({ description: 'The name of the field configuration scheme.' }),
+  },
+  {
+    ref: 'FieldConfigurationScheme',
+    additionalProperties: false,
+    description: 'Details of a field configuration scheme.',
+  },
+)
+
+export type FieldConfigurationScheme = Static<typeof FieldConfigurationSchemeSchema>
+
+export const FieldConfigurationSchemeProjectAssociationSchema = Type.Object(
+  {
+    fieldConfigurationSchemeId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the field configuration scheme. If the field configuration scheme ID is `null`, the operation assigns the default field configuration scheme.',
+        writeOnly: true,
+      }),
+    ),
+    projectId: Type.String({ description: 'The ID of the project.', writeOnly: true }),
+  },
+  {
+    ref: 'FieldConfigurationSchemeProjectAssociation',
+    additionalProperties: false,
+    description: 'Associated field configuration scheme and project.',
+  },
+)
+
+export type FieldConfigurationSchemeProjectAssociation = Static<
+  typeof FieldConfigurationSchemeProjectAssociationSchema
+>
+
+export const FieldConfigurationSchemeProjectsSchema = Type.Object(
+  {
+    fieldConfigurationScheme: Type.Optional(FieldConfigurationSchemeSchema),
+    projectIds: Type.Array(
+      Type.String({ description: 'The IDs of projects using the field configuration scheme.' }),
+      { description: 'The IDs of projects using the field configuration scheme.' },
+    ),
+  },
+  {
+    ref: 'FieldConfigurationSchemeProjects',
+    additionalProperties: false,
+    description: 'Project list with assigned field configuration schema.',
+  },
+)
+
+export type FieldConfigurationSchemeProjects = Static<typeof FieldConfigurationSchemeProjectsSchema>
+
+export const FieldMetadataSchema = Type.Object(
+  {
+    allowedValues: Type.Optional(
+      Type.Array(Type.Any({ readOnly: true }), {
+        description: 'The list of values allowed in the field.',
+        readOnly: true,
+      }),
+    ),
+    autoCompleteUrl: Type.Optional(
+      Type.String({
+        description: 'The URL that can be used to automatically complete the field.',
+        readOnly: true,
+      }),
+    ),
+    configuration: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'The configuration properties.',
+        readOnly: true,
+      }),
+    ),
+    defaultValue: Type.Optional(
+      Type.Any({ description: 'The default value of the field.', readOnly: true }),
+    ),
+    hasDefaultValue: Type.Optional(
+      Type.Boolean({ description: 'Whether the field has a default value.', readOnly: true }),
+    ),
+    key: Type.String({ description: 'The key of the field.', readOnly: true }),
+    name: Type.String({ description: 'The name of the field.', readOnly: true }),
+    operations: Type.Array(Type.String({ readOnly: true }), {
+      description: 'The list of operations that can be performed on the field.',
+      readOnly: true,
+    }),
+    required: Type.Boolean({ description: 'Whether the field is required.', readOnly: true }),
+    schema: JsonTypeBeanSchema,
+  },
+  {
+    ref: 'FieldMetadata',
+    additionalProperties: false,
+    description: 'The metadata describing an issue field.',
+  },
+)
+
+export type FieldMetadata = Static<typeof FieldMetadataSchema>
+
+export const FieldReferenceDataSchema = Type.Object(
+  {
+    auto: Type.Optional(
+      Type.Union([Type.Literal('true'), Type.Literal('false')], {
+        description: 'Whether the field provide auto-complete suggestions.',
+      }),
+    ),
+    cfid: Type.Optional(
+      Type.String({ description: 'If the item is a custom field, the ID of the custom field.' }),
+    ),
+    deprecated: Type.Optional(
+      Type.Union([Type.Literal('true'), Type.Literal('false')], {
+        description: 'Whether this field has been deprecated.',
+      }),
+    ),
+    deprecatedSearcherKey: Type.Optional(
+      Type.String({
+        description: 'The searcher key of the field, only passed when the field is deprecated.',
+      }),
+    ),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name contains the following:\n\n *  for system fields, the field name. For example, `Summary`.\n *  for collapsed custom fields, the field name followed by a hyphen and then the field name and field type. For example, `Component - Component[Dropdown]`.\n *  for other custom fields, the field name followed by a hyphen and then the custom field ID. For example, `Component - cf[10061]`.',
+      }),
+    ),
+    operators: Type.Optional(
+      Type.Array(Type.String(), { description: 'The valid search operators for the field.' }),
+    ),
+    orderable: Type.Optional(
+      Type.Union([Type.Literal('true'), Type.Literal('false')], {
+        description: "Whether the field can be used in a query's `ORDER BY` clause.",
+      }),
+    ),
+    searchable: Type.Optional(
+      Type.Union([Type.Literal('true'), Type.Literal('false')], {
+        description: 'Whether the content of this field can be searched.',
+      }),
+    ),
+    types: Type.Optional(
+      Type.Array(Type.String(), { description: 'The data types of items in the field.' }),
+    ),
+    value: Type.Optional(Type.String({ description: 'The field identifier.' })),
+  },
+  {
+    ref: 'FieldReferenceData',
+    additionalProperties: false,
+    description: 'Details of a field that can be used in advanced searches.',
+  },
+)
+
+export type FieldReferenceData = Static<typeof FieldReferenceDataSchema>
+
+export const FieldUpdateOperationSchema = Type.Object(
+  {
+    add: Type.Optional(
+      Type.Any({ description: 'The value to add to the field.', examples: ['triaged'] }),
+    ),
+    copy: Type.Optional(
+      Type.Any({
+        description: 'The field value to copy from another issue.',
+        examples: [{ issuelinks: { sourceIssues: [{ key: 'FP-5' }] } }],
+      }),
+    ),
+    edit: Type.Optional(
+      Type.Any({
+        description: 'The value to edit in the field.',
+        examples: [{ originalEstimate: '1w 1d', remainingEstimate: '4d' }],
+      }),
+    ),
+    remove: Type.Optional(
+      Type.Any({ description: 'The value to removed from the field.', examples: ['blocker'] }),
+    ),
+    set: Type.Optional(
+      Type.Any({ description: 'The value to set in the field.', examples: ['A new summary'] }),
+    ),
+  },
+  {
+    ref: 'FieldUpdateOperation',
+    additionalProperties: false,
+    description: 'Details of an operation to perform on a field.',
+  },
+)
+
+export type FieldUpdateOperation = Static<typeof FieldUpdateOperationSchema>
+
+export const PrioritySchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue priority.' }),
+    ),
+    iconUrl: Type.Optional(
+      Type.String({ description: 'The URL of the icon for the issue priority.' }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the issue priority.' })),
+    isDefault: Type.Optional(
+      Type.Boolean({ description: 'Whether this priority is the default.' }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the issue priority.' })),
+    self: Type.Optional(Type.String({ description: 'The URL of the issue priority.' })),
+    statusColor: Type.Optional(
+      Type.String({ description: 'The color used to indicate the issue priority.' }),
+    ),
+  },
+  { ref: 'Priority', description: 'An issue priority.' },
+)
+
+export type Priority = Static<typeof PrioritySchema>
+
+export const StatusCategorySchema = Type.Object(
+  {
+    colorName: Type.Optional(
+      Type.String({
+        description: 'The name of the color used to represent the status category.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the status category.', readOnly: true }),
+    ),
+    key: Type.Optional(
+      Type.String({ description: 'The key of the status category.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the status category.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the status category.', readOnly: true }),
+    ),
+  },
+  { ref: 'StatusCategory', description: 'A status category.' },
+)
+
+export type StatusCategory = Static<typeof StatusCategorySchema>
+
+export const StatusDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the status.', readOnly: true }),
+    ),
+    iconUrl: Type.Optional(
+      Type.String({
+        description: 'The URL of the icon used to represent the status.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the status.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the status.', readOnly: true })),
+    self: Type.Optional(Type.String({ description: 'The URL of the status.', readOnly: true })),
+    statusCategory: Type.Optional(StatusCategorySchema),
+  },
+  { ref: 'StatusDetails', description: 'A status.' },
+)
+
+export type StatusDetails = Static<typeof StatusDetailsSchema>
+
+export const TimeTrackingDetailsSchema = Type.Object(
+  {
+    originalEstimate: Type.Optional(
+      Type.String({
+        description: 'The original estimate of time needed for this issue in readable format.',
+        readOnly: true,
+      }),
+    ),
+    originalEstimateSeconds: Type.Optional(
+      Type.Integer({
+        description: 'The original estimate of time needed for this issue in seconds.',
+        readOnly: true,
+      }),
+    ),
+    remainingEstimate: Type.Optional(
+      Type.String({
+        description: 'The remaining estimate of time needed for this issue in readable format.',
+        readOnly: true,
+      }),
+    ),
+    remainingEstimateSeconds: Type.Optional(
+      Type.Integer({
+        description: 'The remaining estimate of time needed for this issue in seconds.',
+        readOnly: true,
+      }),
+    ),
+    timeSpent: Type.Optional(
+      Type.String({ description: 'Time worked on this issue in readable format.', readOnly: true }),
+    ),
+    timeSpentSeconds: Type.Optional(
+      Type.Integer({ description: 'Time worked on this issue in seconds.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'TimeTrackingDetails',
+    additionalProperties: false,
+    description: 'Time tracking details.',
+  },
+)
+
+export type TimeTrackingDetails = Static<typeof TimeTrackingDetailsSchema>
+
+export const FieldsSchema = Type.Object(
+  {
+    assignee: Type.Optional(UserDetailsSchema),
+    issueType: Type.Optional(IssueTypeDetailsSchema),
+    issuetype: Type.Optional(IssueTypeDetailsSchema),
+    priority: Type.Optional(PrioritySchema),
+    status: Type.Optional(StatusDetailsSchema),
+    summary: Type.Optional(
+      Type.String({ description: 'The summary description of the linked issue.', readOnly: true }),
+    ),
+    timetracking: Type.Optional(TimeTrackingDetailsSchema),
+  },
+  { ref: 'Fields', additionalProperties: false, description: 'Key fields from the linked issue.' },
+)
+
+export type Fields = Static<typeof FieldsSchema>
+
+export const UserListSchema = Type.Object(
+  {
+    'end-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the last item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    items: Type.Optional(
+      Type.Array(UserSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+    'max-results': Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    size: Type.Optional(
+      Type.Integer({ description: 'The number of items on the page.', readOnly: true }),
+    ),
+    'start-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'UserList',
+    additionalProperties: false,
+    description:
+      'A paginated list of users sharing the filter. This includes users that are members of the groups or can browse the projects that the filter is shared with.',
+  },
+)
+
+export type UserList = Static<typeof UserListSchema>
+
+export const FilterSubscriptionSchema = Type.Object(
+  {
+    group: Type.Optional(GroupNameSchema),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the filter subscription.', readOnly: true }),
+    ),
+    user: Type.Optional(UserSchema),
+  },
+  {
+    ref: 'FilterSubscription',
+    additionalProperties: false,
+    description: 'Details of a user or group subscribing to a filter.',
+  },
+)
+
+export type FilterSubscription = Static<typeof FilterSubscriptionSchema>
+
+export const FilterSubscriptionsListSchema = Type.Object(
+  {
+    'end-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the last item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    items: Type.Optional(
+      Type.Array(FilterSubscriptionSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+    'max-results': Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    size: Type.Optional(
+      Type.Integer({ description: 'The number of items on the page.', readOnly: true }),
+    ),
+    'start-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'FilterSubscriptionsList',
+    additionalProperties: false,
+    description: 'A paginated list of subscriptions to a filter.',
+  },
+)
+
+export type FilterSubscriptionsList = Static<typeof FilterSubscriptionsListSchema>
+
+export const FilterSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'A description of the filter.' })),
+    editPermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description: 'The groups and projects that can edit the filter.',
+      }),
+    ),
+    favourite: Type.Optional(
+      Type.Boolean({ description: 'Whether the filter is selected as a favorite.' }),
+    ),
+    favouritedCount: Type.Optional(
+      Type.Integer({
+        description:
+          'The count of how many users have selected this filter as a favorite, including the filter owner.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The unique identifier for the filter.', readOnly: true }),
+    ),
+    jql: Type.Optional(
+      Type.String({
+        description:
+          'The JQL query for the filter. For example, *project = SSP AND issuetype = Bug*.',
+      }),
+    ),
+    name: Type.String({ description: 'The name of the filter. Must be unique.' }),
+    owner: Type.Optional(UserSchema),
+    searchUrl: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          "A URL to view the filter results in Jira, using the [Search for issues using JQL](#api-rest-api-3-filter-search-get) operation with the filter's JQL string to return the filter results. For example, *https://your-domain.atlassian.net/rest/api/3/search?jql=project+%3D+SSP+AND+issuetype+%3D+Bug*.",
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the filter.', readOnly: true }),
+    ),
+    sharePermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description: 'The groups and projects that the filter is shared with.',
+      }),
+    ),
+    sharedUsers: Type.Optional(UserListSchema),
+    subscriptions: Type.Optional(FilterSubscriptionsListSchema),
+    viewUrl: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          'A URL to view the filter results in Jira, using the ID of the filter. For example, *https://your-domain.atlassian.net/issues/?filter=10100*.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Filter', additionalProperties: false, description: 'Details about a filter.' },
+)
+
+export type Filter = Static<typeof FilterSchema>
+
+export const FilterDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the filter.' })),
+    editPermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description:
+          'The groups and projects that can edit the filter. This can be specified when updating a filter, but not when creating a filter.',
+      }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional filter details in the response.',
+        readOnly: true,
+      }),
+    ),
+    favourite: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the filter is selected as a favorite by any users, not including the filter owner.',
+        readOnly: true,
+      }),
+    ),
+    favouritedCount: Type.Optional(
+      Type.Integer({
+        description:
+          'The count of how many users have selected this filter as a favorite, including the filter owner.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The unique identifier for the filter.', readOnly: true }),
+    ),
+    jql: Type.Optional(
+      Type.String({
+        description:
+          'The JQL query for the filter. For example, *project = SSP AND issuetype = Bug*.',
+        readOnly: true,
+      }),
+    ),
+    name: Type.String({ description: 'The name of the filter.' }),
+    owner: Type.Optional(UserSchema),
+    searchUrl: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          "A URL to view the filter results in Jira, using the [Search for issues using JQL](#api-rest-api-3-filter-search-get) operation with the filter's JQL string to return the filter results. For example, *https://your-domain.atlassian.net/rest/api/3/search?jql=project+%3D+SSP+AND+issuetype+%3D+Bug*.",
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the filter.', readOnly: true }),
+    ),
+    sharePermissions: Type.Optional(
+      Type.Array(SharePermissionSchema, {
+        description:
+          'The groups and projects that the filter is shared with. This can be specified when updating a filter, but not when creating a filter.',
+      }),
+    ),
+    subscriptions: Type.Optional(
+      Type.Array(FilterSubscriptionSchema, {
+        description: 'The users that are subscribed to the filter.',
+        readOnly: true,
+      }),
+    ),
+    viewUrl: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          'A URL to view the filter results in Jira, using the ID of the filter. For example, *https://your-domain.atlassian.net/issues/?filter=10100*.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'FilterDetails', additionalProperties: false, description: 'Details of a filter.' },
+)
+
+export type FilterDetails = Static<typeof FilterDetailsSchema>
+
+export const GroupLabelSchema = Type.Object(
+  {
+    text: Type.Optional(Type.String({ description: 'The group label name.' })),
+    title: Type.Optional(Type.String({ description: 'The title of the group label.' })),
+    type: Type.Optional(
+      Type.Union([Type.Literal('ADMIN'), Type.Literal('SINGLE'), Type.Literal('MULTIPLE')], {
+        description: 'The type of the group label.',
+      }),
+    ),
+  },
+  { ref: 'GroupLabel', additionalProperties: false, description: 'A group label.' },
+)
+
+export type GroupLabel = Static<typeof GroupLabelSchema>
+
+export const FoundGroupSchema = Type.Object(
+  {
+    groupId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the group, which uniquely identifies the group across all Atlassian products. For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*.',
+      }),
+    ),
+    html: Type.Optional(
+      Type.String({
+        description:
+          'The group name with the matched query string highlighted with the HTML bold tag.',
+      }),
+    ),
+    labels: Type.Optional(Type.Array(GroupLabelSchema)),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the group. The name of a group is mutable, to reliably identify a group use ``groupId`.`',
+      }),
+    ),
+  },
+  { ref: 'FoundGroup', additionalProperties: false, description: 'A group found in a search.' },
+)
+
+export type FoundGroup = Static<typeof FoundGroupSchema>
+
+export const FoundGroupsSchema = Type.Object(
+  {
+    groups: Type.Optional(Type.Array(FoundGroupSchema)),
+    header: Type.Optional(
+      Type.String({
+        description:
+          'Header text indicating the number of groups in the response and the total number of groups found in the search.',
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The total number of groups found in the search.' }),
+    ),
+  },
+  {
+    ref: 'FoundGroups',
+    additionalProperties: false,
+    description:
+      'The list of groups found in a search, including header text (Showing X of Y matching groups) and total of matched groups.',
+  },
+)
+
+export type FoundGroups = Static<typeof FoundGroupsSchema>
+
+export const UserPickerUserSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+      }),
+    ),
+    avatarUrl: Type.Optional(
+      Type.String({ format: 'uri', description: 'The avatar URL of the user.' }),
+    ),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The display name of the user. Depending on the user’s privacy setting, this may be returned as null.',
+      }),
+    ),
+    html: Type.Optional(
+      Type.String({
+        description:
+          'The display name, email address, and key of the user with the matched query string highlighted with the HTML bold tag.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available . See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+  },
+  { ref: 'UserPickerUser', additionalProperties: false, description: 'A user found in a search.' },
+)
+
+export type UserPickerUser = Static<typeof UserPickerUserSchema>
+
+export const FoundUsersSchema = Type.Object(
+  {
+    header: Type.Optional(
+      Type.String({
+        description:
+          'Header text indicating the number of users in the response and the total number of users found in the search.',
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The total number of users found in the search.' }),
+    ),
+    users: Type.Optional(Type.Array(UserPickerUserSchema)),
+  },
+  {
+    ref: 'FoundUsers',
+    additionalProperties: false,
+    description:
+      'The list of users found in a search, including header text (Showing X of Y matching users) and total of matched users.',
+  },
+)
+
+export type FoundUsers = Static<typeof FoundUsersSchema>
+
+export const FoundUsersAndGroupsSchema = Type.Object(
+  { groups: Type.Optional(FoundGroupsSchema), users: Type.Optional(FoundUsersSchema) },
+  {
+    ref: 'FoundUsersAndGroups',
+    additionalProperties: false,
+    description: 'List of users and groups found in a search.',
+  },
+)
+
+export type FoundUsersAndGroups = Static<typeof FoundUsersAndGroupsSchema>
+
+export const FunctionReferenceDataSchema = Type.Object(
+  {
+    displayName: Type.Optional(Type.String({ description: 'The display name of the function.' })),
+    isList: Type.Optional(
+      Type.Union([Type.Literal('true'), Type.Literal('false')], {
+        description: 'Whether the function can take a list of arguments.',
+      }),
+    ),
+    types: Type.Optional(
+      Type.Array(Type.String(), { description: 'The data types returned by the function.' }),
+    ),
+    value: Type.Optional(Type.String({ description: 'The function identifier.' })),
+  },
+  {
+    ref: 'FunctionReferenceData',
+    additionalProperties: false,
+    description: 'Details of functions that can be used in advanced searches.',
+  },
+)
+
+export type FunctionReferenceData = Static<typeof FunctionReferenceDataSchema>
+
+export const GlobalScopeBeanSchema = Type.Object(
+  {
+    attributes: Type.Optional(
+      Type.Array(Type.Union([Type.Literal('notSelectable'), Type.Literal('defaultValue')]), {
+        uniqueItems: true,
+        description:
+          "Defines the behavior of the option in the global context.If notSelectable is set, the option cannot be set as the field's value. This is useful for archiving an option that has previously been selected but shouldn't be used anymore.If defaultValue is set, the option is selected by default.",
+      }),
+    ),
+  },
+  { ref: 'GlobalScopeBean', additionalProperties: false },
+)
+
+export type GlobalScopeBean = Static<typeof GlobalScopeBeanSchema>
+
+export const PagedListUserDetailsApplicationUserSchema = Type.Object(
+  {
+    'end-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the last item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    items: Type.Optional(
+      Type.Array(UserDetailsSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+    'max-results': Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    size: Type.Optional(
+      Type.Integer({ description: 'The number of items on the page.', readOnly: true }),
+    ),
+    'start-index': Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PagedListUserDetailsApplicationUser',
+    additionalProperties: false,
+    description:
+      'A paged list. To access additional details append `[start-index:end-index]` to the expand request. For example, `?expand=sharedUsers[10:40]` returns a list starting at item 10 and finishing at item 40.',
+  },
+)
+
+export type PagedListUserDetailsApplicationUser = Static<
+  typeof PagedListUserDetailsApplicationUserSchema
+>
+
+export const GroupSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional group details in the response.',
+        readOnly: true,
+      }),
+    ),
+    groupId: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The ID of the group, which uniquely identifies the group across all Atlassian products. For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of group.' })),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL for these group details.',
+        readOnly: true,
+      }),
+    ),
+    users: Type.Optional(PagedListUserDetailsApplicationUserSchema),
+  },
+  { ref: 'Group', additionalProperties: false },
+)
+
+export type Group = Static<typeof GroupSchema>
+
+export const GroupDetailsSchema = Type.Object(
+  {
+    groupId: Type.Optional(
+      Type.Union([
+        Type.String({
+          description:
+            'The ID of the group, which uniquely identifies the group across all Atlassian products. For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the group.' })),
+  },
+  { ref: 'GroupDetails', additionalProperties: false, description: 'Details about a group.' },
+)
+
+export type GroupDetails = Static<typeof GroupDetailsSchema>
+
+export const HealthCheckResultSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the Jira health check item.' }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the Jira health check item.' })),
+    passed: Type.Optional(
+      Type.Boolean({ description: 'Whether the Jira health check item passed or failed.' }),
+    ),
+  },
+  {
+    ref: 'HealthCheckResult',
+    additionalProperties: false,
+    description: 'Jira instance health check results. Deprecated and no longer returned.',
+  },
+)
+
+export type HealthCheckResult = Static<typeof HealthCheckResultSchema>
+
+export const IconSchema = Type.Object(
+  {
+    link: Type.Optional(
+      Type.String({
+        description:
+          'The URL of the tooltip, used only for a status icon. If not set, the status icon in Jira is not clickable.',
+      }),
+    ),
+    title: Type.Optional(
+      Type.String({
+        description:
+          'The title of the icon. This is used as follows:\n\n *  For a status icon it is used as a tooltip on the icon. If not set, the status icon doesn\'t display a tooltip in Jira.\n *  For the remote object icon it is used in conjunction with the application name to display a tooltip for the link\'s icon. The tooltip takes the format "\\[application name\\] icon title". Blank itemsare excluded from the tooltip title. If both items are blank, the icon tooltop displays as "Web Link".',
+      }),
+    ),
+    url16x16: Type.Optional(
+      Type.String({ description: 'The URL of an icon that displays at 16x16 pixel in Jira.' }),
+    ),
+  },
+  {
+    ref: 'Icon',
+    description:
+      'An icon. If no icon is defined:\n\n *  for a status icon, no status icon displays in Jira.\n *  for the remote object icon, the default link icon displays in Jira.',
+  },
+)
+
+export type Icon = Static<typeof IconSchema>
+
+export const IconBeanSchema = Type.Object(
+  {
+    link: Type.Optional(
+      Type.String({ description: 'The URL of the tooltip, used only for a status icon.' }),
+    ),
+    title: Type.Optional(
+      Type.String({ description: 'The title of the icon, for use as a tooltip on the icon.' }),
+    ),
+    url16x16: Type.Optional(Type.String({ description: 'The URL of a 16x16 pixel icon.' })),
+  },
+  { ref: 'IconBean', additionalProperties: false, description: 'An icon.' },
+)
+
+export type IconBean = Static<typeof IconBeanSchema>
+
+export const IdBeanSchema = Type.Object(
+  {
+    id: Type.Integer({
+      description:
+        'The ID of the permission scheme to associate with the project. Use the [Get all permission schemes](#api-rest-api-3-permissionscheme-get) resource to get a list of permission scheme IDs.',
+    }),
+  },
+  { ref: 'IdBean', additionalProperties: false },
+)
+
+export type IdBean = Static<typeof IdBeanSchema>
+
+export const IdOrKeyBeanSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the referenced item.' })),
+    key: Type.Optional(Type.String({ description: 'The key of the referenced item.' })),
+  },
+  { ref: 'IdOrKeyBean', additionalProperties: false },
+)
+
+export type IdOrKeyBean = Static<typeof IdOrKeyBeanSchema>
+
+export const IncludedFieldsSchema = Type.Object(
+  {
+    actuallyIncluded: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
+    excluded: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
+    included: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
+  },
+  { ref: 'IncludedFields', additionalProperties: false },
+)
+
+export type IncludedFields = Static<typeof IncludedFieldsSchema>
+
+export const PageOfChangelogsSchema = Type.Object(
+  {
+    histories: Type.Optional(
+      Type.Array(ChangelogSchema, { description: 'The list of changelogs.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of results on the page.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageOfChangelogs', additionalProperties: false, description: 'A page of changelogs.' },
+)
+
+export type PageOfChangelogs = Static<typeof PageOfChangelogsSchema>
+
+export const IssueUpdateMetadataSchema = Type.Object(
+  { fields: Type.Optional(Type.Record(Type.String(), FieldMetadataSchema, { readOnly: true })) },
+  { ref: 'IssueUpdateMetadata', description: 'A list of editable field details.' },
+)
+
+export type IssueUpdateMetadata = Static<typeof IssueUpdateMetadataSchema>
+
+export const LinkGroupSchema = Type.Cyclic(
+  {
+    LinkGroupSchema: Type.Object(
+      {
+        groups: Type.Optional(Type.Array(Type.Ref('LinkGroupSchema'))),
+        header: Type.Optional(SimpleLinkSchema),
+        id: Type.Optional(Type.String()),
+        links: Type.Optional(Type.Array(SimpleLinkSchema)),
+        styleClass: Type.Optional(Type.String()),
+        weight: Type.Optional(Type.Integer()),
+      },
+      {
+        additionalProperties: false,
+        description: 'Details a link group, which defines issue operations.',
+      },
+    ),
+  },
+  'LinkGroupSchema',
+  { ref: 'LinkGroup' },
+)
+
+export type LinkGroup = Static<typeof LinkGroupSchema>
+
+export const OperationsSchema = Type.Object(
+  {
+    linkGroups: Type.Optional(
+      Type.Array(LinkGroupSchema, {
+        description: 'Details of the link groups defining issue operations.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'Operations',
+    description: 'Details of the operations that can be performed on the issue.',
+  },
+)
+
+export type Operations = Static<typeof OperationsSchema>
+
+export const IssueTransitionSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional transition details in the response.',
+        readOnly: true,
+      }),
+    ),
+    fields: Type.Optional(
+      Type.Record(Type.String(), FieldMetadataSchema, {
+        description:
+          'Details of the fields associated with the issue transition screen. Use this information to populate `fields` and `update` in a transition request.',
+        readOnly: true,
+      }),
+    ),
+    hasScreen: Type.Optional(
+      Type.Boolean({
+        description: 'Whether there is a screen associated with the issue transition.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the issue transition. Required when specifying a transition to undertake.',
+      }),
+    ),
+    isAvailable: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the transition is available to be performed.',
+        readOnly: true,
+      }),
+    ),
+    isConditional: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the issue has to meet criteria before the issue transition is applied.',
+        readOnly: true,
+      }),
+    ),
+    isGlobal: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the issue transition is global, that is, the transition is applied to issues regardless of their status.',
+        readOnly: true,
+      }),
+    ),
+    isInitial: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this is the initial issue transition for the workflow.',
+        readOnly: true,
+      }),
+    ),
+    looped: Type.Optional(Type.Boolean()),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue transition.', readOnly: true }),
+    ),
+    to: Type.Optional(StatusDetailsSchema),
+  },
+  { ref: 'IssueTransition', description: 'Details of an issue transition.' },
+)
+
+export type IssueTransition = Static<typeof IssueTransitionSchema>
+
+export const IssueBeanSchema = Type.Object(
+  {
+    changelog: Type.Optional(PageOfChangelogsSchema),
+    editmeta: Type.Optional(IssueUpdateMetadataSchema),
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional issue details in the response.',
+        readOnly: true,
+      }),
+    ),
+    fields: Type.Optional(Type.Record(Type.String(), Type.Any())),
+    fieldsToInclude: Type.Optional(IncludedFieldsSchema),
+    id: Type.Optional(Type.String({ description: 'The ID of the issue.', readOnly: true })),
+    key: Type.Optional(Type.String({ description: 'The key of the issue.', readOnly: true })),
+    names: Type.Optional(
+      Type.Record(Type.String(), Type.String({ readOnly: true }), {
+        description: 'The ID and name of each field present on the issue.',
+        readOnly: true,
+      }),
+    ),
+    operations: Type.Optional(OperationsSchema),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'Details of the issue properties identified in the request.',
+        readOnly: true,
+      }),
+    ),
+    renderedFields: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ readOnly: true }), {
+        description: 'The rendered value of each field present on the issue.',
+        readOnly: true,
+      }),
+    ),
+    schema: Type.Optional(
+      Type.Record(Type.String(), JsonTypeBeanSchema, {
+        description: 'The schema describing each field present on the issue.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the issue details.', readOnly: true }),
+    ),
+    transitions: Type.Optional(
+      Type.Array(IssueTransitionSchema, {
+        description: 'The transitions that can be performed on the issue.',
+        readOnly: true,
+      }),
+    ),
+    versionedRepresentations: Type.Optional(
+      Type.Record(
+        Type.String(),
+        Type.Record(Type.String(), Type.Any({ readOnly: true }), { readOnly: true }),
+        { description: 'The versions of each field on the issue.', readOnly: true },
+      ),
+    ),
+  },
+  { ref: 'IssueBean', additionalProperties: false, description: 'Details about an issue.' },
+)
+
+export type IssueBean = Static<typeof IssueBeanSchema>
+
+export const IssueChangelogIdsSchema = Type.Object(
+  {
+    changelogIds: Type.Array(Type.Integer(), {
+      uniqueItems: true,
+      description: 'The list of changelog IDs.',
+    }),
+  },
+  {
+    ref: 'IssueChangelogIds',
+    additionalProperties: false,
+    description: 'A list of changelog IDs.',
+  },
+)
+
+export type IssueChangelogIds = Static<typeof IssueChangelogIdsSchema>
+
+export const IssueCommentListRequestBeanSchema = Type.Object(
+  {
+    ids: Type.Array(Type.Integer(), {
+      uniqueItems: true,
+      description: 'The list of comment IDs. A maximum of 1000 IDs can be specified.',
+    }),
+  },
+  { ref: 'IssueCommentListRequestBean', additionalProperties: false },
+)
+
+export type IssueCommentListRequestBean = Static<typeof IssueCommentListRequestBeanSchema>
+
+export const IssueTypeIssueCreateMetadataSchema = Type.Object(
+  {
+    avatarId: Type.Optional(
+      Type.Integer({ description: "The ID of the issue type's avatar.", readOnly: true }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue type.', readOnly: true }),
+    ),
+    entityId: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description: 'Unique ID for next-gen projects.',
+        readOnly: true,
+      }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional issue type metadata details in the response.',
+        readOnly: true,
+      }),
+    ),
+    fields: Type.Optional(
+      Type.Record(Type.String(), FieldMetadataSchema, {
+        description: 'List of the fields available when creating an issue for the issue type.',
+        readOnly: true,
+      }),
+    ),
+    hierarchyLevel: Type.Optional(
+      Type.Integer({ description: 'Hierarchy level of the issue type.', readOnly: true }),
+    ),
+    iconUrl: Type.Optional(
+      Type.String({ description: "The URL of the issue type's avatar.", readOnly: true }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the issue type.', readOnly: true })),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue type.', readOnly: true }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of these issue type details.', readOnly: true }),
+    ),
+    subtask: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this issue type is used to create subtasks.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueTypeIssueCreateMetadata',
+    additionalProperties: false,
+    description: 'Details of the issue creation metadata for an issue type.',
+  },
+)
+
+export type IssueTypeIssueCreateMetadata = Static<typeof IssueTypeIssueCreateMetadataSchema>
+
+export const ProjectIssueCreateMetadataSchema = Type.Object(
+  {
+    avatarUrls: Type.Optional(AvatarUrlsBeanSchema),
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional project issue create metadata details in the response.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the project.', readOnly: true })),
+    issuetypes: Type.Optional(
+      Type.Array(IssueTypeIssueCreateMetadataSchema, {
+        description: 'List of the issue types supported by the project.',
+        readOnly: true,
+      }),
+    ),
+    key: Type.Optional(Type.String({ description: 'The key of the project.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the project.', readOnly: true })),
+    self: Type.Optional(Type.String({ description: 'The URL of the project.', readOnly: true })),
+  },
+  {
+    ref: 'ProjectIssueCreateMetadata',
+    additionalProperties: false,
+    description: 'Details of the issue creation metadata for a project.',
+  },
+)
+
+export type ProjectIssueCreateMetadata = Static<typeof ProjectIssueCreateMetadataSchema>
+
+export const IssueCreateMetadataSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional project details in the response.',
+        readOnly: true,
+      }),
+    ),
+    projects: Type.Optional(
+      Type.Array(ProjectIssueCreateMetadataSchema, {
+        description: 'List of projects and their issue creation metadata.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueCreateMetadata',
+    additionalProperties: false,
+    description: 'The wrapper for the issue creation metadata for a list of projects.',
+  },
+)
+
+export type IssueCreateMetadata = Static<typeof IssueCreateMetadataSchema>
+
+export const JsonNodeSchema = Type.Object(
+  {
+    array: Type.Optional(Type.Boolean()),
+    bigDecimal: Type.Optional(Type.Boolean()),
+    bigInteger: Type.Optional(Type.Boolean()),
+    bigIntegerValue: Type.Optional(Type.Integer()),
+    binary: Type.Optional(Type.Boolean()),
+    binaryValue: Type.Optional(Type.Array(Type.String())),
+    boolean: Type.Optional(Type.Boolean()),
+    booleanValue: Type.Optional(Type.Boolean()),
+    containerNode: Type.Optional(Type.Boolean()),
+    decimalValue: Type.Optional(Type.Number()),
+    double: Type.Optional(Type.Boolean()),
+    doubleValue: Type.Optional(Type.Number()),
+    elements: Type.Optional(Type.Object({})),
+    fieldNames: Type.Optional(Type.Object({})),
+    fields: Type.Optional(Type.Object({})),
+    floatingPointNumber: Type.Optional(Type.Boolean()),
+    int: Type.Optional(Type.Boolean()),
+    intValue: Type.Optional(Type.Integer()),
+    integralNumber: Type.Optional(Type.Boolean()),
+    long: Type.Optional(Type.Boolean()),
+    longValue: Type.Optional(Type.Integer()),
+    missingNode: Type.Optional(Type.Boolean()),
+    null: Type.Optional(Type.Boolean()),
+    number: Type.Optional(Type.Boolean()),
+    numberType: Type.Optional(
+      Type.Union([
+        Type.Literal('INT'),
+        Type.Literal('LONG'),
+        Type.Literal('BIG_INTEGER'),
+        Type.Literal('FLOAT'),
+        Type.Literal('DOUBLE'),
+        Type.Literal('BIG_DECIMAL'),
+      ]),
+    ),
+    numberValue: Type.Optional(Type.Number()),
+    object: Type.Optional(Type.Boolean()),
+    pojo: Type.Optional(Type.Boolean()),
+    textValue: Type.Optional(Type.String()),
+    textual: Type.Optional(Type.Boolean()),
+    valueAsBoolean: Type.Optional(Type.Boolean()),
+    valueAsDouble: Type.Optional(Type.Number()),
+    valueAsInt: Type.Optional(Type.Integer()),
+    valueAsLong: Type.Optional(Type.Integer()),
+    valueAsText: Type.Optional(Type.String()),
+    valueNode: Type.Optional(Type.Boolean()),
+  },
+  { ref: 'JsonNode', additionalProperties: false, minProperties: 1, maxProperties: 10 },
+)
+
+export type JsonNode = Static<typeof JsonNodeSchema>
+
+export const IssueEntityPropertiesSchema = Type.Object(
+  {
+    entitiesIds: Type.Optional(
+      Type.Array(Type.Integer(), {
+        minItems: 1,
+        maxItems: 10000,
+        uniqueItems: true,
+        description: 'A list of entity property IDs.',
+      }),
+    ),
+    properties: Type.Optional(
+      Type.Record(Type.String(), JsonNodeSchema, {
+        minProperties: 1,
+        maxProperties: 10,
+        description: 'A list of entity property keys and values.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssueEntityProperties',
+    additionalProperties: false,
+    description:
+      'Lists of issues and entity properties. See [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/) for more information.',
+  },
+)
+
+export type IssueEntityProperties = Static<typeof IssueEntityPropertiesSchema>
+
+export const IssueEntityPropertiesForMultiUpdateSchema = Type.Object(
+  {
+    issueID: Type.Optional(Type.Integer({ description: 'The ID of the issue.' })),
+    properties: Type.Optional(
+      Type.Record(Type.String(), JsonNodeSchema, {
+        minProperties: 1,
+        maxProperties: 10,
+        description:
+          'Entity properties to set on the issue. The maximum length of an issue property value is 32768 characters.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssueEntityPropertiesForMultiUpdate',
+    additionalProperties: false,
+    minProperties: 1,
+    maxProperties: 100,
+    description:
+      'An issue ID with entity property values. See [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/) for more information.',
+  },
+)
+
+export type IssueEntityPropertiesForMultiUpdate = Static<
+  typeof IssueEntityPropertiesForMultiUpdateSchema
+>
+
+export const IssueEventSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the event.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the event.', readOnly: true })),
+  },
+  { ref: 'IssueEvent', additionalProperties: false, description: 'Details about an issue event.' },
+)
+
+export type IssueEvent = Static<typeof IssueEventSchema>
+
+export const ProjectScopeBeanSchema = Type.Object(
+  {
+    attributes: Type.Optional(
+      Type.Array(Type.Union([Type.Literal('notSelectable'), Type.Literal('defaultValue')]), {
+        uniqueItems: true,
+        description:
+          "Defines the behavior of the option in the project.If notSelectable is set, the option cannot be set as the field's value. This is useful for archiving an option that has previously been selected but shouldn't be used anymore.If defaultValue is set, the option is selected by default.",
+      }),
+    ),
+    id: Type.Optional(
+      Type.Integer({ description: "The ID of the project that the option's behavior applies to." }),
+    ),
+  },
+  { ref: 'ProjectScopeBean', additionalProperties: false },
+)
+
+export type ProjectScopeBean = Static<typeof ProjectScopeBeanSchema>
+
+export const IssueFieldOptionScopeBeanSchema = Type.Object(
+  {
+    global: Type.Optional(GlobalScopeBeanSchema),
+    projects: Type.Optional(
+      Type.Array(Type.Integer(), { uniqueItems: true, description: 'DEPRECATED' }),
+    ),
+    projects2: Type.Optional(
+      Type.Array(ProjectScopeBeanSchema, {
+        uniqueItems: true,
+        description:
+          'Defines the projects in which the option is available and the behavior of the option within each project. Specify one object per project. The behavior of the option in a project context overrides the behavior in the global context.',
+      }),
+    ),
+  },
+  { ref: 'IssueFieldOptionScopeBean', additionalProperties: false },
+)
+
+export type IssueFieldOptionScopeBean = Static<typeof IssueFieldOptionScopeBeanSchema>
+
+export const IssueFieldOptionConfigurationSchema = Type.Object(
+  {
+    attributes: Type.Optional(
+      Type.Array(Type.Union([Type.Literal('notSelectable'), Type.Literal('defaultValue')]), {
+        uniqueItems: true,
+        description: 'DEPRECATED',
+      }),
+    ),
+    scope: Type.Optional(IssueFieldOptionScopeBeanSchema),
+  },
+  {
+    ref: 'IssueFieldOptionConfiguration',
+    additionalProperties: false,
+    description: 'Details of the projects the option is available in.',
+  },
+)
+
+export type IssueFieldOptionConfiguration = Static<typeof IssueFieldOptionConfigurationSchema>
+
+export const IssueFieldOptionSchema = Type.Object(
+  {
+    config: Type.Optional(IssueFieldOptionConfigurationSchema),
+    id: Type.Integer({
+      description:
+        "The unique identifier for the option. This is only unique within the select field's set of options.",
+    }),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any(), {
+        description:
+          'The properties of the object, as arbitrary key-value pairs. These properties can be searched using JQL, if the extractions (see [Issue Field Option Property Index](https://developer.atlassian.com/cloud/jira/platform/modules/issue-field-option-property-index/)) are defined in the descriptor for the issue field module.',
+      }),
+    ),
+    value: Type.String({ description: "The option's name, which is displayed in Jira." }),
+  },
+  {
+    ref: 'IssueFieldOption',
+    additionalProperties: false,
+    description: 'Details of the options for a select list issue field.',
+  },
+)
+
+export type IssueFieldOption = Static<typeof IssueFieldOptionSchema>
+
+export const IssueFieldOptionCreateBeanSchema = Type.Object(
+  {
+    config: Type.Optional(IssueFieldOptionConfigurationSchema),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any(), {
+        description:
+          'The properties of the option as arbitrary key-value pairs. These properties can be searched using JQL, if the extractions (see https://developer.atlassian.com/cloud/jira/platform/modules/issue-field-option-property-index/) are defined in the descriptor for the issue field module.',
+      }),
+    ),
+    value: Type.String({ description: "The option's name, which is displayed in Jira." }),
+  },
+  { ref: 'IssueFieldOptionCreateBean' },
+)
+
+export type IssueFieldOptionCreateBean = Static<typeof IssueFieldOptionCreateBeanSchema>
+
+export const IssueFilterForBulkPropertyDeleteSchema = Type.Object(
+  {
+    currentValue: Type.Optional(
+      Type.Any({ description: 'The value of properties to perform the bulk operation on.' }),
+    ),
+    entityIds: Type.Optional(
+      Type.Array(Type.Integer(), {
+        uniqueItems: true,
+        description: 'List of issues to perform the bulk delete operation on.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssueFilterForBulkPropertyDelete',
+    additionalProperties: false,
+    description: 'Bulk operation filter details.',
+  },
+)
+
+export type IssueFilterForBulkPropertyDelete = Static<typeof IssueFilterForBulkPropertyDeleteSchema>
+
+export const LinkedIssueSchema = Type.Object(
+  {
+    fields: Type.Optional(FieldsSchema),
+    id: Type.Optional(
+      Type.String({ description: "The ID of an issue. Required if `key` isn't provided." }),
+    ),
+    key: Type.Optional(
+      Type.String({ description: "The key of an issue. Required if `id` isn't provided." }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the issue.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'LinkedIssue',
+    additionalProperties: false,
+    description: 'The ID or key of a linked issue.',
+  },
+)
+
+export type LinkedIssue = Static<typeof LinkedIssueSchema>
+
+export const IssueLinkTypeSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({
+        description:
+          "The ID of the issue link type and is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it is the type of issue link. Required on create when `name` isn't provided. Otherwise, read only.\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it is read only.",
+      }),
+    ),
+    inward: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue link type inward link and is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it is read only.\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it is required on create and optional on update. Otherwise, read only.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          "The name of the issue link type and is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it is the type of issue link. Required on create when `id` isn't provided. Otherwise, read only.\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it is required on create and optional on update. Otherwise, read only.",
+      }),
+    ),
+    outward: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue link type outward link and is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it is read only.\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it is required on create and optional on update. Otherwise, read only.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the issue link type. Read only.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueLinkType',
+    additionalProperties: false,
+    description:
+      'This object is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it defines and reports on the type of link between the issues. Find a list of issue link types with [Get issue link types](#api-rest-api-3-issueLinkType-get).\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it defines and reports on issue link types.',
+  },
+)
+
+export type IssueLinkType = Static<typeof IssueLinkTypeSchema>
+
+export const IssueLinkSchema = Type.Object(
+  {
+    id: Type.Optional(Type.String({ description: 'The ID of the issue link.', readOnly: true })),
+    inwardIssue: LinkedIssueSchema,
+    outwardIssue: LinkedIssueSchema,
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the issue link.', readOnly: true }),
+    ),
+    type: IssueLinkTypeSchema,
+  },
+  {
+    ref: 'IssueLink',
+    additionalProperties: false,
+    description: 'Details of a link between issues.',
+  },
+)
+
+export type IssueLink = Static<typeof IssueLinkSchema>
+
+export const IssueLinkTypesSchema = Type.Object(
+  {
+    issueLinkTypes: Type.Optional(
+      Type.Array(IssueLinkTypeSchema, { description: 'The issue link type bean.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'IssueLinkTypes',
+    additionalProperties: false,
+    description: 'A list of issue link type beans.',
+  },
+)
+
+export type IssueLinkTypes = Static<typeof IssueLinkTypesSchema>
+
+export const IssueListSchema = Type.Object(
+  { issueIds: Type.Array(Type.String(), { description: 'The list of issue IDs.' }) },
+  { ref: 'IssueList', additionalProperties: false, description: 'A list of issue IDs.' },
+)
+
+export type IssueList = Static<typeof IssueListSchema>
+
+export const IssueMatchesForJQLSchema = Type.Object(
+  {
+    errors: Type.Array(Type.String({ description: 'A list of errors.' }), {
+      uniqueItems: true,
+      description: 'A list of errors.',
+    }),
+    matchedIssues: Type.Array(Type.Integer({ description: 'A list of issue IDs.' }), {
+      uniqueItems: true,
+      description: 'A list of issue IDs.',
+    }),
+  },
+  {
+    ref: 'IssueMatchesForJQL',
+    additionalProperties: false,
+    description:
+      'A list of the issues matched to a JQL query or details of errors encountered during matching.',
+  },
+)
+
+export type IssueMatchesForJQL = Static<typeof IssueMatchesForJQLSchema>
+
+export const IssueMatchesSchema = Type.Object(
+  { matches: Type.Array(IssueMatchesForJQLSchema) },
+  {
+    ref: 'IssueMatches',
+    additionalProperties: false,
+    description:
+      'A list of matched issues or errors for each JQL query, in the order the JQL queries were passed.',
+  },
+)
+
+export type IssueMatches = Static<typeof IssueMatchesSchema>
+
+export const SuggestedIssueSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the issue.', readOnly: true })),
+    img: Type.Optional(
+      Type.String({ description: "The URL of the issue type's avatar.", readOnly: true }),
+    ),
+    key: Type.Optional(Type.String({ description: 'The key of the issue.', readOnly: true })),
+    keyHtml: Type.Optional(
+      Type.String({ description: 'The key of the issue in HTML format.', readOnly: true }),
+    ),
+    summary: Type.Optional(
+      Type.String({
+        description:
+          'The phrase containing the query string in HTML format, with the string highlighted with HTML bold tags.',
+        readOnly: true,
+      }),
+    ),
+    summaryText: Type.Optional(
+      Type.String({
+        description: 'The phrase containing the query string, as plain text.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'SuggestedIssue',
+    additionalProperties: false,
+    description: 'An issue suggested for use in the issue picker auto-completion.',
+  },
+)
+
+export type SuggestedIssue = Static<typeof SuggestedIssueSchema>
+
+export const IssuePickerSuggestionsIssueTypeSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({
+        description: 'The ID of the type of issues suggested for use in auto-completion.',
+        readOnly: true,
+      }),
+    ),
+    issues: Type.Optional(
+      Type.Array(SuggestedIssueSchema, {
+        description: 'A list of issues suggested for use in auto-completion.',
+        readOnly: true,
+      }),
+    ),
+    label: Type.Optional(
+      Type.String({
+        description: 'The label of the type of issues suggested for use in auto-completion.',
+        readOnly: true,
+      }),
+    ),
+    msg: Type.Optional(
+      Type.String({
+        description:
+          'If no issue suggestions are found, returns a message indicating no suggestions were found,',
+        readOnly: true,
+      }),
+    ),
+    sub: Type.Optional(
+      Type.String({
+        description:
+          'If issue suggestions are found, returns a message indicating the number of issues suggestions found and returned.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssuePickerSuggestionsIssueType',
+    additionalProperties: false,
+    description: 'A type of issue suggested for use in auto-completion.',
+  },
+)
+
+export type IssuePickerSuggestionsIssueType = Static<typeof IssuePickerSuggestionsIssueTypeSchema>
+
+export const IssuePickerSuggestionsSchema = Type.Object(
+  {
+    sections: Type.Optional(
+      Type.Array(IssuePickerSuggestionsIssueTypeSchema, {
+        description: 'A list of issues for an issue type suggested for use in auto-completion.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssuePickerSuggestions',
+    additionalProperties: false,
+    description: 'A list of issues suggested for use in auto-completion.',
+  },
+)
+
+export type IssuePickerSuggestions = Static<typeof IssuePickerSuggestionsSchema>
+
+export const PermissionHolderSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional permission holder details in the response.',
+        readOnly: true,
+      }),
+    ),
+    parameter: Type.Optional(
+      Type.String({
+        description:
+          "As a group's name can change, use of `value` is recommended. The identifier associated withthe `type` value that defines the holder of the permission.",
+      }),
+    ),
+    type: Type.String({ description: 'The type of permission holder.' }),
+    value: Type.Optional(
+      Type.String({
+        description:
+          'The identifier associated with the `type` value that defines the holder of the permission.',
+      }),
+    ),
+  },
+  {
+    ref: 'PermissionHolder',
+    additionalProperties: false,
+    description:
+      'Details of a user, group, field, or project role that holds a permission. See [Holder object](../api-group-permission-schemes/#holder-object) in *Get all permission schemes* for more information.',
+  },
+)
+
+export type PermissionHolder = Static<typeof PermissionHolderSchema>
+
+export const IssueSecurityLevelMemberSchema = Type.Object(
+  {
+    holder: PermissionHolderSchema,
+    id: Type.Integer({ description: 'The ID of the issue security level member.' }),
+    issueSecurityLevelId: Type.Integer({ description: 'The ID of the issue security level.' }),
+  },
+  {
+    ref: 'IssueSecurityLevelMember',
+    additionalProperties: false,
+    description: 'Issue security level member.',
+  },
+)
+
+export type IssueSecurityLevelMember = Static<typeof IssueSecurityLevelMemberSchema>
+
+export const IssueTypeCreateBeanSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the issue type.' })),
+    hierarchyLevel: Type.Optional(
+      Type.Integer({
+        description:
+          'The hierarchy level of the issue type. Use:\n\n *  `-1` for Subtask.\n *  `0` for Base.\n\nDefaults to `0`.',
+      }),
+    ),
+    name: Type.String({
+      description: 'The unique name for the issue type. The maximum length is 60 characters.',
+    }),
+    type: Type.Optional(
+      Type.Union([Type.Literal('subtask'), Type.Literal('standard')], {
+        description:
+          'Deprecated. Use `hierarchyLevel` instead. See the [deprecation notice](https://community.developer.atlassian.com/t/deprecation-of-the-epic-link-parent-link-and-other-related-fields-in-rest-apis-and-webhooks/54048) for details.\n\nWhether the issue type is `subtype` or `standard`. Defaults to `standard`.',
+      }),
+    ),
+  },
+  { ref: 'IssueTypeCreateBean', additionalProperties: false },
+)
+
+export type IssueTypeCreateBean = Static<typeof IssueTypeCreateBeanSchema>
+
+export const IssueTypeIdsSchema = Type.Object(
+  {
+    issueTypeIds: Type.Array(Type.String({ writeOnly: true }), {
+      description: 'The list of issue type IDs.',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'IssueTypeIds', additionalProperties: false, description: 'The list of issue type IDs.' },
+)
+
+export type IssueTypeIds = Static<typeof IssueTypeIdsSchema>
+
+export const IssueTypeIdsToRemoveSchema = Type.Object(
+  {
+    issueTypeIds: Type.Array(Type.String(), {
+      description:
+        'The list of issue type IDs. Must contain unique values not longer than 255 characters and not be empty. Maximum of 100 IDs.',
+    }),
+  },
+  {
+    ref: 'IssueTypeIdsToRemove',
+    additionalProperties: false,
+    description: 'The list of issue type IDs to be removed from the field configuration scheme.',
+  },
+)
+
+export type IssueTypeIdsToRemove = Static<typeof IssueTypeIdsToRemoveSchema>
+
+export const IssueTypeInfoSchema = Type.Object(
+  {
+    avatarId: Type.Optional(
+      Type.Integer({ description: 'The avatar of the issue type.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the issue type.', readOnly: true })),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue type.', readOnly: true }),
+    ),
+  },
+  { ref: 'IssueTypeInfo', additionalProperties: false, description: 'Details of an issue type.' },
+)
+
+export type IssueTypeInfo = Static<typeof IssueTypeInfoSchema>
+
+export const IssueTypeSchemeSchema = Type.Object(
+  {
+    defaultIssueTypeId: Type.Optional(
+      Type.String({ description: 'The ID of the default issue type of the issue type scheme.' }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue type scheme.' }),
+    ),
+    id: Type.String({ description: 'The ID of the issue type scheme.' }),
+    isDefault: Type.Optional(
+      Type.Boolean({ description: 'Whether the issue type scheme is the default.' }),
+    ),
+    name: Type.String({ description: 'The name of the issue type scheme.' }),
+  },
+  {
+    ref: 'IssueTypeScheme',
+    additionalProperties: false,
+    description: 'Details of an issue type scheme.',
+  },
+)
+
+export type IssueTypeScheme = Static<typeof IssueTypeSchemeSchema>
+
+export const IssueTypeSchemeDetailsSchema = Type.Object(
+  {
+    defaultIssueTypeId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the default issue type of the issue type scheme. This ID must be included in `issueTypeIds`.',
+        writeOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue type scheme. The maximum length is 4000 characters.',
+        writeOnly: true,
+      }),
+    ),
+    issueTypeIds: Type.Array(Type.String({ writeOnly: true }), {
+      description:
+        'The list of issue types IDs of the issue type scheme. At least one standard issue type ID is required.',
+      writeOnly: true,
+    }),
+    name: Type.String({
+      description:
+        'The name of the issue type scheme. The name must be unique. The maximum length is 255 characters.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeSchemeDetails',
+    additionalProperties: false,
+    description: 'Details of an issue type scheme and its associated issue types.',
+  },
+)
+
+export type IssueTypeSchemeDetails = Static<typeof IssueTypeSchemeDetailsSchema>
+
+export const IssueTypeSchemeIDSchema = Type.Object(
+  {
+    issueTypeSchemeId: Type.String({
+      description: 'The ID of the issue type scheme.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeSchemeID',
+    additionalProperties: false,
+    description: 'The ID of an issue type scheme.',
+  },
+)
+
+export type IssueTypeSchemeID = Static<typeof IssueTypeSchemeIDSchema>
+
+export const IssueTypeSchemeMappingSchema = Type.Object(
+  {
+    issueTypeId: Type.String({ description: 'The ID of the issue type.' }),
+    issueTypeSchemeId: Type.String({ description: 'The ID of the issue type scheme.' }),
+  },
+  {
+    ref: 'IssueTypeSchemeMapping',
+    additionalProperties: false,
+    description: 'Issue type scheme item.',
+  },
+)
+
+export type IssueTypeSchemeMapping = Static<typeof IssueTypeSchemeMappingSchema>
+
+export const IssueTypeSchemeProjectAssociationSchema = Type.Object(
+  {
+    issueTypeSchemeId: Type.String({
+      description: 'The ID of the issue type scheme.',
+      writeOnly: true,
+    }),
+    projectId: Type.String({ description: 'The ID of the project.', writeOnly: true }),
+  },
+  {
+    ref: 'IssueTypeSchemeProjectAssociation',
+    additionalProperties: false,
+    description: 'Details of the association between an issue type scheme and project.',
+  },
+)
+
+export type IssueTypeSchemeProjectAssociation = Static<
+  typeof IssueTypeSchemeProjectAssociationSchema
+>
+
+export const IssueTypeSchemeProjectsSchema = Type.Object(
+  {
+    issueTypeScheme: IssueTypeSchemeSchema,
+    projectIds: Type.Array(Type.String(), {
+      description: 'The IDs of the projects using the issue type scheme.',
+    }),
+  },
+  {
+    ref: 'IssueTypeSchemeProjects',
+    additionalProperties: false,
+    description: 'Issue type scheme with a list of the projects that use it.',
+  },
+)
+
+export type IssueTypeSchemeProjects = Static<typeof IssueTypeSchemeProjectsSchema>
+
+export const IssueTypeSchemeUpdateDetailsSchema = Type.Object(
+  {
+    defaultIssueTypeId: Type.Optional(
+      Type.String({
+        description: 'The ID of the default issue type of the issue type scheme.',
+        writeOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue type scheme. The maximum length is 4000 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the issue type scheme. The name must be unique. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueTypeSchemeUpdateDetails',
+    additionalProperties: false,
+    description:
+      'Details of the name, description, and default issue type for an issue type scheme.',
+  },
+)
+
+export type IssueTypeSchemeUpdateDetails = Static<typeof IssueTypeSchemeUpdateDetailsSchema>
+
+export const IssueTypeScreenSchemeSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue type screen scheme.' }),
+    ),
+    id: Type.String({ description: 'The ID of the issue type screen scheme.' }),
+    name: Type.String({ description: 'The name of the issue type screen scheme.' }),
+  },
+  {
+    ref: 'IssueTypeScreenScheme',
+    additionalProperties: false,
+    description: 'Details of an issue type screen scheme.',
+  },
+)
+
+export type IssueTypeScreenScheme = Static<typeof IssueTypeScreenSchemeSchema>
+
+export const IssueTypeScreenSchemeMappingSchema = Type.Object(
+  {
+    issueTypeId: Type.String({
+      description:
+        'The ID of the issue type or *default*. Only issue types used in classic projects are accepted. An entry for *default* must be provided and defines the mapping for all issue types without a screen scheme.',
+      writeOnly: true,
+    }),
+    screenSchemeId: Type.String({
+      description:
+        'The ID of the screen scheme. Only screen schemes used in classic projects are accepted.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeMapping',
+    additionalProperties: false,
+    description: 'The IDs of the screen schemes for the issue type IDs.',
+    writeOnly: true,
+  },
+)
+
+export type IssueTypeScreenSchemeMapping = Static<typeof IssueTypeScreenSchemeMappingSchema>
+
+export const IssueTypeScreenSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue type screen scheme. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    issueTypeMappings: Type.Array(IssueTypeScreenSchemeMappingSchema, {
+      description:
+        'The IDs of the screen schemes for the issue type IDs and *default*. A *default* entry is required to create an issue type screen scheme, it defines the mapping for all issue types without a screen scheme.',
+      writeOnly: true,
+    }),
+    name: Type.String({
+      description:
+        'The name of the issue type screen scheme. The name must be unique. The maximum length is 255 characters.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeDetails',
+    additionalProperties: false,
+    description: 'The details of an issue type screen scheme.',
+  },
+)
+
+export type IssueTypeScreenSchemeDetails = Static<typeof IssueTypeScreenSchemeDetailsSchema>
+
+export const IssueTypeScreenSchemeIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the issue type screen scheme.', readOnly: true }) },
+  {
+    ref: 'IssueTypeScreenSchemeId',
+    additionalProperties: false,
+    description: 'The ID of an issue type screen scheme.',
+  },
+)
+
+export type IssueTypeScreenSchemeId = Static<typeof IssueTypeScreenSchemeIdSchema>
+
+export const IssueTypeScreenSchemeItemSchema = Type.Object(
+  {
+    issueTypeId: Type.String({
+      description:
+        "The ID of the issue type or *default*. Only issue types used in classic projects are accepted. When creating an issue screen scheme, an entry for *default* must be provided and defines the mapping for all issue types without a screen scheme. Otherwise, a *default* entry can't be provided.",
+    }),
+    issueTypeScreenSchemeId: Type.String({
+      description: 'The ID of the issue type screen scheme.',
+    }),
+    screenSchemeId: Type.String({ description: 'The ID of the screen scheme.' }),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeItem',
+    additionalProperties: false,
+    description: 'The screen scheme for an issue type.',
+  },
+)
+
+export type IssueTypeScreenSchemeItem = Static<typeof IssueTypeScreenSchemeItemSchema>
+
+export const IssueTypeScreenSchemeMappingDetailsSchema = Type.Object(
+  {
+    issueTypeMappings: Type.Array(IssueTypeScreenSchemeMappingSchema, {
+      description:
+        'The list of issue type to screen scheme mappings. A *default* entry cannot be specified because a default entry is added when an issue type screen scheme is created.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeMappingDetails',
+    additionalProperties: false,
+    description: 'A list of issue type screen scheme mappings.',
+  },
+)
+
+export type IssueTypeScreenSchemeMappingDetails = Static<
+  typeof IssueTypeScreenSchemeMappingDetailsSchema
+>
+
+export const IssueTypeScreenSchemeProjectAssociationSchema = Type.Object(
+  {
+    issueTypeScreenSchemeId: Type.Optional(
+      Type.String({ description: 'The ID of the issue type screen scheme.', writeOnly: true }),
+    ),
+    projectId: Type.Optional(
+      Type.String({ description: 'The ID of the project.', writeOnly: true }),
+    ),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeProjectAssociation',
+    additionalProperties: false,
+    description: 'Associated issue type screen scheme and project.',
+  },
+)
+
+export type IssueTypeScreenSchemeProjectAssociation = Static<
+  typeof IssueTypeScreenSchemeProjectAssociationSchema
+>
+
+export const IssueTypeScreenSchemeUpdateDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the issue type screen scheme. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the issue type screen scheme. The name must be unique. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'IssueTypeScreenSchemeUpdateDetails',
+    additionalProperties: false,
+    description: 'Details of an issue type screen scheme.',
+  },
+)
+
+export type IssueTypeScreenSchemeUpdateDetails = Static<
+  typeof IssueTypeScreenSchemeUpdateDetailsSchema
+>
+
+export const IssueTypeScreenSchemesProjectsSchema = Type.Object(
+  {
+    issueTypeScreenScheme: IssueTypeScreenSchemeSchema,
+    projectIds: Type.Array(Type.String(), {
+      description: 'The IDs of the projects using the issue type screen scheme.',
+    }),
+  },
+  {
+    ref: 'IssueTypeScreenSchemesProjects',
+    additionalProperties: false,
+    description: 'Issue type screen scheme with a list of the projects that use it.',
+  },
+)
+
+export type IssueTypeScreenSchemesProjects = Static<typeof IssueTypeScreenSchemesProjectsSchema>
+
+export const IssueTypeToContextMappingSchema = Type.Object(
+  {
+    contextId: Type.String({ description: 'The ID of the context.' }),
+    isAnyIssueType: Type.Optional(
+      Type.Boolean({ description: 'Whether the context is mapped to any issue type.' }),
+    ),
+    issueTypeId: Type.Optional(Type.String({ description: 'The ID of the issue type.' })),
+  },
+  {
+    ref: 'IssueTypeToContextMapping',
+    additionalProperties: false,
+    description: 'Mapping of an issue type to a context.',
+  },
+)
+
+export type IssueTypeToContextMapping = Static<typeof IssueTypeToContextMappingSchema>
+
+export const IssueTypeUpdateBeanSchema = Type.Object(
+  {
+    avatarId: Type.Optional(Type.Integer({ description: 'The ID of an issue type avatar.' })),
+    description: Type.Optional(Type.String({ description: 'The description of the issue type.' })),
+    name: Type.Optional(
+      Type.String({
+        description: 'The unique name for the issue type. The maximum length is 60 characters.',
+      }),
+    ),
+  },
+  { ref: 'IssueTypeUpdateBean', additionalProperties: false },
+)
+
+export type IssueTypeUpdateBean = Static<typeof IssueTypeUpdateBeanSchema>
+
+export const IssueTypeWithStatusSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the issue type.', readOnly: true }),
+    name: Type.String({ description: 'The name of the issue type.', readOnly: true }),
+    self: Type.String({
+      description: "The URL of the issue type's status details.",
+      readOnly: true,
+    }),
+    statuses: Type.Array(StatusDetailsSchema, {
+      description: 'List of status details for the issue type.',
+      readOnly: true,
+    }),
+    subtask: Type.Boolean({
+      description: 'Whether this issue type represents subtasks.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'IssueTypeWithStatus',
+    additionalProperties: false,
+    description: 'Status details for an issue type.',
+  },
+)
+
+export type IssueTypeWithStatus = Static<typeof IssueTypeWithStatusSchema>
+
+export const IssueTypeWorkflowMappingSchema = Type.Object(
+  {
+    issueType: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the issue type. Not required if updating the issue type-workflow mapping.',
+      }),
+    ),
+    updateDraftIfNeeded: Type.Optional(
+      Type.Boolean({
+        description:
+          'Set to true to create or update the draft of a workflow scheme and update the mapping in the draft, when the workflow scheme cannot be edited. Defaults to `false`. Only applicable when updating the workflow-issue types mapping.',
+      }),
+    ),
+    workflow: Type.Optional(Type.String({ description: 'The name of the workflow.' })),
+  },
+  {
+    ref: 'IssueTypeWorkflowMapping',
+    additionalProperties: false,
+    description: 'Details about the mapping between an issue type and a workflow.',
+  },
+)
+
+export type IssueTypeWorkflowMapping = Static<typeof IssueTypeWorkflowMappingSchema>
+
+export const IssueTypesWorkflowMappingSchema = Type.Object(
+  {
+    defaultMapping: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the workflow is the default workflow for the workflow scheme.',
+      }),
+    ),
+    issueTypes: Type.Optional(
+      Type.Array(Type.String(), { description: 'The list of issue type IDs.' }),
+    ),
+    updateDraftIfNeeded: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether a draft workflow scheme is created or updated when updating an active workflow scheme. The draft is updated with the new workflow-issue types mapping. Defaults to `false`.',
+      }),
+    ),
+    workflow: Type.Optional(
+      Type.String({
+        description:
+          'The name of the workflow. Optional if updating the workflow-issue types mapping.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssueTypesWorkflowMapping',
+    additionalProperties: false,
+    description: 'Details about the mapping between issue types and a workflow.',
+  },
+)
+
+export type IssueTypesWorkflowMapping = Static<typeof IssueTypesWorkflowMappingSchema>
+
+export const IssueUpdateDetailsSchema = Type.Object(
+  {
+    fields: Type.Optional(
+      Type.Record(Type.String(), Type.Any(), {
+        description:
+          'List of issue screen fields to update, specifying the sub-field to update and its value for each field. This field provides a straightforward option when setting a sub-field. When multiple sub-fields or other operations are required, use `update`. Fields included in here cannot be included in `update`.',
+      }),
+    ),
+    historyMetadata: Type.Optional(HistoryMetadataSchema),
+    properties: Type.Optional(
+      Type.Array(EntityPropertySchema, {
+        description: 'Details of issue properties to be add or update.',
+      }),
+    ),
+    transition: Type.Optional(IssueTransitionSchema),
+    update: Type.Optional(
+      Type.Record(Type.String(), Type.Array(FieldUpdateOperationSchema), {
+        description:
+          'A Map containing the field field name and a list of operations to perform on the issue screen field. Note that fields included in here cannot be included in `fields`.',
+      }),
+    ),
+  },
+  { ref: 'IssueUpdateDetails', description: 'Details of an issue update request.' },
+)
+
+export type IssueUpdateDetails = Static<typeof IssueUpdateDetailsSchema>
+
+export const IssuesAndJQLQueriesSchema = Type.Object(
+  {
+    issueIds: Type.Array(Type.Integer({ description: 'A list of issue IDs.' }), {
+      uniqueItems: true,
+      description: 'A list of issue IDs.',
+    }),
+    jqls: Type.Array(Type.String({ description: 'A list of JQL queries.' }), {
+      description: 'A list of JQL queries.',
+    }),
+  },
+  {
+    ref: 'IssuesAndJQLQueries',
+    additionalProperties: false,
+    description: 'List of issues and JQL queries.',
+  },
+)
+
+export type IssuesAndJQLQueries = Static<typeof IssuesAndJQLQueriesSchema>
+
+export const IssuesJqlMetaDataBeanSchema = Type.Object(
+  {
+    count: Type.Integer({
+      description: 'The number of issues that were loaded in this evaluation.',
+    }),
+    maxResults: Type.Integer({
+      description: 'The maximum number of issues that could be loaded in this evaluation.',
+    }),
+    startAt: Type.Integer({ description: 'The index of the first issue.' }),
+    totalCount: Type.Integer({ description: 'The total number of issues the JQL returned.' }),
+    validationWarnings: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'Any warnings related to the JQL query. Present only if the validation mode was set to `warn`.',
+      }),
+    ),
+  },
+  {
+    ref: 'IssuesJqlMetaDataBean',
+    additionalProperties: false,
+    description: 'The description of the page of issues loaded by the provided JQL query.',
+  },
+)
+
+export type IssuesJqlMetaDataBean = Static<typeof IssuesJqlMetaDataBeanSchema>
+
+export const IssuesMetaBeanSchema = Type.Object(
+  { jql: Type.Optional(IssuesJqlMetaDataBeanSchema) },
+  {
+    ref: 'IssuesMetaBean',
+    additionalProperties: false,
+    description: 'Meta data describing the `issues` context variable.',
+  },
+)
+
+export type IssuesMetaBean = Static<typeof IssuesMetaBeanSchema>
+
+export const IssuesUpdateBeanSchema = Type.Object(
+  { issueUpdates: Type.Optional(Type.Array(IssueUpdateDetailsSchema)) },
+  { ref: 'IssuesUpdateBean' },
+)
+
+export type IssuesUpdateBean = Static<typeof IssuesUpdateBeanSchema>
+
+export const JQLPersonalDataMigrationRequestSchema = Type.Object(
+  {
+    queryStrings: Type.Optional(
+      Type.Array(Type.String(), {
+        description: 'A list of queries with user identifiers. Maximum of 100 queries.',
+      }),
+    ),
+  },
+  {
+    ref: 'JQLPersonalDataMigrationRequest',
+    additionalProperties: false,
+    description: 'The JQL queries to be converted.',
+  },
+)
+
+export type JQLPersonalDataMigrationRequest = Static<typeof JQLPersonalDataMigrationRequestSchema>
+
+export const JQLReferenceDataSchema = Type.Object(
+  {
+    jqlReservedWords: Type.Optional(
+      Type.Array(Type.String(), { description: 'List of JQL query reserved words.' }),
+    ),
+    visibleFieldNames: Type.Optional(
+      Type.Array(FieldReferenceDataSchema, {
+        description: 'List of fields usable in JQL queries.',
+      }),
+    ),
+    visibleFunctionNames: Type.Optional(
+      Type.Array(FunctionReferenceDataSchema, {
+        description: 'List of functions usable in JQL queries.',
+      }),
+    ),
+  },
+  {
+    ref: 'JQLReferenceData',
+    additionalProperties: false,
+    description: 'Lists of JQL reference data.',
+  },
+)
+
+export type JQLReferenceData = Static<typeof JQLReferenceDataSchema>
+
+export const JexpJqlIssuesSchema = Type.Object(
+  {
+    maxResults: Type.Optional(
+      Type.Integer({
+        description:
+          'The maximum number of issues to return from the JQL query. Inspect `meta.issues.jql.maxResults` in the response to ensure the maximum value has not been exceeded.',
+      }),
+    ),
+    query: Type.Optional(Type.String({ description: 'The JQL query.' })),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first issue to return from the JQL query.' }),
+    ),
+    validation: Type.Optional(
+      Type.Union([Type.Literal('strict'), Type.Literal('warn'), Type.Literal('none')], {
+        description: 'Determines how to validate the JQL query and treat the validation results.',
+        default: 'strict',
+      }),
+    ),
+  },
+  {
+    ref: 'JexpJqlIssues',
+    additionalProperties: false,
+    description:
+      'The JQL specifying the issues available in the evaluated Jira expression under the `issues` context variable. Not all issues returned by the JQL query are loaded, only those described by the `startAt` and `maxResults` properties. To determine whether it is necessary to iterate to ensure all the issues returned by the JQL query are evaluated, inspect `meta.issues.jql.count` in the response.',
+  },
+)
+
+export type JexpJqlIssues = Static<typeof JexpJqlIssuesSchema>
+
+export const JexpIssuesSchema = Type.Object(
+  { jql: Type.Optional(JexpJqlIssuesSchema) },
+  {
+    ref: 'JexpIssues',
+    additionalProperties: false,
+    description:
+      'The JQL specifying the issues available in the evaluated Jira expression under the `issues` context variable.',
+  },
+)
+
+export type JexpIssues = Static<typeof JexpIssuesSchema>
+
+export const JiraExpressionComplexitySchema = Type.Object(
+  {
+    expensiveOperations: Type.String({
+      description:
+        'Information that can be used to determine how many [expensive operations](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/#expensive-operations) the evaluation of the expression will perform. This information may be a formula or number. For example:\n\n *  `issues.map(i => i.comments)` performs as many expensive operations as there are issues on the issues list. So this parameter returns `N`, where `N` is the size of issue list.\n *  `new Issue(10010).comments` gets comments for one issue, so its complexity is `2` (`1` to retrieve issue 10010 from the database plus `1` to get its comments).',
+    }),
+    variables: Type.Optional(
+      Type.Record(
+        Type.String(),
+        Type.String({
+          description:
+            'Variables used in the formula, mapped to the parts of the expression they refer to.',
+        }),
+        {
+          description:
+            'Variables used in the formula, mapped to the parts of the expression they refer to.',
+        },
+      ),
+    ),
+  },
+  {
+    ref: 'JiraExpressionComplexity',
+    additionalProperties: false,
+    description: 'Details about the complexity of the analysed Jira expression.',
+  },
+)
+
+export type JiraExpressionComplexity = Static<typeof JiraExpressionComplexitySchema>
+
+export const JiraExpressionValidationErrorSchema = Type.Object(
+  {
+    column: Type.Optional(
+      Type.Integer({ description: 'The text column in which the error occurred.' }),
+    ),
+    expression: Type.Optional(
+      Type.String({ description: 'The part of the expression in which the error occurred.' }),
+    ),
+    line: Type.Optional(
+      Type.Integer({ description: 'The text line in which the error occurred.' }),
+    ),
+    message: Type.String({
+      description: 'Details about the error.',
+      examples: [
+        '!, -, typeof, (, IDENTIFIER, null, true, false, NUMBER, STRING, TEMPLATE_LITERAL, new, [ or { expected, > encountered.',
+      ],
+    }),
+    type: Type.Union([Type.Literal('syntax'), Type.Literal('type'), Type.Literal('other')], {
+      description: 'The error type.',
+    }),
+  },
+  {
+    ref: 'JiraExpressionValidationError',
+    additionalProperties: false,
+    description:
+      'Details about syntax and type errors. The error details apply to the entire expression, unless the object includes:\n\n *  `line` and `column`\n *  `expression`',
+  },
+)
+
+export type JiraExpressionValidationError = Static<typeof JiraExpressionValidationErrorSchema>
+
+export const JiraExpressionAnalysisSchema = Type.Object(
+  {
+    complexity: Type.Optional(JiraExpressionComplexitySchema),
+    errors: Type.Optional(
+      Type.Array(JiraExpressionValidationErrorSchema, {
+        description: 'A list of validation errors. Not included if the expression is valid.',
+      }),
+    ),
+    expression: Type.String({ description: 'The analysed expression.' }),
+    type: Type.Optional(
+      Type.String({ description: 'EXPERIMENTAL. The inferred type of the expression.' }),
+    ),
+    valid: Type.Boolean({
+      description:
+        'Whether the expression is valid and the interpreter will evaluate it. Note that the expression may fail at runtime (for example, if it executes too many expensive operations).',
+    }),
+  },
+  {
+    ref: 'JiraExpressionAnalysis',
+    additionalProperties: false,
+    description: 'Details about the analysed Jira expression.',
+  },
+)
+
+export type JiraExpressionAnalysis = Static<typeof JiraExpressionAnalysisSchema>
+
+export const JiraExpressionEvalContextBeanSchema = Type.Object(
+  {
+    board: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the board that is available under the `board` variable when evaluating the expression.',
+      }),
+    ),
+    custom: Type.Optional(
+      Type.Array(CustomContextVariableSchema, {
+        description:
+          'Custom context variables and their types. These variable types are available for use in a custom context:\n\n *  `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  `json`: A JSON object containing custom content.\n *  `list`: A JSON list of `user`, `issue`, or `json` variable types.',
+      }),
+    ),
+    customerRequest: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the customer request that is available under the `customerRequest` variable when evaluating the expression. This is the same as the ID of the underlying Jira issue, but the customer request context variable will have a different type.',
+      }),
+    ),
+    issue: Type.Optional(IdOrKeyBeanSchema),
+    issues: Type.Optional(JexpIssuesSchema),
+    project: Type.Optional(IdOrKeyBeanSchema),
+    serviceDesk: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the service desk that is available under the `serviceDesk` variable when evaluating the expression.',
+      }),
+    ),
+    sprint: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the sprint that is available under the `sprint` variable when evaluating the expression.',
+      }),
+    ),
+  },
+  { ref: 'JiraExpressionEvalContextBean', additionalProperties: false },
+)
+
+export type JiraExpressionEvalContextBean = Static<typeof JiraExpressionEvalContextBeanSchema>
+
+export const JiraExpressionEvalRequestBeanSchema = Type.Object(
+  {
+    context: Type.Optional(JiraExpressionEvalContextBeanSchema),
+    expression: Type.String({
+      description: 'The Jira expression to evaluate.',
+      examples: [
+        '{ key: issue.key, type: issue.issueType.name, links: issue.links.map(link => link.linkedIssue.id) }',
+      ],
+    }),
+  },
+  { ref: 'JiraExpressionEvalRequestBean', additionalProperties: false },
+)
+
+export type JiraExpressionEvalRequestBean = Static<typeof JiraExpressionEvalRequestBeanSchema>
+
+export const JiraExpressionsComplexityValueBeanSchema = Type.Object(
+  {
+    limit: Type.Integer({
+      description:
+        'The maximum allowed complexity. The evaluation will fail if this value is exceeded.',
+    }),
+    value: Type.Integer({ description: 'The complexity value of the current expression.' }),
+  },
+  { ref: 'JiraExpressionsComplexityValueBean', additionalProperties: false },
+)
+
+export type JiraExpressionsComplexityValueBean = Static<
+  typeof JiraExpressionsComplexityValueBeanSchema
+>
+
+export const JiraExpressionsComplexityBeanSchema = Type.Object(
+  {
+    beans: JiraExpressionsComplexityValueBeanSchema,
+    expensiveOperations: JiraExpressionsComplexityValueBeanSchema,
+    primitiveValues: JiraExpressionsComplexityValueBeanSchema,
+    steps: JiraExpressionsComplexityValueBeanSchema,
+  },
+  { ref: 'JiraExpressionsComplexityBean', additionalProperties: false },
+)
+
+export type JiraExpressionsComplexityBean = Static<typeof JiraExpressionsComplexityBeanSchema>
+
+export const JiraExpressionEvaluationMetaDataBeanSchema = Type.Object(
+  {
+    complexity: Type.Optional(JiraExpressionsComplexityBeanSchema),
+    issues: Type.Optional(IssuesMetaBeanSchema),
+  },
+  { ref: 'JiraExpressionEvaluationMetaDataBean', additionalProperties: false },
+)
+
+export type JiraExpressionEvaluationMetaDataBean = Static<
+  typeof JiraExpressionEvaluationMetaDataBeanSchema
+>
+
+export const JiraExpressionForAnalysisSchema = Type.Object(
+  {
+    contextVariables: Type.Optional(
+      Type.Record(
+        Type.String(),
+        Type.String({
+          description:
+            'Context variables and their types. The type checker assumes that <a href="https://developer.atlassian.com/cloud/jira/platform/jira-expressions/#context-variables">common context variables</a>, such as <code>issue</code> or <code>project</code>, are available in context and sets their type. Use this property to override the default types or provide details of new variables.',
+        }),
+        {
+          description:
+            'Context variables and their types. The type checker assumes that [common context variables](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/#context-variables), such as `issue` or `project`, are available in context and sets their type. Use this property to override the default types or provide details of new variables.',
+        },
+      ),
+    ),
+    expressions: Type.Array(
+      Type.String({
+        description: 'The list of Jira expressions to analyse.',
+        examples: ["issues.map(issue => issue.properties['property_key'])"],
+      }),
+      {
+        description: 'The list of Jira expressions to analyse.',
+        examples: ["issues.map(issue => issue.properties['property_key'])"],
+      },
+    ),
+  },
+  {
+    ref: 'JiraExpressionForAnalysis',
+    additionalProperties: false,
+    description: 'Details of Jira expressions for analysis.',
+  },
+)
+
+export type JiraExpressionForAnalysis = Static<typeof JiraExpressionForAnalysisSchema>
+
+export const JiraExpressionResultSchema = Type.Object(
+  {
+    meta: Type.Optional(JiraExpressionEvaluationMetaDataBeanSchema),
+    value: Type.Any({
+      description:
+        "The value of the evaluated expression. It may be a primitive JSON value or a Jira REST API object. (Some expressions do not produce any meaningful results—for example, an expression that returns a lambda function—if that's the case a simple string representation is returned. These string representations should not be relied upon and may change without notice.)",
+    }),
+  },
+  {
+    ref: 'JiraExpressionResult',
+    additionalProperties: false,
+    description: 'The result of evaluating a Jira expression.',
+  },
+)
+
+export type JiraExpressionResult = Static<typeof JiraExpressionResultSchema>
+
+export const JiraExpressionsAnalysisSchema = Type.Object(
+  {
+    results: Type.Array(JiraExpressionAnalysisSchema, {
+      description: 'The results of Jira expressions analysis.',
+    }),
+  },
+  {
+    ref: 'JiraExpressionsAnalysis',
+    additionalProperties: false,
+    description: 'Details about the analysed Jira expression.',
+  },
+)
+
+export type JiraExpressionsAnalysis = Static<typeof JiraExpressionsAnalysisSchema>
+
+export const ProjectIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the project.' }) },
+  { ref: 'ProjectId', additionalProperties: false, description: 'Project ID details.' },
+)
+
+export type ProjectId = Static<typeof ProjectIdSchema>
+
+export const StatusScopeSchema = Type.Object(
+  {
+    project: Type.Optional(ProjectIdSchema),
+    type: Type.Union([Type.Literal('PROJECT'), Type.Literal('GLOBAL')], {
+      description:
+        'The scope of the status. `GLOBAL` for company-managed projects and `PROJECT` for team-managed projects.',
+    }),
+  },
+  { ref: 'StatusScope', additionalProperties: false, description: 'The scope of the status.' },
+)
+
+export type StatusScope = Static<typeof StatusScopeSchema>
+
+export const ProjectIssueTypesSchema = Type.Object(
+  {
+    issueTypes: Type.Optional(
+      Type.Array(Type.String({ description: 'IDs of the issue types' }), {
+        uniqueItems: true,
+        description: 'IDs of the issue types',
+      }),
+    ),
+    project: Type.Optional(ProjectIdSchema),
+  },
+  {
+    ref: 'ProjectIssueTypes',
+    additionalProperties: false,
+    description:
+      'Projects and issue types where the status is used. Only available if the `usages` expand is requested.',
+  },
+)
+
+export type ProjectIssueTypes = Static<typeof ProjectIssueTypesSchema>
+
+export const JiraStatusSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the status.' })),
+    id: Type.Optional(Type.String({ description: 'The ID of the status.' })),
+    name: Type.Optional(Type.String({ description: 'The name of the status.' })),
+    scope: Type.Optional(StatusScopeSchema),
+    statusCategory: Type.Optional(
+      Type.Union([Type.Literal('TODO'), Type.Literal('IN_PROGRESS'), Type.Literal('DONE')], {
+        description: 'The category of the status.',
+      }),
+    ),
+    usages: Type.Optional(
+      Type.Array(ProjectIssueTypesSchema, {
+        uniqueItems: true,
+        description:
+          'Projects and issue types where the status is used. Only available if the `usages` expand is requested.',
+      }),
+    ),
+  },
+  { ref: 'JiraStatus', additionalProperties: false, description: 'Details of a status.' },
+)
+
+export type JiraStatus = Static<typeof JiraStatusSchema>
+
+export const JqlFunctionPrecomputationBeanSchema = Type.Object(
+  {
+    arguments: Type.Optional(Type.Array(Type.String({ readOnly: true }), { readOnly: true })),
+    created: Type.Optional(Type.String({ format: 'date-time', readOnly: true })),
+    field: Type.Optional(Type.String({ readOnly: true })),
+    functionKey: Type.Optional(Type.String({ readOnly: true })),
+    functionName: Type.Optional(Type.String({ readOnly: true })),
+    id: Type.Optional(Type.String({ readOnly: true })),
+    operator: Type.Optional(Type.String({ readOnly: true })),
+    updated: Type.Optional(Type.String({ format: 'date-time', readOnly: true })),
+    used: Type.Optional(Type.String({ format: 'date-time', readOnly: true })),
+    value: Type.Optional(Type.String({ readOnly: true })),
+  },
+  {
+    ref: 'JqlFunctionPrecomputationBean',
+    additionalProperties: false,
+    description: 'Jql function precomputation.',
+  },
+)
+
+export type JqlFunctionPrecomputationBean = Static<typeof JqlFunctionPrecomputationBeanSchema>
+
+export const JqlFunctionPrecomputationUpdateBeanSchema = Type.Object(
+  { id: Type.Integer({ writeOnly: true }), value: Type.String({ writeOnly: true }) },
+  {
+    ref: 'JqlFunctionPrecomputationUpdateBean',
+    additionalProperties: false,
+    description: 'Precomputation id and its new value.',
+    writeOnly: true,
+  },
+)
+
+export type JqlFunctionPrecomputationUpdateBean = Static<
+  typeof JqlFunctionPrecomputationUpdateBeanSchema
+>
+
+export const JqlFunctionPrecomputationUpdateRequestBeanSchema = Type.Object(
+  { values: Type.Optional(Type.Array(JqlFunctionPrecomputationUpdateBeanSchema)) },
+  {
+    ref: 'JqlFunctionPrecomputationUpdateRequestBean',
+    additionalProperties: false,
+    description: 'List of pairs (id and value) for precomputation updates.',
+    writeOnly: true,
+  },
+)
+
+export type JqlFunctionPrecomputationUpdateRequestBean = Static<
+  typeof JqlFunctionPrecomputationUpdateRequestBeanSchema
+>
+
+export const JqlQueriesToParseSchema = Type.Object(
+  {
+    queries: Type.Array(Type.String({ minLength: 1 }), {
+      description: 'A list of queries to parse.',
+    }),
+  },
+  {
+    ref: 'JqlQueriesToParse',
+    additionalProperties: false,
+    description: 'A list of JQL queries to parse.',
+    writeOnly: true,
+  },
+)
+
+export type JqlQueriesToParse = Static<typeof JqlQueriesToParseSchema>
+
+export const JqlQueryToSanitizeSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.Union([
+        Type.String({
+          maxLength: 128,
+          description:
+            'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    query: Type.String({ description: 'The query to sanitize.' }),
+  },
+  {
+    ref: 'JqlQueryToSanitize',
+    additionalProperties: false,
+    description:
+      'The JQL query to sanitize for the account ID. If the account ID is null, sanitizing is performed for an anonymous user.',
+    writeOnly: true,
+  },
+)
+
+export type JqlQueryToSanitize = Static<typeof JqlQueryToSanitizeSchema>
+
+export const JqlQueriesToSanitizeSchema = Type.Object(
+  {
+    queries: Type.Array(JqlQueryToSanitizeSchema, {
+      description:
+        'The list of JQL queries to sanitize. Must contain unique values. Maximum of 20 queries.',
+    }),
+  },
+  {
+    ref: 'JqlQueriesToSanitize',
+    additionalProperties: false,
+    description: 'The list of JQL queries to sanitize for the given account IDs.',
+    writeOnly: true,
+  },
+)
+
+export type JqlQueriesToSanitize = Static<typeof JqlQueriesToSanitizeSchema>
+
+export const JqlQueryOrderByClauseElementSchema = Type.Object(
+  {
+    direction: Type.Optional(
+      Type.Union([Type.Literal('asc'), Type.Literal('desc')], {
+        description: 'The direction in which to order the results.',
+      }),
+    ),
+    field: JqlQueryFieldSchema,
+  },
+  {
+    ref: 'JqlQueryOrderByClauseElement',
+    additionalProperties: false,
+    description: 'An element of the order-by JQL clause.',
+  },
+)
+
+export type JqlQueryOrderByClauseElement = Static<typeof JqlQueryOrderByClauseElementSchema>
+
+export const JqlQueryOrderByClauseSchema = Type.Object(
+  {
+    fields: Type.Array(JqlQueryOrderByClauseElementSchema, {
+      description: 'The list of order-by clause fields and their ordering directives.',
+    }),
+  },
+  {
+    ref: 'JqlQueryOrderByClause',
+    additionalProperties: false,
+    description: 'Details of the order-by JQL clause.',
+  },
+)
+
+export type JqlQueryOrderByClause = Static<typeof JqlQueryOrderByClauseSchema>
+
+export const JqlQuerySchema = Type.Object(
+  {
+    orderBy: Type.Optional(JqlQueryOrderByClauseSchema),
+    where: Type.Optional(JqlQueryClauseSchema),
+  },
+  { ref: 'JqlQuery', additionalProperties: false, description: 'A parsed JQL query.' },
+)
+
+export type JqlQuery = Static<typeof JqlQuerySchema>
+
+export const LicensedApplicationSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the application.', readOnly: true }),
+    plan: Type.Union([Type.Literal('UNLICENSED'), Type.Literal('FREE'), Type.Literal('PAID')], {
+      description: 'The licensing plan.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'LicensedApplication',
+    additionalProperties: false,
+    description: 'Details about a licensed Jira application.',
+  },
+)
+
+export type LicensedApplication = Static<typeof LicensedApplicationSchema>
+
+export const LicenseSchema = Type.Object(
+  {
+    applications: Type.Array(LicensedApplicationSchema, {
+      description: 'The applications under this license.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'License',
+    additionalProperties: false,
+    description: 'Details about a license for the Jira instance.',
+  },
+)
+
+export type License = Static<typeof LicenseSchema>
+
+export const LicenseMetricSchema = Type.Object(
+  {
+    key: Type.Optional(Type.String({ description: 'The key of the license metric.' })),
+    value: Type.Optional(Type.String({ description: 'The value for the license metric.' })),
+  },
+  { ref: 'LicenseMetric', additionalProperties: false, description: 'A license metric' },
+)
+
+export type LicenseMetric = Static<typeof LicenseMetricSchema>
+
+export const LinkIssueRequestJsonBeanSchema = Type.Object(
+  {
+    comment: Type.Optional(CommentSchema),
+    inwardIssue: LinkedIssueSchema,
+    outwardIssue: LinkedIssueSchema,
+    type: IssueLinkTypeSchema,
+  },
+  { ref: 'LinkIssueRequestJsonBean', additionalProperties: false },
+)
+
+export type LinkIssueRequestJsonBean = Static<typeof LinkIssueRequestJsonBeanSchema>
+
+export const LocaleSchema = Type.Object(
+  {
+    locale: Type.Optional(
+      Type.String({
+        description:
+          'The locale code. The Java the locale format is used: a two character language code (ISO 639), an underscore, and two letter country code (ISO 3166). For example, en\\_US represents a locale of English (United States). Required on create.',
+      }),
+    ),
+  },
+  { ref: 'Locale', additionalProperties: false, description: 'Details of a locale.' },
+)
+
+export type Locale = Static<typeof LocaleSchema>
+
+export const MoveFieldBeanSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          "The ID of the screen tab field after which to place the moved screen tab field. Required if `position` isn't provided.",
+      }),
+    ),
+    position: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('Earlier'),
+          Type.Literal('Later'),
+          Type.Literal('First'),
+          Type.Literal('Last'),
+        ],
+        {
+          description:
+            "The named position to which the screen tab field should be moved. Required if `after` isn't provided.",
+        },
+      ),
+    ),
+  },
+  { ref: 'MoveFieldBean', additionalProperties: false },
+)
+
+export type MoveFieldBean = Static<typeof MoveFieldBeanSchema>
+
+export const MultiIssueEntityPropertiesSchema = Type.Object(
+  {
+    issues: Type.Optional(
+      Type.Array(IssueEntityPropertiesForMultiUpdateSchema, {
+        description: 'A list of issue IDs and their respective properties.',
+      }),
+    ),
+  },
+  {
+    ref: 'MultiIssueEntityProperties',
+    additionalProperties: false,
+    description:
+      'A list of issues and their respective properties to set or update. See [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/) for more information.',
+  },
+)
+
+export type MultiIssueEntityProperties = Static<typeof MultiIssueEntityPropertiesSchema>
+
+export const MultipleCustomFieldValuesUpdateSchema = Type.Object(
+  {
+    customField: Type.String({
+      description: 'The ID or key of the custom field. For example, `customfield_10010`.',
+      writeOnly: true,
+    }),
+    issueIds: Type.Array(Type.Integer({ writeOnly: true }), {
+      description: 'The list of issue IDs.',
+      writeOnly: true,
+    }),
+    value: Type.Any({
+      description:
+        'The value for the custom field. The value must be compatible with the [custom field type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field/#data-types) as follows:\n\n *  `string` the value must be a string.\n *  `number` the value must be a number.\n *  `datetime` the value must be a string that represents a date in the ISO format or the simplified extended ISO format. For example, `"2023-01-18T12:00:00-03:00"` or `"2023-01-18T12:00:00.000Z"`. However, the milliseconds part is ignored.\n *  `user` the value must be an object that contains the `accountId` field.\n *  `group` the value must be an object that contains the group `name` or `groupId` field. Because group names can change, we recommend using `groupId`.\n\nA list of appropriate values must be provided if the field is of the `list` [collection type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field/#collection-types).',
+    }),
+  },
+  {
+    ref: 'MultipleCustomFieldValuesUpdate',
+    additionalProperties: false,
+    description: 'A custom field and its new value with a list of issue to update.',
+    writeOnly: true,
+  },
+)
+
+export type MultipleCustomFieldValuesUpdate = Static<typeof MultipleCustomFieldValuesUpdateSchema>
+
+export const MultipleCustomFieldValuesUpdateDetailsSchema = Type.Object(
+  { updates: Type.Optional(Type.Array(MultipleCustomFieldValuesUpdateSchema)) },
+  {
+    ref: 'MultipleCustomFieldValuesUpdateDetails',
+    additionalProperties: false,
+    description: 'List of updates for a custom fields.',
+    writeOnly: true,
+  },
+)
+
+export type MultipleCustomFieldValuesUpdateDetails = Static<
+  typeof MultipleCustomFieldValuesUpdateDetailsSchema
+>
+
+export const NewUserDetailsSchema = Type.Object(
+  {
+    applicationKeys: Type.Optional(
+      Type.Array(Type.String(), { description: 'Deprecated, do not use.' }),
+    ),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. If the user has an Atlassian account, their display name is not changed. If the user does not have an Atlassian account, they are sent an email asking them set up an account.',
+      }),
+    ),
+    emailAddress: Type.String({ description: 'The email address for the user.' }),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+    password: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. If the user has an Atlassian account, their password is not changed. If the user does not have an Atlassian account, they are sent an email asking them set up an account.',
+      }),
+    ),
+    self: Type.Optional(Type.String({ description: 'The URL of the user.', readOnly: true })),
+  },
+  { ref: 'NewUserDetails', description: 'The user details.' },
+)
+
+export type NewUserDetails = Static<typeof NewUserDetailsSchema>
+
+export const RestrictedPermissionSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the permission. Either `id` or `key` must be specified. Use [Get all permissions](#api-rest-api-3-permissions-get) to get the list of permissions.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'The key of the permission. Either `id` or `key` must be specified. Use [Get all permissions](#api-rest-api-3-permissions-get) to get the list of permissions.',
+      }),
+    ),
+  },
+  { ref: 'RestrictedPermission', description: 'Details of the permission.' },
+)
+
+export type RestrictedPermission = Static<typeof RestrictedPermissionSchema>
+
+export const NotificationRecipientsRestrictionsSchema = Type.Object(
+  {
+    groupIds: Type.Optional(
+      Type.Array(Type.String(), {
+        description: 'List of groupId memberships required to receive the notification.',
+      }),
+    ),
+    groups: Type.Optional(
+      Type.Array(GroupNameSchema, {
+        description: 'List of group memberships required to receive the notification.',
+      }),
+    ),
+    permissions: Type.Optional(
+      Type.Array(RestrictedPermissionSchema, {
+        description: 'List of permissions required to receive the notification.',
+      }),
+    ),
+  },
+  {
+    ref: 'NotificationRecipientsRestrictions',
+    additionalProperties: false,
+    description:
+      'Details of the group membership or permissions needed to receive the notification.',
+  },
+)
+
+export type NotificationRecipientsRestrictions = Static<
+  typeof NotificationRecipientsRestrictionsSchema
+>
+
+export const NotificationRecipientsSchema = Type.Object(
+  {
+    assignee: Type.Optional(
+      Type.Boolean({
+        description: "Whether the notification should be sent to the issue's assignees.",
+      }),
+    ),
+    groupIds: Type.Optional(
+      Type.Array(Type.String(), { description: 'List of groupIds to receive the notification.' }),
+    ),
+    groups: Type.Optional(
+      Type.Array(GroupNameSchema, { description: 'List of groups to receive the notification.' }),
+    ),
+    reporter: Type.Optional(
+      Type.Boolean({
+        description: "Whether the notification should be sent to the issue's reporter.",
+      }),
+    ),
+    users: Type.Optional(
+      Type.Array(UserDetailsSchema, { description: 'List of users to receive the notification.' }),
+    ),
+    voters: Type.Optional(
+      Type.Boolean({
+        description: "Whether the notification should be sent to the issue's voters.",
+      }),
+    ),
+    watchers: Type.Optional(
+      Type.Boolean({
+        description: "Whether the notification should be sent to the issue's watchers.",
+      }),
+    ),
+  },
+  {
+    ref: 'NotificationRecipients',
+    description: 'Details of the users and groups to receive the notification.',
+  },
+)
+
+export type NotificationRecipients = Static<typeof NotificationRecipientsSchema>
+
+export const NotificationSchema = Type.Object(
+  {
+    htmlBody: Type.Optional(
+      Type.String({ description: 'The HTML body of the email notification for the issue.' }),
+    ),
+    restrict: Type.Optional(NotificationRecipientsRestrictionsSchema),
+    subject: Type.Optional(
+      Type.String({
+        description:
+          'The subject of the email notification for the issue. If this is not specified, then the subject is set to the issue key and summary.',
+      }),
+    ),
+    textBody: Type.Optional(
+      Type.String({ description: 'The plain text body of the email notification for the issue.' }),
+    ),
+    to: Type.Optional(NotificationRecipientsSchema),
+  },
+  { ref: 'Notification', description: 'Details about a notification.' },
+)
+
+export type Notification = Static<typeof NotificationSchema>
+
+export const NotificationEventSchema = Type.Cyclic(
+  {
+    NotificationEventSchema: Type.Object(
+      {
+        description: Type.Optional(Type.String({ description: 'The description of the event.' })),
+        id: Type.Optional(
+          Type.Integer({
+            description:
+              'The ID of the event. The event can be a [Jira system event](https://confluence.atlassian.com/x/8YdKLg#Creatinganotificationscheme-eventsEvents) or a [custom event](https://confluence.atlassian.com/x/AIlKLg).',
+          }),
+        ),
+        name: Type.Optional(Type.String({ description: 'The name of the event.' })),
+        templateEvent: Type.Optional(Type.Ref('NotificationEventSchema')),
+      },
+      { additionalProperties: false, description: 'Details about a notification event.' },
+    ),
+  },
+  'NotificationEventSchema',
+  { ref: 'NotificationEvent' },
+)
+
+export type NotificationEvent = Static<typeof NotificationEventSchema>
+
+export const NotificationSchemeEventSchema = Type.Object(
+  {
+    event: Type.Optional(NotificationEventSchema),
+    notifications: Type.Optional(Type.Array(EventNotificationSchema)),
+  },
+  {
+    ref: 'NotificationSchemeEvent',
+    additionalProperties: false,
+    description: 'Details about a notification scheme event.',
+  },
+)
+
+export type NotificationSchemeEvent = Static<typeof NotificationSchemeEventSchema>
+
+export const NotificationSchemeSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the notification scheme.' }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional notification scheme details in the response.',
+      }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the notification scheme.' })),
+    name: Type.Optional(Type.String({ description: 'The name of the notification scheme.' })),
+    notificationSchemeEvents: Type.Optional(
+      Type.Array(NotificationSchemeEventSchema, {
+        description: 'The notification events and associated recipients.',
+      }),
+    ),
+    projects: Type.Optional(
+      Type.Array(Type.Integer(), {
+        description: 'The list of project IDs associated with the notification scheme.',
+      }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(Type.String()),
+  },
+  {
+    ref: 'NotificationScheme',
+    additionalProperties: false,
+    description: 'Details about a notification scheme.',
+  },
+)
+
+export type NotificationScheme = Static<typeof NotificationSchemeSchema>
+
+export const NotificationSchemeAndProjectMappingJsonBeanSchema = Type.Object(
+  { notificationSchemeId: Type.Optional(Type.String()), projectId: Type.Optional(Type.String()) },
+  { ref: 'NotificationSchemeAndProjectMappingJsonBean', additionalProperties: false },
+)
+
+export type NotificationSchemeAndProjectMappingJsonBean = Static<
+  typeof NotificationSchemeAndProjectMappingJsonBeanSchema
+>
+
+export const NotificationSchemeIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of a notification scheme.', readOnly: true }) },
+  { ref: 'NotificationSchemeId', description: 'The ID of a notification scheme.' },
+)
+
+export type NotificationSchemeId = Static<typeof NotificationSchemeIdSchema>
+
+export const OperationMessageSchema = Type.Object(
+  {
+    message: Type.String({ description: 'The human-readable message that describes the result.' }),
+    statusCode: Type.Integer({ description: 'The status code of the response.' }),
+  },
+  {
+    ref: 'OperationMessage',
+    additionalProperties: false,
+    examples: [{ message: 'An example message.', statusCode: 200 }],
+  },
+)
+
+export type OperationMessage = Static<typeof OperationMessageSchema>
+
+export const OrderOfCustomFieldOptionsSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        description:
+          "The ID of the custom field option or cascading option to place the moved options after. Required if `position` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+    customFieldOptionIds: Type.Array(Type.String({ writeOnly: true }), {
+      description:
+        'A list of IDs of custom field options to move. The order of the custom field option IDs in the list is the order they are given after the move. The list must contain custom field options or cascading options, but not both.',
+      writeOnly: true,
+    }),
+    position: Type.Optional(
+      Type.Union([Type.Literal('First'), Type.Literal('Last')], {
+        description:
+          "The position the custom field options should be moved to. Required if `after` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'OrderOfCustomFieldOptions',
+    additionalProperties: false,
+    description:
+      'An ordered list of custom field option IDs and information on where to move them.',
+  },
+)
+
+export type OrderOfCustomFieldOptions = Static<typeof OrderOfCustomFieldOptionsSchema>
+
+export const OrderOfIssueTypesSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        description:
+          "The ID of the issue type to place the moved issue types after. Required if `position` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+    issueTypeIds: Type.Array(Type.String({ writeOnly: true }), {
+      description:
+        'A list of the issue type IDs to move. The order of the issue type IDs in the list is the order they are given after the move.',
+      writeOnly: true,
+    }),
+    position: Type.Optional(
+      Type.Union([Type.Literal('First'), Type.Literal('Last')], {
+        description:
+          "The position the issue types should be moved to. Required if `after` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'OrderOfIssueTypes',
+    additionalProperties: false,
+    description: 'An ordered list of issue type IDs and information about where to move them.',
+  },
+)
+
+export type OrderOfIssueTypes = Static<typeof OrderOfIssueTypesSchema>
+
+export const PageBeanChangelogSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ChangelogSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanChangelog', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanChangelog = Static<typeof PageBeanChangelogSchema>
+
+export const PageBeanCommentSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(CommentSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanComment', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanComment = Static<typeof PageBeanCommentSchema>
+
+export const PageBeanComponentWithIssueCountSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ComponentWithIssueCountSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanComponentWithIssueCount',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanComponentWithIssueCount = Static<typeof PageBeanComponentWithIssueCountSchema>
+
+export const PageBeanContextSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ContextSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanContext', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanContext = Static<typeof PageBeanContextSchema>
+
+export const PageBeanContextForProjectAndIssueTypeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ContextForProjectAndIssueTypeSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanContextForProjectAndIssueType',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanContextForProjectAndIssueType = Static<
+  typeof PageBeanContextForProjectAndIssueTypeSchema
+>
+
+export const PageBeanContextualConfigurationSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ContextualConfigurationSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanContextualConfiguration',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanContextualConfiguration = Static<typeof PageBeanContextualConfigurationSchema>
+
+export const PageBeanCustomFieldContextSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(CustomFieldContextSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'PageBeanCustomFieldContext',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanCustomFieldContext = Static<typeof PageBeanCustomFieldContextSchema>
+
+export const PageBeanCustomFieldContextDefaultValueSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(CustomFieldContextDefaultValueSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanCustomFieldContextDefaultValue',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanCustomFieldContextDefaultValue = Static<
+  typeof PageBeanCustomFieldContextDefaultValueSchema
+>
+
+export const PageBeanCustomFieldContextOptionSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(CustomFieldContextOptionSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanCustomFieldContextOption',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanCustomFieldContextOption = Static<typeof PageBeanCustomFieldContextOptionSchema>
+
+export const PageBeanCustomFieldContextProjectMappingSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(CustomFieldContextProjectMappingSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanCustomFieldContextProjectMapping',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanCustomFieldContextProjectMapping = Static<
+  typeof PageBeanCustomFieldContextProjectMappingSchema
+>
+
+export const PageBeanDashboardSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(DashboardSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanDashboard', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanDashboard = Static<typeof PageBeanDashboardSchema>
+
+export const PageBeanFieldSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanField', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanField = Static<typeof PageBeanFieldSchema>
+
+export const PageBeanFieldConfigurationDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldConfigurationDetailsSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanFieldConfigurationDetails',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanFieldConfigurationDetails = Static<
+  typeof PageBeanFieldConfigurationDetailsSchema
+>
+
+export const PageBeanFieldConfigurationIssueTypeItemSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldConfigurationIssueTypeItemSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanFieldConfigurationIssueTypeItem',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanFieldConfigurationIssueTypeItem = Static<
+  typeof PageBeanFieldConfigurationIssueTypeItemSchema
+>
+
+export const PageBeanFieldConfigurationItemSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldConfigurationItemSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanFieldConfigurationItem',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanFieldConfigurationItem = Static<typeof PageBeanFieldConfigurationItemSchema>
+
+export const PageBeanFieldConfigurationSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldConfigurationSchemeSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanFieldConfigurationScheme',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanFieldConfigurationScheme = Static<typeof PageBeanFieldConfigurationSchemeSchema>
+
+export const PageBeanFieldConfigurationSchemeProjectsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FieldConfigurationSchemeProjectsSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanFieldConfigurationSchemeProjects',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanFieldConfigurationSchemeProjects = Static<
+  typeof PageBeanFieldConfigurationSchemeProjectsSchema
+>
+
+export const PageBeanFilterDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(FilterDetailsSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanFilterDetails', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanFilterDetails = Static<typeof PageBeanFilterDetailsSchema>
+
+export const PageBeanGroupDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(GroupDetailsSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanGroupDetails', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanGroupDetails = Static<typeof PageBeanGroupDetailsSchema>
+
+export const PageBeanIssueFieldOptionSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueFieldOptionSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanIssueFieldOption', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanIssueFieldOption = Static<typeof PageBeanIssueFieldOptionSchema>
+
+export const PageBeanIssueSecurityLevelMemberSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueSecurityLevelMemberSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueSecurityLevelMember',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueSecurityLevelMember = Static<typeof PageBeanIssueSecurityLevelMemberSchema>
+
+export const PageBeanIssueTypeSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeSchemeSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanIssueTypeScheme', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanIssueTypeScheme = Static<typeof PageBeanIssueTypeSchemeSchema>
+
+export const PageBeanIssueTypeSchemeMappingSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeSchemeMappingSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeSchemeMapping',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeSchemeMapping = Static<typeof PageBeanIssueTypeSchemeMappingSchema>
+
+export const PageBeanIssueTypeSchemeProjectsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeSchemeProjectsSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeSchemeProjects',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeSchemeProjects = Static<typeof PageBeanIssueTypeSchemeProjectsSchema>
+
+export const PageBeanIssueTypeScreenSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeScreenSchemeSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeScreenScheme',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeScreenScheme = Static<typeof PageBeanIssueTypeScreenSchemeSchema>
+
+export const PageBeanIssueTypeScreenSchemeItemSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeScreenSchemeItemSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeScreenSchemeItem',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeScreenSchemeItem = Static<
+  typeof PageBeanIssueTypeScreenSchemeItemSchema
+>
+
+export const PageBeanIssueTypeScreenSchemesProjectsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeScreenSchemesProjectsSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeScreenSchemesProjects',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeScreenSchemesProjects = Static<
+  typeof PageBeanIssueTypeScreenSchemesProjectsSchema
+>
+
+export const PageBeanIssueTypeToContextMappingSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(IssueTypeToContextMappingSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanIssueTypeToContextMapping',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanIssueTypeToContextMapping = Static<
+  typeof PageBeanIssueTypeToContextMappingSchema
+>
+
+export const PageBeanJqlFunctionPrecomputationBeanSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(JqlFunctionPrecomputationBeanSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanJqlFunctionPrecomputationBean',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanJqlFunctionPrecomputationBean = Static<
+  typeof PageBeanJqlFunctionPrecomputationBeanSchema
+>
+
+export const PageBeanNotificationSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(NotificationSchemeSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'PageBeanNotificationScheme',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanNotificationScheme = Static<typeof PageBeanNotificationSchemeSchema>
+
+export const PageBeanNotificationSchemeAndProjectMappingJsonBeanSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(NotificationSchemeAndProjectMappingJsonBeanSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanNotificationSchemeAndProjectMappingJsonBean',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanNotificationSchemeAndProjectMappingJsonBean = Static<
+  typeof PageBeanNotificationSchemeAndProjectMappingJsonBeanSchema
+>
+
+export const PageBeanPrioritySchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(PrioritySchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanPriority', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanPriority = Static<typeof PageBeanPrioritySchema>
+
+export const PageBeanProjectSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ProjectSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanProject', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanProject = Static<typeof PageBeanProjectSchema>
+
+export const PageBeanProjectDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ProjectDetailsSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanProjectDetails', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanProjectDetails = Static<typeof PageBeanProjectDetailsSchema>
+
+export const ResolutionJsonBeanSchema = Type.Object(
+  {
+    default: Type.Optional(Type.Boolean()),
+    description: Type.Optional(Type.String()),
+    iconUrl: Type.Optional(Type.String()),
+    id: Type.Optional(Type.String()),
+    name: Type.Optional(Type.String()),
+    self: Type.Optional(Type.String()),
+  },
+  { ref: 'ResolutionJsonBean', additionalProperties: false },
+)
+
+export type ResolutionJsonBean = Static<typeof ResolutionJsonBeanSchema>
+
+export const PageBeanResolutionJsonBeanSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ResolutionJsonBeanSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'PageBeanResolutionJsonBean',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanResolutionJsonBean = Static<typeof PageBeanResolutionJsonBeanSchema>
+
+export const ScreenSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the screen.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the screen.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the screen.', readOnly: true })),
+    scope: Type.Optional(ScopeSchema),
+  },
+  { ref: 'Screen', additionalProperties: false, description: 'A screen.' },
+)
+
+export type Screen = Static<typeof ScreenSchema>
+
+export const PageBeanScreenSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ScreenSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanScreen', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanScreen = Static<typeof PageBeanScreenSchema>
+
+export const ScreenTypesSchema = Type.Object(
+  {
+    create: Type.Optional(Type.Integer({ description: 'The ID of the create screen.' })),
+    default: Type.Optional(
+      Type.Integer({
+        description: 'The ID of the default screen. Required when creating a screen scheme.',
+      }),
+    ),
+    edit: Type.Optional(Type.Integer({ description: 'The ID of the edit screen.' })),
+    view: Type.Optional(Type.Integer({ description: 'The ID of the view screen.' })),
+    defaultScreen: Type.Unknown(),
+  },
+  {
+    ref: 'ScreenTypes',
+    additionalProperties: false,
+    description: 'The IDs of the screens for the screen types of the screen scheme.',
+    writeOnly: true,
+  },
+)
+
+export type ScreenTypes = Static<typeof ScreenTypesSchema>
+
+export const ScreenSchemeSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the screen scheme.' }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the screen scheme.' })),
+    issueTypeScreenSchemes: Type.Optional(PageBeanIssueTypeScreenSchemeSchema),
+    name: Type.Optional(Type.String({ description: 'The name of the screen scheme.' })),
+    screens: Type.Optional(ScreenTypesSchema),
+  },
+  { ref: 'ScreenScheme', additionalProperties: false, description: 'A screen scheme.' },
+)
+
+export type ScreenScheme = Static<typeof ScreenSchemeSchema>
+
+export const PageBeanScreenSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ScreenSchemeSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanScreenScheme', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanScreenScheme = Static<typeof PageBeanScreenSchemeSchema>
+
+export const ScreenableTabSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the screen tab.', readOnly: true })),
+    name: Type.String({
+      description: 'The name of the screen tab. The maximum length is 255 characters.',
+    }),
+  },
+  { ref: 'ScreenableTab', additionalProperties: false, description: 'A screen tab.' },
+)
+
+export type ScreenableTab = Static<typeof ScreenableTabSchema>
+
+export const ScreenWithTabSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the screen.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the screen.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the screen.', readOnly: true })),
+    scope: Type.Optional(ScopeSchema),
+    tab: Type.Optional(ScreenableTabSchema),
+  },
+  { ref: 'ScreenWithTab', additionalProperties: false, description: 'A screen with tab details.' },
+)
+
+export type ScreenWithTab = Static<typeof ScreenWithTabSchema>
+
+export const PageBeanScreenWithTabSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(ScreenWithTabSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanScreenWithTab', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanScreenWithTab = Static<typeof PageBeanScreenWithTabSchema>
+
+export const PageBeanStringSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(Type.String({ readOnly: true }), {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'PageBeanString', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanString = Static<typeof PageBeanStringSchema>
+
+export const UiModificationDetailsSchema = Type.Object(
+  {
+    contexts: Type.Optional(
+      Type.Array(UiModificationContextDetailsSchema, {
+        description:
+          'List of contexts of the UI modification. The maximum number of contexts is 1000.',
+        readOnly: true,
+      }),
+    ),
+    data: Type.Optional(
+      Type.String({
+        description:
+          'The data of the UI modification. The maximum size of the data is 50000 characters.',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the UI modification. The maximum length is 255 characters.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.String({ description: 'The ID of the UI modification.', readOnly: true }),
+    name: Type.String({
+      description: 'The name of the UI modification. The maximum length is 255 characters.',
+      readOnly: true,
+    }),
+    self: Type.String({ description: 'The URL of the UI modification.', readOnly: true }),
+  },
+  {
+    ref: 'UiModificationDetails',
+    additionalProperties: false,
+    description: 'The details of a UI modification.',
+  },
+)
+
+export type UiModificationDetails = Static<typeof UiModificationDetailsSchema>
+
+export const PageBeanUiModificationDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(UiModificationDetailsSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanUiModificationDetails',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanUiModificationDetails = Static<typeof PageBeanUiModificationDetailsSchema>
+
+export const PageBeanUserSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(UserSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanUser', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanUser = Static<typeof PageBeanUserSchema>
+
+export const PageBeanUserDetailsSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(UserDetailsSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanUserDetails', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanUserDetails = Static<typeof PageBeanUserDetailsSchema>
+
+export const UserKeySchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Returns *unknown* if the record is deleted and corrupted, for example, as the result of a server import.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+  },
+  { ref: 'UserKey', additionalProperties: false, description: 'List of user account IDs.' },
+)
+
+export type UserKey = Static<typeof UserKeySchema>
+
+export const PageBeanUserKeySchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(UserKeySchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanUserKey', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanUserKey = Static<typeof PageBeanUserKeySchema>
+
+export const PageBeanVersionSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(VersionSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanVersion', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanVersion = Static<typeof PageBeanVersionSchema>
+
+export const WebhookSchema = Type.Object(
+  {
+    events: Type.Array(
+      Type.Union([
+        Type.Literal('jira:issue_created'),
+        Type.Literal('jira:issue_updated'),
+        Type.Literal('jira:issue_deleted'),
+        Type.Literal('comment_created'),
+        Type.Literal('comment_updated'),
+        Type.Literal('comment_deleted'),
+        Type.Literal('issue_property_set'),
+        Type.Literal('issue_property_deleted'),
+      ]),
+      { description: 'The Jira events that trigger the webhook.' },
+    ),
+    expirationDate: Type.Optional(
+      Type.Integer({
+        description:
+          'The date after which the webhook is no longer sent. Use [Extend webhook life](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-webhooks/#api-rest-api-3-webhook-refresh-put) to extend the date.',
+        readOnly: true,
+      }),
+    ),
+    fieldIdsFilter: Type.Optional(
+      Type.Array(
+        Type.String({
+          description:
+            'A list of field IDs. When the issue changelog contains any of the fields, the webhook <code>jira:issue_updated</code> is sent. If this parameter is not present, the app is notified about all field updates.',
+        }),
+        {
+          description:
+            'A list of field IDs. When the issue changelog contains any of the fields, the webhook `jira:issue_updated` is sent. If this parameter is not present, the app is notified about all field updates.',
+        },
+      ),
+    ),
+    id: Type.Integer({ description: 'The ID of the webhook.' }),
+    issuePropertyKeysFilter: Type.Optional(
+      Type.Array(
+        Type.String({
+          description:
+            'A list of issue property keys. A change of those issue properties triggers the <code>issue_property_set</code> or <code>issue_property_deleted</code> webhooks. If this parameter is not present, the app is notified about all issue property updates.',
+        }),
+        {
+          description:
+            'A list of issue property keys. A change of those issue properties triggers the `issue_property_set` or `issue_property_deleted` webhooks. If this parameter is not present, the app is notified about all issue property updates.',
+        },
+      ),
+    ),
+    jqlFilter: Type.String({
+      description: 'The JQL filter that specifies which issues the webhook is sent for.',
+    }),
+  },
+  { ref: 'Webhook', additionalProperties: false, description: 'A webhook.' },
+)
+
+export type Webhook = Static<typeof WebhookSchema>
+
+export const PageBeanWebhookSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(WebhookSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanWebhook', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanWebhook = Static<typeof PageBeanWebhookSchema>
+
+export const PublishedWorkflowIdSchema = Type.Object(
+  {
+    entityId: Type.Optional(Type.String({ description: 'The entity ID of the workflow.' })),
+    name: Type.String({ description: 'The name of the workflow.' }),
+  },
+  {
+    ref: 'PublishedWorkflowId',
+    additionalProperties: false,
+    description: 'Properties that identify a published workflow.',
+  },
+)
+
+export type PublishedWorkflowId = Static<typeof PublishedWorkflowIdSchema>
+
+export const WorkflowOperationsSchema = Type.Object(
+  {
+    canDelete: Type.Boolean({ description: 'Whether the workflow can be deleted.' }),
+    canEdit: Type.Boolean({ description: 'Whether the workflow can be updated.' }),
+  },
+  {
+    ref: 'WorkflowOperations',
+    additionalProperties: false,
+    description: 'Operations allowed on a workflow',
+  },
+)
+
+export type WorkflowOperations = Static<typeof WorkflowOperationsSchema>
+
+export const WorkflowSchemeIdNameSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the workflow scheme.' }),
+    name: Type.String({ description: 'The name of the workflow scheme.' }),
+  },
+  {
+    ref: 'WorkflowSchemeIdName',
+    additionalProperties: false,
+    description: 'The ID and the name of the workflow scheme.',
+  },
+)
+
+export type WorkflowSchemeIdName = Static<typeof WorkflowSchemeIdNameSchema>
+
+export const WorkflowStatusSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the issue status.' }),
+    name: Type.String({ description: 'The name of the status in the workflow.' }),
+    properties: Type.Optional(
+      Type.Record(
+        Type.String(),
+        Type.Any({
+          description:
+            'Additional properties that modify the behavior of issues in this status. Supports the properties <code>jira.issue.editable</code> and <code>issueEditable</code> (deprecated) that indicate whether issues are editable.',
+        }),
+        {
+          description:
+            'Additional properties that modify the behavior of issues in this status. Supports the properties `jira.issue.editable` and `issueEditable` (deprecated) that indicate whether issues are editable.',
+        },
+      ),
+    ),
+  },
+  {
+    ref: 'WorkflowStatus',
+    additionalProperties: false,
+    description: 'Details of a workflow status.',
+  },
+)
+
+export type WorkflowStatus = Static<typeof WorkflowStatusSchema>
+
+export const WorkflowSimpleConditionSchema = Type.Object(
+  {
+    configuration: Type.Optional(
+      Type.Object({}, { description: 'EXPERIMENTAL. The configuration of the transition rule.' }),
+    ),
+    nodeType: Type.String(),
+    type: Type.String({ description: 'The type of the transition rule.' }),
+  },
+  {
+    ref: 'WorkflowSimpleCondition',
+    description:
+      'A workflow transition rule condition. This object returns `nodeType` as `simple`.',
+  },
+)
+
+export type WorkflowSimpleCondition = Static<typeof WorkflowSimpleConditionSchema>
+
+export const WorkflowConditionSchema = Type.Cyclic(
+  {
+    WorkflowCompoundConditionSchema: Type.Object(
+      {
+        conditions: Type.Array(Type.Ref('WorkflowConditionSchema'), {
+          description: 'The list of workflow conditions.',
+        }),
+        nodeType: Type.String(),
+        operator: Type.Union([Type.Literal('AND'), Type.Literal('OR')], {
+          description: 'The compound condition operator.',
+        }),
+      },
+      {
+        description:
+          'A compound workflow transition rule condition. This object returns `nodeType` as `compound`.',
+      },
+    ),
+    WorkflowConditionSchema: Type.Union(
+      [
+        Type.Intersect([
+          WorkflowSimpleConditionSchema,
+          Type.Object({ nodeType: Type.Literal('simple') }),
+        ]),
+        Type.Intersect([
+          Type.Ref('WorkflowCompoundConditionSchema'),
+          Type.Object({ nodeType: Type.Literal('compound') }),
+        ]),
+      ],
+      { description: 'The workflow transition rule conditions tree.' },
+    ),
+  },
+  'WorkflowConditionSchema',
+  { ref: 'WorkflowCondition' },
+)
+
+export type WorkflowCondition = Static<typeof WorkflowConditionSchema>
+
+export const WorkflowCompoundConditionSchema = Type.Cyclic(
+  {
+    WorkflowConditionSchema: Type.Union(
+      [
+        Type.Intersect([
+          WorkflowSimpleConditionSchema,
+          Type.Object({ nodeType: Type.Literal('simple') }),
+        ]),
+        Type.Intersect([
+          Type.Ref('WorkflowCompoundConditionSchema'),
+          Type.Object({ nodeType: Type.Literal('compound') }),
+        ]),
+      ],
+      { description: 'The workflow transition rule conditions tree.' },
+    ),
+    WorkflowCompoundConditionSchema: Type.Object(
+      {
+        conditions: Type.Array(Type.Ref('WorkflowConditionSchema'), {
+          description: 'The list of workflow conditions.',
+        }),
+        nodeType: Type.String(),
+        operator: Type.Union([Type.Literal('AND'), Type.Literal('OR')], {
+          description: 'The compound condition operator.',
+        }),
+      },
+      {
+        description:
+          'A compound workflow transition rule condition. This object returns `nodeType` as `compound`.',
+      },
+    ),
+  },
+  'WorkflowCompoundConditionSchema',
+  { ref: 'WorkflowCompoundCondition' },
+)
+
+export type WorkflowCompoundCondition = Static<typeof WorkflowCompoundConditionSchema>
+
+export const WorkflowTransitionRuleSchema = Type.Object(
+  {
+    configuration: Type.Optional(
+      Type.Any({ description: 'EXPERIMENTAL. The configuration of the transition rule.' }),
+    ),
+    type: Type.String({ description: 'The type of the transition rule.' }),
+  },
+  {
+    ref: 'WorkflowTransitionRule',
+    additionalProperties: false,
+    description: 'A workflow transition rule.',
+  },
+)
+
+export type WorkflowTransitionRule = Static<typeof WorkflowTransitionRuleSchema>
+
+export const WorkflowRulesSchema = Type.Object(
+  {
+    conditionsTree: Type.Optional(WorkflowConditionSchema),
+    postFunctions: Type.Optional(
+      Type.Array(WorkflowTransitionRuleSchema, { description: 'The workflow post functions.' }),
+    ),
+    validators: Type.Optional(
+      Type.Array(WorkflowTransitionRuleSchema, { description: 'The workflow validators.' }),
+    ),
+  },
+  {
+    ref: 'WorkflowRules',
+    additionalProperties: false,
+    description: 'A collection of transition rules.',
+  },
+)
+
+export type WorkflowRules = Static<typeof WorkflowRulesSchema>
+
+export const TransitionScreenDetailsSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the screen.' }),
+    name: Type.Optional(Type.String({ description: 'The name of the screen.' })),
+  },
+  {
+    ref: 'TransitionScreenDetails',
+    additionalProperties: false,
+    description: 'The details of a transition screen.',
+  },
+)
+
+export type TransitionScreenDetails = Static<typeof TransitionScreenDetailsSchema>
+
+export const TransitionSchema = Type.Object(
+  {
+    description: Type.String({ description: 'The description of the transition.' }),
+    from: Type.Array(Type.String({ description: 'The statuses the transition can start from.' }), {
+      description: 'The statuses the transition can start from.',
+    }),
+    id: Type.String({ description: 'The ID of the transition.' }),
+    name: Type.String({ description: 'The name of the transition.' }),
+    properties: Type.Optional(
+      Type.Record(Type.String(), Type.Any({ description: 'The properties of the transition.' }), {
+        description: 'The properties of the transition.',
+      }),
+    ),
+    rules: Type.Optional(WorkflowRulesSchema),
+    screen: Type.Optional(TransitionScreenDetailsSchema),
+    to: Type.String({ description: 'The status the transition goes to.' }),
+    type: Type.Union([Type.Literal('global'), Type.Literal('initial'), Type.Literal('directed')], {
+      description: 'The type of the transition.',
+    }),
+  },
+  {
+    ref: 'Transition',
+    additionalProperties: false,
+    description: 'Details of a workflow transition.',
+  },
+)
+
+export type Transition = Static<typeof TransitionSchema>
+
+export const WorkflowSchema = Type.Object(
+  {
+    created: Type.Optional(
+      Type.String({ format: 'date-time', description: 'The creation date of the workflow.' }),
+    ),
+    description: Type.String({ description: 'The description of the workflow.' }),
+    hasDraftWorkflow: Type.Optional(
+      Type.Boolean({ description: 'Whether the workflow has a draft version.' }),
+    ),
+    id: PublishedWorkflowIdSchema,
+    isDefault: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the default workflow.' }),
+    ),
+    operations: Type.Optional(WorkflowOperationsSchema),
+    projects: Type.Optional(
+      Type.Array(ProjectDetailsSchema, {
+        description: 'The projects the workflow is assigned to, through workflow schemes.',
+      }),
+    ),
+    schemes: Type.Optional(
+      Type.Array(WorkflowSchemeIdNameSchema, {
+        description: 'The workflow schemes the workflow is assigned to.',
+      }),
+    ),
+    statuses: Type.Optional(
+      Type.Array(WorkflowStatusSchema, { description: 'The statuses of the workflow.' }),
+    ),
+    transitions: Type.Optional(
+      Type.Array(TransitionSchema, { description: 'The transitions of the workflow.' }),
+    ),
+    updated: Type.Optional(
+      Type.String({ format: 'date-time', description: 'The last edited date of the workflow.' }),
+    ),
+  },
+  { ref: 'Workflow', additionalProperties: false, description: 'Details about a workflow.' },
+)
+
+export type Workflow = Static<typeof WorkflowSchema>
+
+export const PageBeanWorkflowSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(WorkflowSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanWorkflow', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanWorkflow = Static<typeof PageBeanWorkflowSchema>
+
+export const PageBeanWorkflowSchemeSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(WorkflowSchemeSchema, { description: 'The list of items.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageBeanWorkflowScheme', additionalProperties: false, description: 'A page of items.' },
+)
+
+export type PageBeanWorkflowScheme = Static<typeof PageBeanWorkflowSchemeSchema>
+
+export const WorkflowIdSchema = Type.Object(
+  {
+    draft: Type.Boolean({ description: 'Whether the workflow is in the draft state.' }),
+    name: Type.String({ description: 'The name of the workflow.' }),
+  },
+  {
+    ref: 'WorkflowId',
+    additionalProperties: false,
+    description: 'Properties that identify a workflow.',
+  },
+)
+
+export type WorkflowId = Static<typeof WorkflowIdSchema>
+
+export const WorkflowTransitionRulesSchema = Type.Object(
+  {
+    conditions: Type.Optional(
+      Type.Array(ConnectWorkflowTransitionRuleSchema, {
+        description: 'The list of conditions within the workflow.',
+      }),
+    ),
+    postFunctions: Type.Optional(
+      Type.Array(ConnectWorkflowTransitionRuleSchema, {
+        description: 'The list of post functions within the workflow.',
+      }),
+    ),
+    validators: Type.Optional(
+      Type.Array(ConnectWorkflowTransitionRuleSchema, {
+        description: 'The list of validators within the workflow.',
+      }),
+    ),
+    workflowId: WorkflowIdSchema,
+  },
+  {
+    ref: 'WorkflowTransitionRules',
+    additionalProperties: false,
+    description: 'A workflow with transition rules.',
+  },
+)
+
+export type WorkflowTransitionRules = Static<typeof WorkflowTransitionRulesSchema>
+
+export const PageBeanWorkflowTransitionRulesSchema = Type.Object(
+  {
+    isLast: Type.Optional(
+      Type.Boolean({ description: 'Whether this is the last page.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'If there is another page of results, the URL of the next page.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the page.', readOnly: true }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+    values: Type.Optional(
+      Type.Array(WorkflowTransitionRulesSchema, {
+        description: 'The list of items.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PageBeanWorkflowTransitionRules',
+    additionalProperties: false,
+    description: 'A page of items.',
+  },
+)
+
+export type PageBeanWorkflowTransitionRules = Static<typeof PageBeanWorkflowTransitionRulesSchema>
+
+export const PageOfCommentsSchema = Type.Object(
+  {
+    comments: Type.Optional(
+      Type.Array(CommentSchema, { description: 'The list of comments.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of items that could be returned.',
+        readOnly: true,
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned.', readOnly: true }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of items returned.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageOfComments', description: 'A page of comments.' },
+)
+
+export type PageOfComments = Static<typeof PageOfCommentsSchema>
+
+export const PageOfDashboardsSchema = Type.Object(
+  {
+    dashboards: Type.Optional(
+      Type.Array(DashboardSchema, { description: 'List of dashboards.', readOnly: true }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    next: Type.Optional(
+      Type.String({ description: 'The URL of the next page of results, if any.', readOnly: true }),
+    ),
+    prev: Type.Optional(
+      Type.String({
+        description: 'The URL of the previous page of results, if any.',
+        readOnly: true,
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of results on the page.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'PageOfDashboards',
+    additionalProperties: false,
+    description: 'A page containing dashboard details.',
+  },
+)
+
+export type PageOfDashboards = Static<typeof PageOfDashboardsSchema>
+
+export const PageOfStatusesSchema = Type.Object(
+  {
+    isLast: Type.Optional(Type.Boolean({ description: 'Whether this is the last page.' })),
+    maxResults: Type.Optional(
+      Type.Integer({ description: 'The maximum number of items that could be returned.' }),
+    ),
+    nextPage: Type.Optional(
+      Type.String({ description: 'The URL of the next page of results, if any.' }),
+    ),
+    self: Type.Optional(Type.String({ description: 'The URL of this page.' })),
+    startAt: Type.Optional(
+      Type.Integer({ description: 'The index of the first item returned on the page.' }),
+    ),
+    total: Type.Optional(Type.Integer({ description: 'Number of items that satisfy the search.' })),
+    values: Type.Optional(Type.Array(JiraStatusSchema, { description: 'The list of items.' })),
+  },
+  { ref: 'PageOfStatuses', additionalProperties: false },
+)
+
+export type PageOfStatuses = Static<typeof PageOfStatusesSchema>
+
+export const WorklogSchema = Type.Object(
+  {
+    author: Type.Optional(UserDetailsSchema),
+    comment: Type.Optional(
+      Type.Any({
+        description:
+          'A comment about the worklog in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/). Optional when creating or updating a worklog.',
+      }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The datetime on which the worklog was created.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the worklog record.', readOnly: true }),
+    ),
+    issueId: Type.Optional(
+      Type.String({ description: 'The ID of the issue this worklog is for.', readOnly: true }),
+    ),
+    properties: Type.Optional(
+      Type.Array(EntityPropertySchema, {
+        description:
+          'Details of properties for the worklog. Optional when creating or updating a worklog.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the worklog item.', readOnly: true }),
+    ),
+    started: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          'The datetime on which the worklog effort was started. Required when creating a worklog. Optional when updating a worklog.',
+      }),
+    ),
+    timeSpent: Type.Optional(
+      Type.String({
+        description:
+          "The time spent working on the issue as days (\\#d), hours (\\#h), or minutes (\\#m or \\#). Required when creating a worklog if `timeSpentSeconds` isn't provided. Optional when updating a worklog. Cannot be provided if `timeSpentSecond` is provided.",
+      }),
+    ),
+    timeSpentSeconds: Type.Optional(
+      Type.Integer({
+        description:
+          "The time in seconds spent working on the issue. Required when creating a worklog if `timeSpent` isn't provided. Optional when updating a worklog. Cannot be provided if `timeSpent` is provided.",
+      }),
+    ),
+    updateAuthor: Type.Optional(UserDetailsSchema),
+    updated: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The datetime on which the worklog was last updated.',
+        readOnly: true,
+      }),
+    ),
+    visibility: Type.Optional(VisibilitySchema),
+  },
+  { ref: 'Worklog', description: 'Details of a worklog.' },
+)
+
+export type Worklog = Static<typeof WorklogSchema>
+
+export const PageOfWorklogsSchema = Type.Object(
+  {
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of results on the page.', readOnly: true }),
+    ),
+    worklogs: Type.Optional(
+      Type.Array(WorklogSchema, { description: 'List of worklogs.', readOnly: true }),
+    ),
+  },
+  { ref: 'PageOfWorklogs', description: 'Paginated list of worklog details' },
+)
+
+export type PageOfWorklogs = Static<typeof PageOfWorklogsSchema>
+
+export const PaginatedResponseCommentSchema = Type.Object(
+  {
+    maxResults: Type.Optional(Type.Integer()),
+    results: Type.Optional(Type.Array(CommentSchema)),
+    startAt: Type.Optional(Type.Integer()),
+    total: Type.Optional(Type.Integer()),
+  },
+  { ref: 'PaginatedResponseComment', additionalProperties: false },
+)
+
+export type PaginatedResponseComment = Static<typeof PaginatedResponseCommentSchema>
+
+export const ParsedJqlQuerySchema = Type.Object(
+  {
+    errors: Type.Optional(
+      Type.Array(Type.String(), {
+        uniqueItems: true,
+        description: 'The list of syntax or validation errors.',
+      }),
+    ),
+    query: Type.String({ description: 'The JQL query that was parsed and validated.' }),
+    structure: Type.Optional(JqlQuerySchema),
+  },
+  {
+    ref: 'ParsedJqlQuery',
+    additionalProperties: false,
+    description: 'Details of a parsed JQL query.',
+  },
+)
+
+export type ParsedJqlQuery = Static<typeof ParsedJqlQuerySchema>
+
+export const ParsedJqlQueriesSchema = Type.Object(
+  { queries: Type.Array(ParsedJqlQuerySchema, { description: 'A list of parsed JQL queries.' }) },
+  {
+    ref: 'ParsedJqlQueries',
+    additionalProperties: false,
+    description: 'A list of parsed JQL queries.',
+  },
+)
+
+export type ParsedJqlQueries = Static<typeof ParsedJqlQueriesSchema>
+
+export const PermissionGrantSchema = Type.Object(
+  {
+    holder: Type.Optional(PermissionHolderSchema),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the permission granted details.', readOnly: true }),
+    ),
+    permission: Type.Optional(
+      Type.String({
+        description:
+          'The permission to grant. This permission can be one of the built-in permissions or a custom permission added by an app. See [Built-in permissions](../api-group-permission-schemes/#built-in-permissions) in *Get all permission schemes* for more information about the built-in permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information about custom permissions.',
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the permission granted details.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PermissionGrant',
+    additionalProperties: false,
+    description: 'Details about a permission granted to a user or group.',
+  },
+)
+
+export type PermissionGrant = Static<typeof PermissionGrantSchema>
+
+export const PermissionGrantsSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional permission grant details in the response.',
+        readOnly: true,
+      }),
+    ),
+    permissions: Type.Optional(
+      Type.Array(PermissionGrantSchema, { description: 'Permission grants list.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'PermissionGrants',
+    additionalProperties: false,
+    description: 'List of permission grants.',
+  },
+)
+
+export type PermissionGrants = Static<typeof PermissionGrantsSchema>
+
+export const PermissionSchemeSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'A description for the permission scheme.' }),
+    ),
+    expand: Type.Optional(
+      Type.String({
+        description: 'The expand options available for the permission scheme.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the permission scheme.', readOnly: true }),
+    ),
+    name: Type.String({ description: 'The name of the permission scheme. Must be unique.' }),
+    permissions: Type.Optional(
+      Type.Array(PermissionGrantSchema, {
+        description:
+          'The permission scheme to create or update. See [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more information.',
+      }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of the permission scheme.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'PermissionScheme', description: 'Details of a permission scheme.' },
+)
+
+export type PermissionScheme = Static<typeof PermissionSchemeSchema>
+
+export const PermissionSchemesSchema = Type.Object(
+  {
+    permissionSchemes: Type.Optional(
+      Type.Array(PermissionSchemeSchema, {
+        description: 'Permission schemes list.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PermissionSchemes',
+    additionalProperties: false,
+    description: 'List of all permission schemes.',
+  },
+)
+
+export type PermissionSchemes = Static<typeof PermissionSchemesSchema>
+
+export const UserPermissionSchema = Type.Object(
+  {
+    deprecatedKey: Type.Optional(
+      Type.Boolean({
+        description:
+          'Indicate whether the permission key is deprecated. Note that deprecated keys cannot be used in the `permissions parameter of Get my permissions. Deprecated keys are not returned by Get all permissions.`',
+      }),
+    ),
+    description: Type.Optional(Type.String({ description: 'The description of the permission.' })),
+    havePermission: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the permission is available to the user in the queried context.',
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the permission. Either `id` or `key` must be specified. Use [Get all permissions](#api-rest-api-3-permissions-get) to get the list of permissions.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'The key of the permission. Either `id` or `key` must be specified. Use [Get all permissions](#api-rest-api-3-permissions-get) to get the list of permissions.',
+      }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the permission.' })),
+    type: Type.Optional(
+      Type.Union([Type.Literal('GLOBAL'), Type.Literal('PROJECT')], {
+        description: 'The type of the permission.',
+      }),
+    ),
+  },
+  { ref: 'UserPermission', description: 'Details of a permission and its availability to a user.' },
+)
+
+export type UserPermission = Static<typeof UserPermissionSchema>
+
+export const PermissionsSchema = Type.Object(
+  {
+    permissions: Type.Optional(
+      Type.Record(Type.String(), UserPermissionSchema, {
+        description: 'List of permissions.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Permissions', additionalProperties: false, description: 'Details about permissions.' },
+)
+
+export type Permissions = Static<typeof PermissionsSchema>
+
+export const PermissionsKeysBeanSchema = Type.Object(
+  { permissions: Type.Array(Type.String(), { description: 'A list of permission keys.' }) },
+  { ref: 'PermissionsKeysBean', additionalProperties: false },
+)
+
+export type PermissionsKeysBean = Static<typeof PermissionsKeysBeanSchema>
+
+export const ProjectIdentifierBeanSchema = Type.Object(
+  {
+    id: Type.Optional(Type.Integer({ description: 'The ID of the project.', readOnly: true })),
+    key: Type.Optional(Type.String({ description: 'The key of the project.', readOnly: true })),
+  },
+  {
+    ref: 'ProjectIdentifierBean',
+    additionalProperties: false,
+    description: 'The identifiers for a project.',
+  },
+)
+
+export type ProjectIdentifierBean = Static<typeof ProjectIdentifierBeanSchema>
+
+export const PermittedProjectsSchema = Type.Object(
+  {
+    projects: Type.Optional(
+      Type.Array(ProjectIdentifierBeanSchema, {
+        description: 'A list of projects.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'PermittedProjects',
+    additionalProperties: false,
+    description: 'A list of projects in which a user is granted permissions.',
+  },
+)
+
+export type PermittedProjects = Static<typeof PermittedProjectsSchema>
+
+export const PriorityIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the issue priority.', readOnly: true }) },
+  { ref: 'PriorityId', description: 'The ID of an issue priority.' },
+)
+
+export type PriorityId = Static<typeof PriorityIdSchema>
+
+export const ProjectAvatarsSchema = Type.Object(
+  {
+    custom: Type.Optional(
+      Type.Array(AvatarSchema, {
+        description: 'List of avatars added to Jira. These avatars may be deleted.',
+        readOnly: true,
+      }),
+    ),
+    system: Type.Optional(
+      Type.Array(AvatarSchema, {
+        description: 'List of avatars included with Jira. These avatars cannot be deleted.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'ProjectAvatars', additionalProperties: false, description: 'List of project avatars.' },
+)
+
+export type ProjectAvatars = Static<typeof ProjectAvatarsSchema>
+
+export const ProjectEmailAddressSchema = Type.Object(
+  {
+    emailAddress: Type.Optional(Type.String({ description: 'The email address.' })),
+    emailAddressStatus: Type.Optional(
+      Type.Array(Type.String(), {
+        description: 'When using a custom domain, the status of the email address.',
+      }),
+    ),
+  },
+  {
+    ref: 'ProjectEmailAddress',
+    additionalProperties: false,
+    description: "A project's sender email address.",
+  },
+)
+
+export type ProjectEmailAddress = Static<typeof ProjectEmailAddressSchema>
+
+export const ProjectFeatureStateSchema = Type.Object(
+  {
+    state: Type.Optional(
+      Type.Union([Type.Literal('ENABLED'), Type.Literal('DISABLED'), Type.Literal('COMING_SOON')], {
+        description: 'The feature state.',
+      }),
+    ),
+  },
+  {
+    ref: 'ProjectFeatureState',
+    additionalProperties: false,
+    description: 'Details of the feature state.',
+  },
+)
+
+export type ProjectFeatureState = Static<typeof ProjectFeatureStateSchema>
+
+export const ProjectIdentifiersSchema = Type.Object(
+  {
+    id: Type.Integer({ description: 'The ID of the created project.', readOnly: true }),
+    key: Type.String({ description: 'The key of the created project.', readOnly: true }),
+    self: Type.String({
+      format: 'uri',
+      description: 'The URL of the created project.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'ProjectIdentifiers',
+    additionalProperties: false,
+    description: 'Identifiers for a project.',
+  },
+)
+
+export type ProjectIdentifiers = Static<typeof ProjectIdentifiersSchema>
+
+export const ProjectIdsSchema = Type.Object(
+  {
+    projectIds: Type.Array(Type.String({ writeOnly: true }), {
+      description: 'The IDs of projects.',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'ProjectIds', additionalProperties: false, description: 'A list of project IDs.' },
+)
+
+export type ProjectIds = Static<typeof ProjectIdsSchema>
+
+export const SecurityLevelSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the issue level security item.',
+        readOnly: true,
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the issue level security item.', readOnly: true }),
+    ),
+    isDefault: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the issue level security item is the default.',
+        readOnly: true,
+      }),
+    ),
+    issueSecuritySchemeId: Type.Optional(
+      Type.String({ description: 'The ID of the issue level security scheme.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue level security item.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the issue level security item.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'SecurityLevel',
+    additionalProperties: false,
+    description: 'Details of an issue level security item.',
+  },
+)
+
+export type SecurityLevel = Static<typeof SecurityLevelSchema>
+
+export const ProjectIssueSecurityLevelsSchema = Type.Object(
+  {
+    levels: Type.Array(SecurityLevelSchema, {
+      description: 'Issue level security items list.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'ProjectIssueSecurityLevels',
+    additionalProperties: false,
+    description: 'List of issue level security items in a project.',
+  },
+)
+
+export type ProjectIssueSecurityLevels = Static<typeof ProjectIssueSecurityLevelsSchema>
+
+export const ProjectIssueTypesHierarchyLevelSchema = Type.Object(
+  {
+    entityId: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description:
+          'The ID of the issue type hierarchy level. This property is deprecated, see [Change notice: Removing hierarchy level IDs from next-gen APIs](https://developer.atlassian.com/cloud/jira/platform/change-notice-removing-hierarchy-level-ids-from-next-gen-apis/).',
+        readOnly: true,
+      }),
+    ),
+    issueTypes: Type.Optional(
+      Type.Array(IssueTypeInfoSchema, {
+        description: 'The list of issue types in the hierarchy level.',
+        readOnly: true,
+      }),
+    ),
+    level: Type.Optional(
+      Type.Integer({ description: 'The level of the issue type hierarchy level.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue type hierarchy level.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ProjectIssueTypesHierarchyLevel',
+    additionalProperties: false,
+    description: 'Details of an issue type hierarchy level.',
+  },
+)
+
+export type ProjectIssueTypesHierarchyLevel = Static<typeof ProjectIssueTypesHierarchyLevelSchema>
+
+export const ProjectIssueTypeHierarchySchema = Type.Object(
+  {
+    hierarchy: Type.Optional(
+      Type.Array(ProjectIssueTypesHierarchyLevelSchema, {
+        description: 'Details of an issue type hierarchy level.',
+        readOnly: true,
+      }),
+    ),
+    projectId: Type.Optional(
+      Type.Integer({ description: 'The ID of the project.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'ProjectIssueTypeHierarchy',
+    additionalProperties: false,
+    description: 'The hierarchy of issue types within a project.',
+  },
+)
+
+export type ProjectIssueTypeHierarchy = Static<typeof ProjectIssueTypeHierarchySchema>
+
+export const ProjectIssueTypeMappingSchema = Type.Object(
+  {
+    issueTypeId: Type.String({ description: 'The ID of the issue type.', writeOnly: true }),
+    projectId: Type.String({ description: 'The ID of the project.', writeOnly: true }),
+  },
+  {
+    ref: 'ProjectIssueTypeMapping',
+    additionalProperties: false,
+    description: 'The project and issue type mapping.',
+    writeOnly: true,
+  },
+)
+
+export type ProjectIssueTypeMapping = Static<typeof ProjectIssueTypeMappingSchema>
+
+export const ProjectIssueTypeMappingsSchema = Type.Object(
+  {
+    mappings: Type.Array(ProjectIssueTypeMappingSchema, {
+      description: 'The project and issue type mappings.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'ProjectIssueTypeMappings',
+    additionalProperties: false,
+    description: 'The project and issue type mappings.',
+  },
+)
+
+export type ProjectIssueTypeMappings = Static<typeof ProjectIssueTypeMappingsSchema>
+
+export const ProjectRoleActorsUpdateBeanSchema = Type.Object(
+  {
+    categorisedActors: Type.Optional(
+      Type.Record(Type.String(), Type.Array(Type.String()), {
+        description:
+          'The actors to add to the project role.\n\nAdd groups using:\n\n *  `atlassian-group-role-actor` and a list of group names.\n *  `atlassian-group-role-actor-id` and a list of group IDs.\n\nAs a group\'s name can change, use of `atlassian-group-role-actor-id` is recommended. For example, `"atlassian-group-role-actor-id":["eef79f81-0b89-4fca-a736-4be531a10869","77f6ab39-e755-4570-a6ae-2d7a8df0bcb8"]`.\n\nAdd users using `atlassian-user-role-actor` and a list of account IDs. For example, `"atlassian-user-role-actor":["12345678-9abc-def1-2345-6789abcdef12", "abcdef12-3456-789a-bcde-f123456789ab"]`.',
+      }),
+    ),
+    id: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the project role. Use [Get all project roles](#api-rest-api-3-role-get) to get a list of project role IDs.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'ProjectRoleActorsUpdateBean', additionalProperties: false },
+)
+
+export type ProjectRoleActorsUpdateBean = Static<typeof ProjectRoleActorsUpdateBeanSchema>
+
+export const ProjectRoleDetailsSchema = Type.Object(
+  {
+    admin: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this role is the admin role for the project.',
+        readOnly: true,
+      }),
+    ),
+    default: Type.Optional(
+      Type.Boolean({
+        description: 'Whether this role is the default role for the project.',
+        readOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the project role.', readOnly: true }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the project role.', readOnly: true })),
+    name: Type.Optional(Type.String({ description: 'The name of the project role.' })),
+    roleConfigurable: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the roles are configurable for this project.',
+        readOnly: true,
+      }),
+    ),
+    scope: Type.Optional(ScopeSchema),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL the project role details.',
+        readOnly: true,
+      }),
+    ),
+    translatedName: Type.Optional(
+      Type.String({ description: 'The translated name of the project role.' }),
+    ),
+  },
+  {
+    ref: 'ProjectRoleDetails',
+    additionalProperties: false,
+    description: 'Details about a project role.',
+  },
+)
+
+export type ProjectRoleDetails = Static<typeof ProjectRoleDetailsSchema>
+
+export const ProjectTypeSchema = Type.Object(
+  {
+    color: Type.Optional(
+      Type.String({ description: 'The color of the project type.', readOnly: true }),
+    ),
+    descriptionI18nKey: Type.Optional(
+      Type.String({ description: "The key of the project type's description.", readOnly: true }),
+    ),
+    formattedKey: Type.Optional(
+      Type.String({ description: 'The formatted key of the project type.', readOnly: true }),
+    ),
+    icon: Type.Optional(
+      Type.String({ description: 'The icon of the project type.', readOnly: true }),
+    ),
+    key: Type.Optional(
+      Type.String({ description: 'The key of the project type.', readOnly: true }),
+    ),
+  },
+  { ref: 'ProjectType', additionalProperties: false, description: 'Details about a project type.' },
+)
+
+export type ProjectType = Static<typeof ProjectTypeSchema>
+
+export const PropertyKeySchema = Type.Object(
+  {
+    key: Type.Optional(Type.String({ description: 'The key of the property.', readOnly: true })),
+    self: Type.Optional(Type.String({ description: 'The URL of the property.', readOnly: true })),
+  },
+  { ref: 'PropertyKey', additionalProperties: false, description: 'Property key details.' },
+)
+
+export type PropertyKey = Static<typeof PropertyKeySchema>
+
+export const PropertyKeysSchema = Type.Object(
+  {
+    keys: Type.Optional(
+      Type.Array(PropertyKeySchema, { description: 'Property key details.', readOnly: true }),
+    ),
+  },
+  { ref: 'PropertyKeys', additionalProperties: false, description: 'List of property keys.' },
+)
+
+export type PropertyKeys = Static<typeof PropertyKeysSchema>
+
+export const StatusMappingSchema = Type.Object(
+  {
+    issueTypeId: Type.String({ description: 'The ID of the issue type.' }),
+    newStatusId: Type.String({ description: 'The ID of the new status.' }),
+    statusId: Type.String({ description: 'The ID of the status.' }),
+  },
+  {
+    ref: 'StatusMapping',
+    additionalProperties: false,
+    description: 'Details about the mapping from a status to a new status for an issue type.',
+  },
+)
+
+export type StatusMapping = Static<typeof StatusMappingSchema>
+
+export const PublishDraftWorkflowSchemeSchema = Type.Object(
+  {
+    statusMappings: Type.Optional(
+      Type.Array(StatusMappingSchema, {
+        uniqueItems: true,
+        description: 'Mappings of statuses to new statuses for issue types.',
+      }),
+    ),
+  },
+  {
+    ref: 'PublishDraftWorkflowScheme',
+    additionalProperties: false,
+    description: 'Details about the status mappings for publishing a draft workflow scheme.',
+  },
+)
+
+export type PublishDraftWorkflowScheme = Static<typeof PublishDraftWorkflowSchemeSchema>
+
+export const StatusSchema = Type.Object(
+  {
+    icon: Type.Optional(IconSchema),
+    resolved: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether the item is resolved. If set to "true", the link to the issue is displayed in a strikethrough font, otherwise the link displays in normal font.',
+      }),
+    ),
+  },
+  { ref: 'Status', description: 'The status of the item.' },
+)
+
+export type Status = Static<typeof StatusSchema>
+
+export const RemoteObjectSchema = Type.Object(
+  {
+    icon: Type.Optional(IconSchema),
+    status: Type.Optional(StatusSchema),
+    summary: Type.Optional(Type.String({ description: 'The summary details of the item.' })),
+    title: Type.String({ description: 'The title of the item.' }),
+    url: Type.String({ description: 'The URL of the item.' }),
+  },
+  { ref: 'RemoteObject', description: 'The linked item.' },
+)
+
+export type RemoteObject = Static<typeof RemoteObjectSchema>
+
+export const RemoteIssueLinkSchema = Type.Object(
+  {
+    application: Type.Optional(ApplicationSchema),
+    globalId: Type.Optional(
+      Type.String({
+        description: 'The global ID of the link, such as the ID of the item on the remote system.',
+      }),
+    ),
+    id: Type.Optional(Type.Integer({ description: 'The ID of the link.' })),
+    object: Type.Optional(RemoteObjectSchema),
+    relationship: Type.Optional(
+      Type.String({
+        description: 'Description of the relationship between the issue and the linked item.',
+      }),
+    ),
+    self: Type.Optional(Type.String({ format: 'uri', description: 'The URL of the link.' })),
+  },
+  {
+    ref: 'RemoteIssueLink',
+    additionalProperties: false,
+    description: 'Details of an issue remote link.',
+  },
+)
+
+export type RemoteIssueLink = Static<typeof RemoteIssueLinkSchema>
+
+export const RemoteIssueLinkIdentifiesSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the remote issue link, such as the ID of the item on the remote system.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the remote issue link.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'RemoteIssueLinkIdentifies',
+    additionalProperties: false,
+    description: 'Details of the identifiers for a created or updated remote issue link.',
+  },
+)
+
+export type RemoteIssueLinkIdentifies = Static<typeof RemoteIssueLinkIdentifiesSchema>
+
+export const RemoteIssueLinkRequestSchema = Type.Object(
+  {
+    application: Type.Optional(ApplicationSchema),
+    globalId: Type.Optional(
+      Type.String({
+        description:
+          "An identifier for the remote item in the remote system. For example, the global ID for a remote item in Confluence would consist of the app ID and page ID, like this: `appId=456&pageId=123`.\n\nSetting this field enables the remote issue link details to be updated or deleted using remote system and item details as the record identifier, rather than using the record's Jira ID.\n\nThe maximum length is 255 characters.",
+      }),
+    ),
+    object: RemoteObjectSchema,
+    relationship: Type.Optional(
+      Type.String({
+        description:
+          'Description of the relationship between the issue and the linked item. If not set, the relationship description "links to" is used in Jira.',
+      }),
+    ),
+  },
+  { ref: 'RemoteIssueLinkRequest', description: 'Details of a remote issue link.' },
+)
+
+export type RemoteIssueLinkRequest = Static<typeof RemoteIssueLinkRequestSchema>
+
+export const SimpleErrorCollectionSchema = Type.Object(
+  {
+    errorMessages: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'The list of error messages produced by this operation. For example, "input parameter \'key\' must be provided"',
+      }),
+    ),
+    errors: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          'The list of errors by parameter returned by the operation. For example,"projectKey": "Project keys must start with an uppercase letter, followed by one or more uppercase alphanumeric characters."',
+      }),
+    ),
+    httpStatusCode: Type.Optional(Type.Integer()),
+  },
+  { ref: 'SimpleErrorCollection', additionalProperties: false },
+)
+
+export type SimpleErrorCollection = Static<typeof SimpleErrorCollectionSchema>
+
+export const RemoveOptionFromIssuesResultSchema = Type.Object(
+  {
+    errors: Type.Optional(SimpleErrorCollectionSchema),
+    modifiedIssues: Type.Optional(
+      Type.Array(Type.Integer(), { description: 'The IDs of the modified issues.' }),
+    ),
+    unmodifiedIssues: Type.Optional(
+      Type.Array(Type.Integer(), {
+        description:
+          'The IDs of the unchanged issues, those issues where errors prevent modification.',
+      }),
+    ),
+  },
+  { ref: 'RemoveOptionFromIssuesResult', additionalProperties: false },
+)
+
+export type RemoveOptionFromIssuesResult = Static<typeof RemoveOptionFromIssuesResultSchema>
+
+export const ReorderIssuePrioritiesSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        description: "The ID of the priority. Required if `position` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+    ids: Type.Array(Type.String({ writeOnly: true }), {
+      description: 'The list of issue IDs to be reordered. Cannot contain duplicates nor after ID.',
+      writeOnly: true,
+    }),
+    position: Type.Optional(
+      Type.String({
+        description:
+          "The position for issue priorities to be moved to. Required if `after` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ReorderIssuePriorities',
+    additionalProperties: false,
+    description: 'Change the order of issue priorities.',
+  },
+)
+
+export type ReorderIssuePriorities = Static<typeof ReorderIssuePrioritiesSchema>
+
+export const ReorderIssueResolutionsRequestSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        description: "The ID of the resolution. Required if `position` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+    ids: Type.Array(Type.String({ writeOnly: true }), {
+      description:
+        'The list of resolution IDs to be reordered. Cannot contain duplicates nor after ID.',
+      writeOnly: true,
+    }),
+    position: Type.Optional(
+      Type.String({
+        description:
+          "The position for issue resolutions to be moved to. Required if `after` isn't provided.",
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'ReorderIssueResolutionsRequest',
+    additionalProperties: false,
+    description: 'Change the order of issue resolutions.',
+  },
+)
+
+export type ReorderIssueResolutionsRequest = Static<typeof ReorderIssueResolutionsRequestSchema>
+
+export const ResolutionSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue resolution.' }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the issue resolution.' })),
+    name: Type.Optional(Type.String({ description: 'The name of the issue resolution.' })),
+    self: Type.Optional(
+      Type.String({ format: 'uri', description: 'The URL of the issue resolution.' }),
+    ),
+  },
+  {
+    ref: 'Resolution',
+    additionalProperties: false,
+    description: 'Details of an issue resolution.',
+  },
+)
+
+export type Resolution = Static<typeof ResolutionSchema>
+
+export const ResolutionIdSchema = Type.Object(
+  { id: Type.String({ description: 'The ID of the issue resolution.', readOnly: true }) },
+  { ref: 'ResolutionId', description: 'The ID of an issue resolution.' },
+)
+
+export type ResolutionId = Static<typeof ResolutionIdSchema>
+
+export const RichTextSchema = Type.Object(
+  {
+    empty: Type.Optional(Type.Boolean()),
+    emptyAdf: Type.Optional(Type.Boolean()),
+    finalised: Type.Optional(Type.Boolean()),
+    valueSet: Type.Optional(Type.Boolean()),
+  },
+  { ref: 'RichText' },
+)
+
+export type RichText = Static<typeof RichTextSchema>
+
+export const SanitizedJqlQuerySchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.Union([
+        Type.String({
+          maxLength: 128,
+          description: 'The account ID of the user for whom sanitization was performed.',
+        }),
+        Type.Null(),
+      ]),
+    ),
+    errors: Type.Optional(ErrorCollectionSchema),
+    initialQuery: Type.Optional(Type.String({ description: 'The initial query.' })),
+    sanitizedQuery: Type.Optional(
+      Type.Union([
+        Type.String({ description: 'The sanitized query, if there were no errors.' }),
+        Type.Null(),
+      ]),
+    ),
+  },
+  {
+    ref: 'SanitizedJqlQuery',
+    additionalProperties: false,
+    description: 'Details of the sanitized JQL query.',
+  },
+)
+
+export type SanitizedJqlQuery = Static<typeof SanitizedJqlQuerySchema>
+
+export const SanitizedJqlQueriesSchema = Type.Object(
+  {
+    queries: Type.Optional(
+      Type.Array(SanitizedJqlQuerySchema, { description: 'The list of sanitized JQL queries.' }),
+    ),
+  },
+  {
+    ref: 'SanitizedJqlQueries',
+    additionalProperties: false,
+    description: 'The sanitized JQL queries for the given account IDs.',
+  },
+)
+
+export type SanitizedJqlQueries = Static<typeof SanitizedJqlQueriesSchema>
+
+export const ScreenDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the screen. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      description:
+        'The name of the screen. The name must be unique. The maximum length is 255 characters.',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'ScreenDetails', additionalProperties: false, description: 'Details of a screen.' },
+)
+
+export type ScreenDetails = Static<typeof ScreenDetailsSchema>
+
+export const ScreenSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the screen scheme. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      description:
+        'The name of the screen scheme. The name must be unique. The maximum length is 255 characters.',
+      writeOnly: true,
+    }),
+    screens: ScreenTypesSchema,
+  },
+  {
+    ref: 'ScreenSchemeDetails',
+    additionalProperties: false,
+    description: 'Details of a screen scheme.',
+  },
+)
+
+export type ScreenSchemeDetails = Static<typeof ScreenSchemeDetailsSchema>
+
+export const ScreenSchemeIdSchema = Type.Object(
+  { id: Type.Integer({ description: 'The ID of the screen scheme.', readOnly: true }) },
+  { ref: 'ScreenSchemeId', additionalProperties: false, description: 'The ID of a screen scheme.' },
+)
+
+export type ScreenSchemeId = Static<typeof ScreenSchemeIdSchema>
+
+export const ScreenableFieldSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the screen tab field.', readOnly: true }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the screen tab field. Required on create and update. The maximum length is 255 characters.',
+      }),
+    ),
+  },
+  { ref: 'ScreenableField', additionalProperties: false, description: 'A screen tab field.' },
+)
+
+export type ScreenableField = Static<typeof ScreenableFieldSchema>
+
+export const SearchAutoCompleteFilterSchema = Type.Object(
+  {
+    includeCollapsedFields: Type.Optional(
+      Type.Boolean({
+        description: 'Include collapsed fields for fields that have non-unique names.',
+        default: false,
+      }),
+    ),
+    projectIds: Type.Optional(
+      Type.Array(Type.Integer(), {
+        description: 'List of project IDs used to filter the visible field details returned.',
+      }),
+    ),
+  },
+  {
+    ref: 'SearchAutoCompleteFilter',
+    additionalProperties: false,
+    description: 'Details of how to filter and list search auto complete information.',
+  },
+)
+
+export type SearchAutoCompleteFilter = Static<typeof SearchAutoCompleteFilterSchema>
+
+export const SearchRequestBeanSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          "Use [expand](em>#expansion) to include additional information about issues in the response. Note that, unlike the majority of instances where `expand` is specified, `expand` is defined as a list of values. The expand options are:\n\n *  `renderedFields` Returns field values rendered in HTML format.\n *  `names` Returns the display name of each field.\n *  `schema` Returns the schema describing a field type.\n *  `transitions` Returns all possible transitions for the issue.\n *  `operations` Returns all possible operations for the issue.\n *  `editmeta` Returns information about how each field can be edited.\n *  `changelog` Returns a list of recent updates to an issue, sorted by date, starting from the most recent.\n *  `versionedRepresentations` Instead of `fields`, returns `versionedRepresentations` a JSON array containing each version of a field's value, with the highest numbered item representing the most recent version.",
+      }),
+    ),
+    fields: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'A list of fields to return for each issue, use it to retrieve a subset of fields. This parameter accepts a comma-separated list. Expand options include:\n\n *  `*all` Returns all fields.\n *  `*navigable` Returns navigable fields.\n *  Any issue field, prefixed with a minus to exclude.\n\nThe default is `*navigable`.\n\nExamples:\n\n *  `summary,comment` Returns the summary and comments fields only.\n *  `-description` Returns all navigable (default) fields except description.\n *  `*all,-comment` Returns all fields except comments.\n\nMultiple `fields` parameters can be included in a request.\n\nNote: All navigable fields are returned by default. This differs from [GET issue](#api-rest-api-3-issue-issueIdOrKey-get) where the default is all fields.',
+      }),
+    ),
+    fieldsByKeys: Type.Optional(
+      Type.Boolean({
+        description: 'Reference fields by their key (rather than ID). The default is `false`.',
+      }),
+    ),
+    jql: Type.Optional(
+      Type.String({
+        description: 'A [JQL](https://confluence.atlassian.com/x/egORLQ) expression.',
+      }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({ description: 'The maximum number of items to return per page.', default: 50 }),
+    ),
+    properties: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'A list of up to 5 issue properties to include in the results. This parameter accepts a comma-separated list.',
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({
+        description:
+          'The index of the first item to return in the page of results (page offset). The base index is `0`.',
+      }),
+    ),
+    validateQuery: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('strict'),
+          Type.Literal('warn'),
+          Type.Literal('none'),
+          Type.Literal('true'),
+          Type.Literal('false'),
+        ],
+        {
+          description:
+            'Determines how to validate the JQL query and treat the validation results. Supported values:\n\n *  `strict` Returns a 400 response code if any errors are found, along with a list of all errors (and warnings).\n *  `warn` Returns all errors as warnings.\n *  `none` No validation is performed.\n *  `true` *Deprecated* A legacy synonym for `strict`.\n *  `false` *Deprecated* A legacy synonym for `warn`.\n\nThe default is `strict`.\n\nNote: If the JQL is not correctly formed a 400 response code is returned, regardless of the `validateQuery` value.',
+        },
+      ),
+    ),
+  },
+  { ref: 'SearchRequestBean', additionalProperties: false },
+)
+
+export type SearchRequestBean = Static<typeof SearchRequestBeanSchema>
+
+export const SearchResultsSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Expand options that include additional search result details in the response.',
+        readOnly: true,
+      }),
+    ),
+    issues: Type.Optional(
+      Type.Array(IssueBeanSchema, {
+        description: 'The list of issues found by the search.',
+        readOnly: true,
+      }),
+    ),
+    maxResults: Type.Optional(
+      Type.Integer({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      }),
+    ),
+    names: Type.Optional(
+      Type.Record(Type.String(), Type.String({ readOnly: true }), {
+        description: 'The ID and name of each field in the search results.',
+        readOnly: true,
+      }),
+    ),
+    schema: Type.Optional(
+      Type.Record(Type.String(), JsonTypeBeanSchema, {
+        description: 'The schema describing the field types in the search results.',
+        readOnly: true,
+      }),
+    ),
+    startAt: Type.Optional(
+      Type.Integer({
+        description: 'The index of the first item returned on the page.',
+        readOnly: true,
+      }),
+    ),
+    total: Type.Optional(
+      Type.Integer({ description: 'The number of results on the page.', readOnly: true }),
+    ),
+    warningMessages: Type.Optional(
+      Type.Array(Type.String({ readOnly: true }), {
+        description: 'Any warnings related to the JQL query.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'SearchResults', additionalProperties: false, description: 'The result of a JQL search.' },
+)
+
+export type SearchResults = Static<typeof SearchResultsSchema>
+
+export const SecuritySchemeSchema = Type.Object(
+  {
+    defaultSecurityLevelId: Type.Optional(
+      Type.Integer({ description: 'The ID of the default security level.', readOnly: true }),
+    ),
+    description: Type.Optional(
+      Type.String({ description: 'The description of the issue security scheme.', readOnly: true }),
+    ),
+    id: Type.Optional(
+      Type.Integer({ description: 'The ID of the issue security scheme.', readOnly: true }),
+    ),
+    levels: Type.Optional(Type.Array(SecurityLevelSchema)),
+    name: Type.Optional(
+      Type.String({ description: 'The name of the issue security scheme.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of the issue security scheme.', readOnly: true }),
+    ),
+  },
+  {
+    ref: 'SecurityScheme',
+    additionalProperties: false,
+    description: 'Details about a security scheme.',
+  },
+)
+
+export type SecurityScheme = Static<typeof SecuritySchemeSchema>
+
+export const SecuritySchemesSchema = Type.Object(
+  {
+    issueSecuritySchemes: Type.Optional(
+      Type.Array(SecuritySchemeSchema, {
+        description: 'List of security schemes.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'SecuritySchemes', additionalProperties: false, description: 'List of security schemes.' },
+)
+
+export type SecuritySchemes = Static<typeof SecuritySchemesSchema>
+
+export const ServerInformationSchema = Type.Object(
+  {
+    baseUrl: Type.Optional(Type.String({ description: 'The base URL of the Jira instance.' })),
+    buildDate: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The timestamp when the Jira version was built.',
+      }),
+    ),
+    buildNumber: Type.Optional(
+      Type.Integer({ description: 'The build number of the Jira version.' }),
+    ),
+    deploymentType: Type.Optional(
+      Type.String({
+        description: 'The type of server deployment. This is always returned as *Cloud*.',
+      }),
+    ),
+    healthChecks: Type.Optional(
+      Type.Array(HealthCheckResultSchema, {
+        description: 'Jira instance health check results. Deprecated and no longer returned.',
+      }),
+    ),
+    scmInfo: Type.Optional(
+      Type.String({ description: 'The unique identifier of the Jira version.' }),
+    ),
+    serverTime: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The time in Jira when this request was responded to.',
+      }),
+    ),
+    serverTitle: Type.Optional(Type.String({ description: 'The name of the Jira instance.' })),
+    version: Type.Optional(Type.String({ description: 'The version of Jira.' })),
+    versionNumbers: Type.Optional(
+      Type.Array(Type.Integer(), {
+        description: 'The major, minor, and revision version numbers of the Jira version.',
+      }),
+    ),
+  },
+  {
+    ref: 'ServerInformation',
+    additionalProperties: false,
+    description: 'Details about the Jira instance.',
+  },
+)
+
+export type ServerInformation = Static<typeof ServerInformationSchema>
+
+export const ServiceManagementNavigationInfoSchema = Type.Object(
+  {
+    queueCategory: Type.Optional(Type.String()),
+    queueId: Type.Optional(Type.Integer()),
+    queueName: Type.Optional(Type.String()),
+  },
+  { ref: 'ServiceManagementNavigationInfo' },
+)
+
+export type ServiceManagementNavigationInfo = Static<typeof ServiceManagementNavigationInfoSchema>
+
+export const SetDefaultPriorityRequestSchema = Type.Object(
+  {
+    id: Type.String({
+      description:
+        'The ID of the new default issue priority. Must be an existing ID or null. Setting this to null erases the default priority setting.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'SetDefaultPriorityRequest',
+    additionalProperties: false,
+    description: 'The new default issue priority.',
+  },
+)
+
+export type SetDefaultPriorityRequest = Static<typeof SetDefaultPriorityRequestSchema>
+
+export const SetDefaultResolutionRequestSchema = Type.Object(
+  {
+    id: Type.String({
+      description:
+        'The ID of the new default issue resolution. Must be an existing ID or null. Setting this to null erases the default resolution setting.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'SetDefaultResolutionRequest',
+    additionalProperties: false,
+    description: 'The new default issue resolution.',
+  },
+)
+
+export type SetDefaultResolutionRequest = Static<typeof SetDefaultResolutionRequestSchema>
+
+export const SharePermissionInputBeanSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        description:
+          'The user account ID that the filter is shared with. For a request, specify the `accountId` property for the user.',
+      }),
+    ),
+    groupId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the group, which uniquely identifies the group across all Atlassian products.For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*. Cannot be provided with `groupname`.',
+      }),
+    ),
+    groupname: Type.Optional(
+      Type.String({
+        description:
+          'The name of the group to share the filter with. Set `type` to `group`. Please note that the name of a group is mutable, to reliably identify a group use `groupId`.',
+      }),
+    ),
+    projectId: Type.Optional(
+      Type.String({
+        description: 'The ID of the project to share the filter with. Set `type` to `project`.',
+      }),
+    ),
+    projectRoleId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the project role to share the filter with. Set `type` to `projectRole` and the `projectId` for the project that the role is in.',
+      }),
+    ),
+    rights: Type.Optional(Type.Integer({ description: 'The rights for the share permission.' })),
+    type: Type.Union(
+      [
+        Type.Literal('user'),
+        Type.Literal('project'),
+        Type.Literal('group'),
+        Type.Literal('projectRole'),
+        Type.Literal('global'),
+        Type.Literal('authenticated'),
+      ],
+      {
+        description:
+          'The type of the share permission.Specify the type as follows:\n\n *  `user` Share with a user.\n *  `group` Share with a group. Specify `groupname` as well.\n *  `project` Share with a project. Specify `projectId` as well.\n *  `projectRole` Share with a project role in a project. Specify `projectId` and `projectRoleId` as well.\n *  `global` Share globally, including anonymous users. If set, this type overrides all existing share permissions and must be deleted before any non-global share permissions is set.\n *  `authenticated` Share with all logged-in users. This shows as `loggedin` in the response. If set, this type overrides all existing share permissions and must be deleted before any non-global share permissions is set.',
+      },
+    ),
+  },
+  { ref: 'SharePermissionInputBean', additionalProperties: false },
+)
+
+export type SharePermissionInputBean = Static<typeof SharePermissionInputBeanSchema>
+
+export const SimpleApplicationPropertyBeanSchema = Type.Object(
+  {
+    id: Type.Optional(Type.String({ description: 'The ID of the application property.' })),
+    value: Type.Optional(Type.String({ description: 'The new value.' })),
+  },
+  { ref: 'SimpleApplicationPropertyBean', additionalProperties: false },
+)
+
+export type SimpleApplicationPropertyBean = Static<typeof SimpleApplicationPropertyBeanSchema>
+
+export const SoftwareNavigationInfoSchema = Type.Object(
+  {
+    boardId: Type.Optional(Type.Integer()),
+    boardName: Type.Optional(Type.String()),
+    simpleBoard: Type.Optional(Type.Boolean()),
+    totalBoardsInProject: Type.Optional(Type.Integer()),
+  },
+  { ref: 'SoftwareNavigationInfo' },
+)
+
+export type SoftwareNavigationInfo = Static<typeof SoftwareNavigationInfoSchema>
+
+export const StatusCreateSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the status.' })),
+    name: Type.String({ maxLength: 255, description: 'The name of the status.' }),
+    statusCategory: Type.Union(
+      [Type.Literal('TODO'), Type.Literal('IN_PROGRESS'), Type.Literal('DONE')],
+      { description: 'The category of the status.' },
+    ),
+  },
+  {
+    ref: 'StatusCreate',
+    additionalProperties: false,
+    description: 'Details of the status being created.',
+  },
+)
+
+export type StatusCreate = Static<typeof StatusCreateSchema>
+
+export const StatusCreateRequestSchema = Type.Object(
+  {
+    scope: StatusScopeSchema,
+    statuses: Type.Array(StatusCreateSchema, {
+      description: 'Details of the statuses being created.',
+    }),
+  },
+  {
+    ref: 'StatusCreateRequest',
+    additionalProperties: false,
+    description: 'Details of the statuses being created and their scope.',
+  },
+)
+
+export type StatusCreateRequest = Static<typeof StatusCreateRequestSchema>
+
+export const StatusUpdateSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the status.' })),
+    id: Type.String({ description: 'The ID of the status.' }),
+    name: Type.String({ description: 'The name of the status.' }),
+    statusCategory: Type.Union(
+      [Type.Literal('TODO'), Type.Literal('IN_PROGRESS'), Type.Literal('DONE')],
+      { description: 'The category of the status.' },
+    ),
+  },
+  {
+    ref: 'StatusUpdate',
+    additionalProperties: false,
+    description: 'Details of the status being updated.',
+  },
+)
+
+export type StatusUpdate = Static<typeof StatusUpdateSchema>
+
+export const StatusUpdateRequestSchema = Type.Object(
+  {
+    statuses: Type.Optional(
+      Type.Array(StatusUpdateSchema, { description: 'The list of statuses that will be updated.' }),
+    ),
+  },
+  {
+    ref: 'StatusUpdateRequest',
+    additionalProperties: false,
+    description: 'The list of statuses that will be updated.',
+  },
+)
+
+export type StatusUpdateRequest = Static<typeof StatusUpdateRequestSchema>
+
+export const StringListSchema = Type.Object({}, { ref: 'StringList', additionalProperties: false })
+
+export type StringList = Static<typeof StringListSchema>
+
+export const SystemAvatarsSchema = Type.Object(
+  {
+    system: Type.Optional(
+      Type.Array(AvatarSchema, { description: 'A list of avatar details.', readOnly: true }),
+    ),
+  },
+  { ref: 'SystemAvatars', additionalProperties: false, description: 'List of system avatars.' },
+)
+
+export type SystemAvatars = Static<typeof SystemAvatarsSchema>
+
+export const TaskProgressBeanObjectSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the task.' })),
+    elapsedRuntime: Type.Integer({
+      description: 'The execution time of the task, in milliseconds.',
+    }),
+    finished: Type.Optional(
+      Type.Integer({ description: 'A timestamp recording when the task was finished.' }),
+    ),
+    id: Type.String({ description: 'The ID of the task.' }),
+    lastUpdate: Type.Integer({
+      description: 'A timestamp recording when the task progress was last updated.',
+    }),
+    message: Type.Optional(
+      Type.String({ description: 'Information about the progress of the task.' }),
+    ),
+    progress: Type.Integer({ description: 'The progress of the task, as a percentage complete.' }),
+    result: Type.Optional(Type.Any({ description: 'The result of the task execution.' })),
+    self: Type.String({ format: 'uri', description: 'The URL of the task.' }),
+    started: Type.Optional(
+      Type.Integer({ description: 'A timestamp recording when the task was started.' }),
+    ),
+    status: Type.Union(
+      [
+        Type.Literal('ENQUEUED'),
+        Type.Literal('RUNNING'),
+        Type.Literal('COMPLETE'),
+        Type.Literal('FAILED'),
+        Type.Literal('CANCEL_REQUESTED'),
+        Type.Literal('CANCELLED'),
+        Type.Literal('DEAD'),
+      ],
+      { description: 'The status of the task.' },
+    ),
+    submitted: Type.Integer({ description: 'A timestamp recording when the task was submitted.' }),
+    submittedBy: Type.Integer({ description: 'The ID of the user who submitted the task.' }),
+  },
+  {
+    ref: 'TaskProgressBeanObject',
+    additionalProperties: false,
+    description: 'Details about a task.',
+  },
+)
+
+export type TaskProgressBeanObject = Static<typeof TaskProgressBeanObjectSchema>
+
+export const TaskProgressBeanRemoveOptionFromIssuesResultSchema = Type.Object(
+  {
+    description: Type.Optional(Type.String({ description: 'The description of the task.' })),
+    elapsedRuntime: Type.Integer({
+      description: 'The execution time of the task, in milliseconds.',
+    }),
+    finished: Type.Optional(
+      Type.Integer({ description: 'A timestamp recording when the task was finished.' }),
+    ),
+    id: Type.String({ description: 'The ID of the task.' }),
+    lastUpdate: Type.Integer({
+      description: 'A timestamp recording when the task progress was last updated.',
+    }),
+    message: Type.Optional(
+      Type.String({ description: 'Information about the progress of the task.' }),
+    ),
+    progress: Type.Integer({ description: 'The progress of the task, as a percentage complete.' }),
+    result: Type.Optional(RemoveOptionFromIssuesResultSchema),
+    self: Type.String({ format: 'uri', description: 'The URL of the task.' }),
+    started: Type.Optional(
+      Type.Integer({ description: 'A timestamp recording when the task was started.' }),
+    ),
+    status: Type.Union(
+      [
+        Type.Literal('ENQUEUED'),
+        Type.Literal('RUNNING'),
+        Type.Literal('COMPLETE'),
+        Type.Literal('FAILED'),
+        Type.Literal('CANCEL_REQUESTED'),
+        Type.Literal('CANCELLED'),
+        Type.Literal('DEAD'),
+      ],
+      { description: 'The status of the task.' },
+    ),
+    submitted: Type.Integer({ description: 'A timestamp recording when the task was submitted.' }),
+    submittedBy: Type.Integer({ description: 'The ID of the user who submitted the task.' }),
+  },
+  {
+    ref: 'TaskProgressBeanRemoveOptionFromIssuesResult',
+    additionalProperties: false,
+    description: 'Details about a task.',
+  },
+)
+
+export type TaskProgressBeanRemoveOptionFromIssuesResult = Static<
+  typeof TaskProgressBeanRemoveOptionFromIssuesResultSchema
+>
+
+export const TimeTrackingProviderSchema = Type.Object(
+  {
+    key: Type.String({
+      description: 'The key for the time tracking provider. For example, *JIRA*.',
+    }),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the time tracking provider. For example, *JIRA provided time tracking*.',
+      }),
+    ),
+    url: Type.Optional(
+      Type.String({
+        description:
+          'The URL of the configuration page for the time tracking provider app. For example, */example/config/url*. This property is only returned if the `adminPageKey` property is set in the module descriptor of the time tracking provider app.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'TimeTrackingProvider',
+    additionalProperties: false,
+    description: 'Details about the time tracking provider.',
+  },
+)
+
+export type TimeTrackingProvider = Static<typeof TimeTrackingProviderSchema>
+
+export const TransitionsSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description: 'Expand options that include additional transitions details in the response.',
+        readOnly: true,
+      }),
+    ),
+    transitions: Type.Optional(
+      Type.Array(IssueTransitionSchema, {
+        description: 'List of issue transitions.',
+        readOnly: true,
+      }),
+    ),
+  },
+  { ref: 'Transitions', additionalProperties: false, description: 'List of issue transitions.' },
+)
+
+export type Transitions = Static<typeof TransitionsSchema>
+
+export const UiModificationIdentifiersSchema = Type.Object(
+  {
+    id: Type.String({ description: 'The ID of the UI modification.', readOnly: true }),
+    self: Type.String({ description: 'The URL of the UI modification.', readOnly: true }),
+  },
+  {
+    ref: 'UiModificationIdentifiers',
+    additionalProperties: false,
+    description: 'Identifiers for a UI modification.',
+  },
+)
+
+export type UiModificationIdentifiers = Static<typeof UiModificationIdentifiersSchema>
+
+export const UnrestrictedUserEmailSchema = Type.Object(
+  {
+    accountId: Type.Optional(Type.String({ description: 'The accountId of the user' })),
+    email: Type.Optional(Type.String({ description: 'The email of the user' })),
+  },
+  { ref: 'UnrestrictedUserEmail' },
+)
+
+export type UnrestrictedUserEmail = Static<typeof UnrestrictedUserEmailSchema>
+
+export const UpdateCustomFieldDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the custom field. The maximum length is 40000 characters.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          "The name of the custom field. It doesn't have to be unique. The maximum length is 255 characters.",
+      }),
+    ),
+    searcherKey: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:cascadingselectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:daterange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:datetimerange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:exactnumber'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:exacttextsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:grouppickersearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:labelsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:multiselectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:numberrange'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:projectsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:textsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:userpickergroupsearcher'),
+          Type.Literal('com.atlassian.jira.plugin.system.customfieldtypes:versionsearcher'),
+        ],
+        {
+          description:
+            'The searcher that defines the way the field is searched in Jira. It can be set to `null`, otherwise you must specify the valid searcher for the field type, as listed below (abbreviated values shown):\n\n *  `cascadingselect`: `cascadingselectsearcher`\n *  `datepicker`: `daterange`\n *  `datetime`: `datetimerange`\n *  `float`: `exactnumber` or `numberrange`\n *  `grouppicker`: `grouppickersearcher`\n *  `importid`: `exactnumber` or `numberrange`\n *  `labels`: `labelsearcher`\n *  `multicheckboxes`: `multiselectsearcher`\n *  `multigrouppicker`: `multiselectsearcher`\n *  `multiselect`: `multiselectsearcher`\n *  `multiuserpicker`: `userpickergroupsearcher`\n *  `multiversion`: `versionsearcher`\n *  `project`: `projectsearcher`\n *  `radiobuttons`: `multiselectsearcher`\n *  `readonlyfield`: `textsearcher`\n *  `select`: `multiselectsearcher`\n *  `textarea`: `textsearcher`\n *  `textfield`: `textsearcher`\n *  `url`: `exacttextsearcher`\n *  `userpicker`: `userpickergroupsearcher`\n *  `version`: `versionsearcher`',
+        },
+      ),
+    ),
+  },
+  {
+    ref: 'UpdateCustomFieldDetails',
+    additionalProperties: false,
+    description: 'Details of a custom field.',
+    writeOnly: true,
+  },
+)
+
+export type UpdateCustomFieldDetails = Static<typeof UpdateCustomFieldDetailsSchema>
+
+export const UpdateDefaultScreenSchemeSchema = Type.Object(
+  { screenSchemeId: Type.String({ description: 'The ID of the screen scheme.', writeOnly: true }) },
+  {
+    ref: 'UpdateDefaultScreenScheme',
+    additionalProperties: false,
+    description: 'The ID of a screen scheme.',
+  },
+)
+
+export type UpdateDefaultScreenScheme = Static<typeof UpdateDefaultScreenSchemeSchema>
+
+export const UpdateFieldConfigurationSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 1024,
+        description: 'The description of the field configuration scheme.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      maxLength: 255,
+      description: 'The name of the field configuration scheme. The name must be unique.',
+      writeOnly: true,
+    }),
+  },
+  {
+    ref: 'UpdateFieldConfigurationSchemeDetails',
+    additionalProperties: false,
+    description: 'The details of the field configuration scheme.',
+  },
+)
+
+export type UpdateFieldConfigurationSchemeDetails = Static<
+  typeof UpdateFieldConfigurationSchemeDetailsSchema
+>
+
+export const UpdateNotificationSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 4000,
+        description: 'The description of the notification scheme.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The name of the notification scheme. Must be unique.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  { ref: 'UpdateNotificationSchemeDetails', description: 'Details of a notification scheme.' },
+)
+
+export type UpdateNotificationSchemeDetails = Static<typeof UpdateNotificationSchemeDetailsSchema>
+
+export const UpdatePriorityDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The description of the priority.',
+        writeOnly: true,
+      }),
+    ),
+    iconUrl: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('/images/icons/priorities/blocker.png'),
+          Type.Literal('/images/icons/priorities/critical.png'),
+          Type.Literal('/images/icons/priorities/high.png'),
+          Type.Literal('/images/icons/priorities/highest.png'),
+          Type.Literal('/images/icons/priorities/low.png'),
+          Type.Literal('/images/icons/priorities/lowest.png'),
+          Type.Literal('/images/icons/priorities/major.png'),
+          Type.Literal('/images/icons/priorities/medium.png'),
+          Type.Literal('/images/icons/priorities/minor.png'),
+          Type.Literal('/images/icons/priorities/trivial.png'),
+        ],
+        {
+          description:
+            'The URL of an icon for the priority. Accepted protocols are HTTP and HTTPS. Built in icons can also be used.',
+          writeOnly: true,
+        },
+      ),
+    ),
+    name: Type.Optional(
+      Type.String({
+        maxLength: 60,
+        description: 'The name of the priority. Must be unique.',
+        writeOnly: true,
+      }),
+    ),
+    statusColor: Type.Optional(
+      Type.String({
+        description: 'The status color of the priority in 3-digit or 6-digit hexadecimal format.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  { ref: 'UpdatePriorityDetails', description: 'Details of an issue priority.' },
+)
+
+export type UpdatePriorityDetails = Static<typeof UpdatePriorityDetailsSchema>
+
+export const UpdateProjectDetailsSchema = Type.Object(
+  {
+    assigneeType: Type.Optional(
+      Type.Union([Type.Literal('PROJECT_LEAD'), Type.Literal('UNASSIGNED')], {
+        description: 'The default assignee when creating issues for this project.',
+      }),
+    ),
+    avatarId: Type.Optional(
+      Type.Integer({ description: "An integer value for the project's avatar." }),
+    ),
+    categoryId: Type.Optional(
+      Type.Integer({
+        description:
+          "The ID of the project's category. A complete list of category IDs is found using the [Get all project categories](#api-rest-api-3-projectCategory-get) operation. To remove the project category from the project, set the value to `-1.`",
+      }),
+    ),
+    description: Type.Optional(Type.String({ description: 'A brief description of the project.' })),
+    issueSecurityScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the issue security scheme for the project, which enables you to control who can and cannot view issues. Use the [Get issue security schemes](#api-rest-api-3-issuesecurityschemes-get) resource to get all issue security scheme IDs.',
+      }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'Project keys must be unique and start with an uppercase letter followed by one or more uppercase alphanumeric characters. The maximum length is 10 characters.',
+      }),
+    ),
+    lead: Type.Optional(
+      Type.String({
+        description:
+          'This parameter is deprecated because of privacy changes. Use `leadAccountId` instead. See the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. The user name of the project lead. Cannot be provided with `leadAccountId`.',
+      }),
+    ),
+    leadAccountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description: 'The account ID of the project lead. Cannot be provided with `lead`.',
+      }),
+    ),
+    name: Type.Optional(Type.String({ description: 'The name of the project.' })),
+    notificationScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the notification scheme for the project. Use the [Get notification schemes](#api-rest-api-3-notificationscheme-get) resource to get a list of notification scheme IDs.',
+      }),
+    ),
+    permissionScheme: Type.Optional(
+      Type.Integer({
+        description:
+          'The ID of the permission scheme for the project. Use the [Get all permission schemes](#api-rest-api-3-permissionscheme-get) resource to see a list of all permission scheme IDs.',
+      }),
+    ),
+    url: Type.Optional(
+      Type.String({
+        description: 'A link to information about this project, such as project documentation',
+      }),
+    ),
+  },
+  {
+    ref: 'UpdateProjectDetails',
+    additionalProperties: false,
+    description: 'Details about the project.',
+  },
+)
+
+export type UpdateProjectDetails = Static<typeof UpdateProjectDetailsSchema>
+
+export const UpdateResolutionDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        maxLength: 255,
+        description: 'The description of the resolution.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.String({
+      maxLength: 60,
+      description: 'The name of the resolution. Must be unique.',
+      writeOnly: true,
+    }),
+  },
+  { ref: 'UpdateResolutionDetails', description: 'Details of an issue resolution.' },
+)
+
+export type UpdateResolutionDetails = Static<typeof UpdateResolutionDetailsSchema>
+
+export const UpdateScreenDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the screen. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the screen. The name must be unique. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  { ref: 'UpdateScreenDetails', additionalProperties: false, description: 'Details of a screen.' },
+)
+
+export type UpdateScreenDetails = Static<typeof UpdateScreenDetailsSchema>
+
+export const UpdateScreenTypesSchema = Type.Object(
+  {
+    create: Type.Optional(
+      Type.String({
+        description: 'The ID of the create screen. To remove the screen association, pass a null.',
+        writeOnly: true,
+      }),
+    ),
+    default: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the default screen. When specified, must include a screen ID as a default screen is required.',
+        writeOnly: true,
+      }),
+    ),
+    edit: Type.Optional(
+      Type.String({
+        description: 'The ID of the edit screen. To remove the screen association, pass a null.',
+        writeOnly: true,
+      }),
+    ),
+    view: Type.Optional(
+      Type.String({
+        description: 'The ID of the view screen. To remove the screen association, pass a null.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'UpdateScreenTypes',
+    additionalProperties: false,
+    description: 'The IDs of the screens for the screen types of the screen scheme.',
+    writeOnly: true,
+  },
+)
+
+export type UpdateScreenTypes = Static<typeof UpdateScreenTypesSchema>
+
+export const UpdateScreenSchemeDetailsSchema = Type.Object(
+  {
+    description: Type.Optional(
+      Type.String({
+        description: 'The description of the screen scheme. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'The name of the screen scheme. The name must be unique. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    screens: Type.Optional(UpdateScreenTypesSchema),
+  },
+  {
+    ref: 'UpdateScreenSchemeDetails',
+    additionalProperties: false,
+    description: 'Details of a screen scheme.',
+  },
+)
+
+export type UpdateScreenSchemeDetails = Static<typeof UpdateScreenSchemeDetailsSchema>
+
+export const UpdateUiModificationDetailsSchema = Type.Object(
+  {
+    contexts: Type.Optional(
+      Type.Array(UiModificationContextDetailsSchema, {
+        description:
+          'List of contexts of the UI modification. The maximum number of contexts is 1000. If provided, replaces all existing contexts.',
+        writeOnly: true,
+      }),
+    ),
+    data: Type.Optional(
+      Type.String({
+        description:
+          'The data of the UI modification. The maximum size of the data is 50000 characters.',
+        writeOnly: true,
+      }),
+    ),
+    description: Type.Optional(
+      Type.String({
+        description:
+          'The description of the UI modification. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description: 'The name of the UI modification. The maximum length is 255 characters.',
+        writeOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'UpdateUiModificationDetails',
+    additionalProperties: false,
+    description: 'The details of a UI modification.',
+  },
+)
+
+export type UpdateUiModificationDetails = Static<typeof UpdateUiModificationDetailsSchema>
+
+export const UpdateUserToGroupBeanSchema = Type.Object(
+  {
+    accountId: Type.Optional(
+      Type.String({
+        maxLength: 128,
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+      }),
+    ),
+    name: Type.Optional(
+      Type.String({
+        description:
+          'This property is no longer available. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+      }),
+    ),
+  },
+  { ref: 'UpdateUserToGroupBean' },
+)
+
+export type UpdateUserToGroupBean = Static<typeof UpdateUserToGroupBeanSchema>
+
+export const UserMigrationBeanSchema = Type.Object(
+  {
+    accountId: Type.Optional(Type.String()),
+    key: Type.Optional(Type.String()),
+    username: Type.Optional(Type.String()),
+  },
+  { ref: 'UserMigrationBean', additionalProperties: false },
+)
+
+export type UserMigrationBean = Static<typeof UserMigrationBeanSchema>
+
+export const VersionUsageInCustomFieldSchema = Type.Object(
+  {
+    customFieldId: Type.Optional(
+      Type.Integer({ description: 'The ID of the custom field.', readOnly: true }),
+    ),
+    fieldName: Type.Optional(
+      Type.String({ description: 'The name of the custom field.', readOnly: true }),
+    ),
+    issueCountWithVersionInCustomField: Type.Optional(
+      Type.Integer({
+        description: 'Count of the issues where the custom field contains the version.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'VersionUsageInCustomField',
+    additionalProperties: false,
+    description: 'List of custom fields using the version.',
+  },
+)
+
+export type VersionUsageInCustomField = Static<typeof VersionUsageInCustomFieldSchema>
+
+export const VersionIssueCountsSchema = Type.Object(
+  {
+    customFieldUsage: Type.Optional(
+      Type.Array(VersionUsageInCustomFieldSchema, {
+        description: 'List of custom fields using the version.',
+        readOnly: true,
+      }),
+    ),
+    issueCountWithCustomFieldsShowingVersion: Type.Optional(
+      Type.Integer({
+        description: 'Count of issues where a version custom field is set to the version.',
+        readOnly: true,
+      }),
+    ),
+    issuesAffectedCount: Type.Optional(
+      Type.Integer({
+        description: 'Count of issues where the `affectedVersion` is set to the version.',
+        readOnly: true,
+      }),
+    ),
+    issuesFixedCount: Type.Optional(
+      Type.Integer({
+        description: 'Count of issues where the `fixVersion` is set to the version.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of these count details.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'VersionIssueCounts',
+    additionalProperties: false,
+    description: 'Various counts of issues within a version.',
+  },
+)
+
+export type VersionIssueCounts = Static<typeof VersionIssueCountsSchema>
+
+export const VersionMoveBeanSchema = Type.Object(
+  {
+    after: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description:
+          'The URL (self link) of the version after which to place the moved version. Cannot be used with `position`.',
+      }),
+    ),
+    position: Type.Optional(
+      Type.Union(
+        [
+          Type.Literal('Earlier'),
+          Type.Literal('Later'),
+          Type.Literal('First'),
+          Type.Literal('Last'),
+        ],
+        {
+          description:
+            'An absolute position in which to place the moved version. Cannot be used with `after`.',
+        },
+      ),
+    ),
+  },
+  { ref: 'VersionMoveBean', additionalProperties: false },
+)
+
+export type VersionMoveBean = Static<typeof VersionMoveBeanSchema>
+
+export const VersionUnresolvedIssuesCountSchema = Type.Object(
+  {
+    issuesCount: Type.Optional(Type.Integer({ description: 'Count of issues.', readOnly: true })),
+    issuesUnresolvedCount: Type.Optional(
+      Type.Integer({ description: 'Count of unresolved issues.', readOnly: true }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of these count details.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'VersionUnresolvedIssuesCount',
+    additionalProperties: false,
+    description: "Count of a version's unresolved issues.",
+  },
+)
+
+export type VersionUnresolvedIssuesCount = Static<typeof VersionUnresolvedIssuesCountSchema>
+
+export const VotesSchema = Type.Object(
+  {
+    hasVoted: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the user making this request has voted on the issue.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({
+        format: 'uri',
+        description: 'The URL of these issue vote details.',
+        readOnly: true,
+      }),
+    ),
+    voters: Type.Optional(
+      Type.Array(UserSchema, {
+        description:
+          "List of the users who have voted on this issue. An empty list is returned when the calling user doesn't have the *View voters and watchers* project permission.",
+        readOnly: true,
+      }),
+    ),
+    votes: Type.Optional(
+      Type.Integer({ description: 'The number of votes on the issue.', readOnly: true }),
+    ),
+  },
+  { ref: 'Votes', additionalProperties: false, description: 'The details of votes on an issue.' },
+)
+
+export type Votes = Static<typeof VotesSchema>
+
+export const WatchersSchema = Type.Object(
+  {
+    isWatching: Type.Optional(
+      Type.Boolean({
+        description: 'Whether the calling user is watching this issue.',
+        readOnly: true,
+      }),
+    ),
+    self: Type.Optional(
+      Type.String({ description: 'The URL of these issue watcher details.', readOnly: true }),
+    ),
+    watchCount: Type.Optional(
+      Type.Integer({ description: 'The number of users watching this issue.', readOnly: true }),
+    ),
+    watchers: Type.Optional(
+      Type.Array(UserDetailsSchema, {
+        description: 'Details of the users watching this issue.',
+        readOnly: true,
+      }),
+    ),
+  },
+  {
+    ref: 'Watchers',
+    additionalProperties: false,
+    description: 'The details of watchers on an issue.',
+  },
+)
+
+export type Watchers = Static<typeof WatchersSchema>
+
+export const WebhookDetailsSchema = Type.Object(
+  {
+    events: Type.Array(
+      Type.Union([
+        Type.Literal('jira:issue_created'),
+        Type.Literal('jira:issue_updated'),
+        Type.Literal('jira:issue_deleted'),
+        Type.Literal('comment_created'),
+        Type.Literal('comment_updated'),
+        Type.Literal('comment_deleted'),
+        Type.Literal('issue_property_set'),
+        Type.Literal('issue_property_deleted'),
+      ]),
+      { description: 'The Jira events that trigger the webhook.' },
+    ),
+    fieldIdsFilter: Type.Optional(
+      Type.Array(
+        Type.String({
+          description:
+            'A list of field IDs. When the issue changelog contains any of the fields, the webhook <code>jira:issue_updated</code> is sent. If this parameter is not present, the app is notified about all field updates.',
+        }),
+        {
+          description:
+            'A list of field IDs. When the issue changelog contains any of the fields, the webhook `jira:issue_updated` is sent. If this parameter is not present, the app is notified about all field updates.',
+        },
+      ),
+    ),
+    issuePropertyKeysFilter: Type.Optional(
+      Type.Array(
+        Type.String({
+          description:
+            'A list of issue property keys. A change of those issue properties triggers the <code>issue_property_set</code> or <code>issue_property_deleted</code> webhooks. If this parameter is not present, the app is notified about all issue property updates.',
+        }),
+        {
+          description:
+            'A list of issue property keys. A change of those issue properties triggers the `issue_property_set` or `issue_property_deleted` webhooks. If this parameter is not present, the app is notified about all issue property updates.',
+        },
+      ),
+    ),
+    jqlFilter: Type.String({
+      description:
+        'The JQL filter that specifies which issues the webhook is sent for. Only a subset of JQL can be used. The supported elements are:\n\n *  Fields: `issueKey`, `project`, `issuetype`, `status`, `assignee`, `reporter`, `issue.property`, and `cf[id]`. For custom fields (`cf[id]`), only the epic label custom field is supported.".\n *  Operators: `=`, `!=`, `IN`, and `NOT IN`.',
+    }),
+  },
+  { ref: 'WebhookDetails', additionalProperties: false, description: 'A list of webhooks.' },
+)
+
+export type WebhookDetails = Static<typeof WebhookDetailsSchema>
+
+export const WebhookRegistrationDetailsSchema = Type.Object(
+  {
+    url: Type.String({
+      description:
+        'The URL that specifies where to send the webhooks. This URL must use the same base URL as the Connect app. Only a single URL per app is allowed to be registered.',
+    }),
+    webhooks: Type.Array(WebhookDetailsSchema, { description: 'A list of webhooks.' }),
+  },
+  {
+    ref: 'WebhookRegistrationDetails',
+    additionalProperties: false,
+    description: 'Details of webhooks to register.',
+  },
+)
+
+export type WebhookRegistrationDetails = Static<typeof WebhookRegistrationDetailsSchema>
+
+export const WebhooksExpirationDateSchema = Type.Object(
+  {
+    expirationDate: Type.Integer({
+      description: 'The expiration date of all the refreshed webhooks.',
+      readOnly: true,
+    }),
+  },
+  {
+    ref: 'WebhooksExpirationDate',
+    additionalProperties: false,
+    description: 'The date the refreshed webhooks expire.',
+  },
+)
+
+export type WebhooksExpirationDate = Static<typeof WebhooksExpirationDateSchema>
+
+export const WorkManagementNavigationInfoSchema = Type.Object(
+  { boardName: Type.Optional(Type.String()) },
+  { ref: 'WorkManagementNavigationInfo' },
+)
+
+export type WorkManagementNavigationInfo = Static<typeof WorkManagementNavigationInfoSchema>
+
+export const WorkflowIDsSchema = Type.Object(
+  {
+    entityId: Type.Optional(Type.String({ description: 'The entity ID of the workflow.' })),
+    name: Type.String({ description: 'The name of the workflow.' }),
+  },
+  {
+    ref: 'WorkflowIDs',
+    additionalProperties: false,
+    description: 'The classic workflow identifiers.',
+  },
+)
+
+export type WorkflowIDs = Static<typeof WorkflowIDsSchema>
+
+export const WorkflowRulesSearchSchema = Type.Object(
+  {
+    expand: Type.Optional(
+      Type.String({
+        description:
+          'Use expand to include additional information in the response. This parameter accepts `transition` which, for each rule, returns information about the transition the rule is assigned to.',
+        examples: ['transition'],
+      }),
+    ),
+    ruleIds: Type.Array(
+      Type.String({
+        format: 'uuid',
+        description: 'Workflow rule ID.',
+        examples: ['55d44f1d-c859-42e5-9c27-2c5ec3f340b1'],
+      }),
+      { minItems: 1, maxItems: 10, description: 'The list of workflow rule IDs.' },
+    ),
+    workflowEntityId: Type.String({
+      format: 'uuid',
+      description: 'The workflow ID.',
+      examples: ['a498d711-685d-428d-8c3e-bc03bb450ea7'],
+    }),
+  },
+  { ref: 'WorkflowRulesSearch', description: 'Details of the workflow and its transition rules.' },
+)
+
+export type WorkflowRulesSearch = Static<typeof WorkflowRulesSearchSchema>
+
+export const WorkflowRulesSearchDetailsSchema = Type.Object(
+  {
+    invalidRules: Type.Optional(
+      Type.Array(
+        Type.String({
+          format: 'uuid',
+          description: 'Workflow rule ID.',
+          examples: ['55d44f1d-c859-42e5-9c27-2c5ec3f340b1'],
+        }),
+        {
+          description:
+            'List of workflow rule IDs that do not belong to the workflow or can not be found.',
+        },
+      ),
+    ),
+    validRules: Type.Optional(
+      Type.Array(WorkflowTransitionRulesSchema, {
+        description: 'List of valid workflow transition rules.',
+      }),
+    ),
+    workflowEntityId: Type.Optional(
+      Type.String({
+        format: 'uuid',
+        description: 'The workflow ID.',
+        examples: ['a498d711-685d-428d-8c3e-bc03bb450ea7'],
+      }),
+    ),
+  },
+  { ref: 'WorkflowRulesSearchDetails', description: 'Details of workflow transition rules.' },
+)
+
+export type WorkflowRulesSearchDetails = Static<typeof WorkflowRulesSearchDetailsSchema>
+
+export const WorkflowSchemeProjectAssociationSchema = Type.Object(
+  {
+    projectId: Type.String({ description: 'The ID of the project.' }),
+    workflowSchemeId: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the workflow scheme. If the workflow scheme ID is `null`, the operation assigns the default workflow scheme.',
+      }),
+    ),
+  },
+  {
+    ref: 'WorkflowSchemeProjectAssociation',
+    additionalProperties: false,
+    description: 'An associated workflow scheme and project.',
+  },
+)
+
+export type WorkflowSchemeProjectAssociation = Static<typeof WorkflowSchemeProjectAssociationSchema>
+
+export const WorkflowTransitionPropertySchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({ description: 'The ID of the transition property.', readOnly: true }),
+    ),
+    key: Type.Optional(
+      Type.String({
+        description:
+          'The key of the transition property. Also known as the name of the transition property.',
+        readOnly: true,
+      }),
+    ),
+    value: Type.String({ description: 'The value of the transition property.' }),
+  },
+  {
+    ref: 'WorkflowTransitionProperty',
+    description: 'Details about the server Jira is running on.',
+  },
+)
+
+export type WorkflowTransitionProperty = Static<typeof WorkflowTransitionPropertySchema>
+
+export const WorkflowTransitionRulesDetailsSchema = Type.Object(
+  {
+    workflowId: WorkflowIdSchema,
+    workflowRuleIds: Type.Array(
+      Type.String({ description: 'The list of connect workflow rule IDs.' }),
+      { uniqueItems: true, description: 'The list of connect workflow rule IDs.' },
+    ),
+  },
+  {
+    ref: 'WorkflowTransitionRulesDetails',
+    additionalProperties: false,
+    description: 'Details about a workflow configuration update request.',
+  },
+)
+
+export type WorkflowTransitionRulesDetails = Static<typeof WorkflowTransitionRulesDetailsSchema>
+
+export const WorkflowTransitionRulesUpdateSchema = Type.Object(
+  {
+    workflows: Type.Array(WorkflowTransitionRulesSchema, {
+      description: 'The list of workflows with transition rules to update.',
+    }),
+  },
+  {
+    ref: 'WorkflowTransitionRulesUpdate',
+    additionalProperties: false,
+    description: 'Details about a workflow configuration update request.',
+  },
+)
+
+export type WorkflowTransitionRulesUpdate = Static<typeof WorkflowTransitionRulesUpdateSchema>
+
+export const WorkflowTransitionRulesUpdateErrorDetailsSchema = Type.Object(
+  {
+    ruleUpdateErrors: Type.Record(
+      Type.String(),
+      Type.Array(
+        Type.String({
+          description:
+            "A list of transition rule update errors, indexed by the transition rule ID. Any transition rule that appears here wasn't updated.",
+        }),
+        {
+          uniqueItems: true,
+          description:
+            "A list of transition rule update errors, indexed by the transition rule ID. Any transition rule that appears here wasn't updated.",
+        },
+      ),
+      {
+        description:
+          "A list of transition rule update errors, indexed by the transition rule ID. Any transition rule that appears here wasn't updated.",
+      },
+    ),
+    updateErrors: Type.Array(
+      Type.String({ description: 'An error specifying why the workflow update failed.' }),
+      {
+        uniqueItems: true,
+        description:
+          'The list of errors that specify why the workflow update failed. The workflow was not updated if the list contains any entries.',
+      },
+    ),
+    workflowId: WorkflowIdSchema,
+  },
+  {
+    ref: 'WorkflowTransitionRulesUpdateErrorDetails',
+    additionalProperties: false,
+    description:
+      'Details of any errors encountered while updating workflow transition rules for a workflow.',
+  },
+)
+
+export type WorkflowTransitionRulesUpdateErrorDetails = Static<
+  typeof WorkflowTransitionRulesUpdateErrorDetailsSchema
+>
+
+export const WorkflowTransitionRulesUpdateErrorsSchema = Type.Object(
+  {
+    updateResults: Type.Array(WorkflowTransitionRulesUpdateErrorDetailsSchema, {
+      description: 'A list of workflows.',
+    }),
+  },
+  {
+    ref: 'WorkflowTransitionRulesUpdateErrors',
+    additionalProperties: false,
+    description: 'Details of any errors encountered while updating workflow transition rules.',
+  },
+)
+
+export type WorkflowTransitionRulesUpdateErrors = Static<
+  typeof WorkflowTransitionRulesUpdateErrorsSchema
+>
+
+export const WorkflowsWithTransitionRulesDetailsSchema = Type.Object(
+  {
+    workflows: Type.Array(WorkflowTransitionRulesDetailsSchema, {
+      description: 'The list of workflows with transition rules to delete.',
+    }),
+  },
+  {
+    ref: 'WorkflowsWithTransitionRulesDetails',
+    additionalProperties: false,
+    description: 'Details of workflows and their transition rules to delete.',
+  },
+)
+
+export type WorkflowsWithTransitionRulesDetails = Static<
+  typeof WorkflowsWithTransitionRulesDetailsSchema
+>
+
+export const WorklogIdsRequestBeanSchema = Type.Object(
+  { ids: Type.Array(Type.Integer(), { uniqueItems: true, description: 'A list of worklog IDs.' }) },
+  { ref: 'WorklogIdsRequestBean', additionalProperties: false },
+)
+
+export type WorklogIdsRequestBean = Static<typeof WorklogIdsRequestBeanSchema>
+
+export const OAuth2SecurityScheme = {
+  description: 'OAuth2 scopes for Jira',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://auth.atlassian.com/authorize',
+      scopes: {
+        'delete:async-task:jira': 'Delete asynchronous task.',
+        'delete:attachment:jira': 'Delete issue attachments.',
+        'delete:avatar:jira': 'Delete system and custom avatars.',
+        'delete:comment.property:jira': 'Delete issue comment properties.',
+        'delete:comment:jira': 'Delete issue comments.',
+        'delete:dashboard.property:jira': 'Delete dashboard properties.',
+        'delete:dashboard:jira': 'Delete dashboards.',
+        'delete:field-configuration-scheme:jira': 'Delete field configuration schemes.',
+        'delete:field-configuration:jira': 'Delete field configurations.',
+        'delete:field.option:jira': 'Delete field options.',
+        'delete:field:jira': 'Delete fields.',
+        'delete:filter.column:jira': 'Delete filter columns.',
+        'delete:filter:jira': 'Delete filters.',
+        'delete:group:jira': 'Delete user groups.',
+        'delete:issue-link-type:jira': 'Delete issue link types.',
+        'delete:issue-link:jira': 'Delete issue links.',
+        'delete:issue-type-scheme:jira': 'Delete issue type schemes.',
+        'delete:issue-type-screen-scheme:jira': 'Delete issue type screen schemes.',
+        'delete:issue-type.property:jira': 'Delete issue type properties.',
+        'delete:issue-type:jira': 'Delete issue types.',
+        'delete:issue-worklog.property:jira': 'Delete issue worklog properties.',
+        'delete:issue-worklog:jira': 'Delete issue worklogs.',
+        'delete:issue.property:jira': 'Delete issue properties.',
+        'delete:issue.remote-link:jira': 'Delete issue remote links.',
+        'delete:issue:jira': 'Delete issues.',
+        'delete:permission-scheme:jira': 'Delete permission schemes.',
+        'delete:permission:jira': 'Delete permissions.',
+        'delete:project-category:jira': 'Delete project categories.',
+        'delete:project-role:jira': 'Delete project roles.',
+        'delete:project-version:jira': 'Delete project versions.',
+        'delete:project.avatar:jira': 'Delete project avatars.',
+        'delete:project.component:jira': 'Delete project components.',
+        'delete:project.property:jira': 'Delete project properties.',
+        'delete:project:jira':
+          'Delete projects and their details, such as issue types, project lead, and avatars.',
+        'delete:screen-scheme:jira': 'Delete screen schemes.',
+        'delete:screen-tab:jira': 'Delete screen tabs.',
+        'delete:screen:jira': 'Delete screens.',
+        'delete:screenable-field:jira': 'Delete screenable fields.',
+        'delete:user-configuration:jira': 'Delete user configurations.',
+        'delete:user.property:jira': 'Delete user properties.',
+        'delete:webhook:jira': 'Delete webhooks.',
+        'delete:workflow-scheme:jira': 'Delete workflow schemes.',
+        'delete:workflow.property:jira': 'Delete workflow properties.',
+        'delete:workflow:jira': 'Delete workflows.',
+        'manage:jira-configuration':
+          'Configure Jira settings that require the Jira administrators permission, for example, create projects and custom fields, view workflows, manage issue link types.',
+        'manage:jira-project':
+          'Create and edit project settings and create new project-level objects, for example, versions, components.',
+        'manage:jira-webhook':
+          'Manage Jira webhooks. Enables an OAuth app to register and unregister dynamic webhooks in Jira. It also provides for fetching of registered webhooks.',
+        'read:application-role:jira': 'View application roles.',
+        'read:attachment:jira': 'View issue attachments.',
+        'read:audit-log:jira': 'View audit logs.',
+        'read:avatar:jira': 'View system and custom avatars.',
+        'read:comment.property:jira': 'View issue comment properties.',
+        'read:comment:jira': 'View issue comments.',
+        'read:custom-field-contextual-configuration:jira':
+          'Read custom field contextual configurations.',
+        'read:dashboard.property:jira': 'View dashboard properties.',
+        'read:dashboard:jira': 'View dashboards.',
+        'read:field-configuration-scheme:jira': 'View field configuration schemes.',
+        'read:field-configuration:jira': 'Read field configurations.',
+        'read:field.default-value:jira': 'View field default values.',
+        'read:field.option:jira': 'View field options.',
+        'read:field.options:jira': 'Read field options.',
+        'read:field:jira': 'View fields.',
+        'read:filter.column:jira': 'View filter columns.',
+        'read:filter.default-share-scope:jira': 'View filter default share scopes.',
+        'read:filter:jira': 'View filters.',
+        'read:group:jira': 'View user groups.',
+        'read:instance-configuration:jira': 'View instance configurations.',
+        'read:issue-details:jira': 'View issue details.',
+        'read:issue-event:jira': 'Read issue events.',
+        'read:issue-field-values:jira': 'View issue field valueses.',
+        'read:issue-link-type:jira': 'View issue link types.',
+        'read:issue-link:jira': 'View issue links.',
+        'read:issue-meta:jira': 'View issue meta.',
+        'read:issue-security-level:jira': 'View issue security levels.',
+        'read:issue-security-scheme:jira': 'View issue security schemes.',
+        'read:issue-status:jira': 'View issue statuses.',
+        'read:issue-type-hierarchy:jira': 'Read issue type hierarchies.',
+        'read:issue-type-scheme:jira': 'View issue type schemes.',
+        'read:issue-type-screen-scheme:jira': 'View issue type screen schemes.',
+        'read:issue-type.property:jira': 'View issue type properties.',
+        'read:issue-type:jira': 'View issue types.',
+        'read:issue-worklog.property:jira': 'View issue worklog properties.',
+        'read:issue-worklog:jira': 'View issue worklogs.',
+        'read:issue.changelog:jira': 'View issue changelogs.',
+        'read:issue.property:jira': 'View issue properties.',
+        'read:issue.remote-link:jira': 'View issue remote links.',
+        'read:issue.time-tracking:jira': 'View issue time trackings.',
+        'read:issue.transition:jira': 'View issue transitions.',
+        'read:issue.vote:jira': 'View issue votes.',
+        'read:issue.votes:jira': 'View issue voteses.',
+        'read:issue.watcher:jira': 'View issue watchers.',
+        'read:issue:jira': 'View issues.',
+        'read:jira-expressions:jira': 'View jira expressions.',
+        'read:jira-user':
+          'View user information in Jira that you have access to, including usernames, email addresses, and avatars.',
+        'read:jira-work':
+          'Read project and issue data. Search for issues and objects associated with issues (such as attachments and worklogs).',
+        'read:jql:jira': 'View JQL.',
+        'read:label:jira': 'View labels.',
+        'read:license:jira': 'View licenses.',
+        'read:notification-scheme:jira': 'View notification schemes.',
+        'read:permission-scheme:jira': 'View permission schemes.',
+        'read:permission:jira': 'View permissions.',
+        'read:priority:jira': 'View priorities.',
+        'read:project-category:jira': 'View project categories.',
+        'read:project-role:jira': 'View project roles.',
+        'read:project-type:jira': 'View project types.',
+        'read:project-version:jira': 'View project versions.',
+        'read:project.avatar:jira': 'Read project avatars.',
+        'read:project.component:jira': 'View project components.',
+        'read:project.email:jira': 'View project emails.',
+        'read:project.feature:jira': 'Read project features.',
+        'read:project.property:jira': 'View project properties.',
+        'read:project:jira': 'View projects.',
+        'read:resolution:jira': 'View resolutions.',
+        'read:role:jira': 'View roles.',
+        'read:screen-field:jira': 'View screen fields.',
+        'read:screen-scheme:jira': 'View screen schemes.',
+        'read:screen-tab:jira': 'View screen tabs.',
+        'read:screen:jira': 'View screens.',
+        'read:screenable-field:jira': 'View screenable fields.',
+        'read:status:jira': 'View statuses.',
+        'read:user-configuration:jira': 'View user configurations.',
+        'read:user.columns:jira': 'View user columnses.',
+        'read:user.property:jira': 'View user properties.',
+        'read:user:jira': 'View users.',
+        'read:webhook:jira': 'View webhooks.',
+        'read:workflow-scheme:jira': 'View workflow schemes.',
+        'read:workflow.property:jira': 'View workflow properties.',
+        'read:workflow:jira': 'View workflows.',
+        'send:notification:jira': 'Send notifications.',
+        'validate:jql:jira': 'Validate JQL.',
+        'write:attachment:jira': 'Create and update issue attachments.',
+        'write:avatar:jira': 'Create and update system and custom avatars.',
+        'write:comment.property:jira': 'Create and update issue comment properties.',
+        'write:comment:jira': 'Create and update issue comments.',
+        'write:custom-field-contextual-configuration:jira':
+          'Save custom field contextual configurations.',
+        'write:dashboard.property:jira': 'Create and update dashboard properties.',
+        'write:dashboard:jira': 'Create and update dashboards.',
+        'write:field-configuration-scheme:jira': 'Create and update field configuration schemes.',
+        'write:field-configuration:jira': 'Save field configurations.',
+        'write:field.default-value:jira': 'Create and update field default values.',
+        'write:field.option:jira': 'Create and update field options.',
+        'write:field:jira': 'Create and update fields.',
+        'write:filter.column:jira': 'Create and update filter columns.',
+        'write:filter.default-share-scope:jira': 'Create and update filter default share scopes.',
+        'write:filter:jira': 'Create and update filters.',
+        'write:group:jira': 'Create and update user groups.',
+        'write:instance-configuration:jira': 'Create and update instance configurations.',
+        'write:issue-link-type:jira': 'Create and update issue link types.',
+        'write:issue-link:jira': 'Create and update issue links.',
+        'write:issue-type-scheme:jira': 'Create and update issue type schemes.',
+        'write:issue-type-screen-scheme:jira': 'Create and update issue type screen schemes.',
+        'write:issue-type.property:jira': 'Create and update issue type properties.',
+        'write:issue-type:jira': 'Create and update issue types.',
+        'write:issue-worklog.property:jira': 'Create and update issue worklog properties.',
+        'write:issue-worklog:jira': 'Create and update issue worklogs.',
+        'write:issue.property:jira': 'Create and update issue properties.',
+        'write:issue.remote-link:jira': 'Create and update issue remote links.',
+        'write:issue.time-tracking:jira': 'Create and update issue time trackings.',
+        'write:issue.vote:jira': 'Create and update issue votes.',
+        'write:issue.watcher:jira': 'Create and update issue watchers.',
+        'write:issue:jira': 'Create and update issues.',
+        'write:jira-work':
+          'Create and edit issues in Jira, post comments, create worklogs, and delete issues.',
+        'write:permission-scheme:jira': 'Create and update permission schemes.',
+        'write:permission:jira': 'Create and update permissions.',
+        'write:project-category:jira': 'Create and update project categories.',
+        'write:project-role:jira': 'Create and update project roles.',
+        'write:project-version:jira': 'Create and update project versions.',
+        'write:project.avatar:jira': 'Create and update project avatars.',
+        'write:project.component:jira': 'Create and update project components.',
+        'write:project.email:jira': 'Create and update project emails.',
+        'write:project.feature:jira': 'Save project features.',
+        'write:project.property:jira': 'Create and update project properties.',
+        'write:project:jira': 'Create and update projects.',
+        'write:screen-scheme:jira': 'Create and update screen schemes.',
+        'write:screen-tab:jira': 'Create and update screen tabs.',
+        'write:screen:jira': 'Create and update screens.',
+        'write:screenable-field:jira': 'Create and update screenable fields.',
+        'write:user-configuration:jira': 'Create and update user configurations.',
+        'write:user.property:jira': 'Create and update user properties.',
+        'write:webhook:jira': 'Create and update webhooks.',
+        'write:workflow-scheme:jira': 'Create and update workflow schemes.',
+        'write:workflow.property:jira': 'Create and update workflow properties.',
+        'write:workflow:jira': 'Create and update workflows.',
+      },
+      tokenUrl: 'https://auth.atlassian.com/oauth/token',
+    },
+  },
+  type: 'oauth2',
+}
+export const BasicAuthSecurityScheme = {
+  description: 'You can access this resource via basic auth.',
+  scheme: 'basic',
+  type: 'http',
+}

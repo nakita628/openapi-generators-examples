@@ -1,0 +1,110 @@
+import {
+  BadRequestResponseSchema,
+  CreateDepartmentResponseSchema,
+  CreateEmployeeResponseSchema,
+  CreateHrisCompanyResponseSchema,
+  CreateTimeOffRequestResponseSchema,
+  DeleteDepartmentResponseSchema,
+  DeleteEmployeeResponseSchema,
+  DeleteHrisCompanyResponseSchema,
+  DeleteTimeOffRequestResponseSchema,
+  GetDepartmentResponseSchema,
+  GetDepartmentsResponseSchema,
+  GetEmployeePayrollResponseSchema,
+  GetEmployeePayrollsResponseSchema,
+  GetEmployeeResponseSchema,
+  GetEmployeeSchedulesResponseSchema,
+  GetEmployeesResponseSchema,
+  GetHrisCompaniesResponseSchema,
+  GetHrisCompanyResponseSchema,
+  GetHrisJobResponseSchema,
+  GetHrisJobsResponseSchema,
+  GetPayrollResponseSchema,
+  GetPayrollsResponseSchema,
+  GetTimeOffRequestResponseSchema,
+  GetTimeOffRequestsResponseSchema,
+  NotFoundResponseSchema,
+  NotImplementedResponseSchema,
+  PaymentRequiredResponseSchema,
+  TimeOffRequestSchema,
+  TooManyRequestsResponseSchema,
+  UnauthorizedResponseSchema,
+  UnexpectedErrorResponseSchema,
+  UnprocessableResponseSchema,
+  UpdateDepartmentResponseSchema,
+  UpdateEmployeeResponseSchema,
+  UpdateHrisCompanyResponseSchema,
+  UpdateTimeOffRequestResponseSchema,
+} from './schemas'
+
+export const BadRequestResponseResponseSchema = BadRequestResponseSchema
+
+export const CreateDepartmentResponseResponseSchema = CreateDepartmentResponseSchema
+
+export const CreateEmployeeResponseResponseSchema = CreateEmployeeResponseSchema
+
+export const CreateHrisCompanyResponseResponseSchema = CreateHrisCompanyResponseSchema
+
+export const CreateTimeOffRequestResponseResponseSchema = CreateTimeOffRequestResponseSchema
+
+export const DeleteDepartmentResponseResponseSchema = DeleteDepartmentResponseSchema
+
+export const DeleteEmployeeResponseResponseSchema = DeleteEmployeeResponseSchema
+
+export const DeleteHrisCompanyResponseResponseSchema = DeleteHrisCompanyResponseSchema
+
+export const DeleteTimeOffRequestResponseResponseSchema = DeleteTimeOffRequestResponseSchema
+
+export const GetDepartmentResponseResponseSchema = GetDepartmentResponseSchema
+
+export const GetDepartmentsResponseResponseSchema = GetDepartmentsResponseSchema
+
+export const GetEmployeePayrollResponseResponseSchema = GetEmployeePayrollResponseSchema
+
+export const GetEmployeePayrollsResponseResponseSchema = GetEmployeePayrollsResponseSchema
+
+export const GetEmployeeResponseResponseSchema = GetEmployeeResponseSchema
+
+export const GetEmployeeSchedulesResponseResponseSchema = GetEmployeeSchedulesResponseSchema
+
+export const GetEmployeesResponseResponseSchema = GetEmployeesResponseSchema
+
+export const GetHrisCompaniesResponseResponseSchema = GetHrisCompaniesResponseSchema
+
+export const GetHrisCompanyResponseResponseSchema = GetHrisCompanyResponseSchema
+
+export const GetHrisJobResponseResponseSchema = GetHrisJobResponseSchema
+
+export const GetHrisJobsResponseResponseSchema = GetHrisJobsResponseSchema
+
+export const GetPayrollResponseResponseSchema = GetPayrollResponseSchema
+
+export const GetPayrollsResponseResponseSchema = GetPayrollsResponseSchema
+
+export const GetTimeOffRequestResponseResponseSchema = GetTimeOffRequestResponseSchema
+
+export const GetTimeOffRequestsResponseResponseSchema = GetTimeOffRequestsResponseSchema
+
+export const NotFoundResponseResponseSchema = NotFoundResponseSchema
+
+export const NotImplementedResponseResponseSchema = NotImplementedResponseSchema
+
+export const PaymentRequiredResponseResponseSchema = PaymentRequiredResponseSchema
+
+export const TimeOffRequestResponseSchema = TimeOffRequestSchema
+
+export const TooManyRequestsResponseResponseSchema = TooManyRequestsResponseSchema
+
+export const UnauthorizedResponseResponseSchema = UnauthorizedResponseSchema
+
+export const UnexpectedErrorResponseResponseSchema = UnexpectedErrorResponseSchema
+
+export const UnprocessableResponseResponseSchema = UnprocessableResponseSchema
+
+export const UpdateDepartmentResponseResponseSchema = UpdateDepartmentResponseSchema
+
+export const UpdateEmployeeResponseResponseSchema = UpdateEmployeeResponseSchema
+
+export const UpdateHrisCompanyResponseResponseSchema = UpdateHrisCompanyResponseSchema
+
+export const UpdateTimeOffRequestResponseResponseSchema = UpdateTimeOffRequestResponseSchema

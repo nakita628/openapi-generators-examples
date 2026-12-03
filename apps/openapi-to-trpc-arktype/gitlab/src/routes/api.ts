@@ -12768,6 +12768,11 @@ export const apiRouter = t.router({
         'verification_status_widget?': type(type({})).or('null'),
         'verification_status_widget[verification_status]?':
           "'passed' | 'failed' | 'missing' | null",
+        'progress_widget?': type(type({})).or('null'),
+        'progress_widget[greater_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
+        'progress_widget[less_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
         'order_by?': type(
           type.enumerated(
             'closed_at',
@@ -13177,6 +13182,11 @@ export const apiRouter = t.router({
         'verification_status_widget?': type(type({})).or('null'),
         'verification_status_widget[verification_status]?':
           "'passed' | 'failed' | 'missing' | null",
+        'progress_widget?': type(type({})).or('null'),
+        'progress_widget[greater_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
+        'progress_widget[less_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
         'order_by?': type(
           type.enumerated(
             'closed_at',
@@ -13583,6 +13593,11 @@ export const apiRouter = t.router({
         'verification_status_widget?': type(type({})).or('null'),
         'verification_status_widget[verification_status]?':
           "'passed' | 'failed' | 'missing' | null",
+        'progress_widget?': type(type({})).or('null'),
+        'progress_widget[greater_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
+        'progress_widget[less_than_or_equal_to]?':
+          'number.integer >= 0 & number.integer <= 100 | null',
         'order_by?': type(
           type.enumerated(
             'closed_at',

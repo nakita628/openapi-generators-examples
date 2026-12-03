@@ -1,0 +1,105 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { DimensionSchema, MetricDataQuerySchema, TagSchema } from '../../components/schemas'
+
+export const ActionPutmetricalarmModel = {
+  GET_PutMetricAlarmQuery: t.Object({
+    AlarmName: t.String({ minLength: 1, maxLength: 255 }),
+    AlarmDescription: t.Optional(t.String({ minLength: 0, maxLength: 1024 })),
+    ActionsEnabled: t.Optional(t.Boolean()),
+    OKActions: t.Optional(t.Array(t.String({ minLength: 1, maxLength: 1024 }), { maxItems: 5 })),
+    AlarmActions: t.Optional(t.Array(t.String({ minLength: 1, maxLength: 1024 }), { maxItems: 5 })),
+    InsufficientDataActions: t.Optional(
+      t.Array(t.String({ minLength: 1, maxLength: 1024 }), { maxItems: 5 }),
+    ),
+    MetricName: t.Optional(t.String({ minLength: 1, maxLength: 255 })),
+    Namespace: t.Optional(t.String({ pattern: '[^:].*', minLength: 1, maxLength: 255 })),
+    Statistic: t.Optional(
+      t.UnionEnum(['SampleCount', 'Average', 'Sum', 'Minimum', 'Maximum'], { default: undefined }),
+    ),
+    ExtendedStatistic: t.Optional(t.String()),
+    Dimensions: t.Optional(t.Array(DimensionSchema, { maxItems: 30 })),
+    Period: t.Optional(t.Integer({ minimum: 1, maximum: 9007199254740991 })),
+    Unit: t.Optional(
+      t.UnionEnum(
+        [
+          'Seconds',
+          'Microseconds',
+          'Milliseconds',
+          'Bytes',
+          'Kilobytes',
+          'Megabytes',
+          'Gigabytes',
+          'Terabytes',
+          'Bits',
+          'Kilobits',
+          'Megabits',
+          'Gigabits',
+          'Terabits',
+          'Percent',
+          'Count',
+          'Bytes/Second',
+          'Kilobytes/Second',
+          'Megabytes/Second',
+          'Gigabytes/Second',
+          'Terabytes/Second',
+          'Bits/Second',
+          'Kilobits/Second',
+          'Megabits/Second',
+          'Gigabits/Second',
+          'Terabits/Second',
+          'Count/Second',
+          'None',
+        ],
+        { default: undefined },
+      ),
+    ),
+    EvaluationPeriods: t.Integer({ minimum: 1, maximum: 9007199254740991 }),
+    DatapointsToAlarm: t.Optional(t.Integer({ minimum: 1, maximum: 9007199254740991 })),
+    Threshold: t.Optional(t.Number({ format: 'double' })),
+    ComparisonOperator: t.UnionEnum(
+      [
+        'GreaterThanOrEqualToThreshold',
+        'GreaterThanThreshold',
+        'LessThanThreshold',
+        'LessThanOrEqualToThreshold',
+        'LessThanLowerOrGreaterThanUpperThreshold',
+        'LessThanLowerThreshold',
+        'GreaterThanUpperThreshold',
+      ],
+      { default: undefined },
+    ),
+    TreatMissingData: t.Optional(t.String({ minLength: 1, maxLength: 255 })),
+    EvaluateLowSampleCountPercentile: t.Optional(t.String({ minLength: 1, maxLength: 255 })),
+    Metrics: t.Optional(t.Array(MetricDataQuerySchema)),
+    Tags: t.Optional(t.Array(TagSchema)),
+    ThresholdMetricId: t.Optional(t.String({ minLength: 1, maxLength: 255 })),
+    Action: t.Literal('PutMetricAlarm'),
+    Version: t.Literal('2010-08-01'),
+  }),
+  GET_PutMetricAlarmHeaders: t.Object({
+    'x-amz-content-sha256': t.Optional(t.String()),
+    'x-amz-date': t.Optional(t.String()),
+    'x-amz-algorithm': t.Optional(t.String()),
+    'x-amz-credential': t.Optional(t.String()),
+    'x-amz-security-token': t.Optional(t.String()),
+    'x-amz-signature': t.Optional(t.String()),
+    'x-amz-signedheaders': t.Optional(t.String()),
+  }),
+  POST_PutMetricAlarmQuery: t.Object({
+    Action: t.Literal('PutMetricAlarm'),
+    Version: t.Literal('2010-08-01'),
+  }),
+  POST_PutMetricAlarmHeaders: t.Object({
+    'x-amz-content-sha256': t.Optional(t.String()),
+    'x-amz-date': t.Optional(t.String()),
+    'x-amz-algorithm': t.Optional(t.String()),
+    'x-amz-credential': t.Optional(t.String()),
+    'x-amz-security-token': t.Optional(t.String()),
+    'x-amz-signature': t.Optional(t.String()),
+    'x-amz-signedheaders': t.Optional(t.String()),
+  }),
+} as const
+
+export type ActionPutmetricalarmModel = {
+  [k in keyof typeof ActionPutmetricalarmModel]: UnwrapSchema<(typeof ActionPutmetricalarmModel)[k]>
+}

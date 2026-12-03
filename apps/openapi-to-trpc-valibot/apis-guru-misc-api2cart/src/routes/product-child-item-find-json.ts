@@ -1,0 +1,28 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+
+const t = initTRPC.create()
+
+export const productChildItemFindJsonRouter = t.router({
+  getProductChildItemFindJson: t.procedure
+    .input(
+      v.object({
+        find_value: v.string(),
+        find_where: v.optional(v.string(), 'name'),
+        find_params: v.optional(v.string(), 'whole_words'),
+        store_id: v.optional(v.string()),
+      }),
+    )
+    .output(
+      v.partial(
+        v.object({
+          result: v.partial(v.object({ children: v.any() })),
+          return_code: v.pipe(v.number(), v.integer()),
+          return_message: v.string(),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

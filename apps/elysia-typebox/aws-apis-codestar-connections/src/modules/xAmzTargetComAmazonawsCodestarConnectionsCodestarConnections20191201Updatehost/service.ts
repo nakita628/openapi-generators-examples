@@ -1,0 +1,1 @@
+export abstract class XAmzTargetComAmazonawsCodestarConnectionsCodestarConnections20191201Updatehost {}

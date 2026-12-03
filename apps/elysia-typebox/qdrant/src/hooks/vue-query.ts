@@ -1,0 +1,5645 @@
+import { useQuery, useMutation, mutationOptions } from '@tanstack/vue-query'
+import type {
+  UseQueryOptions,
+  QueryFunctionContext,
+  UseMutationOptions,
+  QueryClient,
+} from '@tanstack/vue-query'
+import { computed, toValue } from 'vue'
+import type { MaybeRefOrGetter } from 'vue'
+import { client } from '../lib'
+
+export function getAliasesKey() {
+  return ['aliases'] as const
+}
+
+export function getClusterKey() {
+  return ['cluster'] as const
+}
+
+export function getCollectionsKey() {
+  return ['collections'] as const
+}
+
+export function getHealthzKey() {
+  return ['healthz'] as const
+}
+
+export function getIssuesKey() {
+  return ['issues'] as const
+}
+
+export function getLivezKey() {
+  return ['livez'] as const
+}
+
+export function getMetricsKey() {
+  return ['metrics'] as const
+}
+
+export function getQuotasKey() {
+  return ['quotas'] as const
+}
+
+export function getReadyzKey() {
+  return ['readyz'] as const
+}
+
+export function getSnapshotsKey() {
+  return ['snapshots'] as const
+}
+
+export function getTelemetryKey() {
+  return ['telemetry'] as const
+}
+
+export function getCollectionsCollectionNameShardsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}/shards', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameShardsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['shards']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameShardsQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameShards<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameShardsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['shards']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameShardsQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .shards.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameShardsMutationKey() {
+  return ['collections', '/collections/{collection_name}/shards', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNameShardsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['shards']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['shards']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameShardsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).shards.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNameShards<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['shards']['put']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['shards']['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNameShardsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameShardsDeleteMutationKey() {
+  return ['collections', '/collections/{collection_name}/shards/delete', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNameShardsDeleteMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['delete']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['delete']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['shards']['delete']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['shards']['delete']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameShardsDeleteMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards.delete.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameShardsDelete<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['delete']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['shards']['delete']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['shards']['delete']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['shards']['delete']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameShardsDeleteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getIndexQueryKey() {
+  return ['', '/'] as const
+}
+
+export function getIndexQueryOptions(options?: Parameters<typeof client.get>[0]) {
+  return {
+    queryKey: getIndexQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useIndex<
+  TData = Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+          ReturnType<typeof getIndexQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getIndexQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getTelemetryQueryKey(options?: Parameters<typeof client.telemetry.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['telemetry', '/telemetry', keyArgs] as const
+}
+
+export function getTelemetryQueryOptions(options?: Parameters<typeof client.telemetry.get>[0]) {
+  return {
+    queryKey: getTelemetryQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.telemetry.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTelemetry<
+  TData = Extract<Awaited<ReturnType<typeof client.telemetry.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.telemetry.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.telemetry.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.telemetry.get>>, { error: null }>['data'],
+          ReturnType<typeof getTelemetryQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.telemetry.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getTelemetryQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.telemetry.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getMetricsQueryKey(options?: Parameters<typeof client.metrics.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['metrics', '/metrics', keyArgs] as const
+}
+
+export function getMetricsQueryOptions(options?: Parameters<typeof client.metrics.get>[0]) {
+  return {
+    queryKey: getMetricsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.metrics.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useMetrics<
+  TData = Extract<Awaited<ReturnType<typeof client.metrics.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.metrics.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.metrics.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.metrics.get>>, { error: null }>['data'],
+          ReturnType<typeof getMetricsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.metrics.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getMetricsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.metrics.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getHealthzQueryKey() {
+  return ['healthz', '/healthz'] as const
+}
+
+export function getHealthzQueryOptions(options?: Parameters<typeof client.healthz.get>[0]) {
+  return {
+    queryKey: getHealthzQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.healthz.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useHealthz<
+  TData = Extract<Awaited<ReturnType<typeof client.healthz.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.healthz.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.healthz.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.healthz.get>>, { error: null }>['data'],
+          ReturnType<typeof getHealthzQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.healthz.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getHealthzQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.healthz.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getLivezQueryKey() {
+  return ['livez', '/livez'] as const
+}
+
+export function getLivezQueryOptions(options?: Parameters<typeof client.livez.get>[0]) {
+  return {
+    queryKey: getLivezQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.livez.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useLivez<
+  TData = Extract<Awaited<ReturnType<typeof client.livez.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.livez.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.livez.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.livez.get>>, { error: null }>['data'],
+          ReturnType<typeof getLivezQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.livez.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getLivezQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.livez.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getReadyzQueryKey() {
+  return ['readyz', '/readyz'] as const
+}
+
+export function getReadyzQueryOptions(options?: Parameters<typeof client.readyz.get>[0]) {
+  return {
+    queryKey: getReadyzQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.readyz.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useReadyz<
+  TData = Extract<Awaited<ReturnType<typeof client.readyz.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.readyz.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.readyz.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.readyz.get>>, { error: null }>['data'],
+          ReturnType<typeof getReadyzQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.readyz.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getReadyzQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.readyz.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getIssuesQueryKey() {
+  return ['issues', '/issues'] as const
+}
+
+export function getIssuesQueryOptions(options?: Parameters<typeof client.issues.get>[0]) {
+  return {
+    queryKey: getIssuesQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.issues.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useIssues<
+  TData = Extract<Awaited<ReturnType<typeof client.issues.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.issues.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.issues.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.issues.get>>, { error: null }>['data'],
+          ReturnType<typeof getIssuesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.issues.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getIssuesQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.issues.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteIssuesMutationKey() {
+  return ['issues', '/issues', 'DELETE'] as const
+}
+
+export function getDeleteIssuesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.issues.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.issues.delete>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.issues.delete>[0]
+      options?: Parameters<typeof client.issues.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIssuesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.issues.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteIssues<
+  TError = Exclude<Awaited<ReturnType<typeof client.issues.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.issues.delete>>, { error: null }>['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.issues.delete>[0]
+            options?: Parameters<typeof client.issues.delete>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteIssuesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getClusterQueryKey() {
+  return ['cluster', '/cluster'] as const
+}
+
+export function getClusterQueryOptions(options?: Parameters<typeof client.cluster.get>[0]) {
+  return {
+    queryKey: getClusterQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.cluster.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCluster<
+  TData = Extract<Awaited<ReturnType<typeof client.cluster.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.cluster.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.cluster.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.cluster.get>>, { error: null }>['data'],
+          ReturnType<typeof getClusterQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.cluster.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getClusterQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.cluster.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getClusterTelemetryQueryKey(
+  options?: Parameters<typeof client.cluster.telemetry.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['cluster', '/cluster/telemetry', keyArgs] as const
+}
+
+export function getClusterTelemetryQueryOptions(
+  options?: Parameters<typeof client.cluster.telemetry.get>[0],
+) {
+  return {
+    queryKey: getClusterTelemetryQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.cluster.telemetry.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useClusterTelemetry<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.cluster.telemetry.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.cluster.telemetry.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.cluster.telemetry.get>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<typeof client.cluster.telemetry.get>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getClusterTelemetryQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.cluster.telemetry.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getClusterTelemetryQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.cluster.telemetry.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostClusterRecoverMutationKey() {
+  return ['cluster', '/cluster/recover', 'POST'] as const
+}
+
+export function getPostClusterRecoverMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.cluster.recover.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.cluster.recover.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.cluster.recover.post>[0]
+      options?: Parameters<typeof client.cluster.recover.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostClusterRecoverMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.cluster.recover.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostClusterRecover<
+  TError = Exclude<Awaited<ReturnType<typeof client.cluster.recover.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.cluster.recover.post>>, { error: null }>['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.cluster.recover.post>[0]
+            options?: Parameters<typeof client.cluster.recover.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostClusterRecoverMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteClusterPeerPeerIdMutationKey() {
+  return ['cluster', '/cluster/peer/{peer_id}', 'DELETE'] as const
+}
+
+export function getDeleteClusterPeerPeerIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.cluster.peer>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.cluster.peer>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.cluster.peer>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.cluster.peer>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.cluster.peer>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteClusterPeerPeerIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.cluster.peer(toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteClusterPeerPeerId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.cluster.peer>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.cluster.peer>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.cluster.peer>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.cluster.peer>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.cluster.peer>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteClusterPeerPeerIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getQuotasQueryKey() {
+  return ['quotas', '/quotas'] as const
+}
+
+export function getQuotasQueryOptions(options?: Parameters<typeof client.quotas.get>[0]) {
+  return {
+    queryKey: getQuotasQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.quotas.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useQuotas<
+  TData = Extract<Awaited<ReturnType<typeof client.quotas.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.quotas.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.quotas.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.quotas.get>>, { error: null }>['data'],
+          ReturnType<typeof getQuotasQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.quotas.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getQuotasQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.quotas.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutQuotasMutationKey() {
+  return ['quotas', '/quotas', 'PUT'] as const
+}
+
+export function getPutQuotasMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.quotas.put>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.quotas.put>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.quotas.put>[0]
+      options?: Parameters<typeof client.quotas.put>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutQuotasMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.quotas.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutQuotas<
+  TError = Exclude<Awaited<ReturnType<typeof client.quotas.put>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.quotas.put>>, { error: null }>['data'],
+          TError,
+          {
+            body: Parameters<typeof client.quotas.put>[0]
+            options?: Parameters<typeof client.quotas.put>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutQuotasMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsQueryKey() {
+  return ['collections', '/collections'] as const
+}
+
+export function getCollectionsQueryOptions(options?: Parameters<typeof client.collections.get>[0]) {
+  return {
+    queryKey: getCollectionsQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.collections.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollections<
+  TData = Extract<Awaited<ReturnType<typeof client.collections.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.collections.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.collections.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.collections.get>>, { error: null }>['data'],
+          ReturnType<typeof getCollectionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.collections.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getCollectionsQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.collections.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameMutationKey() {
+  return ['collections', '/collections/{collection_name}', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['put']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNameMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCollectionsCollectionNameMutationKey() {
+  return ['collections', '/collections/{collection_name}', 'DELETE'] as const
+}
+
+export function getDeleteCollectionsCollectionNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.collections>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCollectionsCollectionNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCollectionsCollectionName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.collections>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCollectionsCollectionNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchCollectionsCollectionNameMutationKey() {
+  return ['collections', '/collections/{collection_name}', 'PATCH'] as const
+}
+
+export function getPatchCollectionsCollectionNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['patch']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchCollectionsCollectionNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchCollectionsCollectionName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['patch']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchCollectionsCollectionNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsAliasesMutationKey() {
+  return ['collections', '/collections/aliases', 'POST'] as const
+}
+
+export function getPostCollectionsAliasesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.collections.aliases.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.collections.aliases.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.collections.aliases.post>[0]
+      options?: Parameters<typeof client.collections.aliases.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsAliasesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections.aliases.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsAliases<
+  TError = Exclude<Awaited<ReturnType<typeof client.collections.aliases.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.collections.aliases.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.collections.aliases.post>[0]
+            options?: Parameters<typeof client.collections.aliases.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsAliasesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameIndexMutationKey() {
+  return ['collections', '/collections/{collection_name}/index', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNameIndexMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['index']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['index']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['index']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['index']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameIndexMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).index.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNameIndex<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['index']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['index']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['index']['put']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['index']['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNameIndexMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameExistsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}/exists', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameExistsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['exists']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameExistsQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .exists.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameExists<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['exists']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['exists']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['exists']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['exists']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameExistsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['exists']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameExistsQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .exists.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCollectionsCollectionNameIndexFieldNameMutationKey() {
+  return ['collections', '/collections/{collection_name}/index/{field_name}', 'DELETE'] as const
+}
+
+export function getDeleteCollectionsCollectionNameIndexFieldNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['index']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>[0]
+      options?: Parameters<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCollectionsCollectionNameIndexFieldNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .index(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCollectionsCollectionNameIndexFieldName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['index']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['index']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['index']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['index']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCollectionsCollectionNameIndexFieldNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameVectorsVectorNameMutationKey() {
+  return ['collections', '/collections/{collection_name}/vectors/{vector_name}', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNameVectorsVectorNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['vectors']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>[0]
+      options?: Parameters<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameVectorsVectorNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .vectors(toValue(params2))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNameVectorsVectorName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['vectors']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<ReturnType<typeof client.collections>['vectors']>['put']>[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['vectors']>['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNameVectorsVectorNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCollectionsCollectionNameVectorsVectorNameMutationKey() {
+  return ['collections', '/collections/{collection_name}/vectors/{vector_name}', 'DELETE'] as const
+}
+
+export function getDeleteCollectionsCollectionNameVectorsVectorNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['vectors']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']>[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCollectionsCollectionNameVectorsVectorNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .vectors(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCollectionsCollectionNameVectorsVectorName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['vectors']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['vectors']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCollectionsCollectionNameVectorsVectorNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameClusterQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}/cluster', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameClusterQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['cluster']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameClusterQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .cluster.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameCluster<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameClusterQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['cluster']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameClusterQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .cluster.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameClusterMutationKey() {
+  return ['collections', '/collections/{collection_name}/cluster', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNameClusterMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['cluster']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['cluster']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameClusterMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).cluster.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameCluster<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['cluster']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['cluster']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['cluster']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameClusterMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameOptimizationsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['optimizations']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'collections',
+    '/collections/{collection_name}/optimizations',
+    toValue(params),
+    keyArgs,
+  ] as const
+}
+
+export function getCollectionsCollectionNameOptimizationsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['optimizations']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameOptimizationsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .optimizations.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameOptimizations<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['optimizations']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['optimizations']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['optimizations']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['optimizations']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameOptimizationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['optimizations']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNameOptimizationsQueryKey(params, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .optimizations.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameAliasesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}/aliases', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameAliasesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['aliases']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameAliasesQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .aliases.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameAliases<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['aliases']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['aliases']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['aliases']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['aliases']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameAliasesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['aliases']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameAliasesQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .aliases.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getAliasesQueryKey() {
+  return ['aliases', '/aliases'] as const
+}
+
+export function getAliasesQueryOptions(options?: Parameters<typeof client.aliases.get>[0]) {
+  return {
+    queryKey: getAliasesQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.aliases.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useAliases<
+  TData = Extract<Awaited<ReturnType<typeof client.aliases.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.aliases.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.aliases.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.aliases.get>>, { error: null }>['data'],
+          ReturnType<typeof getAliasesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.aliases.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getAliasesQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.aliases.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameSnapshotsUploadMutationKey() {
+  return ['collections', '/collections/{collection_name}/snapshots/upload', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNameSnapshotsUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['snapshots']['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['upload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['snapshots']['upload']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['snapshots']['upload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameSnapshotsUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots.upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameSnapshotsUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['snapshots']['upload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.collections>['snapshots']['upload']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['snapshots']['upload']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['snapshots']['upload']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameSnapshotsUploadMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameSnapshotsRecoverMutationKey() {
+  return ['collections', '/collections/{collection_name}/snapshots/recover', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNameSnapshotsRecoverMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['snapshots']['recover']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['recover']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['snapshots']['recover']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['snapshots']['recover']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameSnapshotsRecoverMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots.recover.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNameSnapshotsRecover<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['snapshots']['recover']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.collections>['snapshots']['recover']['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['snapshots']['recover']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['snapshots']['recover']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNameSnapshotsRecoverMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameSnapshotsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+) {
+  return ['collections', '/collections/{collection_name}/snapshots', toValue(params)] as const
+}
+
+export function getCollectionsCollectionNameSnapshotsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: Parameters<ReturnType<typeof client.collections>['snapshots']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getCollectionsCollectionNameSnapshotsQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameSnapshots<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameSnapshotsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.collections>['snapshots']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCollectionsCollectionNameSnapshotsQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .snapshots.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameSnapshotsMutationKey() {
+  return ['collections', '/collections/{collection_name}/snapshots', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNameSnapshotsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.collections>['snapshots']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['snapshots']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameSnapshotsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameSnapshots<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['snapshots']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.collections>['snapshots']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['snapshots']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameSnapshotsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameSnapshotsSnapshotNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['snapshots']>[0]>,
+) {
+  return [
+    'collections',
+    '/collections/{collection_name}/snapshots/{snapshot_name}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function getCollectionsCollectionNameSnapshotsSnapshotNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['snapshots']>[0]>,
+  options?: Parameters<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getCollectionsCollectionNameSnapshotsSnapshotNameQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameSnapshotsSnapshotName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['snapshots']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameSnapshotsSnapshotNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<ReturnType<typeof client.collections>['snapshots']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNameSnapshotsSnapshotNameQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .snapshots(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCollectionsCollectionNameSnapshotsSnapshotNameMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/snapshots/{snapshot_name}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteCollectionsCollectionNameSnapshotsSnapshotNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['snapshots']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']>[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCollectionsCollectionNameSnapshotsSnapshotNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .snapshots(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCollectionsCollectionNameSnapshotsSnapshotName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['snapshots']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['snapshots']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCollectionsCollectionNameSnapshotsSnapshotNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getSnapshotsQueryKey() {
+  return ['snapshots', '/snapshots'] as const
+}
+
+export function getSnapshotsQueryOptions(options?: Parameters<typeof client.snapshots.get>[0]) {
+  return {
+    queryKey: getSnapshotsQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.snapshots.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useSnapshots<
+  TData = Extract<Awaited<ReturnType<typeof client.snapshots.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.snapshots.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.snapshots.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.snapshots.get>>, { error: null }>['data'],
+          ReturnType<typeof getSnapshotsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.snapshots.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getSnapshotsQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.snapshots.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostSnapshotsMutationKey() {
+  return ['snapshots', '/snapshots', 'POST'] as const
+}
+
+export function getPostSnapshotsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.snapshots.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.snapshots.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.snapshots.post>[0]
+      options?: Parameters<typeof client.snapshots.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostSnapshotsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.snapshots.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostSnapshots<
+  TError = Exclude<Awaited<ReturnType<typeof client.snapshots.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.snapshots.post>>, { error: null }>['data'],
+          TError,
+          {
+            body?: Parameters<typeof client.snapshots.post>[0]
+            options?: Parameters<typeof client.snapshots.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostSnapshotsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getSnapshotsSnapshotNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.snapshots>[0]>,
+) {
+  return ['snapshots', '/snapshots/{snapshot_name}', toValue(params)] as const
+}
+
+export function getSnapshotsSnapshotNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.snapshots>[0]>,
+  options?: Parameters<ReturnType<typeof client.snapshots>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getSnapshotsSnapshotNameQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .snapshots(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useSnapshotsSnapshotName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.snapshots>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.snapshots>['get']>>['error'], null>,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.snapshots>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.snapshots>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.snapshots>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getSnapshotsSnapshotNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.snapshots>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getSnapshotsSnapshotNameQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .snapshots(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteSnapshotsSnapshotNameMutationKey() {
+  return ['snapshots', '/snapshots/{snapshot_name}', 'DELETE'] as const
+}
+
+export function getDeleteSnapshotsSnapshotNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.snapshots>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.snapshots>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.snapshots>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.snapshots>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.snapshots>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteSnapshotsSnapshotNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.snapshots(toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteSnapshotsSnapshotName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.snapshots>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.snapshots>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.snapshots>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.snapshots>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.snapshots>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteSnapshotsSnapshotNameMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+) {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshot',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getCollectionsCollectionNameShardsShardIdSnapshotQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshot.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameShardsShardIdSnapshot<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameShardsShardIdSnapshotQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.collections>['shards']>['snapshot']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNameShardsShardIdSnapshotQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .shards(toValue(params2))
+          .snapshot.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameShardsShardIdSnapshotsUploadMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots/upload',
+    'POST',
+  ] as const
+}
+
+export function getPostCollectionsCollectionNameShardsShardIdSnapshotsUploadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['upload']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['upload']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['upload']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['upload']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameShardsShardIdSnapshotsUploadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots.upload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameShardsShardIdSnapshotsUpload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['upload']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.collections>['shards']
+                >['snapshots']['upload']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.collections>['shards']
+              >['snapshots']['upload']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.collections>['shards']
+              >['snapshots']['upload']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostCollectionsCollectionNameShardsShardIdSnapshotsUploadMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNameShardsShardIdSnapshotsRecoverMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots/recover',
+    'PUT',
+  ] as const
+}
+
+export function getPutCollectionsCollectionNameShardsShardIdSnapshotsRecoverMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['recover']['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['recover']['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['recover']['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['recover']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNameShardsShardIdSnapshotsRecoverMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots.recover.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNameShardsShardIdSnapshotsRecover<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['recover']['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.collections>['shards']
+                >['snapshots']['recover']['put']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.collections>['shards']
+              >['snapshots']['recover']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.collections>['shards']
+              >['snapshots']['recover']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPutCollectionsCollectionNameShardsShardIdSnapshotsRecoverMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotsQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+) {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getCollectionsCollectionNameShardsShardIdSnapshotsQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameShardsShardIdSnapshots<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameShardsShardIdSnapshotsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNameShardsShardIdSnapshotsQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .shards(toValue(params2))
+          .snapshots.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameShardsShardIdSnapshotsMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots',
+    'POST',
+  ] as const
+}
+
+export function getPostCollectionsCollectionNameShardsShardIdSnapshotsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameShardsShardIdSnapshotsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameShardsShardIdSnapshots<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameShardsShardIdSnapshotsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>[0]
+  >,
+) {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots/{snapshot_name}',
+    toValue(params),
+    toValue(params2),
+    toValue(params3),
+  ] as const
+}
+
+export function getCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameQueryKey(
+        params,
+        params2,
+        params3,
+      ),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots(toValue(params3))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNameShardsShardIdSnapshotsSnapshotName<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameQueryKey(
+          params,
+          params2,
+          params3,
+        ),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .shards(toValue(params2))
+          .snapshots(toValue(params3))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/shards/{shard_id}/snapshots/{snapshot_name}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .shards(toValue(params2))
+        .snapshots(toValue(params3))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCollectionsCollectionNameShardsShardIdSnapshotsSnapshotName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['shards']>[0]>,
+  params3: MaybeRefOrGetter<
+    Parameters<ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.collections>['shards']>['snapshots']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteCollectionsCollectionNameShardsShardIdSnapshotsSnapshotNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2, params3)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCollectionsCollectionNamePointsIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['points']>[0]>,
+  options?: Parameters<ReturnType<ReturnType<typeof client.collections>['points']>['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'collections',
+    '/collections/{collection_name}/points/{id}',
+    toValue(params),
+    toValue(params2),
+    keyArgs,
+  ] as const
+}
+
+export function getCollectionsCollectionNamePointsIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['points']>[0]>,
+  options?: Parameters<ReturnType<ReturnType<typeof client.collections>['points']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getCollectionsCollectionNamePointsIdQueryKey(params, params2, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useCollectionsCollectionNamePointsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['points']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.collections>['points']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.collections>['points']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['points']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<ReturnType<typeof client.collections>['points']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getCollectionsCollectionNamePointsIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<ReturnType<typeof client.collections>['points']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getCollectionsCollectionNamePointsIdQueryKey(params, params2, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .collections(toValue(params))
+          .points(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNamePointsMutationKey() {
+  return ['collections', '/collections/{collection_name}/points', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNamePointsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNamePointsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).points.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNamePoints<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['put']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['points']['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNamePointsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsMutationKey() {
+  return ['collections', '/collections/{collection_name}/points', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).points.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePoints<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['points']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsDeleteMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/delete', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsDeleteMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['delete']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['delete']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['delete']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['delete']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsDeleteMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.delete.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsDelete<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['delete']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['delete']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['delete']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['delete']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsDeleteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNamePointsVectorsMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/vectors', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNamePointsVectorsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['vectors']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['vectors']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['vectors']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['vectors']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNamePointsVectorsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.vectors.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNamePointsVectors<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['vectors']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['vectors']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['vectors']['put']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['vectors']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNamePointsVectorsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsVectorsDeleteMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/vectors/delete', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsVectorsDeleteMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['vectors']['delete']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.collections>['points']['vectors']['delete']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['vectors']['delete']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['vectors']['delete']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsVectorsDeleteMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.vectors.delete.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsVectorsDelete<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['vectors']['delete']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.collections>['points']['vectors']['delete']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['vectors']['delete']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['vectors']['delete']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsVectorsDeleteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutCollectionsCollectionNamePointsPayloadMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/payload', 'PUT'] as const
+}
+
+export function getPutCollectionsCollectionNamePointsPayloadMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['payload']['put']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['payload']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutCollectionsCollectionNamePointsPayloadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.payload.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutCollectionsCollectionNamePointsPayload<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['payload']['put']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutCollectionsCollectionNamePointsPayloadMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/payload', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['payload']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['payload']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsPayloadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.payload.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsPayload<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['payload']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['payload']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsPayloadMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadDeleteMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/payload/delete', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadDeleteMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['delete']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.collections>['points']['payload']['delete']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['payload']['delete']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['payload']['delete']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsPayloadDeleteMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.payload.delete.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsPayloadDelete<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['delete']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.collections>['points']['payload']['delete']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['delete']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['delete']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsPayloadDeleteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadClearMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/payload/clear', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsPayloadClearMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['clear']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.collections>['points']['payload']['clear']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['payload']['clear']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['payload']['clear']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsPayloadClearMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.payload.clear.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsPayloadClear<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['payload']['clear']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.collections>['points']['payload']['clear']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['clear']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['payload']['clear']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsPayloadClearMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsBatchMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/batch', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsBatchMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['batch']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['batch']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['batch']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['batch']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsBatchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.batch.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsBatch<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['batch']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['batch']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['batch']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['batch']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsBatchMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsScrollMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/scroll', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsScrollMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['scroll']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['scroll']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['scroll']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['scroll']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsScrollMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.scroll.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsScroll<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['scroll']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['scroll']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['scroll']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['scroll']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsScrollMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsCountMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/count', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsCountMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['count']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['count']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['count']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['count']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsCountMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.count.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsCount<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['count']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['count']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['count']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['count']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsCountMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNameFacetMutationKey() {
+  return ['collections', '/collections/{collection_name}/facet', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNameFacetMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['facet']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['facet']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['facet']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['facet']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNameFacetMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.collections(toValue(params)).facet.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNameFacet<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['facet']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['facet']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['facet']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.collections>['facet']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNameFacetMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsQueryMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/query', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsQueryMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['query']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.collections>['points']['query']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['query']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.collections>['points']['query']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsQueryMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.query.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsQuery<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.collections>['points']['query']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.collections>['points']['query']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.collections>['points']['query']['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['query']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsQueryMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsQueryBatchMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/query/batch', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsQueryBatchMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['query']['batch']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.collections>['points']['query']['batch']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.collections>['points']['query']['batch']['post']>[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['query']['batch']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsQueryBatchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.query.batch.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsQueryBatch<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['query']['batch']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.collections>['points']['query']['batch']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['query']['batch']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['query']['batch']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsQueryBatchMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsQueryGroupsMutationKey() {
+  return ['collections', '/collections/{collection_name}/points/query/groups', 'POST'] as const
+}
+
+export function getPostCollectionsCollectionNamePointsQueryGroupsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['query']['groups']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.collections>['points']['query']['groups']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['query']['groups']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['query']['groups']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsQueryGroupsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.query.groups.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsQueryGroups<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.collections>['points']['query']['groups']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.collections>['points']['query']['groups']['post']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['query']['groups']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['query']['groups']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsQueryGroupsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsSearchMatrixPairsMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/points/search/matrix/pairs',
+    'POST',
+  ] as const
+}
+
+export function getPostCollectionsCollectionNamePointsSearchMatrixPairsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsSearchMatrixPairsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.search.matrix.pairs.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsSearchMatrixPairs<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['search']['matrix']['pairs']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsSearchMatrixPairsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCollectionsCollectionNamePointsSearchMatrixOffsetsMutationKey() {
+  return [
+    'collections',
+    '/collections/{collection_name}/points/search/matrix/offsets',
+    'POST',
+  ] as const
+}
+
+export function getPostCollectionsCollectionNamePointsSearchMatrixOffsetsMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCollectionsCollectionNamePointsSearchMatrixOffsetsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .collections(toValue(params))
+        .points.search.matrix.offsets.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCollectionsCollectionNamePointsSearchMatrixOffsets<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.collections>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  typeof client.collections
+                >['points']['search']['matrix']['offsets']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.collections>['points']['search']['matrix']['offsets']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCollectionsCollectionNamePointsSearchMatrixOffsetsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

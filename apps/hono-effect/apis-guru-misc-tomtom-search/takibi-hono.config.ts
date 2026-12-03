@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Search 1.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/tomtom.com/search/1.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/tomtom.com/search/1.0.0/openapi.yaml', schema: 'effect' })

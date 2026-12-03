@@ -1,0 +1,16 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import {
+  DisassociateResolverRuleRequestSchema,
+  DisassociateResolverRuleResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetRoute53ResolverDisassociateResolverRuleRouter = t.router({
+  postXAmzTargetRoute53ResolverDisassociateResolverRule: t.procedure
+    .input(DisassociateResolverRuleRequestSchema)
+    .output(DisassociateResolverRuleResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

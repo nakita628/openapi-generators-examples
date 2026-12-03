@@ -1,0 +1,40 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import { ConflictExceptionSchema, DeleteModelPackageGroupInputSchema } from '../components'
+
+export const xAmzTargetSageMakerDeleteModelPackageGroupHandler = new Hono().post(
+  '/#X-Amz-Target=SageMaker.DeleteModelPackageGroup',
+  describeRoute({
+    operationId: 'DeleteModelPackageGroup',
+    description: 'Deletes the specified model group.',
+    responses: {
+      '200': { description: 'Success' },
+      '480': {
+        description: 'ConflictException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ConflictExceptionSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('SageMaker.DeleteModelPackageGroup'),
+      }),
+    ),
+  ),
+  validator('json', Schema.toStandardSchemaV1(DeleteModelPackageGroupInputSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

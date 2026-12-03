@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// OpenDota API 31.1.1, official OpenAPI spec:
+// https://api.opendota.com/api
+export default defineConfig({ input: 'https://api.opendota.com/api', schema: 'effect' })

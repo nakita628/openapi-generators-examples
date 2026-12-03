@@ -1,0 +1,1 @@
+export abstract class XAmzTargetNetworkfirewall20201112Describetlsinspectionconfiguration {}

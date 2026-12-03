@@ -1,0 +1,778 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
+import {
+  BooleanSchema,
+  CalculateRouteMatrixResponseSchema,
+  CalculateRouteResponseSchema,
+  CreateRouteCalculatorResponseSchema,
+  DeleteRouteCalculatorResponseSchema,
+  DescribeRouteCalculatorResponseSchema,
+  DoubleSchema,
+  ListRouteCalculatorsResponseSchema,
+  PositionSchema,
+  TagValueSchema,
+  TruckDimensionsSchema,
+  TruckWeightSchema,
+  UpdateRouteCalculatorResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const routesRouter = t.router({
+  postRoutesV0CalculatorsCalculatorNameCalculateRoute: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ),
+          CarModeOptions: Schema.optionalKey(
+            Schema.Struct({
+              AvoidFerries: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids ferries when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              AvoidTolls: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids tolls when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Contains details about additional route preferences for requests that specify <code>TravelMode</code> as <code>Car</code>.',
+            }),
+          ),
+          DepartNow: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                '<p>Sets the time of departure as the current time. Uses the current time to calculate a route. Otherwise, the best time of day to travel with the best traffic conditions is used to calculate the route.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+            }),
+          ),
+          DeparturePosition: Schema.Array(DoubleSchema)
+            .check(Schema.isBetweenLength(2, 2))
+            .annotate({
+              description:
+                '<p>The start position for the route. Defined in <a href="https://earth-info.nga.mil/index.php?dir=wgs84&amp;action=wgs84">World Geodetic System (WGS 84)</a> format: <code>[longitude, latitude]</code>.</p> <ul> <li> <p>For example, <code>[-123.115, 49.285]</code> </p> </li> </ul> <note> <p>If you specify a departure that\'s not located on a road, Amazon Location <a href="https://docs.aws.amazon.com/location/latest/developerguide/snap-to-nearby-road.html">moves the position to the nearest road</a>. If Esri is the provider for your route calculator, specifying a route that is longer than 400 km returns a <code>400 RoutesValidationException</code> error.</p> </note> <p>Valid Values: <code>[-180 to 180,-90 to 90]</code> </p>',
+            }),
+          DepartureTime: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ).annotate({
+              description:
+                '<p>Specifies the desired time of departure. Uses the given time to calculate the route. Otherwise, the best time of day to travel with the best traffic conditions is used to calculate the route.</p> <note> <p>Setting a departure time in the past returns a <code>400 ValidationException</code> error.</p> </note> <ul> <li> <p>In <a href="https://www.iso.org/iso-8601-date-and-time-format.html">ISO 8601</a> format: <code>YYYY-MM-DDThh:mm:ss.sssZ</code>. For example, <code>2020–07-2T12:15:20.000Z+01:00</code> </p> </li> </ul>',
+            }),
+          ),
+          DestinationPosition: Schema.Array(DoubleSchema)
+            .check(Schema.isBetweenLength(2, 2))
+            .annotate({
+              description:
+                '<p>The finish position for the route. Defined in <a href="https://earth-info.nga.mil/index.php?dir=wgs84&amp;action=wgs84">World Geodetic System (WGS 84)</a> format: <code>[longitude, latitude]</code>.</p> <ul> <li> <p> For example, <code>[-122.339, 47.615]</code> </p> </li> </ul> <note> <p>If you specify a destination that\'s not located on a road, Amazon Location <a href="https://docs.aws.amazon.com/location/latest/developerguide/snap-to-nearby-road.html">moves the position to the nearest road</a>. </p> </note> <p>Valid Values: <code>[-180 to 180,-90 to 90]</code> </p>',
+            }),
+          DistanceUnit: Schema.optionalKey(
+            Schema.Literals(['Kilometers', 'Miles']).annotate({
+              description:
+                '<p>Set the unit system to specify the distance.</p> <p>Default Value: <code>Kilometers</code> </p>',
+            }),
+          ),
+          IncludeLegGeometry: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                '<p>Set to include the geometry details in the result for each path between a pair of positions.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+            }),
+          ),
+          TravelMode: Schema.optionalKey(
+            Schema.Literals(['Car', 'Truck', 'Walking', 'Bicycle', 'Motorcycle']).annotate({
+              description:
+                '<p>Specifies the mode of transport when calculating a route. Used in estimating the speed of travel and road compatibility. You can choose <code>Car</code>, <code>Truck</code>, <code>Walking</code>, <code>Bicycle</code> or <code>Motorcycle</code> as options for the <code>TravelMode</code>.</p> <note> <p> <code>Bicycle</code> and <code>Motorcycle</code> are only valid when using Grab as a data provider, and only within Southeast Asia.</p> <p> <code>Truck</code> is not available for Grab.</p> <p>For more details on the using Grab for routing, including areas of coverage, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/grab.html">GrabMaps</a> in the <i>Amazon Location Service Developer Guide</i>.</p> </note> <p>The <code>TravelMode</code> you specify also determines how you specify route preferences: </p> <ul> <li> <p>If traveling by <code>Car</code> use the <code>CarModeOptions</code> parameter.</p> </li> <li> <p>If traveling by <code>Truck</code> use the <code>TruckModeOptions</code> parameter.</p> </li> </ul> <p>Default Value: <code>Car</code> </p>',
+            }),
+          ),
+          TruckModeOptions: Schema.optionalKey(
+            Schema.Struct({
+              AvoidFerries: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids ferries when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              AvoidTolls: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids tolls when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              Dimensions: Schema.optionalKey(
+                (() => {
+                  const M0 = TruckDimensionsSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      "Specifies the truck's dimension specifications including length, height, width, and unit of measurement. Used to avoid roads that can't support the truck's dimensions.",
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              Weight: Schema.optionalKey(
+                (() => {
+                  const M0 = TruckWeightSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      "Specifies the truck's weight specifications including total weight and unit of measurement. Used to avoid roads that can't support the truck's weight.",
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Contains details about additional route preferences for requests that specify <code>TravelMode</code> as <code>Truck</code>.',
+            }),
+          ),
+          WaypointPositions: Schema.optionalKey(
+            Schema.Array(PositionSchema)
+              .check(Schema.isMinLength(0), Schema.isMaxLength(23))
+              .annotate({
+                description:
+                  '<p>Specifies an ordered list of up to 23 intermediate positions to include along a route between the departure position and destination position. </p> <ul> <li> <p>For example, from the <code>DeparturePosition</code> <code>[-123.115, 49.285]</code>, the route follows the order that the waypoint positions are given <code>[[-122.757, 49.0021],[-122.349, 47.620]]</code> </p> </li> </ul> <note> <p>If you specify a waypoint position that\'s not located on a road, Amazon Location <a href="https://docs.aws.amazon.com/location/latest/developerguide/snap-to-nearby-road.html">moves the position to the nearest road</a>. </p> <p>Specifying more than 23 waypoints returns a <code>400 ValidationException</code> error.</p> <p>If Esri is the provider for your route calculator, specifying a route that is longer than 400 km returns a <code>400 RoutesValidationException</code> error.</p> </note> <p>Valid Values: <code>[-180 to 180,-90 to 90]</code> </p>',
+              }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CalculateRouteResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRoutesV0CalculatorsCalculatorNameCalculateRouteMatrix: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ),
+          CarModeOptions: Schema.optionalKey(
+            Schema.Struct({
+              AvoidFerries: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids ferries when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              AvoidTolls: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids tolls when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Contains details about additional route preferences for requests that specify <code>TravelMode</code> as <code>Car</code>.',
+            }),
+          ),
+          DepartNow: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                "<p>Sets the time of departure as the current time. Uses the current time to calculate the route matrix. You can't set both <code>DepartureTime</code> and <code>DepartNow</code>. If neither is set, the best time of day to travel with the best traffic conditions is used to calculate the route matrix.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>",
+            }),
+          ),
+          DeparturePositions: Schema.Array(PositionSchema)
+            .check(Schema.isMinLength(1), Schema.isMaxLength(350))
+            .annotate({
+              description:
+                '<p>The list of departure (origin) positions for the route matrix. An array of points, each of which is itself a 2-value array defined in <a href="https://earth-info.nga.mil/GandG/wgs84/index.html">WGS 84</a> format: <code>[longitude, latitude]</code>. For example, <code>[-123.115, 49.285]</code>.</p> <important> <p>Depending on the data provider selected in the route calculator resource there may be additional restrictions on the inputs you can choose. See <a href="https://docs.aws.amazon.com/location/latest/developerguide/calculate-route-matrix.html#matrix-routing-position-limits"> Position restrictions</a> in the <i>Amazon Location Service Developer Guide</i>.</p> </important> <note> <p>For route calculators that use Esri as the data provider, if you specify a departure that\'s not located on a road, Amazon Location <a href="https://docs.aws.amazon.com/location/latest/developerguide/snap-to-nearby-road.html"> moves the position to the nearest road</a>. The snapped value is available in the result in <code>SnappedDeparturePositions</code>.</p> </note> <p>Valid Values: <code>[-180 to 180,-90 to 90]</code> </p>',
+            }),
+          DepartureTime: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ).annotate({
+              description:
+                '<p>Specifies the desired time of departure. Uses the given time to calculate the route matrix. You can\'t set both <code>DepartureTime</code> and <code>DepartNow</code>. If neither is set, the best time of day to travel with the best traffic conditions is used to calculate the route matrix.</p> <note> <p>Setting a departure time in the past returns a <code>400 ValidationException</code> error.</p> </note> <ul> <li> <p>In <a href="https://www.iso.org/iso-8601-date-and-time-format.html">ISO 8601</a> format: <code>YYYY-MM-DDThh:mm:ss.sssZ</code>. For example, <code>2020–07-2T12:15:20.000Z+01:00</code> </p> </li> </ul>',
+            }),
+          ),
+          DestinationPositions: Schema.Array(PositionSchema)
+            .check(Schema.isMinLength(1), Schema.isMaxLength(350))
+            .annotate({
+              description:
+                '<p>The list of destination positions for the route matrix. An array of points, each of which is itself a 2-value array defined in <a href="https://earth-info.nga.mil/GandG/wgs84/index.html">WGS 84</a> format: <code>[longitude, latitude]</code>. For example, <code>[-122.339, 47.615]</code> </p> <important> <p>Depending on the data provider selected in the route calculator resource there may be additional restrictions on the inputs you can choose. See <a href="https://docs.aws.amazon.com/location/latest/developerguide/calculate-route-matrix.html#matrix-routing-position-limits"> Position restrictions</a> in the <i>Amazon Location Service Developer Guide</i>.</p> </important> <note> <p>For route calculators that use Esri as the data provider, if you specify a destination that\'s not located on a road, Amazon Location <a href="https://docs.aws.amazon.com/location/latest/developerguide/snap-to-nearby-road.html"> moves the position to the nearest road</a>. The snapped value is available in the result in <code>SnappedDestinationPositions</code>.</p> </note> <p>Valid Values: <code>[-180 to 180,-90 to 90]</code> </p>',
+            }),
+          DistanceUnit: Schema.optionalKey(
+            Schema.Literals(['Kilometers', 'Miles']).annotate({
+              description:
+                '<p>Set the unit system to specify the distance.</p> <p>Default Value: <code>Kilometers</code> </p>',
+            }),
+          ),
+          TravelMode: Schema.optionalKey(
+            Schema.Literals(['Car', 'Truck', 'Walking', 'Bicycle', 'Motorcycle']).annotate({
+              description:
+                '<p>Specifies the mode of transport when calculating a route. Used in estimating the speed of travel and road compatibility.</p> <p>The <code>TravelMode</code> you specify also determines how you specify route preferences: </p> <ul> <li> <p>If traveling by <code>Car</code> use the <code>CarModeOptions</code> parameter.</p> </li> <li> <p>If traveling by <code>Truck</code> use the <code>TruckModeOptions</code> parameter.</p> </li> </ul> <note> <p> <code>Bicycle</code> or <code>Motorcycle</code> are only valid when using <code>Grab</code> as a data provider, and only within Southeast Asia.</p> <p> <code>Truck</code> is not available for Grab.</p> <p>For more information about using Grab as a data provider, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/grab.html">GrabMaps</a> in the <i>Amazon Location Service Developer Guide</i>.</p> </note> <p>Default Value: <code>Car</code> </p>',
+            }),
+          ),
+          TruckModeOptions: Schema.optionalKey(
+            Schema.Struct({
+              AvoidFerries: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids ferries when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              AvoidTolls: Schema.optionalKey(
+                (() => {
+                  const M0 = BooleanSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      '<p>Avoids tolls when calculating routes.</p> <p>Default Value: <code>false</code> </p> <p>Valid Values: <code>false</code> | <code>true</code> </p>',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              Dimensions: Schema.optionalKey(
+                (() => {
+                  const M0 = TruckDimensionsSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      "Specifies the truck's dimension specifications including length, height, width, and unit of measurement. Used to avoid roads that can't support the truck's dimensions.",
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              Weight: Schema.optionalKey(
+                (() => {
+                  const M0 = TruckWeightSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      "Specifies the truck's weight specifications including total weight and unit of measurement. Used to avoid roads that can't support the truck's weight.",
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Contains details about additional route preferences for requests that specify <code>TravelMode</code> as <code>Truck</code>.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CalculateRouteMatrixResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRoutesV0Calculators: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ).annotate({
+            description:
+              '<p>The name of the route calculator resource. </p> <p>Requirements:</p> <ul> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9) , hyphens (-), periods (.), and underscores (_).</p> </li> <li> <p>Must be a unique Route calculator resource name.</p> </li> <li> <p>No spaces allowed. For example, <code>ExampleRouteCalculator</code>.</p> </li> </ul>',
+          }),
+          DataSource: Schema.String.annotate({
+            description:
+              '<p>Specifies the data provider of traffic and road network data.</p> <note> <p>This field is case-sensitive. Enter the valid values as shown. For example, entering <code>HERE</code> returns an error.</p> </note> <p>Valid values include:</p> <ul> <li> <p> <code>Esri</code> – For additional information about <a href="https://docs.aws.amazon.com/location/latest/developerguide/esri.html">Esri</a>\'s coverage in your region of interest, see <a href="https://doc.arcgis.com/en/arcgis-online/reference/network-coverage.htm">Esri details on street networks and traffic coverage</a>.</p> <p>Route calculators that use Esri as a data source only calculate routes that are shorter than 400 km.</p> </li> <li> <p> <code>Grab</code> – Grab provides routing functionality for Southeast Asia. For additional information about <a href="https://docs.aws.amazon.com/location/latest/developerguide/grab.html">GrabMaps</a>\' coverage, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/grab.html#grab-coverage-area">GrabMaps countries and areas covered</a>.</p> </li> <li> <p> <code>Here</code> – For additional information about <a href="https://docs.aws.amazon.com/location/latest/developerguide/HERE.html">HERE Technologies</a>\' coverage in your region of interest, see <a href="https://developer.here.com/documentation/routing-api/dev_guide/topics/coverage/car-routing.html">HERE car routing coverage</a> and <a href="https://developer.here.com/documentation/routing-api/dev_guide/topics/coverage/truck-routing.html">HERE truck routing coverage</a>.</p> </li> </ul> <p>For additional information , see <a href="https://docs.aws.amazon.com/location/latest/developerguide/what-is-data-provider.html">Data providers</a> on the <i>Amazon Location Service Developer Guide</i>.</p>',
+          }),
+          Description: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 0, {
+                expected: 'a string of at least 0 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 1000, {
+                expected: 'a string of at most 1000 characters',
+              }),
+            ).annotate({
+              description: 'The optional description for the route calculator resource.',
+            }),
+          ),
+          PricingPlan: Schema.optionalKey(
+            Schema.Literals([
+              'RequestBasedUsage',
+              'MobileAssetTracking',
+              'MobileAssetManagement',
+            ]).annotate({
+              description:
+                'No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.',
+            }),
+          ),
+          Tags: Schema.optionalKey(
+            Schema.Record(Schema.String, TagValueSchema).annotate({
+              description:
+                '<p>Applies one or more tags to the route calculator resource. A tag is a key-value pair helps manage, identify, search, and filter your resources by labelling them.</p> <ul> <li> <p>For example: { <code>"tag1" : "value1"</code>, <code>"tag2" : "value2"</code>}</p> </li> </ul> <p>Format: <code>"key" : "value"</code> </p> <p>Restrictions:</p> <ul> <li> <p>Maximum 50 tags per resource</p> </li> <li> <p>Each resource tag must be unique with a maximum of one value.</p> </li> <li> <p>Maximum key length: 128 Unicode characters in UTF-8</p> </li> <li> <p>Maximum value length: 256 Unicode characters in UTF-8</p> </li> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9), and the following characters: + - = . _ : / @. </p> </li> <li> <p>Cannot use "aws:" as a prefix for a key.</p> </li> </ul>',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CreateRouteCalculatorResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getRoutesV0CalculatorsCalculatorName: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DescribeRouteCalculatorResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteRoutesV0CalculatorsCalculatorName: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DeleteRouteCalculatorResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchRoutesV0CalculatorsCalculatorName: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          CalculatorName: Schema.String.check(
+            Schema.isPattern(/^[-._\w]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 100, {
+              expected: 'a string of at most 100 characters',
+            }),
+          ),
+          Description: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 0, {
+                expected: 'a string of at least 0 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 1000, {
+                expected: 'a string of at most 1000 characters',
+              }),
+            ).annotate({
+              description: 'Updates the description for the route calculator resource.',
+            }),
+          ),
+          PricingPlan: Schema.optionalKey(
+            Schema.Literals([
+              'RequestBasedUsage',
+              'MobileAssetTracking',
+              'MobileAssetManagement',
+            ]).annotate({
+              description:
+                'No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(UpdateRouteCalculatorResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRoutesV0ListCalculators: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          MaxResults: Schema.optionalKey(Schema.String),
+          NextToken: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ListRouteCalculatorsResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

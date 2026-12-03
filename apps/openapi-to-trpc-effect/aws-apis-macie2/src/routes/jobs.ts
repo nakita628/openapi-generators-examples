@@ -1,0 +1,517 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
+import {
+  CreateClassificationJobResponseSchema,
+  DailyScheduleSchema,
+  DescribeClassificationJobResponseSchema,
+  ListClassificationJobsResponseSchema,
+  ListJobsSortAttributeNameSchema,
+  ListOfListJobsFilterTermSchema,
+  ListOfS3BucketDefinitionForJobSchema,
+  MonthlyScheduleSchema,
+  OrderBySchema,
+  S3BucketCriteriaForJobSchema,
+  ScopingSchema,
+  StringSchema,
+  UpdateClassificationJobResponseSchema,
+  WeeklyScheduleSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const jobsRouter = t.router({
+  postJobs: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          allowListIds: Schema.optionalKey(
+            Schema.Array(StringSchema).annotate({
+              description:
+                'An array of unique identifiers, one for each allow list for the job to use when it analyzes data.',
+            }),
+          ),
+          clientToken: Schema.String.annotate({
+            description:
+              'A unique, case-sensitive token that you provide to ensure the idempotency of the request.',
+          }),
+          customDataIdentifierIds: Schema.optionalKey(
+            Schema.Array(StringSchema).annotate({
+              description:
+                "An array of unique identifiers, one for each custom data identifier for the job to use when it analyzes data. To use only managed data identifiers, don't specify a value for this property and specify a value other than NONE for the managedDataIdentifierSelector property.",
+            }),
+          ),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'A custom description of the job. The description can contain as many as 200 characters.',
+            }),
+          ),
+          initialRun: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                "<p>For a recurring job, specifies whether to analyze all existing, eligible objects immediately after the job is created (true). To analyze only those objects that are created or changed after you create the job and before the job's first scheduled run, set this value to false.</p> <p>If you configure the job to run only once, don't specify a value for this property.</p>",
+            }),
+          ),
+          jobType: Schema.Literals(['ONE_TIME', 'SCHEDULED']).annotate({
+            description: 'The schedule for running a classification job. Valid values are:',
+          }),
+          managedDataIdentifierIds: Schema.optionalKey(
+            Schema.Array(StringSchema).annotate({
+              description:
+                '<p>An array of unique identifiers, one for each managed data identifier for the job to include (use) or exclude (not use) when it analyzes data. Inclusion or exclusion depends on the managed data identifier selection type that you specify for the job (managedDataIdentifierSelector).</p> <p>To retrieve a list of valid values for this property, use the ListManagedDataIdentifiers operation.</p>',
+            }),
+          ),
+          managedDataIdentifierSelector: Schema.optionalKey(
+            Schema.Literals(['ALL', 'EXCLUDE', 'INCLUDE', 'NONE']).annotate({
+              description:
+                'The selection type that determines which managed data identifiers a classification job uses to analyze data. Valid values are:',
+            }),
+          ),
+          name: Schema.String.annotate({
+            description:
+              'A custom name for the job. The name can contain as many as 500 characters.',
+          }),
+          s3JobDefinition: Schema.Struct({
+            bucketCriteria: Schema.optionalKey(
+              (() => {
+                const M0 = S3BucketCriteriaForJobSchema
+                const M1 = Schema.Unknown.annotate({
+                  description:
+                    "The property- and tag-based conditions that determine which S3 buckets to include or exclude from the analysis. Each time the job runs, the job uses these criteria to determine which buckets contain objects to analyze. A job's definition can contain a bucketCriteria object or a bucketDefinitions array, not both.",
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+            bucketDefinitions: Schema.optionalKey(
+              (() => {
+                const M0 = ListOfS3BucketDefinitionForJobSchema
+                const M1 = Schema.Unknown.annotate({
+                  description:
+                    "An array of objects, one for each Amazon Web Services account that owns specific S3 buckets to analyze. Each object specifies the account ID for an account and one or more buckets to analyze for that account. A job's definition can contain a bucketDefinitions array or a bucketCriteria object, not both.",
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+            scoping: Schema.optionalKey(
+              (() => {
+                const M0 = ScopingSchema
+                const M1 = Schema.Unknown.annotate({
+                  description:
+                    'The property- and tag-based conditions that determine which S3 objects to include or exclude from the analysis. Each time the job runs, the job uses these criteria to determine which objects to analyze.',
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ),
+          }).annotate({
+            description:
+              "Specifies which S3 buckets contain the objects that a classification job analyzes, and the scope of that analysis. The bucket specification can be static (bucketDefinitions) or dynamic (bucketCriteria). If it's static, the job analyzes objects in the same predefined set of buckets each time the job runs. If it's dynamic, the job analyzes objects in any buckets that match the specified criteria each time the job starts to run.",
+          }),
+          samplingPercentage: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({
+              description:
+                'The sampling depth, as a percentage, for the job to apply when processing objects. This value determines the percentage of eligible objects that the job analyzes. If this value is less than 100, Amazon Macie selects the objects to analyze at random, up to the specified percentage, and analyzes all the data in those objects.',
+            }),
+          ),
+          scheduleFrequency: Schema.optionalKey(
+            Schema.Struct({
+              dailySchedule: Schema.optionalKey(
+                (() => {
+                  const M0 = DailyScheduleSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description: 'Specifies a daily recurrence pattern for running the job.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              monthlySchedule: Schema.optionalKey(
+                (() => {
+                  const M0 = MonthlyScheduleSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description: 'Specifies a monthly recurrence pattern for running the job.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              weeklySchedule: Schema.optionalKey(
+                (() => {
+                  const M0 = WeeklyScheduleSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description: 'Specifies a weekly recurrence pattern for running the job.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description: 'Specifies the recurrence pattern for running a classification job.',
+            }),
+          ),
+          tags: Schema.optionalKey(
+            Schema.Record(Schema.String, StringSchema).annotate({
+              description:
+                'A string-to-string map of key-value pairs that specifies the tags (keys and values) for an Amazon Macie resource.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CreateClassificationJobResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getJobsJobId: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ jobId: Schema.String })))
+    .output(Schema.toStandardSchemaV1(DescribeClassificationJobResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchJobsJobId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          jobId: Schema.String,
+          jobStatus: Schema.Literals([
+            'RUNNING',
+            'PAUSED',
+            'CANCELLED',
+            'COMPLETE',
+            'IDLE',
+            'USER_PAUSED',
+          ]).annotate({ description: 'The status of a classification job. Possible values are:' }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(UpdateClassificationJobResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postJobsList: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          maxResults: Schema.optionalKey(Schema.String),
+          nextToken: Schema.optionalKey(Schema.String),
+          filterCriteria: Schema.optionalKey(
+            Schema.Struct({
+              excludes: Schema.optionalKey(
+                (() => {
+                  const M0 = ListOfListJobsFilterTermSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      'An array of objects, one for each condition that determines which jobs to exclude from the results.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              includes: Schema.optionalKey(
+                (() => {
+                  const M0 = ListOfListJobsFilterTermSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      'An array of objects, one for each condition that determines which jobs to include in the results.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Specifies criteria for filtering the results of a request for information about classification jobs.',
+            }),
+          ),
+          sortCriteria: Schema.optionalKey(
+            Schema.Struct({
+              attributeName: Schema.optionalKey(
+                (() => {
+                  const M0 = ListJobsSortAttributeNameSchema
+                  const M1 = Schema.Unknown.annotate({
+                    description: 'The property to sort the results by.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+              orderBy: Schema.optionalKey(
+                (() => {
+                  const M0 = OrderBySchema
+                  const M1 = Schema.Unknown.annotate({
+                    description:
+                      'The sort order to apply to the results, based on the value for the property specified by the attributeName property. Valid values are: ASC, sort the results in ascending order; and, DESC, sort the results in descending order.',
+                  })
+                  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                    Schema.is(M0)(input) && Schema.is(M1)(input)
+                  return Schema.Unknown.pipe(
+                    Schema.decodeTo(Schema.declare(isAll), {
+                      decode: SchemaGetter.transformEffect((input) =>
+                        Effect.all([
+                          Schema.decodeUnknownEffect(M0)(input),
+                          Schema.decodeUnknownEffect(M1)(input),
+                        ]).pipe(
+                          Effect.mapError((error) => error.issue),
+                          Effect.flatMap((values) => {
+                            const merged = values.every(
+                              (value) =>
+                                typeof value === 'object' &&
+                                value !== null &&
+                                !Array.isArray(value),
+                            )
+                              ? Object.assign({}, ...values)
+                              : values[0]
+                            return isAll(merged)
+                              ? Effect.succeed(merged)
+                              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                          }),
+                        ),
+                      ),
+                      encode: SchemaGetter.passthrough({ strict: false }),
+                    }),
+                  )
+                })(),
+              ),
+            }).annotate({
+              description:
+                'Specifies criteria for sorting the results of a request for information about classification jobs.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ListClassificationJobsResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

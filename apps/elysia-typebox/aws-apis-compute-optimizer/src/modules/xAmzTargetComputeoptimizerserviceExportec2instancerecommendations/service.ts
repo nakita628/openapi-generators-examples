@@ -1,0 +1,1 @@
+export abstract class XAmzTargetComputeoptimizerserviceExportec2instancerecommendations {}

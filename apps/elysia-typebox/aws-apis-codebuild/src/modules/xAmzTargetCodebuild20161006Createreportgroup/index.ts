@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AccountLimitExceededExceptionSchema,
+  CreateReportGroupInputSchema,
+  CreateReportGroupOutputSchema,
+  InvalidInputExceptionSchema,
+  KeyInputSchema,
+  NonEmptyStringSchema,
+  ReportExportConfigSchema,
+  ReportExportConfigTypeSchema,
+  ReportGroupSchema,
+  ReportGroupNameSchema,
+  ReportGroupStatusTypeSchema,
+  ReportPackagingTypeSchema,
+  ReportTypeSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  S3ReportExportConfigSchema,
+  StringSchema,
+  TagSchema,
+  TagListSchema,
+  TimestampSchema,
+  ValueInputSchema,
+  WrapperBooleanSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodebuild20161006CreatereportgroupModel } from './model'
+
+export const xAmzTargetCodebuild20161006Createreportgroup = new Elysia()
+  .model({
+    AccountLimitExceededException: AccountLimitExceededExceptionSchema,
+    CreateReportGroupInput: CreateReportGroupInputSchema,
+    CreateReportGroupOutput: CreateReportGroupOutputSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    KeyInput: KeyInputSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    ReportExportConfig: ReportExportConfigSchema,
+    ReportExportConfigType: ReportExportConfigTypeSchema,
+    ReportGroup: ReportGroupSchema,
+    ReportGroupName: ReportGroupNameSchema,
+    ReportGroupStatusType: ReportGroupStatusTypeSchema,
+    ReportPackagingType: ReportPackagingTypeSchema,
+    ReportType: ReportTypeSchema,
+    ResourceAlreadyExistsException: ResourceAlreadyExistsExceptionSchema,
+    S3ReportExportConfig: S3ReportExportConfigSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagList: TagListSchema,
+    Timestamp: TimestampSchema,
+    ValueInput: ValueInputSchema,
+    WrapperBoolean: WrapperBooleanSchema,
+  })
+  .post('/#X-Amz-Target=CodeBuild_20161006.CreateReportGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodebuild20161006CreatereportgroupModel.CreateReportGroupHeaders,
+    body: 'CreateReportGroupInput',
+    response: {
+      200: 'CreateReportGroupOutput',
+      480: 'InvalidInputException',
+      481: 'ResourceAlreadyExistsException',
+      482: 'AccountLimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description: ' Creates a report group. A report group contains a collection of reports. ',
+      operationId: 'CreateReportGroup',
+    },
+  })

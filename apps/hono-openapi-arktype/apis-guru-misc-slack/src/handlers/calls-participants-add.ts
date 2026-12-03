@@ -1,0 +1,57 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { DefsOkFalseSchema, DefsOkTrueSchema } from '../components'
+
+export const callsParticipantsAddHandler = new Hono().post(
+  '/calls.participants.add',
+  describeRoute({
+    description: 'Registers new participants added to a Call.',
+    externalDocs: {
+      description: 'API method documentation',
+      url: 'https://api.slack.com/methods/calls.participants.add',
+    },
+    operationId: 'calls_participants_add',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            examples: { response: { value: { ok: true } } },
+            schema: resolver(
+              type({ ok: DefsOkTrueSchema, '+': 'delete' }).describe(
+                'This method either only returns a brief _OK_ response or a verbose schema is not available for this method.',
+              ),
+            ),
+          },
+        },
+        description: 'Typical success response',
+      },
+      default: {
+        content: {
+          'application/json': {
+            examples: { response: { value: { error: 'invalid_auth', ok: false } } },
+            schema: resolver(
+              type({ ok: DefsOkFalseSchema, '+': 'delete' }).describe(
+                'This method either only returns a brief _not OK_ response or a verbose schema is not available for this method.',
+              ),
+            ),
+          },
+        },
+        description: 'Typical error response',
+      },
+    },
+    security: [{ slackAuth: ['calls:write'] }],
+    tags: ['calls.participants', 'calls'],
+  }),
+  validator('header', type({ token: 'string' })),
+  validator(
+    'form',
+    type({
+      id: type('string').describe('`id` returned by the [`calls.add`](/methods/calls.add) method.'),
+      users: type('string').describe(
+        'The list of users to add as participants in the Call. [Read more on how to specify users here](/apis/calls#users).',
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

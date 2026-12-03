@@ -1,0 +1,133 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const recordsRouter = t.router({
+  getRecords: t.procedure
+    .input(
+      z.object({
+        model: z.string(),
+        cursor: z.string().exactOptional(),
+        limit: z.int().exactOptional(),
+        filter: z.enum(['added', 'updated', 'deleted']).exactOptional(),
+        modified_after: z.iso.datetime({ offset: true }).exactOptional(),
+        delta: z.string().exactOptional(),
+        ids: z.array(z.string()).max(100).exactOptional(),
+        variant: z.string().exactOptional(),
+      }),
+    )
+    .output(
+      z.object({
+        records: z
+          .array(
+            z.object({
+              'your-properties': z
+                .string()
+                .meta({
+                  description: 'The data Nango synced in for you',
+                  examples: ['Your synced data, in the schema you (or Nango) defined in script'],
+                })
+                .exactOptional(),
+              _nango_metadata: z
+                .object({
+                  deleted_at: z
+                    .union([z.iso.datetime({ offset: true }), z.null()])
+                    .meta({
+                      description: 'The timestamp at which Nango detected the record as deleted',
+                    })
+                    .exactOptional(),
+                  last_action: z
+                    .enum(['ADDED', 'UPDATED', 'DELETED'])
+                    .meta({ description: 'The last action seen on this record' })
+                    .exactOptional(),
+                  first_seen_at: z.iso
+                    .datetime({ offset: true })
+                    .meta({
+                      description: 'The timestamp at which Nango first saw this record',
+                      examples: ['2023-09-18T15:20:35.941305+00:00'],
+                    })
+                    .exactOptional(),
+                  last_modified_at: z.iso
+                    .datetime({ offset: true })
+                    .meta({
+                      description:
+                        'The timestamp at which Nango last detected a change to this record',
+                      examples: ['2023-09-18T15:20:35.941305+00:00'],
+                    })
+                    .exactOptional(),
+                  cursor: z
+                    .string()
+                    .meta({
+                      description:
+                        'The current cursor of the record. Use this to fetch records updated after this record',
+                      examples: [
+                        'MjAyNC0wMy0wNFQwNjo1OTo1MS40NzE0NDEtMDU6MDB8fDE1Y2NjODA1LTY0ZDUtNDk0MC1hN2UwLTQ1ZmM3MDQ5OTdhMQ==',
+                      ],
+                    })
+                    .exactOptional(),
+                  pruned_at: z
+                    .union([z.iso.datetime({ offset: true }), z.null()])
+                    .meta({
+                      description: 'The timestamp at which the record payload was pruned (emptied)',
+                    })
+                    .exactOptional(),
+                })
+                .exactOptional(),
+            }),
+          )
+          .exactOptional(),
+        next_cursor: z
+          .string()
+          .meta({
+            description: 'The base64-encoded cursor for pagination',
+            examples: [
+              'MjAyMy0xMS0xN1QxMTo0NzoxNC40NDcrMDI6MDB8fDAzZTA1NzIxLWNiZmQtNGYxNS1iYTNhLWFlNjM2Y2MwNmEw==',
+            ],
+          })
+          .exactOptional(),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchRecordsPrune: t.procedure
+    .input(
+      z.object({
+        model: z.string().meta({ description: 'The data model to prune records from' }),
+        variant: z.string().meta({ description: 'The variant of the model' }).exactOptional(),
+        until_cursor: z
+          .string()
+          .meta({
+            description:
+              'Prune all records up to and including this cursor. Use the cursor value from _nango_metadata.cursor of the record you want to prune up to.',
+          }),
+        limit: z
+          .int()
+          .min(1)
+          .max(10000)
+          .meta({
+            description:
+              'The maximum number of records to prune in this request. Defaults to 1000.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(
+      z.object({
+        count: z
+          .int()
+          .meta({ description: 'The number of records pruned in this request', examples: [150] }),
+        has_more: z
+          .boolean()
+          .meta({
+            description:
+              'Indicates if there are potentially more records to prune.\n- `true`: There may be more records that need pruning\n- `false`: All records up to the cursor have been pruned',
+            examples: [true],
+          }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

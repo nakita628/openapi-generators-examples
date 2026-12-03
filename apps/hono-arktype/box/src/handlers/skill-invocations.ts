@@ -1,0 +1,41 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { SkillCardSchema } from '../components'
+
+export const skillInvocationsHandler = new Hono().put(
+  '/skill_invocations/:skill_id',
+  sValidator('param', type({ skill_id: 'string' })),
+  sValidator(
+    'json',
+    type({
+      status: type(
+        "'invoked' | 'processing' | 'success' | 'transient_failure' | 'permanent_failure'",
+      ).describe(
+        'Defines the status of this invocation. Set this to `success` when setting Skill cards.',
+      ),
+      metadata: type({
+        'cards?': type(SkillCardSchema)
+          .array()
+          .describe('A list of Box Skill cards to apply to this file.'),
+      }).describe(
+        'The metadata to set for this skill. This is a list of\nBox Skills cards. These cards will overwrite any existing Box\nskill cards on the file.',
+      ),
+      file: type({
+        'type?': type("'file'").describe('The value will always be `file`.'),
+        'id?': type('string').describe('The ID of the file.'),
+      }).describe('The file to assign the cards to.'),
+      'file_version?': type({
+        'type?': type("'file_version'").describe('The value will always be `file_version`.'),
+        'id?': type('string').describe('The ID of the file version.'),
+      }).describe('The optional file version to assign the cards to.'),
+      'usage?': type({
+        'unit?': type('string').describe('The value will always be `file`.'),
+        'value?': type('number').describe('Number of resources affected.'),
+      }).describe(
+        'A descriptor that defines what items are affected by this call.\n\nSet this to the default values when setting a card to a `success`\nstate, and leave it out in most other situations.',
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

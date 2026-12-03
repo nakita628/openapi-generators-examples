@@ -1,0 +1,225 @@
+import { Elysia } from 'elysia'
+import {
+  ApiErrorSchema,
+  DistributionLevelIdSchema,
+  ExtendedGalaxyClusterSchema,
+  ExtendsUUIDSchema,
+  GalaxySchema,
+  GalaxyClusterSchema,
+  GalaxyClusterAuthorsSchema,
+  GalaxyClusterDescriptionSchema,
+  GalaxyClusterIdSchema,
+  GalaxyClusterNoIdSchema,
+  GalaxyClusterRelationListSchema,
+  GalaxyClusterSourceSchema,
+  GalaxyClusterTypeSchema,
+  GalaxyClusterValueSchema,
+  GalaxyClusterVersionSchema,
+  GalaxyDescriptionSchema,
+  GalaxyElementSchema,
+  GalaxyElementIdSchema,
+  GalaxyElementKeySchema,
+  GalaxyElementValueSchema,
+  GalaxyIdSchema,
+  GalaxyNameSchema,
+  GalaxyNamespaceSchema,
+  GalaxyTypeSchema,
+  GalaxyVersionSchema,
+  IconSchema,
+  IsDefaultSchema,
+  IsLockedSchema,
+  NotFoundApiErrorSchema,
+  OrganisationSchema,
+  OrganisationIdSchema,
+  OrganisationNameSchema,
+  OrganisationNoIdSchema,
+  OrganisationTypeSchema,
+  PublishedFlagSchema,
+  SharingGroupIdSchema,
+  SharingGroupIntIdSchema,
+  SharingGroupUuidIdSchema,
+  SoftDeletedFlagSchema,
+  TagIdSchema,
+  TagNameSchema,
+  UUIDSchema,
+  UnauthorizedApiErrorSchema,
+  UserIdSchema,
+} from '../../components/schemas'
+import { GalaxyClustersModel } from './model'
+
+export const galaxyClusters = new Elysia()
+  .model({
+    ApiError: ApiErrorSchema,
+    DistributionLevelId: DistributionLevelIdSchema,
+    ExtendedGalaxyCluster: ExtendedGalaxyClusterSchema,
+    ExtendsUUID: ExtendsUUIDSchema,
+    Galaxy: GalaxySchema,
+    GalaxyCluster: GalaxyClusterSchema,
+    GalaxyClusterAuthors: GalaxyClusterAuthorsSchema,
+    GalaxyClusterDescription: GalaxyClusterDescriptionSchema,
+    GalaxyClusterId: GalaxyClusterIdSchema,
+    GalaxyClusterNoId: GalaxyClusterNoIdSchema,
+    GalaxyClusterRelationList: GalaxyClusterRelationListSchema,
+    GalaxyClusterSource: GalaxyClusterSourceSchema,
+    GalaxyClusterType: GalaxyClusterTypeSchema,
+    GalaxyClusterValue: GalaxyClusterValueSchema,
+    GalaxyClusterVersion: GalaxyClusterVersionSchema,
+    GalaxyDescription: GalaxyDescriptionSchema,
+    GalaxyElement: GalaxyElementSchema,
+    GalaxyElementId: GalaxyElementIdSchema,
+    GalaxyElementKey: GalaxyElementKeySchema,
+    GalaxyElementValue: GalaxyElementValueSchema,
+    GalaxyId: GalaxyIdSchema,
+    GalaxyName: GalaxyNameSchema,
+    GalaxyNamespace: GalaxyNamespaceSchema,
+    GalaxyType: GalaxyTypeSchema,
+    GalaxyVersion: GalaxyVersionSchema,
+    Icon: IconSchema,
+    IsDefault: IsDefaultSchema,
+    IsLocked: IsLockedSchema,
+    NotFoundApiError: NotFoundApiErrorSchema,
+    Organisation: OrganisationSchema,
+    OrganisationId: OrganisationIdSchema,
+    OrganisationName: OrganisationNameSchema,
+    OrganisationNoId: OrganisationNoIdSchema,
+    OrganisationType: OrganisationTypeSchema,
+    PublishedFlag: PublishedFlagSchema,
+    SharingGroupId: SharingGroupIdSchema,
+    SharingGroupIntId: SharingGroupIntIdSchema,
+    SharingGroupUuidId: SharingGroupUuidIdSchema,
+    SoftDeletedFlag: SoftDeletedFlagSchema,
+    TagId: TagIdSchema,
+    TagName: TagNameSchema,
+    UUID: UUIDSchema,
+    UnauthorizedApiError: UnauthorizedApiErrorSchema,
+    UserId: UserIdSchema,
+  })
+  .post('/galaxy_clusters/add/:galaxyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.addGalaxyClusterParams,
+    body: 'GalaxyCluster',
+    response: {
+      200: GalaxyClustersModel.addGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Add galaxy cluster',
+      operationId: 'addGalaxyCluster',
+    },
+  })
+  .put('/galaxy_clusters/edit/:galaxyClusterId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.editGalaxyClusterParams,
+    body: 'GalaxyCluster',
+    response: {
+      200: GalaxyClustersModel.editGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Edit galaxy cluster',
+      operationId: 'editGalaxyCluster',
+    },
+  })
+  .get('/galaxy_clusters/index/:galaxyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.getGalaxyClustersParams,
+    response: {
+      200: GalaxyClustersModel.getGalaxyClustersResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Get galaxy clusters',
+      operationId: 'getGalaxyClusters',
+    },
+  })
+  .post('/galaxy_clusters/index/:galaxyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.searchGalaxyClustersParams,
+    body: GalaxyClustersModel.searchGalaxyClustersBody,
+    response: {
+      200: GalaxyClustersModel.searchGalaxyClustersResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Search galaxy clusters',
+      operationId: 'searchGalaxyClusters',
+    },
+  })
+  .get('/galaxy_clusters/view/:galaxyClusterId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.getGalaxyClusterByIdParams,
+    response: {
+      200: GalaxyClustersModel.getGalaxyClusterByIdResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Get galaxy cluster by ID',
+      operationId: 'getGalaxyClusterById',
+    },
+  })
+  .post('/galaxy_clusters/publish/:galaxyClusterId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.publishGalaxyClusterParams,
+    response: {
+      200: GalaxyClustersModel.publishGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Publish galaxy cluster',
+      operationId: 'publishGalaxyCluster',
+    },
+  })
+  .post('/galaxy_clusters/unpublish/:galaxyClusterId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.unpublishGalaxyClusterParams,
+    response: {
+      200: GalaxyClustersModel.unpublishGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Unpublish galaxy cluster',
+      operationId: 'unpublishGalaxyCluster',
+    },
+  })
+  .post('/galaxy_clusters/delete/:galaxyClusterId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.deleteGalaxyClusterParams,
+    response: {
+      200: GalaxyClustersModel.deleteGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Delete galaxy cluster',
+      operationId: 'deleteGalaxyCluster',
+    },
+  })
+  .post('/galaxy_clusters/restore/:galaxyClusterId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: GalaxyClustersModel.restoreGalaxyClusterParams,
+    response: {
+      200: GalaxyClustersModel.restoreGalaxyClusterResponse200,
+      403: 'UnauthorizedApiError',
+      404: 'NotFoundApiError',
+      default: 'ApiError',
+    },
+    detail: {
+      tags: ['Galaxy Clusters'],
+      summary: 'Restore galaxy cluster',
+      operationId: 'restoreGalaxyCluster',
+    },
+  })

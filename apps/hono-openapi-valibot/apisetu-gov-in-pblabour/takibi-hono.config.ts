@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Department of Labour, Govt of Punjab, Punjab 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/pblabour/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/pblabour/3.0.0/openapi.yaml', schema: 'valibot', openapi: true })

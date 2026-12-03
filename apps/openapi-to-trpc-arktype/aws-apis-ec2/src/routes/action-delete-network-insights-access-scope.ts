@@ -1,0 +1,24 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+
+const t = initTRPC.create()
+
+export const ActionDeleteNetworkInsightsAccessScopeRouter = t.router({
+  getActionDeleteNetworkInsightsAccessScope: t.procedure
+    .input(
+      type({
+        'DryRun?': 'boolean',
+        NetworkInsightsAccessScopeId: 'string',
+        Action: "'DeleteNetworkInsightsAccessScope'",
+        Version: "'2016-11-15'",
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionDeleteNetworkInsightsAccessScope: t.procedure
+    .input(type({ Action: "'DeleteNetworkInsightsAccessScope'", Version: "'2016-11-15'" }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,157 @@
+import { t } from 'elysia'
+import {
+  FileSchema,
+  OBErrorResponse1Schema,
+  OBWriteDomesticConsentResponse5Schema,
+  OBWriteDomesticResponse5Schema,
+  OBWriteDomesticScheduledConsentResponse5Schema,
+  OBWriteDomesticScheduledResponse5Schema,
+  OBWriteDomesticStandingOrderConsentResponse6Schema,
+  OBWriteDomesticStandingOrderResponse6Schema,
+  OBWriteFileConsentResponse4Schema,
+  OBWriteFileResponse3Schema,
+  OBWriteFundsConfirmationResponse1Schema,
+  OBWriteInternationalConsentResponse6Schema,
+  OBWriteInternationalResponse5Schema,
+  OBWriteInternationalScheduledConsentResponse6Schema,
+  OBWriteInternationalScheduledResponse6Schema,
+  OBWriteInternationalStandingOrderConsentResponse7Schema,
+  OBWriteInternationalStandingOrderResponse7Schema,
+  OBWritePaymentDetailsResponse1Schema,
+} from './schemas'
+
+export const _201DomesticPaymentConsentsCreatedResponseSchema =
+  OBWriteDomesticConsentResponse5Schema
+
+export const _200DomesticPaymentConsentsConsentIdReadResponseSchema =
+  OBWriteDomesticConsentResponse5Schema
+
+export const _200DomesticPaymentConsentsConsentIdFundsConfirmationReadResponseSchema =
+  OBWriteFundsConfirmationResponse1Schema
+
+export const _201DomesticPaymentsCreatedResponseSchema = OBWriteDomesticResponse5Schema
+
+export const _200DomesticPaymentsDomesticPaymentIdReadResponseSchema =
+  OBWriteDomesticResponse5Schema
+
+export const _200DomesticPaymentsDomesticPaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201DomesticScheduledPaymentConsentsCreatedResponseSchema =
+  OBWriteDomesticScheduledConsentResponse5Schema
+
+export const _200DomesticScheduledPaymentConsentsConsentIdReadResponseSchema =
+  OBWriteDomesticScheduledConsentResponse5Schema
+
+export const _201DomesticScheduledPaymentsCreatedResponseSchema =
+  OBWriteDomesticScheduledResponse5Schema
+
+export const _200DomesticScheduledPaymentsDomesticScheduledPaymentIdReadResponseSchema =
+  OBWriteDomesticScheduledResponse5Schema
+
+export const _200DomesticScheduledPaymentsDomesticScheduledPaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201DomesticStandingOrderConsentsCreatedResponseSchema =
+  OBWriteDomesticStandingOrderConsentResponse6Schema
+
+export const _200DomesticStandingOrderConsentsConsentIdReadResponseSchema =
+  OBWriteDomesticStandingOrderConsentResponse6Schema
+
+export const _201DomesticStandingOrdersCreatedResponseSchema =
+  OBWriteDomesticStandingOrderResponse6Schema
+
+export const _200DomesticStandingOrdersDomesticStandingOrderIdReadResponseSchema =
+  OBWriteDomesticStandingOrderResponse6Schema
+
+export const _200DomesticStandingOrdersDomesticStandingOrderIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201FilePaymentConsentsCreatedResponseSchema = OBWriteFileConsentResponse4Schema
+
+export const _200FilePaymentConsentsConsentIdFileCreatedResponseSchema = t.Void()
+
+export const _200FilePaymentConsentsConsentIdReadResponseSchema = OBWriteFileConsentResponse4Schema
+
+export const _200FilePaymentConsentsConsentIdFileReadResponseSchema = FileSchema
+
+export const _201FilePaymentsCreatedResponseSchema = OBWriteFileResponse3Schema
+
+export const _200FilePaymentsFilePaymentIdReadResponseSchema = OBWriteFileResponse3Schema
+
+export const _200FilePaymentsFilePaymentIdReportFileReadResponseSchema = FileSchema
+
+export const _200FilePaymentsFilePaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201InternationalPaymentConsentsCreatedResponseSchema =
+  OBWriteInternationalConsentResponse6Schema
+
+export const _200InternationalPaymentConsentsConsentIdReadResponseSchema =
+  OBWriteInternationalConsentResponse6Schema
+
+export const _200InternationalPaymentConsentsConsentIdFundsConfirmationReadResponseSchema =
+  OBWriteFundsConfirmationResponse1Schema
+
+export const _201InternationalPaymentsCreatedResponseSchema = OBWriteInternationalResponse5Schema
+
+export const _200InternationalPaymentsInternationalPaymentIdReadResponseSchema =
+  OBWriteInternationalResponse5Schema
+
+export const _200InternationalPaymentsInternationalPaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201InternationalScheduledPaymentConsentsCreatedResponseSchema =
+  OBWriteInternationalScheduledConsentResponse6Schema
+
+export const _200InternationalScheduledPaymentConsentsConsentIdReadResponseSchema =
+  OBWriteInternationalScheduledConsentResponse6Schema
+
+export const _200InternationalScheduledPaymentConsentsConsentIdFundsConfirmationReadResponseSchema =
+  OBWriteFundsConfirmationResponse1Schema
+
+export const _201InternationalScheduledPaymentsCreatedResponseSchema =
+  OBWriteInternationalScheduledResponse6Schema
+
+export const _200InternationalScheduledPaymentsInternationalScheduledPaymentIdReadResponseSchema =
+  OBWriteInternationalScheduledResponse6Schema
+
+export const _200InternationalScheduledPaymentsInternationalScheduledPaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _201InternationalStandingOrderConsentsCreatedResponseSchema =
+  OBWriteInternationalStandingOrderConsentResponse7Schema
+
+export const _200InternationalStandingOrderConsentsConsentIdReadResponseSchema =
+  OBWriteInternationalStandingOrderConsentResponse7Schema
+
+export const _201InternationalStandingOrdersCreatedResponseSchema =
+  OBWriteInternationalStandingOrderResponse7Schema
+
+export const _200InternationalStandingOrdersInternationalStandingOrderPaymentIdReadResponseSchema =
+  OBWriteInternationalStandingOrderResponse7Schema
+
+export const _200InternationalStandingOrdersInternationalStandingOrderPaymentIdPaymentDetailsReadResponseSchema =
+  OBWritePaymentDetailsResponse1Schema
+
+export const _400ErrorResponseSchema = OBErrorResponse1Schema
+
+export const _401ErrorResponseSchema = t.Void()
+
+export const _403ErrorResponseSchema = OBErrorResponse1Schema
+
+export const _404ErrorResponseSchema = t.Void()
+
+export const _405ErrorResponseSchema = t.Void()
+
+export const _406ErrorResponseSchema = t.Void()
+
+export const _409ErrorResponseSchema = OBErrorResponse1Schema
+
+export const _415ErrorResponseSchema = t.Void()
+
+export const _422ErrorResponseSchema = OBErrorResponse1Schema
+
+export const _429ErrorResponseSchema = t.Void()
+
+export const _500ErrorResponseSchema = OBErrorResponse1Schema

@@ -1,0 +1,3003 @@
+import { createQuery, createMutation, queryOptions, mutationOptions } from '@tanstack/svelte-query'
+import type { CreateQueryOptions, CreateMutationOptions, QueryClient } from '@tanstack/svelte-query'
+import { client } from '../lib'
+
+export function getWebhooksJournalKey() {
+  return ['webhooks-journal'] as const
+}
+
+export function getWebhooksJournalJournalLocal202609BatchEarliestCountQueryKey(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal-local/2026-09/batch/earliest/{count}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournalLocal202609BatchEarliestCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609BatchEarliestCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609BatchEarliestCountQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local']['2026-09'].batch
+        .earliest(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609BatchEarliestCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609BatchEarliestCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['earliest']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609BatchEarliestCountQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609BatchLatestCountQueryKey(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal-local/2026-09/batch/latest/{count}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournalLocal202609BatchLatestCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609BatchLatestCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609BatchLatestCountQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local']['2026-09'].batch
+        .latest(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609BatchLatestCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609BatchLatestCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['latest']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609BatchLatestCountQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostWebhooksJournalJournalLocal202609BatchReadMutationKey() {
+  return ['webhooks-journal', '/webhooks-journal/journal-local/2026-09/batch/read', 'POST'] as const
+}
+
+export function getPostWebhooksJournalJournalLocal202609BatchReadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+      >[0]
+      options?: Parameters<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWebhooksJournalJournalLocal202609BatchReadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local'][
+        '2026-09'
+      ].batch.read.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostWebhooksJournalJournalLocal202609BatchRead<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']['read']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostWebhooksJournalJournalLocal202609BatchReadMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal-local/2026-09/batch/{offset}/next/{count}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+          >['next']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+          >['next']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+            >['next']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryKey(
+      params,
+      params2,
+      options,
+    ),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local']['2026-09']
+        .batch(params)
+        .next(params2)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609BatchOffsetNextCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+          >['next']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+          >['next']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+  >[0],
+  params2: () => Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  (typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']
+                >['next']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['batch']>['next']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609BatchOffsetNextCountQueryOptions<TData, TError>(
+        params(),
+        params2(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609EarliestQueryKey(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['webhooks-journal', '/webhooks-journal/journal-local/2026-09/earliest', keyArgs] as const
+}
+
+export function getWebhooksJournalJournalLocal202609EarliestQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609EarliestQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609EarliestQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local'][
+        '2026-09'
+      ].earliest.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609Earliest<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609EarliestQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['earliest']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609EarliestQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609LatestQueryKey(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['webhooks-journal', '/webhooks-journal/journal-local/2026-09/latest', keyArgs] as const
+}
+
+export function getWebhooksJournalJournalLocal202609LatestQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609LatestQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609LatestQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local'][
+        '2026-09'
+      ].latest.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609Latest<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609LatestQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['latest']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609LatestQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']>[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+    >['next']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal-local/2026-09/offset/{offset}/next',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+        >['next']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+        >['next']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']>[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+    >['next']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+          >['next']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local']['2026-09']
+        .offset(params)
+        .next.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609OffsetOffsetNext<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+        >['next']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+        >['next']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+              >['next']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal-local']['2026-09']['offset']
+      >['next']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609OffsetOffsetNextQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournalLocal202609StatusStatusIdQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>[0],
+) {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal-local/2026-09/status/{statusId}',
+    params,
+  ] as const
+}
+
+export function getWebhooksJournalJournalLocal202609StatusStatusIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal-local']['2026-09']['status']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournalLocal202609StatusStatusIdQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournalLocal202609StatusStatusIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal']['journal-local']['2026-09']
+        .status(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournalLocal202609StatusStatusId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal-local']['2026-09']['status']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal-local']['2026-09']['status']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournalLocal202609StatusStatusIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['webhooks-journal']['journal-local']['2026-09']['status']>['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournalLocal202609StatusStatusIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609BatchEarliestCountQueryKey(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal/2026-09/batch/earliest/{count}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournal202609BatchEarliestCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609BatchEarliestCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609BatchEarliestCountQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09'].batch
+        .earliest(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609BatchEarliestCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609BatchEarliestCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['earliest']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609BatchEarliestCountQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609BatchLatestCountQueryKey(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+  >[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal/2026-09/batch/latest/{count}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournal202609BatchLatestCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+  >[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609BatchLatestCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609BatchLatestCountQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09'].batch
+        .latest(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609BatchLatestCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609BatchLatestCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['latest']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609BatchLatestCountQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostWebhooksJournalJournal202609BatchReadMutationKey() {
+  return ['webhooks-journal', '/webhooks-journal/journal/2026-09/batch/read', 'POST'] as const
+}
+
+export function getPostWebhooksJournalJournal202609BatchReadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+      >[0]
+      options?: Parameters<
+        (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWebhooksJournalJournal202609BatchReadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09'].batch.read.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostWebhooksJournalJournal202609BatchRead<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client)['webhooks-journal']['journal']['2026-09']['batch']['read']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostWebhooksJournalJournal202609BatchReadMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609BatchOffsetNextCountQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal/2026-09/batch/{offset}/next/{count}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournal202609BatchOffsetNextCountQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609BatchOffsetNextCountQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609BatchOffsetNextCountQueryKey(params, params2, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09']
+        .batch(params)
+        .next(params2)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609BatchOffsetNextCount<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>[0],
+  params2: () => Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  (typeof client)['webhooks-journal']['journal']['2026-09']['batch']
+                >['next']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609BatchOffsetNextCountQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['batch']>['next']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609BatchOffsetNextCountQueryOptions<TData, TError>(
+        params(),
+        params2(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609EarliestQueryKey(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['webhooks-journal', '/webhooks-journal/journal/2026-09/earliest', keyArgs] as const
+}
+
+export function getWebhooksJournalJournal202609EarliestQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609EarliestQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609EarliestQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09'].earliest.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609Earliest<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609EarliestQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client)['webhooks-journal']['journal']['2026-09']['earliest']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609EarliestQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609LatestQueryKey(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['webhooks-journal', '/webhooks-journal/journal/2026-09/latest', keyArgs] as const
+}
+
+export function getWebhooksJournalJournal202609LatestQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609LatestQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609LatestQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09'].latest.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609Latest<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609LatestQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client)['webhooks-journal']['journal']['2026-09']['latest']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609LatestQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609OffsetOffsetNextQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>['next']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal/2026-09/offset/{offset}/next',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getWebhooksJournalJournal202609OffsetOffsetNextQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+        >['next']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+        >['next']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>['next']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+          >['next']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609OffsetOffsetNextQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609OffsetOffsetNextQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09']
+        .offset(params)
+        .next.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609OffsetOffsetNext<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+        >['next']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+        >['next']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['journal']['2026-09']['offset']
+              >['next']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609OffsetOffsetNextQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['offset']>['next']['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609OffsetOffsetNextQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalJournal202609StatusStatusIdQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>[0],
+) {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/journal/2026-09/status/{statusId}',
+    params,
+  ] as const
+}
+
+export function getWebhooksJournalJournal202609StatusStatusIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalJournal202609StatusStatusIdQueryKey>
+  >({
+    queryKey: getWebhooksJournalJournal202609StatusStatusIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].journal['2026-09']
+        .status(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalJournal202609StatusStatusId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalJournal202609StatusStatusIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['webhooks-journal']['journal']['2026-09']['status']>['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalJournal202609StatusStatusIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostWebhooksJournalSnapshots202609CrmMutationKey() {
+  return ['webhooks-journal', '/webhooks-journal/snapshots/2026-09/crm', 'POST'] as const
+}
+
+export function getPostWebhooksJournalSnapshots202609CrmMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        (typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']
+      >[0]
+      options?: Parameters<
+        (typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWebhooksJournalSnapshots202609CrmMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].snapshots['2026-09'].crm.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostWebhooksJournalSnapshots202609Crm<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client)['webhooks-journal']['snapshots']['2026-09']['crm']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostWebhooksJournalSnapshots202609CrmMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalSubscriptions202609QueryKey() {
+  return ['webhooks-journal', '/webhooks-journal/subscriptions/2026-09'] as const
+}
+
+export function getWebhooksJournalSubscriptions202609QueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalSubscriptions202609QueryKey>
+  >({
+    queryKey: getWebhooksJournalSubscriptions202609QueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalSubscriptions202609<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalSubscriptions202609QueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['get']>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalSubscriptions202609QueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostWebhooksJournalSubscriptions202609MutationKey() {
+  return ['webhooks-journal', '/webhooks-journal/subscriptions/2026-09', 'POST'] as const
+}
+
+export function getPostWebhooksJournalSubscriptions202609MutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']>[0]
+      options?: Parameters<
+        (typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWebhooksJournalSubscriptions202609MutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09'].post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostWebhooksJournalSubscriptions202609<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostWebhooksJournalSubscriptions202609MutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostWebhooksJournalSubscriptions202609FiltersMutationKey() {
+  return ['webhooks-journal', '/webhooks-journal/subscriptions/2026-09/filters', 'POST'] as const
+}
+
+export function getPostWebhooksJournalSubscriptions202609FiltersMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+      >[0]
+      options?: Parameters<
+        (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWebhooksJournalSubscriptions202609FiltersMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions[
+        '2026-09'
+      ].filters.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostWebhooksJournalSubscriptions202609Filters<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostWebhooksJournalSubscriptions202609FiltersMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryKey(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+  >[0],
+) {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/filters/subscription/{subscriptionId}',
+    params,
+  ] as const
+}
+
+export function getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<
+      typeof getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryKey
+    >
+  >({
+    queryKey:
+      getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09'].filters
+        .subscription(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<
+          typeof getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']['subscription']
+      >['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalSubscriptions202609FiltersSubscriptionSubscriptionIdQueryOptions<
+        TData,
+        TError
+      >(params(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalSubscriptions202609FiltersFilterIdQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']>[0],
+) {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/filters/{filterId}',
+    params,
+  ] as const
+}
+
+export function getWebhooksJournalSubscriptions202609FiltersFilterIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalSubscriptions202609FiltersFilterIdQueryKey>
+  >({
+    queryKey: getWebhooksJournalSubscriptions202609FiltersFilterIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09']
+        .filters(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalSubscriptions202609FiltersFilterId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalSubscriptions202609FiltersFilterIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']>['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalSubscriptions202609FiltersFilterIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609FiltersFilterIdMutationKey() {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/filters/{filterId}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609FiltersFilterIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']>[0],
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWebhooksJournalSubscriptions202609FiltersFilterIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09']
+        .filters(params)
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createDeleteWebhooksJournalSubscriptions202609FiltersFilterId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+  >[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+              >['delete']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<
+              (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+            >['delete']
+          >[0]
+          options?: Parameters<
+            ReturnType<
+              (typeof client)['webhooks-journal']['subscriptions']['2026-09']['filters']
+            >['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteWebhooksJournalSubscriptions202609FiltersFilterIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609PortalsPortalIdMutationKey() {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/portals/{portalId}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609PortalsPortalIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']>[0],
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+        >['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWebhooksJournalSubscriptions202609PortalsPortalIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09']
+        .portals(params)
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createDeleteWebhooksJournalSubscriptions202609PortalsPortalId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<
+    (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+  >[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+              >['delete']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<
+              (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+            >['delete']
+          >[0]
+          options?: Parameters<
+            ReturnType<
+              (typeof client)['webhooks-journal']['subscriptions']['2026-09']['portals']
+            >['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteWebhooksJournalSubscriptions202609PortalsPortalIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getWebhooksJournalSubscriptions202609SubscriptionIdQueryKey(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>[0],
+) {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/{subscriptionId}',
+    params,
+  ] as const
+}
+
+export function getWebhooksJournalSubscriptions202609SubscriptionIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getWebhooksJournalSubscriptions202609SubscriptionIdQueryKey>
+  >({
+    queryKey: getWebhooksJournalSubscriptions202609SubscriptionIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09'](params).get(
+        { ...options, fetch: { ...options?.fetch, signal } },
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createWebhooksJournalSubscriptions202609SubscriptionId<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getWebhooksJournalSubscriptions202609SubscriptionIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['get']
+    >[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getWebhooksJournalSubscriptions202609SubscriptionIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609SubscriptionIdMutationKey() {
+  return [
+    'webhooks-journal',
+    '/webhooks-journal/subscriptions/2026-09/{subscriptionId}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteWebhooksJournalSubscriptions202609SubscriptionIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWebhooksJournalSubscriptions202609SubscriptionIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['webhooks-journal'].subscriptions['2026-09'](
+        params,
+      ).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createDeleteWebhooksJournalSubscriptions202609SubscriptionId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+          >[0]
+          options?: Parameters<
+            ReturnType<(typeof client)['webhooks-journal']['subscriptions']['2026-09']>['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteWebhooksJournalSubscriptions202609SubscriptionIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}

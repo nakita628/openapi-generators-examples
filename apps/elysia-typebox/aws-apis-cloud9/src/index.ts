@@ -1,0 +1,34 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2 } from './modules/xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2'
+import { xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentmembership } from './modules/xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentmembership'
+import { xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironment } from './modules/xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironment'
+import { xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironmentmembership } from './modules/xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironmentmembership'
+import { xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentmemberships } from './modules/xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentmemberships'
+import { xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentstatus } from './modules/xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentstatus'
+import { xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironments } from './modules/xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironments'
+import { xAmzTargetAwscloud9workspacemanagementserviceListenvironments } from './modules/xAmzTargetAwscloud9workspacemanagementserviceListenvironments'
+import { xAmzTargetAwscloud9workspacemanagementserviceListtagsforresource } from './modules/xAmzTargetAwscloud9workspacemanagementserviceListtagsforresource'
+import { xAmzTargetAwscloud9workspacemanagementserviceTagresource } from './modules/xAmzTargetAwscloud9workspacemanagementserviceTagresource'
+import { xAmzTargetAwscloud9workspacemanagementserviceUntagresource } from './modules/xAmzTargetAwscloud9workspacemanagementserviceUntagresource'
+import { xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironment } from './modules/xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironment'
+import { xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironmentmembership } from './modules/xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironmentmembership'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentmembership)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironment)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceDeleteenvironmentmembership)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentmemberships)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironmentstatus)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceDescribeenvironments)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceListenvironments)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceListtagsforresource)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceTagresource)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceUntagresource)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironment)
+  .use(xAmzTargetAwscloud9workspacemanagementserviceUpdateenvironmentmembership)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

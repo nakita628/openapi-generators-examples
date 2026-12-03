@@ -1,0 +1,25 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+import { PutRecordsInputSchema } from '../components'
+
+export const xAmzTargetKinesis20131202PutRecordsHandler = new Hono().post(
+  '/#X-Amz-Target=Kinesis_20131202.PutRecords',
+  sValidator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('Kinesis_20131202.PutRecords'),
+      }),
+    ),
+  ),
+  sValidator('json', Schema.toStandardSchemaV1(PutRecordsInputSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

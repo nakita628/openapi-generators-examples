@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Go Digit General Insurance Ltd. 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/godigit/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/godigit/3.0.0/openapi.yaml', schema: 'valibot', openapi: true })

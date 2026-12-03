@@ -1,0 +1,117 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { ProxySchema } from '../components'
+
+export const proxyHandler = new Hono().get(
+  '/proxy',
+  describeRoute({
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            example: {
+              accessType: 'Elite',
+              address: '86.125.112.230',
+              isSsl: true,
+              isp: { id: 10232, name: 'Comcast' },
+              lastTested: '2023-03-20T18:36:08Z',
+              location: {
+                accuracyRadius: 1,
+                cityName: 'Timișoara',
+                continent: { code: 'EU', name: 'Europe' },
+                country: { code: 'RO', name: 'Romania' },
+                latitude: 45.7537,
+                longitude: 21.7537,
+                postalCode: '300011',
+                subdivisions: [{ code: 'TM', name: 'Timis' }],
+                timezone: 'Europe/Bucharest',
+              },
+              port: 30897,
+              protocol: 'Socks4',
+              timings: { connectTime: 0.506, firstByteTime: 0.607, responseTime: 1.092 },
+              uptime: 0.88,
+            },
+            schema: resolver(ProxySchema),
+          },
+          'text/json': {
+            example: {
+              accessType: 'Elite',
+              address: '86.125.112.230',
+              isSsl: true,
+              isp: { id: 10232, name: 'Comcast' },
+              lastTested: '2023-03-20T18:36:08Z',
+              location: {
+                accuracyRadius: 1,
+                cityName: 'Timișoara',
+                continent: { code: 'EU', name: 'Europe' },
+                country: { code: 'RO', name: 'Romania' },
+                latitude: 45.7537,
+                longitude: 21.7537,
+                postalCode: '300011',
+                subdivisions: [{ code: 'TM', name: 'Timis' }],
+                timezone: 'Europe/Bucharest',
+              },
+              port: 30897,
+              protocol: 'Socks4',
+              timings: { connectTime: 0.506, firstByteTime: 0.607, responseTime: 1.092 },
+              uptime: 0.88,
+            },
+            schema: resolver(ProxySchema),
+          },
+          'text/plain': {
+            example: {
+              accessType: 'Elite',
+              address: '86.125.112.230',
+              isSsl: true,
+              isp: { id: 10232, name: 'Comcast' },
+              lastTested: '2023-03-20T18:36:08Z',
+              location: {
+                accuracyRadius: 1,
+                cityName: 'Timișoara',
+                continent: { code: 'EU', name: 'Europe' },
+                country: { code: 'RO', name: 'Romania' },
+                latitude: 45.7537,
+                longitude: 21.7537,
+                postalCode: '300011',
+                subdivisions: [{ code: 'TM', name: 'Timis' }],
+                timezone: 'Europe/Bucharest',
+              },
+              port: 30897,
+              protocol: 'Socks4',
+              timings: { connectTime: 0.506, firstByteTime: 0.607, responseTime: 1.092 },
+              uptime: 0.88,
+            },
+            schema: resolver(ProxySchema),
+          },
+        },
+        description: 'Success',
+      },
+      '400': { description: 'Invalid proxy filter provided.' },
+      '404': { description: 'No Proxy found for GetProxy by filter.' },
+      '429': { description: 'Subscription limit reached.' },
+      '500': { description: 'Technical Error.' },
+    },
+    summary: 'Gets a random proxy for chosen parameters.',
+    tags: ['Proxy'],
+  }),
+  validator(
+    'query',
+    type({
+      'Token?': 'string',
+      'Address?': 'string',
+      'Port?': 'string',
+      'Protocol?': 'string',
+      'AccessType?': 'string',
+      'ResponseTime?': 'string',
+      'IsSsl?': 'string',
+      'Uptime?': 'string',
+      'Country?': 'string',
+      'Continent?': 'string',
+      'Timezone?': 'string',
+      'LastTested?': 'string',
+    }),
+  ),
+  validator('header', type({ correlation_id: 'string' })),
+  (c) => { throw new Error('Not implemented') },
+)

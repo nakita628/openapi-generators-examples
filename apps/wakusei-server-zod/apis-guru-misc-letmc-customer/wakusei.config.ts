@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// agentOS Api V2, Customer Login Call Group v2-customer, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })

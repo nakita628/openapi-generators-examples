@@ -1,0 +1,383 @@
+import * as z from 'zod'
+
+export const EventSchema = z.object({
+  _links: z
+    .object({
+      self: z
+        .object({
+          href: z
+            .string()
+            .meta({
+              examples: [
+                'https://api.nexmo.com/v0.2/conversations/CON-92a44c64-7e4e-485f-a0c4-1f2adfc44625/events/9',
+              ],
+            })
+            .exactOptional(),
+        })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  from: z
+    .string()
+    .meta({
+      description: 'The member ID of the sender',
+      examples: ['MEM-afe887d8-d587-4280-9aae-dfa4c9227d5e'],
+    })
+    .exactOptional(),
+  id: z
+    .int()
+    .meta({ description: 'The ID of the event', examples: [9] })
+    .exactOptional(),
+  timestamp: z
+    .string()
+    .meta({
+      description: 'The time that the event happened',
+      examples: ['2019-09-12T19:49:21.823Z'],
+    })
+    .exactOptional(),
+})
+
+export type EventSchema = z.infer<typeof EventSchema>
+
+export const TextEventSchema = z.intersection(
+  z
+    .object({
+      body: z
+        .object({
+          text: z
+            .string()
+            .meta({ description: 'The text sent in this event', examples: ['Hello World'] })
+            .exactOptional(),
+        })
+        .meta({ description: 'The body of the `text` event' })
+        .exactOptional(),
+      conversation_id: z
+        .string()
+        .meta({
+          description: 'The ID of the Conversation that the member belongs to',
+          examples: ['CON-92a44c64-7e4e-485f-a0c4-1f2adfc44625'],
+        })
+        .exactOptional(),
+      type: z
+        .string()
+        .meta({ description: 'The event type (`text`)', examples: ['text'] })
+        .exactOptional(),
+    })
+    .meta({ description: 'Text' }),
+  EventSchema,
+)
+
+export type TextEventSchema = z.infer<typeof TextEventSchema>
+
+export const CustomEventSchema = z.intersection(
+  z
+    .object({
+      body: z
+        .object({})
+        .meta({ description: 'The body of your `custom` event', examples: [{ my: 'Custom Data' }] })
+        .exactOptional(),
+      type: z
+        .string()
+        .meta({
+          description: 'The event type (`custom:<YOUR_IDENTIFIER>`)',
+          examples: ['custom:my_event'],
+        })
+        .exactOptional(),
+    })
+    .meta({ description: 'Custom' }),
+  EventSchema,
+)
+
+export type CustomEventSchema = z.infer<typeof CustomEventSchema>
+
+export const MemberListSchema = z.object({
+  _links: z
+    .object({
+      self: z
+        .object({
+          href: z
+            .string()
+            .meta({
+              examples: [
+                'https://api.nexmo.com/v0.2/conversations/CON-92a44c64-7e4e-485f-a0c4-1f2adfc44625/members/MEM-e784d5d1-dff2-424a-9de7-bc34f1901177',
+              ],
+            })
+            .exactOptional(),
+        })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  display_name: z
+    .string()
+    .meta({ description: 'The display name of the User', examples: ['Ashley Arthur'] })
+    .exactOptional(),
+  id: z
+    .string()
+    .meta({ description: 'Member ID', examples: ['MEM-afe887d8-d587-4280-9aae-dfa4c9227d5e'] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'The name of the User', examples: ['ashley'] })
+    .exactOptional(),
+  state: z
+    .enum(['INVITED', 'JOINED'])
+    .meta({
+      description: 'The state that the member is in for this conversation',
+      examples: ['JOINED'],
+    })
+    .exactOptional(),
+  user_id: z
+    .string()
+    .meta({
+      description: 'The ID of the User',
+      examples: ['USR-2c52f0ec-7a48-4b52-9d47-df47482b2b7e'],
+    })
+    .exactOptional(),
+})
+
+export type MemberListSchema = z.infer<typeof MemberListSchema>
+
+export const MemberSchema = z.intersection(
+  MemberListSchema,
+  z.object({
+    channel: z
+      .object({
+        type: z
+          .literal('app')
+          .meta({ description: 'The channel that the member joins with', examples: ['app'] })
+          .exactOptional(),
+      })
+      .exactOptional(),
+    initiator: z
+      .object({
+        invited: z
+          .object({
+            is_system: z
+              .boolean()
+              .meta({ examples: [true] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        joined: z
+          .object({
+            is_system: z
+              .boolean()
+              .meta({ examples: [true] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+      })
+      .exactOptional(),
+    media: z
+      .object({
+        audio_settings: z
+          .object({
+            earmuffed: z
+              .boolean()
+              .meta({ description: 'Can the member hear other participants?', examples: [false] })
+              .exactOptional(),
+            enabled: z
+              .boolean()
+              .meta({ description: 'Is audio enabled?', examples: [false] })
+              .exactOptional(),
+            muted: z
+              .boolean()
+              .meta({
+                description: 'Can the member speak to other participants?',
+                examples: [false],
+              })
+              .exactOptional(),
+          })
+          .meta({ description: 'The current audio state for the member' })
+          .exactOptional(),
+      })
+      .meta({ description: 'The current media state for the member' })
+      .exactOptional(),
+    timestamp: z
+      .object({
+        invited: z
+          .string()
+          .meta({
+            description: 'The time that an invitation was sent',
+            examples: ['2019-09-03T18:40:24.324Z'],
+          })
+          .exactOptional(),
+        joined: z
+          .string()
+          .meta({
+            description: 'The time that the conversation was joined',
+            examples: ['2019-09-12T16:27:07.450Z'],
+          })
+          .exactOptional(),
+        left: z
+          .string()
+          .meta({
+            description: 'The time that the member left the conversation',
+            examples: ['2019-09-13T02:16:55.390Z'],
+          })
+          .exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type MemberSchema = z.infer<typeof MemberSchema>
+
+export const MemberInvitedEventSchema = z.intersection(
+  z.intersection(
+    z
+      .object({
+        type: z
+          .string()
+          .meta({ description: 'The event type (`member:invited`)', examples: ['member:invited'] })
+          .exactOptional(),
+      })
+      .meta({ description: 'Member Invited' }),
+    EventSchema,
+  ),
+  z.object({ body: MemberSchema.exactOptional() }),
+)
+
+export type MemberInvitedEventSchema = z.infer<typeof MemberInvitedEventSchema>
+
+export const MemberLeftEventSchema = z.intersection(
+  z.intersection(
+    z
+      .object({
+        type: z
+          .string()
+          .meta({ description: 'The event type (`member:left`)', examples: ['member:left'] })
+          .exactOptional(),
+      })
+      .meta({ description: 'Member Left' }),
+    EventSchema,
+  ),
+  z.object({ body: MemberSchema.exactOptional() }),
+)
+
+export type MemberLeftEventSchema = z.infer<typeof MemberLeftEventSchema>
+
+export const AllEventsSchema = z.union([
+  TextEventSchema,
+  CustomEventSchema,
+  MemberInvitedEventSchema,
+  MemberLeftEventSchema,
+])
+
+export type AllEventsSchema = z.infer<typeof AllEventsSchema>
+
+export const ConversationDisplayNameSchema = z
+  .string()
+  .meta({
+    description: 'The public facing name of the conversation',
+    examples: ['Conversation with Ashley'],
+  })
+
+export type ConversationDisplayNameSchema = z.infer<typeof ConversationDisplayNameSchema>
+
+export const ConversationIdSchema = z
+  .string()
+  .meta({
+    description: 'Automatically generated conversation ID',
+    examples: ['CON-c4724477-72ac-438e-9fc0-1d3e2ff8728c'],
+  })
+
+export type ConversationIdSchema = z.infer<typeof ConversationIdSchema>
+
+export const ConversationImageUrlSchema = z
+  .string()
+  .meta({
+    description: 'An image URL that you associate with the conversation',
+    examples: ['https://example.com/my-image.png'],
+  })
+
+export type ConversationImageUrlSchema = z.infer<typeof ConversationImageUrlSchema>
+
+export const ConversationNameSchema = z
+  .string()
+  .meta({
+    description: 'Your internal conversation name. Must be unique',
+    examples: ['my-conversation'],
+  })
+
+export type ConversationNameSchema = z.infer<typeof ConversationNameSchema>
+
+export const ConversationListSchema = z.object({
+  _links: z
+    .object({
+      self: z
+        .object({
+          href: z
+            .string()
+            .meta({
+              examples: [
+                'https://api.nexmo.com/v0.2/conversations/CON-c4724477-72ac-438e-9fc0-1d3e2ff8728c',
+              ],
+            })
+            .exactOptional(),
+        })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  display_name: ConversationDisplayNameSchema.exactOptional(),
+  id: z
+    .string()
+    .meta({
+      description: 'The ID of the conversation',
+      examples: ['CON-afe887d8-d587-4280-9aae-dfa4c9227d5e'],
+    })
+    .exactOptional(),
+  image_url: ConversationImageUrlSchema.exactOptional(),
+  name: ConversationNameSchema.exactOptional(),
+  timestamp: z
+    .object({
+      created: z
+        .string()
+        .meta({
+          description: 'The time that the conversation was created',
+          examples: ['2019-09-03T18:40:24.324Z'],
+        })
+        .exactOptional(),
+    })
+    .exactOptional(),
+})
+
+export type ConversationListSchema = z.infer<typeof ConversationListSchema>
+
+export const UserIdSchema = z
+  .string()
+  .meta({
+    description: 'The ID of the user',
+    examples: ['USR-e46d9542-752a-4786-8f12-25a2e623a793'],
+  })
+
+export type UserIdSchema = z.infer<typeof UserIdSchema>
+
+export const UserLinksSchema = z.object({
+  self: z
+    .object({
+      href: z
+        .string()
+        .meta({
+          examples: ['https://api.nexmo.com/v0.2/users/USR-e46d9542-752a-4786-8f12-25a2e623a793'],
+        })
+        .exactOptional(),
+    })
+    .exactOptional(),
+})
+
+export type UserLinksSchema = z.infer<typeof UserLinksSchema>
+
+export const UserNameSchema = z
+  .string()
+  .meta({ description: 'The name of the user', examples: ['ashley'] })
+
+export type UserNameSchema = z.infer<typeof UserNameSchema>
+
+export const UserListSchema = z.object({
+  _links: UserLinksSchema.exactOptional(),
+  id: UserIdSchema.exactOptional(),
+  name: UserNameSchema.exactOptional(),
+})
+
+export type UserListSchema = z.infer<typeof UserListSchema>

@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Kubernetes unversioned, official OpenAPI spec:
+// https://github.com/kubernetes/kubernetes/blob/4738781fff52b9985c3bbf68e3a745a6e974a414/api/openapi-spec/v3/apis__batch__v1_openapi.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/kubernetes/kubernetes/master/api/openapi-spec/v3/apis__batch__v1_openapi.json', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })

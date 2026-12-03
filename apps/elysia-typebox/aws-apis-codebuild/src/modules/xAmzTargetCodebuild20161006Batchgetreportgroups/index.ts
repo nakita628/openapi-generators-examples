@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import {
+  BatchGetReportGroupsInputSchema,
+  BatchGetReportGroupsOutputSchema,
+  InvalidInputExceptionSchema,
+  KeyInputSchema,
+  NonEmptyStringSchema,
+  ReportExportConfigSchema,
+  ReportExportConfigTypeSchema,
+  ReportGroupSchema,
+  ReportGroupArnsSchema,
+  ReportGroupNameSchema,
+  ReportGroupStatusTypeSchema,
+  ReportGroupsSchema,
+  ReportPackagingTypeSchema,
+  ReportTypeSchema,
+  S3ReportExportConfigSchema,
+  StringSchema,
+  TagSchema,
+  TagListSchema,
+  TimestampSchema,
+  ValueInputSchema,
+  WrapperBooleanSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodebuild20161006BatchgetreportgroupsModel } from './model'
+
+export const xAmzTargetCodebuild20161006Batchgetreportgroups = new Elysia()
+  .model({
+    BatchGetReportGroupsInput: BatchGetReportGroupsInputSchema,
+    BatchGetReportGroupsOutput: BatchGetReportGroupsOutputSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    KeyInput: KeyInputSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    ReportExportConfig: ReportExportConfigSchema,
+    ReportExportConfigType: ReportExportConfigTypeSchema,
+    ReportGroup: ReportGroupSchema,
+    ReportGroupArns: ReportGroupArnsSchema,
+    ReportGroupName: ReportGroupNameSchema,
+    ReportGroupStatusType: ReportGroupStatusTypeSchema,
+    ReportGroups: ReportGroupsSchema,
+    ReportPackagingType: ReportPackagingTypeSchema,
+    ReportType: ReportTypeSchema,
+    S3ReportExportConfig: S3ReportExportConfigSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagList: TagListSchema,
+    Timestamp: TimestampSchema,
+    ValueInput: ValueInputSchema,
+    WrapperBoolean: WrapperBooleanSchema,
+  })
+  .post('/#X-Amz-Target=CodeBuild_20161006.BatchGetReportGroups', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodebuild20161006BatchgetreportgroupsModel.BatchGetReportGroupsHeaders,
+    body: 'BatchGetReportGroupsInput',
+    response: { 200: 'BatchGetReportGroupsOutput', 480: 'InvalidInputException' },
+    detail: {
+      tags: [],
+      description: ' Returns an array of report groups. ',
+      operationId: 'BatchGetReportGroups',
+    },
+  })

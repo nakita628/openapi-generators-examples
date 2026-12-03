@@ -1,0 +1,376 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  DeviceInviteSchema,
+  DevicePostureAttributesSchema,
+  DeviceRoutesSchema,
+  DeviceSchema,
+} from '../components'
+
+export const getDeviceDeviceId = os
+  .route({
+    method: 'GET',
+    path: '/device/{deviceId}',
+    tags: ['Devices'],
+    summary: 'Get a device',
+    description:
+      'Retrieve the details for the specified device.\n\nOAuth Scope: `devices:core:read`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      fields: v.optional(v.pipe(v.picklist(['all', 'default']), v.metadata({ examples: ['all'] }))),
+    }),
+  )
+  .output(DeviceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteDeviceDeviceId = os
+  .route({
+    method: 'DELETE',
+    path: '/device/{deviceId}',
+    tags: ['Devices'],
+    summary: 'Delete a device',
+    description:
+      "Deletes the device from its tailnet.\nThe device must belong to the requesting user's tailnet.\nDeleting devices shared with the tailnet is not supported.\n\nOAuth Scope: `devices:core`.\n",
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdExpire = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/expire',
+    tags: ['Devices'],
+    summary: "Expire a device's key",
+    description:
+      "Mark a device's node key as expired.\nThis will require the device to re-authenticate in order to connect to the tailnet.\nThe device must belong to the requesting user's tailnet.\n\nOAuth Scope: `devices:core`.\n",
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getDeviceDeviceIdRoutes = os
+  .route({
+    method: 'GET',
+    path: '/device/{deviceId}/routes',
+    tags: ['Devices'],
+    summary: 'List device routes',
+    description:
+      'Retrieve the list of subnet routes that a device is advertising,\nas well as those that are enabled for it.\n\nRoutes must be both advertised and enabled for a device to act as a subnet router or exit node.\nIf a device has advertised routes, they are not exposed to traffic until they are enabled.\nConversely, if routes are enabled before they are advertised, they are not available for routing until the device in question has advertised them.\n\nLearn more about [subnet routers](/docs/features/subnet-routers) and [exit nodes](/docs/features/exit-nodes).\n\nOAuth Scope: `devices:routes:read`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .output(DeviceRoutesSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdRoutes = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/routes',
+    tags: ['Devices'],
+    summary: 'Set device routes',
+    description:
+      "Set a device's enabled subnet routes by replacing the existing list of subnet routes with the supplied parameters.\n[Advertised routes](/docs/features/subnet-routers#advertise-subnet-routes) cannot be set through the API, since they must be set directly on the device.\n\nRoutes must be both advertised and enabled for a device to act as a subnet router or exit node.\nIf a device has advertised routes, they are not exposed to traffic until they are enabled.\nConversely, if routes are enabled before they are advertised, they are not available for routing until the device in question has advertised them.\n\nLearn more about [subnet routers](/docs/features/subnet-routers) and [exit nodes](/docs/features/exit-nodes).\n\nOAuth Scope: `devices:routes`.\n",
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      routes: v.optional(
+        v.pipe(
+          v.array(v.string()),
+          v.description('The new list of enabled subnet routes.\n'),
+          v.metadata({ examples: [['10.0.0.0/16', '192.168.1.0/24']] }),
+        ),
+      ),
+    }),
+  )
+  .output(DeviceRoutesSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdAuthorized = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/authorized',
+    tags: ['Devices'],
+    summary: 'Authorize device',
+    description:
+      'This call marks a device as authorized or revokes its authorization for tailnets where device authorization is required,\naccording to the authorized field in the payload.\n\nOAuth Scope: `devices:core`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      authorized: v.pipe(
+        v.boolean(),
+        v.description(
+          '- If `true`, authorize a new device or re-authorize a previously deauthorized device.\n- If `false`, deauthorize an authorized device.\n',
+        ),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdName = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/name',
+    tags: ['Devices'],
+    summary: 'Set device name',
+    description:
+      'When a device is added to a tailnet, its Tailscale [device name](https://tailscale.com/docs/concepts/machine-names) (also sometimes referred to as machine name) is generated from its OS hostname.\nThe device name is the canonical name for the device on your tailnet.\n\nDevice name changes immediately get propogated through your tailnet, so be aware that any existing [Magic DNS](https://tailscale.com/docs/features/magicdns) URLs using the old name will no longer work.\n\nOAuth Scope: `devices:core`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      name: v.pipe(
+        v.string(),
+        v.description(
+          'The new name for the device.\n\nThis can be provided as either the fully qualified domain name for the device (e.g. "nodename.your-domain.ts.net")\nor just the base name (e.g. "nodename").\n\nIf `name` is unset or provided empty, the device\'s name is reset to be\ngenerated from its OS hostname.\n',
+        ),
+        v.metadata({ examples: ['dev-server'] }),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdTags = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/tags',
+    tags: ['Devices'],
+    summary: 'Set device tags',
+    description:
+      'Tags let you assign an identity to a device that is separate from human users, and use that identity as part of an ACL to restrict access.\nTags are similar to role accounts, but more flexible.\n\nTags are created in the tailnet policy file by defining the tag and an owner of the tag.\nOnce a device is tagged, the tag is the owner of that device.\nA single node can have multiple tags assigned.\n\nConsult the policy file for your tailnet in the [admin console](https://login.tailscale.com/admin/acls) for the list of tags that have been created for your tailnet.\nLearn more about [tags](https://tailscale.com/docs/features/tags).\n\nOAuth Scope: `devices:core`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      tags: v.optional(
+        v.pipe(
+          v.array(v.string()),
+          v.description('The new list of tags for the device.\n'),
+          v.metadata({ examples: [['tag:foo', 'tag:bar']] }),
+        ),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdKey = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/key',
+    tags: ['Devices'],
+    summary: 'Update device key',
+    description:
+      "When a device is added to a tailnet, its key expiry is set according to the tailnet's key expiry setting.\nIf the key is not refreshed and expires, the device can no longer communicate with other devices in the tailnet.\n\nOAuth Scope: `devices:core`.\n",
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      keyExpiryDisabled: v.pipe(
+        v.boolean(),
+        v.description(
+          "- If `true`, disable the device's key expiry. The original key expiry time is still maintained. Upon re-enabling, the key will expire at that original time.\n- If `false`, enable the device's key expiry. Sets the key to expire at the original expiry time prior to disabling. The key may already have expired. In that case, the device must be re-authenticated.\n",
+        ),
+        v.metadata({ examples: [true] }),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdIp = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/ip',
+    tags: ['Devices'],
+    summary: 'Set device IPv4 address',
+    description:
+      'When a device is added to a tailnet, its Tailscale IPv4 address is set at random either from the CGNAT range,\nor a subset of the CGNAT range specified by an [ip pool](https://tailscale.com/docs/reference/ip-pool).\nThis endpoint can be used to replace the existing IPv4 address with a specific value.\n\nThis action will break any existing connections to this machine.\nYou will need to reconnect to this machine using the new IP address.\nYou may also need to flush your DNS cache.\n\nOAuth Scope: `devices:core`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      ipv4: v.pipe(
+        v.string(),
+        v.description('The new IPv4 address for the device.\n'),
+        v.metadata({ examples: ['100.80.0.1'] }),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getDeviceDeviceIdAttributes = os
+  .route({
+    method: 'GET',
+    path: '/device/{deviceId}/attributes',
+    tags: ['Devices'],
+    summary: 'Get device posture attributes',
+    description:
+      'Retrieve all posture attributes for the specified device.\nThis returns a JSON object of all the key-value pairs of posture attributes for the device.\n\nOAuth Scope: `devices:posture_attributes:read`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .output(DevicePostureAttributesSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdAttributesAttributeKey = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/attributes/{attributeKey}',
+    tags: ['Devices'],
+    summary: 'Set custom device posture attributes',
+    description:
+      'Create or update a custom posture attribute on the specified device.\nUser-managed attributes must be in the custom namespace,\nwhich is indicated by prefixing the attribute key with `custom:`.\n\nOAuth Scope: `devices:posture_attributes`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(
+    v.object({
+      deviceId: v.string(),
+      attributeKey: v.pipe(v.string(), v.maxCodePoints(128)),
+      value: v.optional(
+        v.pipe(
+          v.union([v.string(), v.number(), v.boolean()]),
+          v.description(
+            'A value can be either a string, number or boolean.\n\nA string value can have a maximum length of 50 characters,\nand can only contain letters, numbers, underscores, and periods.\n\nA number value is an integer and must be a JSON safe number (up to 2^53 - 1).\n',
+          ),
+          v.metadata({ examples: ['my_value'] }),
+        ),
+      ),
+      expiry: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+          v.description(
+            'An optional expiry time for a given posture attribute. If set, Tailscale\nwill automatically remove the attribute within a few minutes after the specified\ntime.\n',
+          ),
+          v.metadata({ examples: ['2022-12-01T05:23:30Z'] }),
+        ),
+      ),
+      comment: v.optional(
+        v.pipe(
+          v.pipe(v.string(), v.maxCodePoints(200)),
+          v.description(
+            'An optional comment indicating a reason why an attribute is set,\nwhich will be added to the audit log.\n',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(DevicePostureAttributesSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteDeviceDeviceIdAttributesAttributeKey = os
+  .route({
+    method: 'DELETE',
+    path: '/device/{deviceId}/attributes/{attributeKey}',
+    tags: ['Devices'],
+    summary: 'Delete custom device posture attributes',
+    description:
+      'Delete a posture attribute from the specified device.\nThis is only applicable to user-managed posture attributes in the custom namespace,\nwhich is indicated by prefixing the attribute key with `custom:`.\n\nOAuth Scope: `devices:posture_attributes`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string(), attributeKey: v.pipe(v.string(), v.maxCodePoints(128)) }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getDeviceDeviceIdDeviceInvites = os
+  .route({
+    method: 'GET',
+    path: '/device/{deviceId}/device-invites',
+    tags: ['DeviceInvites'],
+    summary: 'List device invites',
+    description: 'List all share invites for a device.\n\nOAuth Scope: `device_invites:read`.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .output(
+    v.pipe(
+      v.array(DeviceInviteSchema),
+      v.metadata({
+        examples: [
+          [
+            {
+              id: '12345',
+              created: '2024-05-08T20:19:51.777861756Z',
+              tailnetId: 59954,
+              deviceId: 11055,
+              sharerId: 22011,
+              allowExitNode: true,
+              email: 'user@example.com',
+              lastEmailSentAt: '2024-05-08T20:19:51.777861756Z',
+              inviteUrl: 'https://login.tailscale.com/admin/invite/<code>',
+              accepted: false,
+            },
+            {
+              id: '12346',
+              created: '2024-04-03T21:38:49.333829261Z',
+              tailnetId: 59954,
+              deviceId: 11055,
+              sharerId: 22012,
+              inviteUrl: 'https://login.tailscale.com/admin/invite/<code>',
+              accepted: true,
+              acceptedBy: { id: 33223, loginName: 'someone@example.com', profilePicUrl: '' },
+            },
+          ],
+        ],
+      }),
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postDeviceDeviceIdDeviceInvites = os
+  .route({
+    method: 'POST',
+    path: '/device/{deviceId}/device-invites',
+    tags: ['DeviceInvites'],
+    summary: 'Create device invites',
+    description:
+      'Create new share invites for a device.\n\nNote that device invites cannot be created using an API access token generated from an OAuth client as the shared device is scoped to a user.\n',
+    successDescription: 'Successful operation.',
+  })
+  .input(v.object({ deviceId: v.string() }))
+  .output(
+    v.pipe(
+      v.array(DeviceInviteSchema),
+      v.metadata({
+        examples: [
+          [
+            {
+              id: '12345',
+              created: '2024-05-08T20:19:51.777861756Z',
+              tailnetId: 59954,
+              deviceId: 11055,
+              sharerId: 22011,
+              allowExitNode: true,
+              email: 'user@example.com',
+              lastEmailSentAt: '2024-05-08T20:19:51.777861756Z',
+              inviteUrl: 'https://login.tailscale.com/admin/invite/<code>',
+              accepted: false,
+            },
+            {
+              id: '12346',
+              created: '2024-04-03T21:38:49.333829261Z',
+              tailnetId: 59954,
+              deviceId: 11055,
+              sharerId: 22012,
+              inviteUrl: 'https://login.tailscale.com/admin/invite/<code>',
+              accepted: false,
+            },
+          ],
+        ],
+      }),
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

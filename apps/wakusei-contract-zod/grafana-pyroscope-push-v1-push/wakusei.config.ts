@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// push.v1 v1.0.0, official OpenAPI spec:
+// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/push/v1/push.openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/push/v1/push.openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

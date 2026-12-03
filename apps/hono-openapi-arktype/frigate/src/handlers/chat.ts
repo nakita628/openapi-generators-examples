@@ -1,0 +1,72 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import {
+  ChatCompletionRequestSchema,
+  HTTPValidationErrorSchema,
+  ToolExecuteRequestSchema,
+} from '../components'
+
+export const chatHandler = new Hono()
+  .get(
+    '/chat/tools',
+    describeRoute({
+      tags: ['Chat'],
+      summary: 'Get available tools',
+      description:
+        '**Access:** Admin role required.\n\nReturns OpenAI-compatible tool definitions for function calling.',
+      operationId: 'get_tools_chat_tools_get',
+      responses: {
+        '200': {
+          description: 'Successful Response',
+          content: { 'application/json': { schema: {} } },
+        },
+      },
+      security: [{ frigateAdminAuth: [] }],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/chat/execute',
+    describeRoute({
+      tags: ['Chat'],
+      summary: 'Execute a tool',
+      description: '**Access:** Admin role required.\n\nExecute a tool function call from an LLM.',
+      operationId: 'execute_tool_chat_execute_post',
+      responses: {
+        '200': {
+          description: 'Successful Response',
+          content: { 'application/json': { schema: {} } },
+        },
+        '422': {
+          description: 'Validation Error',
+          content: { 'application/json': { schema: resolver(HTTPValidationErrorSchema) } },
+        },
+      },
+      security: [{ frigateAdminAuth: [] }],
+    }),
+    validator('json', ToolExecuteRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/chat/completion',
+    describeRoute({
+      tags: ['Chat'],
+      summary: 'Chat completion with tool calling',
+      description:
+        '**Access:** Admin role required.\n\nSend a chat message to the configured GenAI provider with tool calling support. The LLM can call Frigate tools to answer questions about your cameras and events.',
+      operationId: 'chat_completion_chat_completion_post',
+      responses: {
+        '200': {
+          description: 'Successful Response',
+          content: { 'application/json': { schema: {} } },
+        },
+        '422': {
+          description: 'Validation Error',
+          content: { 'application/json': { schema: resolver(HTTPValidationErrorSchema) } },
+        },
+      },
+      security: [{ frigateAdminAuth: [] }],
+    }),
+    validator('json', ChatCompletionRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

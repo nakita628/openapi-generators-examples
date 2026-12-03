@@ -1,0 +1,1119 @@
+import { resolver, validator } from 'hono-openapi'
+import {
+  Type,
+  Codec,
+  type Static,
+  type StaticDecode,
+  type StaticEncode,
+  type TSchema,
+} from 'typebox'
+import { Compile } from 'typebox/compile'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const AuthTokenSchema = Type.Object(
+  { authToken: Type.Optional(Type.String()), type: Type.Optional(Type.String()) },
+  { ref: 'AuthToken' },
+)
+
+export type AuthToken = Static<typeof AuthTokenSchema>
+
+export const UserDataSchema = Type.Object(
+  { key: Type.Optional(Type.String()), value: Type.Optional(Type.String()) },
+  { ref: 'UserData' },
+)
+
+export type UserData = Static<typeof UserDataSchema>
+
+export const AccountSchema = Type.Object(
+  {
+    authTokens: Type.Optional(Type.Array(AuthTokenSchema)),
+    features: Type.Optional(Type.Array(Type.String())),
+    password: Type.Optional(Type.String()),
+    userData: Type.Optional(Type.Array(UserDataSchema)),
+  },
+  {
+    ref: 'Account',
+    description: 'Represents an account passed into the Account Manager on Glass.',
+  },
+)
+
+export type Account = Static<typeof AccountSchema>
+
+export const AttachmentSchema = Type.Object(
+  {
+    contentType: Type.Optional(Type.String({ description: 'The MIME type of the attachment.' })),
+    contentUrl: Type.Optional(Type.String({ description: 'The URL for the content.' })),
+    id: Type.Optional(Type.String({ description: 'The ID of the attachment.' })),
+    isProcessingContent: Type.Optional(
+      Type.Boolean({
+        description:
+          'Indicates that the contentUrl is not available because the attachment content is still being processed. If the caller wishes to retrieve the content, it should try again later.',
+      }),
+    ),
+  },
+  {
+    ref: 'Attachment',
+    description:
+      'Represents media content, such as a photo, that can be attached to a timeline item.',
+  },
+)
+
+export type Attachment = Static<typeof AttachmentSchema>
+
+export const AttachmentsListResponseSchema = Type.Object(
+  {
+    items: Type.Optional(Type.Array(AttachmentSchema, { description: 'The list of attachments.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#attachmentsList.',
+        default: 'mirror#attachmentsList',
+      }),
+    ),
+  },
+  {
+    ref: 'AttachmentsListResponse',
+    description:
+      'A list of Attachments. This is the response from the server to GET requests on the attachments collection.',
+  },
+)
+
+export type AttachmentsListResponse = Static<typeof AttachmentsListResponseSchema>
+
+export const CommandSchema = Type.Object(
+  {
+    type: Type.Optional(
+      Type.String({
+        description:
+          'The type of operation this command corresponds to. Allowed values are:  \n- TAKE_A_NOTE - Shares a timeline item with the transcription of user speech from the "Take a note" voice menu command.  \n- POST_AN_UPDATE - Shares a timeline item with the transcription of user speech from the "Post an update" voice menu command.',
+      }),
+    ),
+  },
+  { ref: 'Command', description: 'A single menu command that is part of a Contact.' },
+)
+
+export type Command = Static<typeof CommandSchema>
+
+export const ContactSchema = Type.Object(
+  {
+    acceptCommands: Type.Optional(
+      Type.Array(CommandSchema, {
+        description:
+          'A list of voice menu commands that a contact can handle. Glass shows up to three contacts for each voice menu command. If there are more than that, the three contacts with the highest priority are shown for that particular command.',
+      }),
+    ),
+    acceptTypes: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'A list of MIME types that a contact supports. The contact will be shown to the user if any of its acceptTypes matches any of the types of the attachments on the item. If no acceptTypes are given, the contact will be shown for all items.',
+      }),
+    ),
+    displayName: Type.Optional(
+      Type.String({ description: 'The name to display for this contact.' }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description:
+          'An ID for this contact. This is generated by the application and is treated as an opaque token.',
+      }),
+    ),
+    imageUrls: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'Set of image URLs to display for a contact. Most contacts will have a single image, but a "group" contact may include up to 8 image URLs and they will be resized and cropped into a mosaic on the client.',
+      }),
+    ),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#contact.',
+        default: 'mirror#contact',
+      }),
+    ),
+    phoneNumber: Type.Optional(
+      Type.String({
+        description:
+          'Primary phone number for the contact. This can be a fully-qualified number, with country calling code and area code, or a local number.',
+      }),
+    ),
+    priority: Type.Optional(
+      Type.Integer({
+        description:
+          'Priority for the contact to determine ordering in a list of contacts. Contacts with higher priorities will be shown before ones with lower priorities.',
+      }),
+    ),
+    sharingFeatures: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'A list of sharing features that a contact can handle. Allowed values are:  \n- ADD_CAPTION',
+      }),
+    ),
+    source: Type.Optional(
+      Type.String({
+        description:
+          'The ID of the application that created this contact. This is populated by the API',
+      }),
+    ),
+    speakableName: Type.Optional(
+      Type.String({
+        description:
+          "Name of this contact as it should be pronounced. If this contact's name must be spoken as part of a voice disambiguation menu, this name is used as the expected pronunciation. This is useful for contact names with unpronounceable characters or whose display spelling is otherwise not phonetic.",
+      }),
+    ),
+    type: Type.Optional(
+      Type.String({
+        description:
+          'The type for this contact. This is used for sorting in UIs. Allowed values are:  \n- INDIVIDUAL - Represents a single person. This is the default. \n- GROUP - Represents more than a single person.',
+      }),
+    ),
+  },
+  { ref: 'Contact', description: 'A person or group that can be used as a creator or a contact.' },
+)
+
+export type Contact = Static<typeof ContactSchema>
+
+export const ContactsListResponseSchema = Type.Object(
+  {
+    items: Type.Optional(Type.Array(ContactSchema, { description: 'Contact list.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#contacts.',
+        default: 'mirror#contacts',
+      }),
+    ),
+  },
+  {
+    ref: 'ContactsListResponse',
+    description:
+      'A list of Contacts representing contacts. This is the response from the server to GET requests on the contacts collection.',
+  },
+)
+
+export type ContactsListResponse = Static<typeof ContactsListResponseSchema>
+
+export const LocationSchema = Type.Object(
+  {
+    accuracy: Type.Optional(
+      Type.Number({ description: 'The accuracy of the location fix in meters.' }),
+    ),
+    address: Type.Optional(Type.String({ description: 'The full address of the location.' })),
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The name to be displayed. This may be a business name or a user-defined place, such as "Home".',
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the location.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#location.',
+        default: 'mirror#location',
+      }),
+    ),
+    latitude: Type.Optional(Type.Number({ description: 'The latitude, in degrees.' })),
+    longitude: Type.Optional(Type.Number({ description: 'The longitude, in degrees.' })),
+    timestamp: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          'The time at which this location was captured, formatted according to RFC 3339.',
+      }),
+    ),
+  },
+  {
+    ref: 'Location',
+    description: 'A geographic location that can be associated with a timeline item.',
+  },
+)
+
+export type Location = Static<typeof LocationSchema>
+
+export const LocationsListResponseSchema = Type.Object(
+  {
+    items: Type.Optional(Type.Array(LocationSchema, { description: 'The list of locations.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#locationsList.',
+        default: 'mirror#locationsList',
+      }),
+    ),
+  },
+  {
+    ref: 'LocationsListResponse',
+    description:
+      'A list of Locations. This is the response from the server to GET requests on the locations collection.',
+  },
+)
+
+export type LocationsListResponse = Static<typeof LocationsListResponseSchema>
+
+export const MenuValueSchema = Type.Object(
+  {
+    displayName: Type.Optional(
+      Type.String({
+        description:
+          'The name to display for the menu item. If you specify this property for a built-in menu item, the default contextual voice command for that menu item is not shown.',
+      }),
+    ),
+    iconUrl: Type.Optional(
+      Type.String({ description: 'URL of an icon to display with the menu item.' }),
+    ),
+    state: Type.Optional(
+      Type.String({
+        description:
+          'The state that this value applies to. Allowed values are:  \n- DEFAULT - Default value shown when displayed in the menuItems list. \n- PENDING - Value shown when the menuItem has been selected by the user but can still be cancelled. \n- CONFIRMED - Value shown when the menuItem has been selected by the user and can no longer be cancelled.',
+      }),
+    ),
+  },
+  { ref: 'MenuValue', description: 'A single value that is part of a MenuItem.' },
+)
+
+export type MenuValue = Static<typeof MenuValueSchema>
+
+export const MenuItemSchema = Type.Object(
+  {
+    action: Type.Optional(
+      Type.String({
+        description:
+          "Controls the behavior when the user picks the menu option. Allowed values are:  \n- CUSTOM - Custom action set by the service. When the user selects this menuItem, the API triggers a notification to your callbackUrl with the userActions.type set to CUSTOM and the userActions.payload set to the ID of this menu item. This is the default value. \n- Built-in actions:  \n- REPLY - Initiate a reply to the timeline item using the voice recording UI. The creator attribute must be set in the timeline item for this menu to be available. \n- REPLY_ALL - Same behavior as REPLY. The original timeline item's recipients will be added to the reply item. \n- DELETE - Delete the timeline item. \n- SHARE - Share the timeline item with the available contacts. \n- READ_ALOUD - Read the timeline item's speakableText aloud; if this field is not set, read the text field; if none of those fields are set, this menu item is ignored. \n- GET_MEDIA_INPUT - Allow users to provide media payloads to Glassware from a menu item (currently, only transcribed text from voice input is supported). Subscribe to notifications when users invoke this menu item to receive the timeline item ID. Retrieve the media from the timeline item in the payload property. \n- VOICE_CALL - Initiate a phone call using the timeline item's creator.phoneNumber attribute as recipient. \n- NAVIGATE - Navigate to the timeline item's location. \n- TOGGLE_PINNED - Toggle the isPinned state of the timeline item. \n- OPEN_URI - Open the payload of the menu item in the browser. \n- PLAY_VIDEO - Open the payload of the menu item in the Glass video player. \n- SEND_MESSAGE - Initiate sending a message to the timeline item's creator:  \n- If the creator.phoneNumber is set and Glass is connected to an Android phone, the message is an SMS. \n- Otherwise, if the creator.email is set, the message is an email.",
+      }),
+    ),
+    contextual_command: Type.Optional(
+      Type.String({
+        description:
+          "The ContextualMenus.Command associated with this MenuItem (e.g. READ_ALOUD). The voice label for this command will be displayed in the voice menu and the touch label will be displayed in the touch menu. Note that the default menu value's display name will be overriden if you specify this property. Values that do not correspond to a ContextualMenus.Command name will be ignored.",
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description:
+          'The ID for this menu item. This is generated by the application and is treated as an opaque token.',
+      }),
+    ),
+    payload: Type.Optional(
+      Type.String({
+        description:
+          "A generic payload whose meaning changes depending on this MenuItem's action.  \n- When the action is OPEN_URI, the payload is the URL of the website to view. \n- When the action is PLAY_VIDEO, the payload is the streaming URL of the video \n- When the action is GET_MEDIA_INPUT, the payload is the text transcription of a user's speech input",
+      }),
+    ),
+    removeWhenSelected: Type.Optional(
+      Type.Boolean({
+        description:
+          'If set to true on a CUSTOM menu item, that item will be removed from the menu after it is selected.',
+      }),
+    ),
+    values: Type.Optional(
+      Type.Array(MenuValueSchema, {
+        description:
+          'For CUSTOM items, a list of values controlling the appearance of the menu item in each of its states. A value for the DEFAULT state must be provided. If the PENDING or CONFIRMED states are missing, they will not be shown.',
+      }),
+    ),
+  },
+  {
+    ref: 'MenuItem',
+    description: 'A custom menu item that can be presented to the user by a timeline item.',
+  },
+)
+
+export type MenuItem = Static<typeof MenuItemSchema>
+
+export const UserActionSchema = Type.Object(
+  {
+    payload: Type.Optional(
+      Type.String({
+        description:
+          'An optional payload for the action.\n\nFor actions of type CUSTOM, this is the ID of the custom menu item that was selected.',
+      }),
+    ),
+    type: Type.Optional(
+      Type.String({
+        description:
+          'The type of action. The value of this can be:  \n- SHARE - the user shared an item. \n- REPLY - the user replied to an item. \n- REPLY_ALL - the user replied to all recipients of an item. \n- CUSTOM - the user selected a custom menu item on the timeline item. \n- DELETE - the user deleted the item. \n- PIN - the user pinned the item. \n- UNPIN - the user unpinned the item. \n- LAUNCH - the user initiated a voice command.  In the future, additional types may be added. UserActions with unrecognized types should be ignored.',
+      }),
+    ),
+  },
+  {
+    ref: 'UserAction',
+    description: 'Represents an action taken by the user that triggered a notification.',
+  },
+)
+
+export type UserAction = Static<typeof UserActionSchema>
+
+export const NotificationSchema = Type.Object(
+  {
+    collection: Type.Optional(
+      Type.String({ description: 'The collection that generated the notification.' }),
+    ),
+    itemId: Type.Optional(
+      Type.String({ description: 'The ID of the item that generated the notification.' }),
+    ),
+    operation: Type.Optional(
+      Type.String({ description: 'The type of operation that generated the notification.' }),
+    ),
+    userActions: Type.Optional(
+      Type.Array(UserActionSchema, {
+        description: 'A list of actions taken by the user that triggered the notification.',
+      }),
+    ),
+    userToken: Type.Optional(
+      Type.String({
+        description: 'The user token provided by the service when it subscribed for notifications.',
+      }),
+    ),
+    verifyToken: Type.Optional(
+      Type.String({
+        description:
+          'The secret verify token provided by the service when it subscribed for notifications.',
+      }),
+    ),
+  },
+  { ref: 'Notification', description: 'A notification delivered by the API.' },
+)
+
+export type Notification = Static<typeof NotificationSchema>
+
+export const NotificationConfigSchema = Type.Object(
+  {
+    deliveryTime: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The time at which the notification should be delivered.',
+      }),
+    ),
+    level: Type.Optional(
+      Type.String({
+        description:
+          'Describes how important the notification is. Allowed values are:  \n- DEFAULT - Notifications of default importance. A chime will be played to alert users.',
+      }),
+    ),
+  },
+  {
+    ref: 'NotificationConfig',
+    description: 'Controls how notifications for a timeline item are presented to the user.',
+  },
+)
+
+export type NotificationConfig = Static<typeof NotificationConfigSchema>
+
+export const SettingSchema = Type.Object(
+  {
+    id: Type.Optional(
+      Type.String({
+        description:
+          "The setting's ID. The following IDs are valid:  \n- locale - The key to the user’s language/locale (BCP 47 identifier) that Glassware should use to render localized content.  \n- timezone - The key to the user’s current time zone region as defined in the tz database. Example: America/Los_Angeles.",
+      }),
+    ),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#setting.',
+        default: 'mirror#setting',
+      }),
+    ),
+    value: Type.Optional(Type.String({ description: 'The setting value, as a string.' })),
+  },
+  { ref: 'Setting', description: 'A setting for Glass.' },
+)
+
+export type Setting = Static<typeof SettingSchema>
+
+export const SubscriptionSchema = Type.Object(
+  {
+    callbackUrl: Type.Optional(
+      Type.String({
+        description: 'The URL where notifications should be delivered (must start with https://).',
+      }),
+    ),
+    collection: Type.Optional(
+      Type.String({
+        description:
+          'The collection to subscribe to. Allowed values are:  \n- timeline - Changes in the timeline including insertion, deletion, and updates. \n- locations - Location updates. \n- settings - Settings updates.',
+      }),
+    ),
+    id: Type.Optional(Type.String({ description: 'The ID of the subscription.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#subscription.',
+        default: 'mirror#subscription',
+      }),
+    ),
+    notification: Type.Optional(NotificationSchema),
+    operation: Type.Optional(
+      Type.Array(Type.String(), {
+        description:
+          'A list of operations that should be subscribed to. An empty list indicates that all operations on the collection should be subscribed to. Allowed values are:  \n- UPDATE - The item has been updated. \n- INSERT - A new item has been inserted. \n- DELETE - The item has been deleted. \n- MENU_ACTION - A custom menu item has been triggered by the user.',
+      }),
+    ),
+    updated: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          'The time at which this subscription was last modified, formatted according to RFC 3339.',
+      }),
+    ),
+    userToken: Type.Optional(
+      Type.String({
+        description:
+          'An opaque token sent to the subscriber in notifications so that it can determine the ID of the user.',
+      }),
+    ),
+    verifyToken: Type.Optional(
+      Type.String({
+        description:
+          'A secret token sent to the subscriber in notifications so that it can verify that the notification was generated by Google.',
+      }),
+    ),
+  },
+  { ref: 'Subscription', description: 'A subscription to events on a collection.' },
+)
+
+export type Subscription = Static<typeof SubscriptionSchema>
+
+export const SubscriptionsListResponseSchema = Type.Object(
+  {
+    items: Type.Optional(
+      Type.Array(SubscriptionSchema, { description: 'The list of subscriptions.' }),
+    ),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#subscriptionsList.',
+        default: 'mirror#subscriptionsList',
+      }),
+    ),
+  },
+  {
+    ref: 'SubscriptionsListResponse',
+    description:
+      'A list of Subscriptions. This is the response from the server to GET requests on the subscription collection.',
+  },
+)
+
+export type SubscriptionsListResponse = Static<typeof SubscriptionsListResponseSchema>
+
+export const TimelineItemSchema = Type.Object(
+  {
+    attachments: Type.Optional(
+      Type.Array(AttachmentSchema, {
+        description:
+          'A list of media attachments associated with this item. As a convenience, you can refer to attachments in your HTML payloads with the attachment or cid scheme. For example:  \n- attachment: <img src="attachment:attachment_index"> where attachment_index is the 0-based index of this array. \n- cid: <img src="cid:attachment_id"> where attachment_id is the ID of the attachment.',
+      }),
+    ),
+    bundleId: Type.Optional(
+      Type.String({
+        description:
+          'The bundle ID for this item. Services can specify a bundleId to group many items together. They appear under a single top-level item on the device.',
+      }),
+    ),
+    canonicalUrl: Type.Optional(
+      Type.String({
+        description:
+          'A canonical URL pointing to the canonical/high quality version of the data represented by the timeline item.',
+      }),
+    ),
+    created: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description: 'The time at which this item was created, formatted according to RFC 3339.',
+      }),
+    ),
+    creator: Type.Optional(ContactSchema),
+    displayTime: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          "The time that should be displayed when this item is viewed in the timeline, formatted according to RFC 3339. This user's timeline is sorted chronologically on display time, so this will also determine where the item is displayed in the timeline. If not set by the service, the display time defaults to the updated time.",
+      }),
+    ),
+    etag: Type.Optional(Type.String({ description: 'ETag for this item.' })),
+    html: Type.Optional(
+      Type.String({
+        description:
+          "HTML content for this item. If both text and html are provided for an item, the html will be rendered in the timeline.\nAllowed HTML elements - You can use these elements in your timeline cards.\n \n- Headers: h1, h2, h3, h4, h5, h6 \n- Images: img \n- Lists: li, ol, ul \n- HTML5 semantics: article, aside, details, figure, figcaption, footer, header, nav, section, summary, time \n- Structural: blockquote, br, div, hr, p, span \n- Style: b, big, center, em, i, u, s, small, strike, strong, style, sub, sup \n- Tables: table, tbody, td, tfoot, th, thead, tr  \nBlocked HTML elements: These elements and their contents are removed from HTML payloads.\n \n- Document headers: head, title \n- Embeds: audio, embed, object, source, video \n- Frames: frame, frameset \n- Scripting: applet, script  \nOther elements: Any elements that aren't listed are removed, but their contents are preserved.",
+      }),
+    ),
+    id: Type.Optional(
+      Type.String({
+        description: "The ID of the timeline item. This is unique within a user's timeline.",
+      }),
+    ),
+    inReplyTo: Type.Optional(
+      Type.String({
+        description:
+          'If this item was generated as a reply to another item, this field will be set to the ID of the item being replied to. This can be used to attach a reply to the appropriate conversation or post.',
+      }),
+    ),
+    isBundleCover: Type.Optional(
+      Type.Boolean({
+        description:
+          'Whether this item is a bundle cover.\n\nIf an item is marked as a bundle cover, it will be the entry point to the bundle of items that have the same bundleId as that item. It will be shown only on the main timeline — not within the opened bundle.\n\nOn the main timeline, items that are shown are:  \n- Items that have isBundleCover set to true  \n- Items that do not have a bundleId  In a bundle sub-timeline, items that are shown are:  \n- Items that have the bundleId in question AND isBundleCover set to false',
+      }),
+    ),
+    isDeleted: Type.Optional(
+      Type.Boolean({
+        description: 'When true, indicates this item is deleted, and only the ID property is set.',
+      }),
+    ),
+    isPinned: Type.Optional(
+      Type.Boolean({
+        description:
+          'When true, indicates this item is pinned, which means it\'s grouped alongside "active" items like navigation and hangouts, on the opposite side of the home screen from historical (non-pinned) timeline items. You can allow the user to toggle the value of this property with the TOGGLE_PINNED built-in menu item.',
+      }),
+    ),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#timelineItem.',
+        default: 'mirror#timelineItem',
+      }),
+    ),
+    location: Type.Optional(LocationSchema),
+    menuItems: Type.Optional(
+      Type.Array(MenuItemSchema, {
+        description:
+          'A list of menu items that will be presented to the user when this item is selected in the timeline.',
+      }),
+    ),
+    notification: Type.Optional(NotificationConfigSchema),
+    pinScore: Type.Optional(
+      Type.Integer({
+        description:
+          'For pinned items, this determines the order in which the item is displayed in the timeline, with a higher score appearing closer to the clock. Note: setting this field is currently not supported.',
+      }),
+    ),
+    recipients: Type.Optional(
+      Type.Array(ContactSchema, {
+        description: 'A list of users or groups that this item has been shared with.',
+      }),
+    ),
+    selfLink: Type.Optional(
+      Type.String({ description: 'A URL that can be used to retrieve this item.' }),
+    ),
+    sourceItemId: Type.Optional(
+      Type.String({
+        description:
+          'Opaque string you can use to map a timeline item to data in your own service.',
+      }),
+    ),
+    speakableText: Type.Optional(
+      Type.String({
+        description:
+          'The speakable version of the content of this item. Along with the READ_ALOUD menu item, use this field to provide text that would be clearer when read aloud, or to provide extended information to what is displayed visually on Glass.\n\nGlassware should also specify the speakableType field, which will be spoken before this text in cases where the additional context is useful, for example when the user requests that the item be read aloud following a notification.',
+      }),
+    ),
+    speakableType: Type.Optional(
+      Type.String({
+        description:
+          'A speakable description of the type of this item. This will be announced to the user prior to reading the content of the item in cases where the additional context is useful, for example when the user requests that the item be read aloud following a notification.\n\nThis should be a short, simple noun phrase such as "Email", "Text message", or "Daily Planet News Update".\n\nGlassware are encouraged to populate this field for every timeline item, even if the item does not contain speakableText or text so that the user can learn the type of the item without looking at the screen.',
+      }),
+    ),
+    text: Type.Optional(Type.String({ description: 'Text content of this item.' })),
+    title: Type.Optional(Type.String({ description: 'The title of this item.' })),
+    updated: Type.Optional(
+      Type.String({
+        format: 'date-time',
+        description:
+          'The time at which this item was last modified, formatted according to RFC 3339.',
+      }),
+    ),
+  },
+  {
+    ref: 'TimelineItem',
+    description:
+      "Each item in the user's timeline is represented as a TimelineItem JSON structure, described below.",
+  },
+)
+
+export type TimelineItem = Static<typeof TimelineItemSchema>
+
+export const TimelineListResponseSchema = Type.Object(
+  {
+    items: Type.Optional(Type.Array(TimelineItemSchema, { description: 'Items in the timeline.' })),
+    kind: Type.Optional(
+      Type.String({
+        description: 'The type of resource. This is always mirror#timeline.',
+        default: 'mirror#timeline',
+      }),
+    ),
+    nextPageToken: Type.Optional(
+      Type.String({
+        description:
+          'The next page token. Provide this as the pageToken parameter in the request to retrieve the next page of results.',
+      }),
+    ),
+  },
+  {
+    ref: 'TimelineListResponse',
+    description:
+      'A list of timeline items. This is the response from the server to GET requests on the timeline collection.',
+  },
+)
+
+export type TimelineListResponse = Static<typeof TimelineListResponseSchema>
+
+export const AltParamsSchema = resolver(
+  toStandardSchemaV1(Type.Optional(Type.Literal('json', { default: 'json' }))),
+)
+export const FieldsParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const KeyParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const OauthTokenParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const PrettyPrintParamsSchema = resolver(
+  toStandardSchemaV1(
+    Type.Optional(
+      Codec(
+        Type.String({
+          pattern:
+            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+          default: 'true',
+        }),
+      )
+        .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+        .Encode((value) => (value ? 'true' : 'false')),
+    ),
+  ),
+)
+export const QuotaUserParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+export const UserIpParamsSchema = resolver(toStandardSchemaV1(Type.String()))
+
+export const Oauth2SecurityScheme = {
+  description: 'Oauth 2.0 implicit authentication',
+  flows: {
+    implicit: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/glass.location': 'View your location',
+        'https://www.googleapis.com/auth/glass.timeline': 'View and manage your Glass timeline',
+      },
+    },
+  },
+  type: 'oauth2',
+}
+export const Oauth2cSecurityScheme = {
+  description: 'Oauth 2.0 accessCode authentication',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/glass.location': 'View your location',
+        'https://www.googleapis.com/auth/glass.timeline': 'View and manage your Glass timeline',
+      },
+      tokenUrl: 'https://accounts.google.com/o/oauth2/token',
+    },
+  },
+  type: 'oauth2',
+}
+
+export const ContactRequestBody = {
+  content: { 'application/json': { schema: resolver(toStandardSchemaV1(ContactSchema)) } },
+}
+export const SubscriptionRequestBody = {
+  content: { 'application/json': { schema: resolver(toStandardSchemaV1(SubscriptionSchema)) } },
+}
+export const TimelineItemRequestBody = {
+  content: {
+    'audio/1d-interleaved-parityfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/32kadpcm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/3gpp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/3gpp2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/aac': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/ac3': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/adpcm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/amr': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/amr-wb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/amr-wb+': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/aptx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/asc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/atrac-advanced-lossless': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/atrac-x': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/atrac3': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/basic': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/bv16': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/bv32': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/clearmode': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/cn': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dat12': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dls': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dsr-es201108': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dsr-es202050': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dsr-es202211': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dsr-es202212': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/dvi4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/eac3': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/encaprtp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrc-qcp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrc0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrc1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcb0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcb1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcnw': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcnw0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcnw1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcwb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcwb0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evrcwb1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/evs': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/fwdred': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g711-0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g719': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g722': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g7221': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g723': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g726-16': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g726-24': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g726-32': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g726-40': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g728': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g729': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g7291': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g729d': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/g729e': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/gsm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/gsm-efr': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/gsm-hr-08': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/ilbc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/ip-mr_v2.5': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/isac': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/l16': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/l20': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/l24': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/l8': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/lpc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/melp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/melp1200': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/melp2400': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/melp600': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/midi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mobile-xmf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mp3': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mp4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mp4a-latm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mpa': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mpa-robust': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/mpeg4-generic': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/musepack': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/ogg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/opus': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/parityfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/pcma': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/pcma-wb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/pcmu': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/pcmu-wb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/prs.sid': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/qcelp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/raptorfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/red': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/rtp-enc-aescm128': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/rtp-midi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/rtploopback': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/rtx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/s3m': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/silk': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/smv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/smv-qcp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/smv0': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/sp-midi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/speex': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/t140c': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/t38': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/telephone-event': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/tetra_acelp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/tone': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/uemclip': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/ulpfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/usac': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vdvi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vmr-wb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.3gpp.iufp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.4sb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.audiokoz': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.celp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.cisco.nse': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.cmles.radio-events': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.cns.anp1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.cns.inf1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dece.audio': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.digital-winds': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dlna.adts': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.heaac.1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.heaac.2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.mlp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.mps': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.pl2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.pl2x': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.pl2z': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dolby.pulse.1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dra': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dts': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dts.hd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dts.uhd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.dvb.file': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.everad.plj': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.hns.audio': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.lucent.voice': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.ms-playready.media.pya': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'audio/vnd.nokia.mobile-xmf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.nortel.vbk': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.nuera.ecelp4800': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.nuera.ecelp7470': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.nuera.ecelp9600': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.octel.sbc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.presonus.multitrack': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.qcelp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.rhetorex.32kadpcm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.rip': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.rn-realaudio': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.sealedmedia.softseal.mpeg': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'audio/vnd.vmx.cvsd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vnd.wave': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vorbis': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/vorbis-config': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/wav': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/wave': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/webm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-aac': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-aiff': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-caf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-flac': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-m4a': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-matroska': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-mpegurl': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-ms-wax': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-ms-wma': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-pn-realaudio': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-pn-realaudio-plugin': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-realaudio': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-tta': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/x-wav': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'audio/xm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/aces': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/apng': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/avci': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/avcs': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/bmp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/cgm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/dicom-rle': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/emf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/fits': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/g3fax': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/gif': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/heic': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/heic-sequence': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/heif': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/heif-sequence': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/ief': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/jls': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/jp2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/jpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/jpm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/jpx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/ktx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/naplps': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/pjpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/png': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/prs.btif': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/prs.pti': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/pwg-raster': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/sgi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/svg+xml': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/t38': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/tiff': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/tiff-fx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.adobe.photoshop': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.airzip.accelerator.azv': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'image/vnd.cns.inf2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.dece.graphic': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.djvu': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.dvb.subtitle': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.dwg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.dxf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.fastbidsheet': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.fpx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.fst': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.fujixerox.edmics-mmr': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.fujixerox.edmics-rlc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.globalgraphics.pgb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.microsoft.icon': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.mix': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.mozilla.apng': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.ms-modi': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.ms-photo': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.net-fpx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.radiance': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.sealed.png': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.sealedmedia.softseal.gif': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'image/vnd.sealedmedia.softseal.jpg': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'image/vnd.svf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.tencent.tap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.valve.source.texture': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.wap.wbmp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.xiff': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/vnd.zbrush.pcx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/webp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/wmf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-3ds': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-cmu-raster': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-cmx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-freehand': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-icon': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-jng': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-mrsid-image': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-ms-bmp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-pcx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-pict': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-portable-anymap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-portable-bitmap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-portable-graymap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-portable-pixmap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-rgb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-tga': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-xbitmap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-xcf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-xpixmap': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'image/x-xwindowdump': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/1d-interleaved-parityfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/3gpp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/3gpp-tt': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/3gpp2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/bmpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/bt656': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/celb': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/dv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/encaprtp': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h261': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h263': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h263-1998': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h263-2000': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h264': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h264-rcdo': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h264-svc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/h265': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/iso.segment': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/jpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/jpeg2000': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/jpm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mj2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mp1s': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mp2p': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mp2t': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mp4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mp4v-es': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mpeg4-generic': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/mpv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/nv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/ogg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/parityfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/pointer': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/quicktime': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/raptorfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/raw': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/rtp-enc-aescm128': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/rtploopback': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/rtx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/smpte291': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/smpte292m': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/ulpfec': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vc1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vc2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.cctv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.hd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.mobile': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.mp4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.pd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.sd': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dece.video': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.directv.mpeg': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.directv.mpeg-tts': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dlna.mpeg-tts': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.dvb.file': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.fvt': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.hns.video': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.iptvforum.1dparityfec-1010': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.iptvforum.1dparityfec-2005': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.iptvforum.2dparityfec-1010': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.iptvforum.2dparityfec-2005': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.iptvforum.ttsavc': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.iptvforum.ttsmpeg2': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.motorola.video': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.motorola.videop': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.mpegurl': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.ms-playready.media.pyv': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.nokia.interleaved-multimedia': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.nokia.mp4vr': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.nokia.videovoip': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.objectvideo': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.radgamettools.bink': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.radgamettools.smacker': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.sealed.mpeg1': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.sealed.mpeg4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.sealed.swf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.sealedmedia.softseal.mov': {
+      schema: resolver(toStandardSchemaV1(TimelineItemSchema)),
+    },
+    'video/vnd.uvvu.mp4': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vnd.vivo': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/vp8': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/webm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-f4v': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-fli': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-flv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-m4v': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-matroska': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-mng': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-asf': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-vob': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-wm': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-wmv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-wmx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-ms-wvx': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-msvideo': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-sgi-movie': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+    'video/x-smv': { schema: resolver(toStandardSchemaV1(TimelineItemSchema)) },
+  },
+}

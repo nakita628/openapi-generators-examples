@@ -1,0 +1,10 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+import { PaymentRequestSchema } from '../components'
+
+export const paymentHandler = new Hono().post(
+  '/payment',
+  sValidator('json', Schema.toStandardSchemaV1(PaymentRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

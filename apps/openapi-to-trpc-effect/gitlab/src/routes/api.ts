@@ -19779,6 +19779,25 @@ export const apiRouter = t.router({
           'verification_status_widget[verification_status]': Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
           ),
+          progress_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'progress_widget[greater_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
+          ),
+          'progress_widget[less_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
+          ),
           order_by: Schema.NullOr(
             Schema.Literals([
               'closed_at',
@@ -20439,6 +20458,25 @@ export const apiRouter = t.router({
           'verification_status_widget[verification_status]': Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
           ),
+          progress_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'progress_widget[greater_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
+          ),
+          'progress_widget[less_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
+          ),
           order_by: Schema.NullOr(
             Schema.Literals([
               'closed_at',
@@ -21093,6 +21131,25 @@ export const apiRouter = t.router({
           verification_status_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
           'verification_status_widget[verification_status]': Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['passed', 'failed', 'missing'])),
+          ),
+          progress_widget: Schema.optionalKey(Schema.NullOr(Schema.Struct({}))),
+          'progress_widget[greater_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
+          ),
+          'progress_widget[less_than_or_equal_to]': Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+            ),
           ),
           order_by: Schema.NullOr(
             Schema.Literals([

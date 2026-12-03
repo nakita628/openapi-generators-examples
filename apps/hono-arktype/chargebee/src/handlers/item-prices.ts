@@ -1,0 +1,1421 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const itemPricesHandler = new Hono()
+  .get(
+    '/item_prices/:item-price-id',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/item_prices/:item-price-id',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        'name?': type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'A unique display name for the item price in the Chargebee UI. If `external_name`\nis not provided, this is also used in customer-facing pages and documents such as [invoices](/docs/api/invoices)\nand [hosted pages](/docs/api/hosted_pages)\n.\n',
+          ),
+        'description?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'))
+          .describe(
+            "Description of the item price.  \n**Note**:\n\n* The description field supports up to 2000 characters, including HTML tags. The inner text (excluding HTML tags) must not exceed 500 characters. For example: `- testing - desc `. Total with tags: 38 characters, inner text: 'testing desc' (12 characters).\n* If your input includes characters requiring sanitization, such as incomplete HTML tags, the sanitization process may alter the input and increase its length. If the sanitized content exceeds the allowed limit, the request will be rejected.\n",
+          ),
+        'proration_type?': type("'site_default' | 'partial_term' | 'full_term'").describe(
+          "**Note**\nApplicable only for item prices with:\n\n* [item_type](/docs/api/item_prices/item_price-object#item_type) = `addon`.\n* [pricing_model](/docs/api/item_prices/item_price-object#pricing_model) = `per_unit`.\n\nSpecifies how to manage charges or credits for the addon item price during a [subscription update](/docs/api/subscriptions/update-subscription-for-items)\nor [estimating](/docs/api/estimates/estimate-for-updating-a-subscription)\na subscription update.\n\n* full_term - Charge the full price of the addon item price or give the full credit. Don't apply any proration.\n* site_default -\n  Use the [site-wide proration setting](https://www.chargebee.com/docs/2.0/proration.html#proration-for-subscription-change)\n  .\n* partial_term - Prorate the charges or credits for the rest of the current term.\n",
+        ),
+        'price_variant_id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'An immutable unique identifier of a [price variant](/docs/api/price_variants).\n',
+          ),
+        'status?': type("'active' | 'archived'").describe(
+          'The status of the item price.\n\n* archived - The item price is no longer active and cannot be used in new subscriptions or added to existing ones. Existing subscriptions that already have this item price will continue to renew with the item price.\n* active - The item price can be used in subscriptions.\n',
+        ),
+        'external_name?': type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'The name of the item price used in customer-facing pages and documents. These include [invoices](/docs/api/invoices)\nand [hosted pages](/docs/api/hosted_pages).\nIf not provided, then `name`\nis used.\n',
+          ),
+        'usage_accumulation_reset_frequency?': type(
+          "'never' | 'subscription_billing_frequency'",
+        ).describe(
+          "Specifies the frequency at which the usage counter needs to be reset.  \n**Prerequisites**\n\n* Usage accumulation across the contract period must be enabled for the site before providing `usage_accumulation_reset_frequency`.  \n**Constraints**\n\n* Applicable only to metered item prices that use the `tiered` pricing model.  \n**Note:**\nChanges to the `usage_accumulation_reset_frequency` parameter are not allowed when the item price is already linked to a subscription.\n\n* never - Accumulates usage without ever resetting it.\n* subscription_billing_frequency - Accumulates usage until the subscription's billing frequency ends.\n",
+        ),
+        'currency_code?': type('string')
+          .narrow((data, ctx) => [...data].length <= 3 || ctx.mustBe('at most 3 characters'))
+          .describe(
+            'The currency code ([ISO 4217 format](https://www.chargebee.com/docs/2.0/supported-currencies.html)\n) for the item price. If subscriptions, invoices or [differential prices](/docs/api/differential_prices)\nexist for this item price, `currency_code`\ncannot be changed.\n',
+          ),
+        'invoice_notes?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'))
+          .describe(
+            'A customer-facing note added to all invoices associated with this API resource. This note becomes one among [all the notes](/docs/api/invoices/invoice-object#notes)\ndisplayed on the invoice PDF.\n',
+          ),
+        'is_taxable?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i)
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            'Specifies whether taxes apply to this item price. This value is set and returned even if [Taxes](https://www.chargebee.com/docs/tax.html)\nhave been disabled in Chargebee. However, the value is effective only while Taxes are enabled.\n',
+          ),
+        'free_quantity?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 0')
+          .describe(
+            'Free quantity the subscriptions of this **plan** `item_price` will have. Only the quantity exceeding this value will be charged in the subscription.  \n**Note:**\n\n* `free_quantity` is currently supported only for [plan](/docs/api/items/item-object#type) `item_price`.\n* `free_quantity` is not supported for the [Usage-Based Billing](https://www.chargebee.com/docs/2.0/understanding-usages.html) (UBB). All included or free quantities should be configured exclusively through [entitlements](/docs/api/entitlements) .\n',
+          ),
+        'free_quantity_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'))
+          .describe(
+            'The quantity of the item that is available free-of-charge, represented in decimal. When a subscription is created for this plan or when the plan of a subscription is changed to this one, only the quantity above this number is charged for. Applicable for quantity-based plans and only when [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+          ),
+        'metadata?': type('unknown').describe(
+          "A collection of key-value pairs that provides extra information about the item price.  \n**Note:**\nThere's a character limit of 65,535.\n\n[Learn more](/docs/api/advanced-features#metadata)\n.\n",
+        ),
+        'pricing_model?': type(
+          "'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'",
+        ).describe(
+          'The [pricing scheme](https://www.chargebee.com/docs/2.0/plans.html#pricing-models) for this item price. If subscriptions, invoices or [differential prices](/docs/api/differential_prices) exist for this item price, `pricing_model` cannot be changed.\n\n* tiered - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* per_unit - A fixed price per unit quantity.\n* flat_fee - A fixed price that is not quantity-based.\n* volume - The per unit price is based on the tier that the total quantity falls in.\n* stairstep - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.\n',
+        ),
+        'price?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0'))
+          .describe(
+            'The cost of the item price when the pricing model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in the [minor unit of the currency](/docs/api/currencies)\n.\n',
+          ),
+        'price_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'))
+          .describe(
+            'The price of the item when the pricing_model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in decimal and in major units of the currency. Also, this is only applicable when [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+          ),
+        'period_unit?': type("'day' | 'week' | 'month' | 'year'").describe(
+          'The unit of time for `period`.\nIf subscriptions or invoices exist for this item price, `period_unit`\ncannot be changed. The `period_unit`\nis mandatory when the item `type`\nis `plan`\nor `addon`\n.  \n**Important:**\nThe `period` + `period_unit` pair must match a *configured billing frequency* on your site. The API does not create new frequencies. To use a new frequency (for example, 3 months or 2 weeks), add it in the site settings first. Requests with non-configured combinations fail validation.\n\n* Monthly: `period=1`, `period_unit=month` (available by default)\n* Quarterly: `period=3`, `period_unit=month` (*enable 3-month frequency in settings*)\n* Weekly: `period=1`, `period_unit=week` (available by default) See [how billing periods apply](https://www.chargebee.com/docs/billing/2.0/subscriptions/addons-billingcycle) .\n\n* month - A period of 1 calendar month.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n* day - A period of 24 hours.\n',
+        ),
+        'period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            "* When the item `type` is `plan`: The billing period of the plan in `period_unit`s. For example, create a 6 month plan by providing `period` as 6 and `period_unit` as month.\n* When item `type` is `addon`: The period of the addon in `period_unit`s. For example, create an addon with a 2 month `period` by providing period as 2 and `period_unit` as `month`. The period of an addon is the duration for which its `price` applies. When attached to a plan, the addon is billed for the billing period of the plan. [Learn more.](https://www.chargebee.com/docs/2.0/addons-billingcycle.html)\n\nIf subscriptions or invoices exist for this item price, `period`\ncannot be changed. The `period`\nis mandatory when the item `type`\nis `plan`\nor `addon`.  \n**Important:**\nThe `period` value, together with `period_unit`, must equal one of your site's *configured billing frequencies* . If the combination does not exist, the request fails with an invalid billing period configuration error. Configure the frequency in site settings and retry. See [Addons and billing cycle](https://www.chargebee.com/docs/billing/2.0/subscriptions/addons-billingcycle).\n",
+          ),
+        'trial_period_unit?': type("'day' | 'month'").describe(
+          'The unit of time for `trial_period`\n.\n\n* month - A period of 1 calendar month.\n* day - A period of 24 hours.\n',
+        ),
+        'trial_period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 0')
+          .describe(
+            'The trial period of the plan in `trial_period_unit`\ns. You can also set [trial periods for addons](https://www.chargebee.com/docs/2.0/addons-trial.html)\n; contact [Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support)\nto enable that feature.\n',
+          ),
+        'shipping_period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            'Defines the shipping frequency. Example: to bill customer every 2 weeks, provide "2" here.\n',
+          ),
+        'shipping_period_unit?': type("'day' | 'week' | 'month' | 'year'").describe(
+          'Defines the shipping frequency in association with shipping period.\n\n* day - A period of 24 hours.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n* month - A period of 1 calendar month.\n',
+        ),
+        'billing_cycles?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            'The default number of billing cycles a subscription to the plan must run. Can be [overridden](/docs/api/subscriptions) for a subscription.\nAddons can also [have billing cycles](https://www.chargebee.com/docs/2.0/addons-billingcycle.html). Also, for addons, you can [override this](/docs/api/attached_items) while attaching it to a plan. However, if you provide the value while [applying the addon to a subscription](/docs/api/subscriptions/subscription-object#subscription_items_item_type), then that value takes still higher precedence.\nIf subscriptions, invoices or [differential prices](/docs/api/differential_prices)\nexist for this item price, `billing_cycles`\ncannot be changed.  \n**Note:**\nIf you want to change the `billing_cycles`\nto unlimited renewals, enter an empty string. This value can only be updated if the `item_price`\nis not attached to a subscription or invoice. If no `billing_cycles`\nvalue is entered, then by default the value will be set as unlimited `billing_cycles`\nrenewals.\n',
+          ),
+        'trial_end_action?': type(
+          "'site_default' | 'activate_subscription' | 'cancel_subscription'",
+        ).describe(
+          'Applicable only when [End-of-trial Action](https://www.chargebee.com/docs/2.0/trial_periods_hidden.html#how-to-define-the-end-of-trial-actions-for-subscriptions)\nhas been enabled for the site. Specifies the operation to be carried out for the subscription once the trial ends. Whenever the `item.type`\nis `plan`\nand a trial period is defined for this item price, this attribute (parameter) is returned (required). This can be overridden at the [subscription-level](/docs/api/subscriptions/subscription-object#trial_end_action)\n.\n\n* cancel_subscription - The subscription cancels.\n* activate_subscription - The subscription activates and charges are raised for non-metered items.\n* site_default -\n  The action [configured for the site](https://www.chargebee.com/docs/2.0/trial_periods_hidden.html#how-to-define-the-end-of-trial-actions-for-subscriptions)\n  at the time when the trial ends, takes effect.\n',
+        ),
+        'show_description_in_invoices?': type(
+          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+        )
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            "Whether the item price's description should be shown on [invoice PDFs](/docs/api/invoices/retrieve-invoice-as-pdf).\nIf this Boolean is changed, only invoices generated (or [regenerated](https://www.chargebee.com/docs/invoice-operations.html#actions-for-payment-due-not-paid-invoices_regenerate-invoice)\n) after the change are affected; past invoices are not.\n",
+          ),
+        'show_description_in_quotes?': type(
+          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+        )
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            "Whether the item price's description should be shown on [quote PDFs](/docs/api/quotes/retrieve-quote-as-pdf).\nIf this Boolean is changed, only quotes created after the change are affected; past quotes are not.\n",
+          ),
+        'tax_detail?': type({
+          'tax_profile_id?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe('The tax profile of the item price.\n'),
+          'avalara_tax_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              'The [Avalara tax codes](https://taxcode.avatax.avalara.com)\nfor the item price. Applicable only if you use [AvaTax for Sales integration](https://www.chargebee.com/docs/2.0/avatax-for-sales.html)\n.\n',
+            ),
+          'hsn_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              "The [HSN code](https://cbic-gst.gov.in/gst-goods-services-rates.html)\nto which the item is mapped for calculating the customer's tax in India. Applicable only when both of the following conditions are true:\n\n* [**India**](https://www.chargebee.com/docs/indian-gst.html#configuring-indian-gst) has been enabled as a **Tax Region**. (An error is returned when this condition is not true.)\n* The [**AvaTax for Sales** integration](https://www.chargebee.com/docs/avalara.html) has been enabled in Chargebee.\n",
+            ),
+          'avalara_sale_type?': type("'wholesale' | 'retail' | 'consumed' | 'vendor_use'").describe(
+            'Indicates the [Avalara sale type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n\n* vendor_use - Transaction is for an item that is subject to vendor use tax\n* consumed - Transaction is for an item that is consumed directly\n* wholesale - Transaction is a sale to another company that will resell your product or service to another consumer\n* retail - Transaction is a sale to an end user\n',
+          ),
+          'avalara_transaction_type?': type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+            .describe(
+              'Indicates the [Avalara transaction type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n',
+            ),
+          'avalara_service_type?': type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+            .describe(
+              'Indicates the [Avalara service type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n',
+            ),
+          'taxjar_product_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              'The [TaxJar product code](https://developers.taxjar.com/api/reference/#get-list-tax-categories)\nfor the item price. Applicable only if you use [TaxJar integration](https://www.chargebee.com/docs/2.0/taxjar.html)\n.\n',
+            ),
+        }).describe('Parameters for tax_detail\n'),
+        'accounting_detail?': type({
+          'sku?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe('This maps to the sku or product name in the accounting integration.\n'),
+          'accounting_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              'The identifier of the chart of accounts under which the item price falls in the accounting system.\n',
+            ),
+          'accounting_category1?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**Xero:**](https://www.chargebee.com/docs/2.0/xero.html ) If you've categorized your products in Xero, provide the category name and option. Use the format: `:` . For example:`Location: Singapore.`\n* [**QuickBooks:**](https://www.chargebee.com/docs/2.0/quickbooks.html ) If you've categorized your product sales in QuickBooks according to Classes, provide the class name here. Use the following format: `::...`\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Classes, provide the class name here. Use the following format: `: : ....` For example: `Services: Plan.`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under Locations, provide the name of the Location here.\n",
+            ),
+          'accounting_category2?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**Xero:**](https://www.chargebee.com/docs/2.0/xero.html ) If you've categorized your products in Xero, then provide the second category name and option here. Use the format: `: ....` For example, `Region: South`\n* [**QuickBooks:**](https://www.chargebee.com/docs/2.0/quickbooks.html ) If you've categorized your product sales in QuickBooks according to Location, provide the Location name here. Use the following format: `::....` For example: `Location: North America: Canada`\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Locations, provide the location name here. Use the following format `: : ....` For example: `NA:US:CA`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under Dimensions, provide the value of the Dimension here.\n",
+            ),
+          'accounting_category3?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Departments, pass the department name here. Use the following format: `: : ....` For example: `Production: Assembly.`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under multiple Dimensions, provide the value of the second Dimension here.\n",
+            ),
+          'accounting_category4?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              'Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/1.0/finance-integration-index.html )\n\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) Provide the "Revenue Recognition Rule Id" for the product from NetSuite.\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you have configured "Revenue Recognition Templates" for products in Intacct, provide the template ID for the product.\n',
+            ),
+        }).describe('Parameters for accounting_detail\n'),
+        'tiers?': type({
+          'starting_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe('The lower limit of a range of units for the tier\n'),
+          'ending_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+              ).array(),
+            )
+            .describe('The upper limit of a range of units for the tier\n'),
+          'price?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) =>
+                    /^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                      ctx.mustBe('an int64'),
+                  )
+                  .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0')),
+              ).array(),
+            )
+            .describe(
+              'The per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`\n; the total cost for the item price when the `pricing_model`\nis `stairstep`.\nThe value is in the [minor unit of the currency](/docs/api/currencies)\n.\n',
+            ),
+          'starting_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the lowest value of quantity in this tier. This is zero for the lowest tier. For all other tiers, it is the same as `ending_unit_in_decimal`\nof the next lower tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'ending_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the highest value of quantity in this tier. This attribute is not applicable for the highest tier. For all other tiers, it must be equal to the `starting_unit_in_decimal`\nof the next higher tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'price_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`.\nWhen the `pricing_model`\nis `stairstep`\n, it is the decimal representation of the total price for the addon. The value is in major units of the currency. Returned when the plan is quantity-based and [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'pricing_type?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'per_unit' | 'flat_fee' | 'package'").describe(
+                'Pricing type for the tier.\n\n* flat_fee -\n  Indicates that the tier pricing is a flat fee, applied to the entire tier regardless of the number of units consumed. For the **stairstep**\n  pricing model, `pricing_type`\n  will be set to `flat_fee`\n  by default. For example, if the flat fee for a tier is $100, the customer pays $100 whether they consume 1 unit or the maximum number of units within that tier.\n* per_unit - Indicates that the tier pricing is based on individual units. Customers are charged a fixed price per unit. For example, if the price per unit is $2 and the customer consumes 150 units, they will be charged $300 (150 × $2).\n* package - Indicates that the tier pricing is based on a package of units. Customers are charged for each block or package of units. For example, if the package size is 100 units and the cost per block is $20, consuming 400 units will result in a charge of $80 (4 × $20).\n',
+              ),
+            ).array(),
+          ),
+          'package_size?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe(
+              'Package size for the tier when pricing type is `package`.\nSpecify the number of units that make up one package. For example, if 1000 API hits are grouped into a single package, set the package size to 1000.\n',
+            ),
+        }).describe('Parameters for tiers\n'),
+        'tax_providers_fields?': type({
+          provider_name: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe('Name of the tax provider currently supported.\n'),
+          field_id: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'Field id of the attribute which tax vendor has provided while getting onboarded with us.\n',
+            ),
+          field_value: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe('The value of the corresponding tax field.\n'),
+        }).describe('Parameters for tax_providers_fields\n'),
+        '+': 'delete',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/item_prices/:item-price-id/delete',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/item_prices/:item-price-id/applicable_item_prices',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'query',
+      type({
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to(
+            'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1 & number.integer <= 100',
+          ),
+        'offset?': type('string').narrow(
+          (data, ctx) => [...data].length <= 1000 || ctx.mustBe('at most 1000 characters'),
+        ),
+        'item_id?': type('string').narrow(
+          (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+        ),
+        'sort_by?': type({
+          'asc?': "'name' | 'id' | 'updated_at'",
+          'desc?': "'name' | 'id' | 'updated_at'",
+          '+': 'delete',
+        }),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/item_prices/:item-price-id/applicable_items',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'query',
+      type({
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to(
+            'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1 & number.integer <= 100',
+          ),
+        'offset?': type('string').narrow(
+          (data, ctx) => [...data].length <= 1000 || ctx.mustBe('at most 1000 characters'),
+        ),
+        'sort_by?': type({
+          'asc?': "'name' | 'id' | 'updated_at'",
+          'desc?': "'name' | 'id' | 'updated_at'",
+          '+': 'delete',
+        }),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/item_prices',
+    sValidator(
+      'query',
+      type({
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to(
+            'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1 & number.integer <= 100',
+          ),
+        'offset?': type('string').narrow(
+          (data, ctx) => [...data].length <= 1000 || ctx.mustBe('at most 1000 characters'),
+        ),
+        'id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'name?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'pricing_model?': type({
+          'is?': type("'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'").describe(
+            '* `flat_fee` - A fixed price that is not quantity-based.\n* `per_unit` - A fixed price per unit quantity.\n* `tiered` - The per unit price is based on the tier that the total quantity falls in.\n* `volume` - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* `stairstep` - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.',
+          ),
+          'is_not?': type("'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'").describe(
+            '* `flat_fee` - A fixed price that is not quantity-based.\n* `per_unit` - A fixed price per unit quantity.\n* `tiered` - The per unit price is based on the tier that the total quantity falls in.\n* `volume` - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* `stairstep` - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.',
+          ),
+          'in?': type("'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'").describe(
+            '* `flat_fee` - A fixed price that is not quantity-based.\n* `per_unit` - A fixed price per unit quantity.\n* `tiered` - The per unit price is based on the tier that the total quantity falls in.\n* `volume` - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* `stairstep` - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.',
+          ),
+          'not_in?': type("'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'").describe(
+            '* `flat_fee` - A fixed price that is not quantity-based.\n* `per_unit` - A fixed price per unit quantity.\n* `tiered` - The per unit price is based on the tier that the total quantity falls in.\n* `volume` - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* `stairstep` - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.',
+          ),
+        }),
+        'item_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'item_family_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'item_type?': type({
+          'is?': type("'plan' | 'addon' | 'charge'").describe(
+            '* `plan` - An essential component of a subscription. Every subscription has exactly one plan. It has a recurring charge and its period defines the billing period of the subscription.\n* `addon` - A recurring component that can be added to a subscription in addition to its plan.\n* `charge` - A non-recurring component that can be added to a subscription in addition to its plan. An charge can also be applied to a customer [directly](./invoices?prod_cat_ver=2#create_invoice_for_a_charge-item) without being applied to a subscription.\n',
+          ),
+          'is_not?': type("'plan' | 'addon' | 'charge'").describe(
+            '* `plan` - An essential component of a subscription. Every subscription has exactly one plan. It has a recurring charge and its period defines the billing period of the subscription.\n* `addon` - A recurring component that can be added to a subscription in addition to its plan.\n* `charge` - A non-recurring component that can be added to a subscription in addition to its plan. An charge can also be applied to a customer [directly](./invoices?prod_cat_ver=2#create_invoice_for_a_charge-item) without being applied to a subscription.\n',
+          ),
+          'in?': type("'plan' | 'addon' | 'charge'").describe(
+            '* `plan` - An essential component of a subscription. Every subscription has exactly one plan. It has a recurring charge and its period defines the billing period of the subscription.\n* `addon` - A recurring component that can be added to a subscription in addition to its plan.\n* `charge` - A non-recurring component that can be added to a subscription in addition to its plan. An charge can also be applied to a customer [directly](./invoices?prod_cat_ver=2#create_invoice_for_a_charge-item) without being applied to a subscription.\n',
+          ),
+          'not_in?': type("'plan' | 'addon' | 'charge'").describe(
+            '* `plan` - An essential component of a subscription. Every subscription has exactly one plan. It has a recurring charge and its period defines the billing period of the subscription.\n* `addon` - A recurring component that can be added to a subscription in addition to its plan.\n* `charge` - A non-recurring component that can be added to a subscription in addition to its plan. An charge can also be applied to a customer [directly](./invoices?prod_cat_ver=2#create_invoice_for_a_charge-item) without being applied to a subscription.\n',
+          ),
+        }),
+        'currency_code?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'price_variant_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'trial_period?': type({
+          'is?': type('string').and(/^-?\d+$/),
+          'is_not?': type('string').and(/^-?\d+$/),
+          'lt?': type('string').and(/^-?\d+$/),
+          'lte?': type('string').and(/^-?\d+$/),
+          'gt?': type('string').and(/^-?\d+$/),
+          'gte?': type('string').and(/^-?\d+$/),
+          'between?': type('string').and(/^\[-?\d+,-?\d+\]$/),
+        }),
+        'trial_period_unit?': type({
+          'is?': type("'day' | 'month'").describe(
+            '* `day` - A period of 24 hours.\n* `month` - A period of 1 calendar month.',
+          ),
+          'is_not?': type("'day' | 'month'").describe(
+            '* `day` - A period of 24 hours.\n* `month` - A period of 1 calendar month.',
+          ),
+          'in?': type("'day' | 'month'").describe(
+            '* `day` - A period of 24 hours.\n* `month` - A period of 1 calendar month.',
+          ),
+          'not_in?': type("'day' | 'month'").describe(
+            '* `day` - A period of 24 hours.\n* `month` - A period of 1 calendar month.',
+          ),
+        }),
+        'status?': type({
+          'is?': type("'active' | 'archived' | 'deleted'").describe(
+            '* `active` - The item price can be used in subscriptions.\n* `archived` - The item price is no longer active and cannot be used in new subscriptions or added to existing ones. Existing subscriptions that already have this item price will continue to renew with the item price.\n* `deleted` - Indicates that the item price has been deleted. The `id` and `name` can be reused.\n',
+          ),
+          'is_not?': type("'active' | 'archived' | 'deleted'").describe(
+            '* `active` - The item price can be used in subscriptions.\n* `archived` - The item price is no longer active and cannot be used in new subscriptions or added to existing ones. Existing subscriptions that already have this item price will continue to renew with the item price.\n* `deleted` - Indicates that the item price has been deleted. The `id` and `name` can be reused.\n',
+          ),
+          'in?': type("'active' | 'archived' | 'deleted'").describe(
+            '* `active` - The item price can be used in subscriptions.\n* `archived` - The item price is no longer active and cannot be used in new subscriptions or added to existing ones. Existing subscriptions that already have this item price will continue to renew with the item price.\n* `deleted` - Indicates that the item price has been deleted. The `id` and `name` can be reused.\n',
+          ),
+          'not_in?': type("'active' | 'archived' | 'deleted'").describe(
+            '* `active` - The item price can be used in subscriptions.\n* `archived` - The item price is no longer active and cannot be used in new subscriptions or added to existing ones. Existing subscriptions that already have this item price will continue to renew with the item price.\n* `deleted` - Indicates that the item price has been deleted. The `id` and `name` can be reused.\n',
+          ),
+        }),
+        'updated_at?': type({
+          'after?': type('string').and(/^\d{10}$/),
+          'before?': type('string').and(/^\d{10}$/),
+          'on?': type('string').and(/^\d{10}$/),
+          'between?': type('string').and(/^\[\d{10},\d{10}\]$/),
+        }),
+        'business_entity_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_present?': "'true' | 'false'",
+        }),
+        'include_site_level_resources?': type({ 'is?': "'true' | 'false'" }),
+        'period_unit?': type({
+          'is?': type("'day' | 'week' | 'month' | 'year'").describe(
+            '* `day` - A period of 24 hours.\n* `week` - A period of 7 days.\n* `month` - A period of 1 calendar month.\n* `year` - A period of 1 calendar year.',
+          ),
+          'is_not?': type("'day' | 'week' | 'month' | 'year'").describe(
+            '* `day` - A period of 24 hours.\n* `week` - A period of 7 days.\n* `month` - A period of 1 calendar month.\n* `year` - A period of 1 calendar year.',
+          ),
+          'in?': type("'day' | 'week' | 'month' | 'year'").describe(
+            '* `day` - A period of 24 hours.\n* `week` - A period of 7 days.\n* `month` - A period of 1 calendar month.\n* `year` - A period of 1 calendar year.',
+          ),
+          'not_in?': type("'day' | 'week' | 'month' | 'year'").describe(
+            '* `day` - A period of 24 hours.\n* `week` - A period of 7 days.\n* `month` - A period of 1 calendar month.\n* `year` - A period of 1 calendar year.',
+          ),
+        }),
+        'period?': type({
+          'is?': type('string').and(/^-?\d+$/),
+          'is_not?': type('string').and(/^-?\d+$/),
+          'lt?': type('string').and(/^-?\d+$/),
+          'lte?': type('string').and(/^-?\d+$/),
+          'gt?': type('string').and(/^-?\d+$/),
+          'gte?': type('string').and(/^-?\d+$/),
+          'between?': type('string').and(/^\[-?\d+,-?\d+\]$/),
+        }),
+        'channel?': type({
+          'is?': type("'web' | 'app_store' | 'play_store'").describe(
+            '* `web` - The object was created (and is maintained) for the web channel directly in Chargebee via API or UI.\n* `app_store` - The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Apple App Store. Direct manipulation of this object via UI or API is disallowed.\n* `play_store` -\n  The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Google Play Store. Direct manipulation of this object via UI or API is disallowed.  \n  In-App Subscriptions is currently in early access. Contact [eap@chargebee.com](mailto:eap@chargebee.com) for more information.\n',
+          ),
+          'is_not?': type("'web' | 'app_store' | 'play_store'").describe(
+            '* `web` - The object was created (and is maintained) for the web channel directly in Chargebee via API or UI.\n* `app_store` - The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Apple App Store. Direct manipulation of this object via UI or API is disallowed.\n* `play_store` -\n  The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Google Play Store. Direct manipulation of this object via UI or API is disallowed.  \n  In-App Subscriptions is currently in early access. Contact [eap@chargebee.com](mailto:eap@chargebee.com) for more information.\n',
+          ),
+          'in?': type("'web' | 'app_store' | 'play_store'").describe(
+            '* `web` - The object was created (and is maintained) for the web channel directly in Chargebee via API or UI.\n* `app_store` - The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Apple App Store. Direct manipulation of this object via UI or API is disallowed.\n* `play_store` -\n  The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Google Play Store. Direct manipulation of this object via UI or API is disallowed.  \n  In-App Subscriptions is currently in early access. Contact [eap@chargebee.com](mailto:eap@chargebee.com) for more information.\n',
+          ),
+          'not_in?': type("'web' | 'app_store' | 'play_store'").describe(
+            '* `web` - The object was created (and is maintained) for the web channel directly in Chargebee via API or UI.\n* `app_store` - The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Apple App Store. Direct manipulation of this object via UI or API is disallowed.\n* `play_store` -\n  The object data is synchronized with data from [in-app subscription(s)](https://apidocs.chargebee.com/docs/api/in_app_subscriptions) created in Google Play Store. Direct manipulation of this object via UI or API is disallowed.  \n  In-App Subscriptions is currently in early access. Contact [eap@chargebee.com](mailto:eap@chargebee.com) for more information.\n',
+          ),
+        }),
+        'sort_by?': type({
+          'asc?': "'name' | 'id' | 'updated_at'",
+          'desc?': "'name' | 'id' | 'updated_at'",
+          '+': 'delete',
+        }),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/item_prices',
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        id: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe('The identifier for the item price. It is unique and immutable.\n'),
+        name: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'A unique display name for the item price in the Chargebee UI. If `external_name`\nis not provided, this is also used in customer-facing pages and documents such as [invoices](/docs/api/invoices)\nand [hosted pages](/docs/api/hosted_pages)\n.\n',
+          ),
+        'description?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'))
+          .describe('Description of the item price.\n'),
+        item_id: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe('The id of the item that the item price belongs to.\n'),
+        'invoice_notes?': type('string')
+          .narrow((data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'))
+          .describe(
+            'A customer-facing note added to all invoices associated with this API resource. This note becomes one among [all the notes](/docs/api/invoices/invoice-object#notes)\ndisplayed on the invoice PDF.\n',
+          ),
+        'proration_type?': type("'site_default' | 'partial_term' | 'full_term'").describe(
+          "Specifies how to manage charges or credits for the addon item price during a [subscription update](/docs/api/subscriptions/update-subscription-for-items)\nor [estimating](/docs/api/estimates/estimate-for-updating-a-subscription)\na subscription update.\n\n* full_term - Charge the full price of the addon item price or give the full credit. Don't apply any proration.\n* site_default -\n  Use the [site-wide proration setting](https://www.chargebee.com/docs/2.0/proration.html#proration-for-subscription-change)\n  .\n* partial_term - Prorate the charges or credits for the rest of the current term.\n",
+        ),
+        'external_name?': type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'The name of the item price used in customer-facing pages and documents. These include [invoices](/docs/api/invoices)\nand [hosted pages](/docs/api/hosted_pages).\nIf not provided, then `name`\nis used.\n',
+          ),
+        'currency_code?': type('string')
+          .narrow((data, ctx) => [...data].length <= 3 || ctx.mustBe('at most 3 characters'))
+          .describe(
+            'The currency code ([ISO 4217 format](https://www.chargebee.com/docs/supported-currencies.html)\n) for the item price. Is required when multiple currencies have been enabled.\n',
+          ),
+        'price_variant_id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'An immutable unique identifier of a [price variant](/docs/api/price_variants).\n',
+          ),
+        'is_taxable?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i)
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            'Specifies whether taxes apply to this item price. This value is set and returned even if [Taxes](https://www.chargebee.com/docs/tax.html)\nhave been disabled in Chargebee. However, the value is effective only while Taxes are enabled.\n',
+          ),
+        'free_quantity?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 0')
+          .describe(
+            'Free quantity the subscriptions of this **plan** `item_price` will have. Only the quantity exceeding this value will be charged in the subscription.  \n**Note:**\n\n* `free_quantity` is currently supported only for [plan](/docs/api/items/item-object#type) `item_price`.\n* `free_quantity` is not supported for the [Usage-Based Billing](https://www.chargebee.com/docs/2.0/understanding-usages.html) (UBB). All included or free quantities should be configured exclusively through [entitlements](/docs/api/entitlements) .\n',
+          ),
+        'free_quantity_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'))
+          .describe(
+            'The quantity of the item that is available free-of-charge, represented in decimal. When a subscription is created for this plan or when the plan of a subscription is changed to this one, only the quantity above this number is charged for. Applicable for quantity-based plans and only when [multi-decimal pricing](/docs/api/getting-started)\nis enabled.\n',
+          ),
+        'metadata?': type('unknown').describe(
+          "A collection of key-value pairs that provides extra information about the item price.  \n**Note:**\nThere's a character limit of 65,535.\n\n[Learn more](/docs/api/advanced-features#metadata)\n.\n",
+        ),
+        'show_description_in_invoices?': type(
+          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+        )
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            "Whether the item price's description should be shown on [invoice PDFs](/docs/api/invoices/retrieve-invoice-as-pdf).\nIf this Boolean is changed, only invoices generated (or [regenerated](https://www.chargebee.com/docs/invoice-operations.html#actions-for-payment-due-not-paid-invoices_regenerate-invoice)\n) after the change are affected; past invoices are not.\n",
+          ),
+        'show_description_in_quotes?': type(
+          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+        )
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe(
+            "Whether the item price's description should be shown on [quote PDFs](/docs/api/quotes/retrieve-quote-as-pdf).\nIf this Boolean is changed, only quotes created after the change are affected; past quotes are not.\n",
+          ),
+        'usage_accumulation_reset_frequency?': type(
+          "'never' | 'subscription_billing_frequency'",
+        ).describe(
+          "Specifies the frequency at which the usage counter needs to be reset.  \n**Prerequisites**\n\n* Usage accumulation across the contract period must be enabled for the site before providing `usage_accumulation_reset_frequency`.  \n**Constraints**\n\n* Applicable only to metered item prices that use the `tiered` pricing model.  \n**Note:**\nChanges to the `usage_accumulation_reset_frequency` parameter are not allowed when the item price is already linked to a subscription.\n\n* never - Accumulates usage without ever resetting it.\n* subscription_billing_frequency - Accumulates usage until the subscription's billing frequency ends.\n",
+        ),
+        'business_entity_id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'The unique ID of the [business entity](/docs/api/business_entities)\nfor this `item_price`.\nThis is applicable only when multiple business entities have been created for the site. When provided, the operation will read or write data associated with the specified business entity. If not provided, the resource will be created at the site level, and the `business_entity_id`\nwill not be included in the API response.  \n**Note**\nAn alternative way of passing this parameter is by means of a [custom HTTP header](/docs/api/advanced-features#mbe-header-main).\n',
+          ),
+        'pricing_model?': type(
+          "'flat_fee' | 'per_unit' | 'tiered' | 'volume' | 'stairstep'",
+        ).describe(
+          'The [pricing scheme](https://www.chargebee.com/docs/2.0/plans.html#pricing-models) for this item price. If subscriptions, invoices or [differential prices](/docs/api/differential_prices) exist for this item price, `pricing_model` cannot be changed.\n\n* tiered - There are quantity tiers for which per unit prices are set. Quantities are purchased from successive tiers.\n* per_unit - A fixed price per unit quantity.\n* flat_fee - A fixed price that is not quantity-based.\n* volume - The per unit price is based on the tier that the total quantity falls in.\n* stairstep - A quantity-based pricing scheme. The item is charged a fixed price based on the tier that the total quantity falls in.\n',
+        ),
+        'price?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0'))
+          .describe(
+            'The cost of the item price when the pricing model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in the [minor unit of the currency](/docs/api/getting-started)\n.\n',
+          ),
+        'price_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'))
+          .describe(
+            'The price of the item when the pricing_model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in decimal and in major units of the currency. Also, this is only applicable when [multi-decimal pricing](/docs/api/getting-started)\nis enabled.\n',
+          ),
+        'period_unit?': type("'day' | 'week' | 'month' | 'year'").describe(
+          'The unit of time for `period`.\nIf subscriptions or invoices exist for this item price, `period_unit`\ncannot be changed. The `period_unit`\nis mandatory when the item `type`\nis `plan`\nor `addon`\n.  \n**Important:**\nThe `period` + `period_unit` pair must match a *configured billing frequency* on your site. The API does not create new frequencies. To use a new frequency (for example, 3 months or 2 weeks), add it in the site settings first. Requests with non-configured combinations fail validation.\n\n* Monthly: `period=1`, `period_unit=month` (available by default)\n* Quarterly: `period=3`, `period_unit=month` (*enable 3-month frequency in settings*)\n* Weekly: `period=1`, `period_unit=week` (available by default) See [how billing periods apply](https://www.chargebee.com/docs/billing/2.0/subscriptions/addons-billingcycle) .\n\n* month - A period of 1 calendar month.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n* day - A period of 24 hours.\n',
+        ),
+        'period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            "* When the item `type` is `plan`: The billing period of the plan in `period_unit`s. For example, create a 6 month plan by providing `period` as 6 and `period_unit` as month.\n* When item `type` is `addon`: The period of the addon in `period_unit`s. For example, create an addon with a 2 month `period` by providing period as 2 and `period_unit` as `month`. The period of an addon is the duration for which its `price` applies. When attached to a plan, the addon is billed for the billing period of the plan. [Learn more.](https://www.chargebee.com/docs/2.0/addons-billingcycle.html)\n\nIf subscriptions or invoices exist for this item price, `period`\ncannot be changed. The `period`\nis mandatory when the item `type`\nis `plan`\nor `addon`.  \n**Important:**\nThe `period` value, together with `period_unit`, must equal one of your site's *configured billing frequencies* . If the combination does not exist, the request fails with an invalid billing period configuration error. Configure the frequency in site settings and retry. See [Addons and billing cycle](https://www.chargebee.com/docs/billing/2.0/subscriptions/addons-billingcycle).\n",
+          ),
+        'trial_period_unit?': type("'day' | 'month'").describe(
+          'The unit of time for `trial_period`\n.\n\n* month - A period of 1 calendar month.\n* day - A period of 24 hours.\n',
+        ),
+        'trial_period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 0')
+          .describe(
+            'The trial period of the plan in `trial_period_unit`\ns. You can also set [trial periods for addons](https://www.chargebee.com/docs/2.0/addons-trial.html)\n; contact [Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support)\nto enable that feature.\n',
+          ),
+        'shipping_period?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            'Defines the shipping frequency. Example: to bill customer every 2 weeks, provide "2" here.\n',
+          ),
+        'shipping_period_unit?': type("'day' | 'week' | 'month' | 'year'").describe(
+          'Defines the shipping frequency in association with shipping period.\n\n* day - A period of 24 hours.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n* month - A period of 1 calendar month.\n',
+        ),
+        'billing_cycles?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1')
+          .describe(
+            'The default number of billing cycles a subscription to the plan must run. Can be [overridden](/docs/api/subscriptions) for a subscription.\nAddons can also [have billing cycles](https://www.chargebee.com/docs/2.0/addons-billingcycle.html). Also, for addons, you can [override this](/docs/api/attached_items) while attaching it to a plan. However, if you provide the value while [applying the addon to a subscription](/docs/api/subscriptions/subscription-object#subscription_items_item_type), then that value takes still higher precedence.\nIf subscriptions, invoices or [differential prices](/docs/api/differential_prices)\nexist for this item price, `billing_cycles`\ncannot be changed.  \n**Note:**\nIf you want to change the `billing_cycles`\nto unlimited renewals, enter an empty string. This value can only be updated if the `item_price`\nis not attached to a subscription or invoice. If no `billing_cycles`\nvalue is entered, then by default the value will be set as unlimited `billing_cycles`\nrenewals.\n',
+          ),
+        'trial_end_action?': type(
+          "'site_default' | 'activate_subscription' | 'cancel_subscription'",
+        ).describe(
+          'Applicable only when [End-of-trial Action](https://www.chargebee.com/docs/2.0/trial_periods_hidden.html#how-to-define-the-end-of-trial-actions-for-subscriptions)\nhas been enabled for the site. Specifies the operation to be carried out for the subscription once the trial ends. Whenever the `item.type`\nis `plan`\nand a trial period is defined for this item price, this attribute (parameter) is returned (required). This can be overridden at the [subscription-level](/docs/api/subscriptions/subscription-object#trial_end_action)\n.\n\n* cancel_subscription - The subscription cancels.\n* activate_subscription - The subscription activates and charges are raised for non-metered items.\n* site_default -\n  The action [configured for the site](https://www.chargebee.com/docs/2.0/trial_periods_hidden.html#how-to-define-the-end-of-trial-actions-for-subscriptions)\n  at the time when the trial ends, takes effect.\n',
+        ),
+        'tax_detail?': type({
+          'tax_profile_id?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe('The tax profile of the item price.\n'),
+          'avalara_tax_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              'The [Avalara tax codes](https://taxcode.avatax.avalara.com)\nfor the item price. Applicable only if you use [AvaTax for Sales integration](https://www.chargebee.com/docs/2.0/avatax-for-sales.html)\n.\n',
+            ),
+          'hsn_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              "The [HSN code](https://cbic-gst.gov.in/gst-goods-services-rates.html)\nto which the item is mapped for calculating the customer's tax in India. Applicable only when both of the following conditions are true:\n\n* [**India**](https://www.chargebee.com/docs/indian-gst.html#configuring-indian-gst) has been enabled as a **Tax Region**. (An error is returned when this condition is not true.)\n* The [**AvaTax for Sales** integration](https://www.chargebee.com/docs/avalara.html) has been enabled in Chargebee.\n",
+            ),
+          'avalara_sale_type?': type("'wholesale' | 'retail' | 'consumed' | 'vendor_use'").describe(
+            'Indicates the [Avalara sale type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n\n* vendor_use - Transaction is for an item that is subject to vendor use tax\n* consumed - Transaction is for an item that is consumed directly\n* wholesale - Transaction is a sale to another company that will resell your product or service to another consumer\n* retail - Transaction is a sale to an end user\n',
+          ),
+          'avalara_transaction_type?': type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+            .describe(
+              'Indicates the [Avalara transaction type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n',
+            ),
+          'avalara_service_type?': type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+            .describe(
+              'Indicates the [Avalara service type](https://developer.avalara.com/communications/dev-guide_rest_v2/customizing-transactions/sample-transactions/transaction-information/#lineitem)\nfor the item price. Applicable only if you use the [AvaTax for Communications integration](https://www.chargebee.com/docs/2.0/avatax-for-communication.html)\n.\n',
+            ),
+          'taxjar_product_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+            .describe(
+              'The [TaxJar product code](https://developers.taxjar.com/api/reference/#get-list-tax-categories)\nfor the item price. Applicable only if you use [TaxJar integration](https://www.chargebee.com/docs/2.0/taxjar.html)\n.\n',
+            ),
+        }).describe('Parameters for tax_detail\n'),
+        'accounting_detail?': type({
+          'sku?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe('This maps to the sku or product name in the accounting integration.\n'),
+          'accounting_code?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              'The identifier of the chart of accounts under which the item price falls in the accounting system.\n',
+            ),
+          'accounting_category1?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**Xero:**](https://www.chargebee.com/docs/2.0/xero.html ) If you've categorized your products in Xero, provide the category name and option. Use the format: `:` . For example:`Location: Singapore.`\n* [**QuickBooks:**](https://www.chargebee.com/docs/2.0/quickbooks.html ) If you've categorized your product sales in QuickBooks according to Classes, provide the class name here. Use the following format: `::...`\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Classes, provide the class name here. Use the following format: `: : ....` For example: `Services: Plan.`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under Locations, provide the name of the Location here.\n",
+            ),
+          'accounting_category2?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**Xero:**](https://www.chargebee.com/docs/2.0/xero.html ) If you've categorized your products in Xero, then provide the second category name and option here. Use the format: `: ....` For example, `Region: South`\n* [**QuickBooks:**](https://www.chargebee.com/docs/2.0/quickbooks.html ) If you've categorized your product sales in QuickBooks according to Location, provide the Location name here. Use the following format: `::....` For example: `Location: North America: Canada`\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Locations, provide the location name here. Use the following format `: : ....` For example: `NA:US:CA`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under Dimensions, provide the value of the Dimension here.\n",
+            ),
+          'accounting_category3?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              "Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/2.0/finance-integration-index.html )\n\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) If you've categorized your products in NetSuite under Departments, pass the department name here. Use the following format: `: : ....` For example: `Production: Assembly.`\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you've classified your products in Intacct under multiple Dimensions, provide the value of the second Dimension here.\n",
+            ),
+          'accounting_category4?': type('string')
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .describe(
+              'Used exclusively with the following [accounting integrations](https://www.chargebee.com/docs/1.0/finance-integration-index.html )\n\n* [**NetSuite:**](https://www.chargebee.com/docs/2.0/netsuite.html ) Provide the "Revenue Recognition Rule Id" for the product from NetSuite.\n* [**Intacct:**](https://www.chargebee.com/docs/2.0/intacct.html ) If you have configured "Revenue Recognition Templates" for products in Intacct, provide the template ID for the product.\n',
+            ),
+        }).describe('Parameters for accounting_detail\n'),
+        'tiers?': type({
+          'starting_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe('The lower limit of a range of units for the tier\n'),
+          'ending_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+              ).array(),
+            )
+            .describe('The upper limit of a range of units for the tier\n'),
+          'price?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) =>
+                    /^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                      ctx.mustBe('an int64'),
+                  )
+                  .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0')),
+              ).array(),
+            )
+            .describe(
+              'The per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`\n; the total cost for the item price when the `pricing_model`\nis `stairstep`.\nThe value is in the [minor unit of the currency](/docs/api/getting-started)\n.\n',
+            ),
+          'starting_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the lowest value of quantity in this tier. This is zero for the lowest tier. For all other tiers, it is the same as `ending_unit_in_decimal`\nof the next lower tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'ending_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the highest value of quantity in this tier. This attribute is not applicable for the highest tier. For all other tiers, it must be equal to the `starting_unit_in_decimal`\nof the next higher tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'price_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`.\nWhen the `pricing_model`\nis `stairstep`\n, it is the decimal representation of the total price for the addon. The value is in major units of the currency. Returned when the plan is quantity-based and [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'pricing_type?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'per_unit' | 'flat_fee' | 'package'").describe(
+                'Pricing type for the tier.\n\n* flat_fee -\n  Indicates that the tier pricing is a flat fee, applied to the entire tier regardless of the number of units consumed. For the **stairstep**\n  pricing model, `pricing_type`\n  will be set to `flat_fee`\n  by default. For example, if the flat fee for a tier is $100, the customer pays $100 whether they consume 1 unit or the maximum number of units within that tier.\n* per_unit - Indicates that the tier pricing is based on individual units. Customers are charged a fixed price per unit. For example, if the price per unit is $2 and the customer consumes 150 units, they will be charged $300 (150 × $2).\n* package - Indicates that the tier pricing is based on a package of units. Customers are charged for each block or package of units. For example, if the package size is 100 units and the cost per block is $20, consuming 400 units will result in a charge of $80 (4 × $20).\n',
+              ),
+            ).array(),
+          ),
+          'package_size?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe(
+              'Package size for the tier when pricing type is `package`.\nSpecify the number of units that make up one package. For example, if 1000 API hits are grouped into a single package, set the package size to 1000.\n',
+            ),
+        }).describe('Parameters for tiers\n'),
+        'tax_providers_fields?': type({
+          provider_name: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe('Name of the tax provider currently supported.\n'),
+          field_id: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'Field id of the attribute which tax vendor has provided while getting onboarded with us.\n',
+            ),
+          field_value: type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'),
+                ),
+              ).array(),
+            )
+            .describe('The value of the corresponding tax field.\n'),
+        }).describe('Parameters for tax_providers_fields\n'),
+        '+': 'delete',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/item_prices/:item-price-id/differential_prices',
+    sValidator('param', type({ 'item-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        parent_item_id: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'The id of the plan-item, in relation to which, the differential pricing for the addon or charge is defined. For example, this would be the id of the *Standard*\nor *Enterprise*\nplans-items mentioned in the [examples above](/docs/api/differential_prices)\n.\n',
+          ),
+        'price?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0'))
+          .describe(
+            'The differential price. If the pricing model of the `item_price_id`\nis `tiered`\n, `volume`\n, or `stairstep`\n, pass `tiers`\ninstead of this.\n',
+          ),
+        'price_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'))
+          .describe(
+            'The price of the item when the pricing_model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in decimal and in major units of the currency. Also, this is only applicable when [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+          ),
+        'business_entity_id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'The unique ID of the [business entity](/docs/api/business_entities) for this `differential_price`. This is applicable only when multiple business entities have been created for the site. When provided, the operation will read or write data associated with the specified business entity. If not provided, the resource will be created at the site level, and the business_entity_id will not be included in the API response.\n\n**Note** : An alternative way of passing this parameter is by using a [custom HTTP header](/docs/api/advanced-features) or [query string parameter](/docs/api/advanced-features#mbe-alternative).\n',
+          ),
+        'parent_periods?': type({
+          period_unit: type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'day' | 'week' | 'month' | 'year'").describe(
+                'The unit of time for `period`\n.\n\n* month - A period of 1 calendar month.\n* day - A period of 24 hours.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n',
+              ),
+            ).array(),
+          ),
+          'period?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('unknown')
+                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+                  .to('unknown[]'),
+              ).array(),
+            )
+            .describe(
+              'The billing period of the plan in `period_unit`\ns. For example, a 6 month plan has `period`\nas 6 and `period_unit`\nas `month`.  \n**Note**\nFor a [charge-item price](/docs/api/item_prices),\n\n* When `parent_periods[period_unit]` and `parent_periods[period]` values are **passed** , then the [price](/docs/api/differential_prices/create-a-differential-price#price) is applied to a **specific** billing frequency of the plan-item.\n* When `parent_periods[period_unit]` and `parent_periods[period]` values are **not passed** , then the [price](/docs/api/differential_prices/create-a-differential-price#price) is applied to **all** billing frequencies of the plan-item.\n* When parent_periods\\[period_unit\\] is **passed** (eg. month) and the `parent_periods[period]` value is **not passed** , then the price is applied to all `parent_periods[period_unit]` (eg. monthly) frequencies of the plan-item. Updating or deleting the [price](/docs/api/differential_prices/create-a-differential-price#price) after creation will impact all of its related plan-item frequencies.\n',
+            ),
+        }).describe('Parameters for parent_periods\n'),
+        'tiers?': type({
+          'starting_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe('The lower limit of a range of units for the tier\n'),
+          'ending_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+              ).array(),
+            )
+            .describe('The upper limit of a range of units for the tier\n'),
+          'price?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) =>
+                    /^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                      ctx.mustBe('an int64'),
+                  )
+                  .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0')),
+              ).array(),
+            )
+            .describe(
+              'The per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`\n; the total cost for the item price when the `pricing_model`\nis `stairstep`.\nThe value is in the [minor unit of the currency](/docs/api/currencies)\n.\n',
+            ),
+          'starting_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the lowest value of quantity in this tier. This is zero for the lowest tier. For all other tiers, it is the same as `ending_unit_in_decimal`\nof the next lower tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'ending_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the highest value of quantity in this tier. This attribute is not applicable for the highest tier. For all other tiers, it must be equal to the `starting_unit_in_decimal`\nof the next higher tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'price_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`.\nWhen the `pricing_model`\nis `stairstep`\n, it is the decimal representation of the total price for the addon. The value is in major units of the currency. Returned when the plan is quantity-based and [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'pricing_type?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'per_unit' | 'flat_fee' | 'package'").describe(
+                'Pricing type for the tier.\n\n* package - Indicates that the tier pricing is based on a package of units. Customers are charged for each block or package of units. For example, if the package size is 100 units and the cost per block is $20 consuming 400 units will result in a charge of $80 (4 × $20).\n* flat_fee -\n  Indicates that the tier pricing is a flat fee, applied to the entire tier regardless of the number of units consumed. For the **stairstep**\n  pricing model, `pricing_type`\n  will be set to `flat_fee`\n  by default. For example, if the flat fee for a tier is $100, the customer pays $100 whether they consume 1 unit or the maximum number of units within that tier.\n* per_unit - Indicates that the tier pricing is based on individual units. Customers are charged a fixed price per unit. For example, if the price per unit is $2 and the customer consumes 150 units, they will be charged $300 (150 × $2).\n',
+              ),
+            ).array(),
+          ),
+          'package_size?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe(
+              'Package size for the tier when pricing type is `package`.\nSpecify the number of units that make up one package. For example, if 1000 API hits are grouped into a single package, set the package size to 1000.\n',
+            ),
+        }).describe('Parameters for tiers\n'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,346 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+import { CallbackGameSchema, InlineKeyboardMarkupSchema, MessageEntitySchema } from '../components'
+
+export const editMessageCaptionHandler = new Hono().post(
+  '/editMessageCaption',
+  tbValidator(
+    'json',
+    Type.Object({
+      caption: Type.Optional(
+        Type.String({
+          description: 'New caption of the message, 0-1024 characters after entities parsing',
+        }),
+      ),
+      caption_entities: Type.Optional(
+        Type.Array(MessageEntitySchema, {
+          description:
+            'List of special entities that appear in the caption, which can be specified instead of *parse\\_mode*',
+        }),
+      ),
+      chat_id: Type.Optional(
+        Type.Union([Type.Integer(), Type.String()], {
+          description:
+            'Required if *inline\\_message\\_id* is not specified. Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)',
+        }),
+      ),
+      inline_message_id: Type.Optional(
+        Type.String({
+          description:
+            'Required if *chat\\_id* and *message\\_id* are not specified. Identifier of the inline message',
+        }),
+      ),
+      message_id: Type.Optional(
+        Type.Integer({
+          description:
+            'Required if *inline\\_message\\_id* is not specified. Identifier of the message to edit',
+        }),
+      ),
+      parse_mode: Type.Optional(
+        Type.String({
+          description:
+            'Mode for parsing entities in the message caption. See [formatting options](https://core.telegram.org/bots/api/#formatting-options) for more details.',
+        }),
+      ),
+      reply_markup: Type.Optional(InlineKeyboardMarkupSchema),
+    }),
+  ),
+  tbValidator(
+    'form',
+    Type.Object({
+      caption: Type.Optional(
+        Type.String({
+          description: 'New caption of the message, 0-1024 characters after entities parsing',
+        }),
+      ),
+      caption_entities: Type.Optional(
+        Type.Array(
+          Type.Object(
+            {
+              language: Type.Optional(
+                Type.String({
+                  description:
+                    '*Optional*. For “pre” only, the programming language of the entity text',
+                }),
+              ),
+              length: Codec(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+              )
+                .Decode((value) => Number(value))
+                .Encode((value) => String(value)),
+              offset: Codec(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+              )
+                .Decode((value) => Number(value))
+                .Encode((value) => String(value)),
+              type: Type.Union(
+                [
+                  Type.Literal('mention'),
+                  Type.Literal('hashtag'),
+                  Type.Literal('cashtag'),
+                  Type.Literal('bot_command'),
+                  Type.Literal('url'),
+                  Type.Literal('email'),
+                  Type.Literal('phone_number'),
+                  Type.Literal('bold'),
+                  Type.Literal('italic'),
+                  Type.Literal('underline'),
+                  Type.Literal('strikethrough'),
+                  Type.Literal('code'),
+                  Type.Literal('pre'),
+                  Type.Literal('text_link'),
+                  Type.Literal('text_mention'),
+                ],
+                {
+                  description:
+                    'Type of the entity. Can be “mention” (`@username`), “hashtag” (`#hashtag`), “cashtag” (`$USD`), “bot\\_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone\\_number” (`+1-212-555-0123`), “bold” (**bold text**), “italic” (*italic text*), “underline” (underlined text), “strikethrough” (strikethrough text), “code” (monowidth string), “pre” (monowidth block), “text\\_link” (for clickable text URLs), “text\\_mention” (for users [without usernames](https://telegram.org/blog/edit#new-mentions))',
+                },
+              ),
+              url: Type.Optional(
+                Type.String({
+                  description:
+                    '*Optional*. For “text\\_link” only, url that will be opened after user taps on the text',
+                }),
+              ),
+              user: Type.Optional(
+                Type.Object(
+                  {
+                    can_join_groups: Type.Optional(
+                      Codec(
+                        Type.String({
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                        }),
+                      )
+                        .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                        .Encode((value) => (value ? 'true' : 'false')),
+                    ),
+                    can_read_all_group_messages: Type.Optional(
+                      Codec(
+                        Type.String({
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                        }),
+                      )
+                        .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                        .Encode((value) => (value ? 'true' : 'false')),
+                    ),
+                    first_name: Type.String({ description: "User's or bot's first name" }),
+                    id: Codec(
+                      Type.Refine(
+                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        (value) => Number.isSafeInteger(Number(value)),
+                        () => 'must be a safe integer',
+                      ),
+                    )
+                      .Decode((value) => Number(value))
+                      .Encode((value) => String(value)),
+                    is_bot: Codec(
+                      Type.String({
+                        pattern:
+                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                      }),
+                    )
+                      .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                      .Encode((value) => (value ? 'true' : 'false')),
+                    language_code: Type.Optional(
+                      Type.String({
+                        description:
+                          "*Optional*. [IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) of the user's language",
+                      }),
+                    ),
+                    last_name: Type.Optional(
+                      Type.String({ description: "*Optional*. User's or bot's last name" }),
+                    ),
+                    supports_inline_queries: Type.Optional(
+                      Codec(
+                        Type.String({
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                        }),
+                      )
+                        .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                        .Encode((value) => (value ? 'true' : 'false')),
+                    ),
+                    username: Type.Optional(
+                      Type.String({ description: "*Optional*. User's or bot's username" }),
+                    ),
+                  },
+                  {
+                    description: 'This object represents a Telegram user or bot.',
+                    externalDocs: { url: 'https://core.telegram.org/bots/api/#user' },
+                  },
+                ),
+              ),
+            },
+            {
+              description:
+                'This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.',
+              externalDocs: { url: 'https://core.telegram.org/bots/api/#messageentity' },
+            },
+          ),
+          {
+            description:
+              'List of special entities that appear in the caption, which can be specified instead of *parse\\_mode*',
+          },
+        ),
+      ),
+      chat_id: Type.Optional(
+        Type.Union(
+          [
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+            Type.String(),
+          ],
+          {
+            description:
+              'Required if *inline\\_message\\_id* is not specified. Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)',
+          },
+        ),
+      ),
+      inline_message_id: Type.Optional(
+        Type.String({
+          description:
+            'Required if *chat\\_id* and *message\\_id* are not specified. Identifier of the inline message',
+        }),
+      ),
+      message_id: Type.Optional(
+        Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      ),
+      parse_mode: Type.Optional(
+        Type.String({
+          description:
+            'Mode for parsing entities in the message caption. See [formatting options](https://core.telegram.org/bots/api/#formatting-options) for more details.',
+        }),
+      ),
+      reply_markup: Type.Optional(
+        Type.Object(
+          {
+            inline_keyboard: Type.Array(
+              Type.Array(
+                Type.Object(
+                  {
+                    callback_data: Type.Optional(
+                      Type.String({
+                        description:
+                          '*Optional*. Data to be sent in a [callback query](https://core.telegram.org/bots/api/#callbackquery) to the bot when button is pressed, 1-64 bytes',
+                      }),
+                    ),
+                    callback_game: Type.Optional(CallbackGameSchema),
+                    login_url: Type.Optional(
+                      Type.Object(
+                        {
+                          bot_username: Type.Optional(
+                            Type.String({
+                              description:
+                                "*Optional*. Username of a bot, which will be used for user authorization. See [Setting up a bot](https://core.telegram.org/widgets/login#setting-up-a-bot) for more details. If not specified, the current bot's username will be assumed. The *url*'s domain must be the same as the domain linked with the bot. See [Linking your domain to the bot](https://core.telegram.org/widgets/login#linking-your-domain-to-the-bot) for more details.",
+                            }),
+                          ),
+                          forward_text: Type.Optional(
+                            Type.String({
+                              description:
+                                '*Optional*. New text of the button in forwarded messages.',
+                            }),
+                          ),
+                          request_write_access: Type.Optional(
+                            Codec(
+                              Type.String({
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                              }),
+                            )
+                              .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                              .Encode((value) => (value ? 'true' : 'false')),
+                          ),
+                          url: Type.String({
+                            description:
+                              'An HTTP URL to be opened with user authorization data added to the query string when the button is pressed. If the user refuses to provide authorization data, the original URL without information about the user will be opened. The data added is the same as described in [Receiving authorization data](https://core.telegram.org/widgets/login#receiving-authorization-data).  \n\n**NOTE:** You **must** always check the hash of the received data to verify the authentication and the integrity of the data as described in [Checking authorization](https://core.telegram.org/widgets/login#checking-authorization).',
+                          }),
+                        },
+                        {
+                          description:
+                            'This object represents a parameter of the inline keyboard button used to automatically authorize a user. Serves as a great replacement for the [Telegram Login Widget](https://core.telegram.org/widgets/login) when the user is coming from Telegram. All the user needs to do is tap/click a button and confirm that they want to log in:\n\nTelegram apps support these buttons as of [version 5.7](https://telegram.org/blog/privacy-discussions-web-bots#meet-seamless-web-bots).\n\nSample bot: [@discussbot](https://t.me/discussbot)',
+                          externalDocs: { url: 'https://core.telegram.org/bots/api/#loginurl' },
+                        },
+                      ),
+                    ),
+                    pay: Type.Optional(
+                      Codec(
+                        Type.String({
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+                        }),
+                      )
+                        .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+                        .Encode((value) => (value ? 'true' : 'false')),
+                    ),
+                    switch_inline_query: Type.Optional(
+                      Type.String({
+                        description:
+                          "*Optional*. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot's username and the specified inline query in the input field. Can be empty, in which case just the bot's username will be inserted.  \n\n**Note:** This offers an easy way for users to start using your bot in [inline mode](/bots/inline) when they are currently in a private chat with it. Especially useful when combined with [*switch\\_pm…*](https://core.telegram.org/bots/api/#answerinlinequery) actions – in this case the user will be automatically returned to the chat they switched from, skipping the chat selection screen.",
+                      }),
+                    ),
+                    switch_inline_query_current_chat: Type.Optional(
+                      Type.String({
+                        description:
+                          "*Optional*. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. Can be empty, in which case only the bot's username will be inserted.  \n\nThis offers a quick way for the user to open your bot in inline mode in the same chat – good for selecting something from multiple options.",
+                      }),
+                    ),
+                    text: Type.String({ description: 'Label text on the button' }),
+                    url: Type.Optional(
+                      Type.String({
+                        description:
+                          '*Optional*. HTTP or tg:// url to be opened when button is pressed',
+                      }),
+                    ),
+                  },
+                  {
+                    description:
+                      'This object represents one button of an inline keyboard. You **must** use exactly one of the optional fields.',
+                    externalDocs: {
+                      url: 'https://core.telegram.org/bots/api/#inlinekeyboardbutton',
+                    },
+                  },
+                ),
+              ),
+              {
+                description:
+                  'Array of button rows, each represented by an Array of [InlineKeyboardButton](https://core.telegram.org/bots/api/#inlinekeyboardbutton) objects',
+              },
+            ),
+          },
+          {
+            description:
+              'This object represents an [inline keyboard](https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating) that appears right next to the message it belongs to.',
+            externalDocs: { url: 'https://core.telegram.org/bots/api/#inlinekeyboardmarkup' },
+          },
+        ),
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

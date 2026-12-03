@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AuthorizationErrorExceptionSchema,
+  ConfigurationIdSchema,
+  ConfigurationItemTypeSchema,
+  ConfigurationTagSchema,
+  ConfigurationTagSetSchema,
+  DescribeTagsRequestSchema,
+  DescribeTagsResponseSchema,
+  FilterNameSchema,
+  FilterValueSchema,
+  FilterValuesSchema,
+  HomeRegionNotSetExceptionSchema,
+  IntegerSchema,
+  InvalidParameterExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  ServerInternalErrorExceptionSchema,
+  TagFilterSchema,
+  TagFiltersSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TimeStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsposeidonserviceV20151101DescribetagsModel } from './model'
+
+export const xAmzTargetAwsposeidonserviceV20151101Describetags = new Elysia()
+  .model({
+    AuthorizationErrorException: AuthorizationErrorExceptionSchema,
+    ConfigurationId: ConfigurationIdSchema,
+    ConfigurationItemType: ConfigurationItemTypeSchema,
+    ConfigurationTag: ConfigurationTagSchema,
+    ConfigurationTagSet: ConfigurationTagSetSchema,
+    DescribeTagsRequest: DescribeTagsRequestSchema,
+    DescribeTagsResponse: DescribeTagsResponseSchema,
+    FilterName: FilterNameSchema,
+    FilterValue: FilterValueSchema,
+    FilterValues: FilterValuesSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    Integer: IntegerSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServerInternalErrorException: ServerInternalErrorExceptionSchema,
+    TagFilter: TagFilterSchema,
+    TagFilters: TagFiltersSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    TimeStamp: TimeStampSchema,
+  })
+  .post('/#X-Amz-Target=AWSPoseidonService_V2015_11_01.DescribeTags', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsposeidonserviceV20151101DescribetagsModel.DescribeTagsHeaders,
+    body: 'DescribeTagsRequest',
+    response: {
+      200: 'DescribeTagsResponse',
+      480: 'AuthorizationErrorException',
+      481: 'ResourceNotFoundException',
+      482: 'InvalidParameterException',
+      483: 'InvalidParameterValueException',
+      484: 'ServerInternalErrorException',
+      485: 'HomeRegionNotSetException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Retrieves a list of configuration items that have tags as specified by the key-value pairs, name and value, passed to the optional parameter <code>filters</code>.</p> <p>There are three valid tag filter names:</p> <ul> <li> <p>tagKey</p> </li> <li> <p>tagValue</p> </li> <li> <p>configurationId</p> </li> </ul> <p>Also, all configuration items associated with your user account that have tags can be listed if you call <code>DescribeTags</code> as is without passing any parameters.</p>',
+      operationId: 'DescribeTags',
+    },
+  })

@@ -1,0 +1,366 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  BufferRequestDtoSchema,
+  GroupInfoDtoSchema,
+  IgnoreWaitRequestDtoSchema,
+  JoinGroupRequestDtoSchema,
+  MovePlaylistItemRequestDtoSchema,
+  NewGroupRequestDtoSchema,
+  NextItemRequestDtoSchema,
+  PingRequestDtoSchema,
+  PlayRequestDtoSchema,
+  PreviousItemRequestDtoSchema,
+  QueueRequestDtoSchema,
+  ReadyRequestDtoSchema,
+  RemoveFromPlaylistRequestDtoSchema,
+  SeekRequestDtoSchema,
+  SetPlaylistItemRequestDtoSchema,
+  SetRepeatModeRequestDtoSchema,
+  SetShuffleModeRequestDtoSchema,
+} from '../components'
+
+export const syncPlayHandler = new Hono()
+  .post(
+    '/SyncPlay/Buffering',
+    describeRoute({
+      operationId: 'SyncPlayBuffering',
+      responses: {
+        '204': { description: 'Group state update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Notify SyncPlay group that member is buffering.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', BufferRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Join',
+    describeRoute({
+      operationId: 'SyncPlayJoinGroup',
+      responses: {
+        '204': { description: 'Group join successful.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Join an existing SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', JoinGroupRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Leave',
+    describeRoute({
+      operationId: 'SyncPlayLeaveGroup',
+      responses: {
+        '204': { description: 'Group leave successful.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Leave the joined SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/SyncPlay/List',
+    describeRoute({
+      operationId: 'SyncPlayGetGroups',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(GroupInfoDtoSchema).array()) },
+            'application/json; profile="CamelCase"': {
+              schema: resolver(type(GroupInfoDtoSchema).array()),
+            },
+            'application/json; profile="PascalCase"': {
+              schema: resolver(type(GroupInfoDtoSchema).array()),
+            },
+          },
+          description: 'Groups returned.',
+        },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Gets all SyncPlay groups.',
+      tags: ['SyncPlay'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/MovePlaylistItem',
+    describeRoute({
+      operationId: 'SyncPlayMovePlaylistItem',
+      responses: {
+        '204': { description: 'Queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to move an item in the playlist in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', MovePlaylistItemRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/New',
+    describeRoute({
+      operationId: 'SyncPlayCreateGroup',
+      responses: {
+        '204': { description: 'New group created.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Create a new SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', NewGroupRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/NextItem',
+    describeRoute({
+      operationId: 'SyncPlayNextItem',
+      responses: {
+        '204': { description: 'Next item update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request next item in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', NextItemRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Pause',
+    describeRoute({
+      operationId: 'SyncPlayPause',
+      responses: {
+        '204': { description: 'Pause update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request pause in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Ping',
+    describeRoute({
+      operationId: 'SyncPlayPing',
+      responses: {
+        '204': { description: 'Ping updated.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Update session ping.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', PingRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/PreviousItem',
+    describeRoute({
+      operationId: 'SyncPlayPreviousItem',
+      responses: {
+        '204': { description: 'Previous item update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request previous item in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', PreviousItemRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Queue',
+    describeRoute({
+      operationId: 'SyncPlayQueue',
+      responses: {
+        '204': { description: 'Queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to queue items to the playlist of a SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', QueueRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Ready',
+    describeRoute({
+      operationId: 'SyncPlayReady',
+      responses: {
+        '204': { description: 'Group state update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Notify SyncPlay group that member is ready for playback.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', ReadyRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/RemoveFromPlaylist',
+    describeRoute({
+      operationId: 'SyncPlayRemoveFromPlaylist',
+      responses: {
+        '204': { description: 'Queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to remove items from the playlist in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', RemoveFromPlaylistRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Seek',
+    describeRoute({
+      operationId: 'SyncPlaySeek',
+      responses: {
+        '204': { description: 'Seek update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request seek in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', SeekRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/SetIgnoreWait',
+    describeRoute({
+      operationId: 'SyncPlaySetIgnoreWait',
+      responses: {
+        '204': { description: 'Member state updated.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request SyncPlay group to ignore member during group-wait.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', IgnoreWaitRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/SetNewQueue',
+    describeRoute({
+      operationId: 'SyncPlaySetNewQueue',
+      responses: {
+        '204': { description: 'Queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to set new playlist in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', PlayRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/SetPlaylistItem',
+    describeRoute({
+      operationId: 'SyncPlaySetPlaylistItem',
+      responses: {
+        '204': { description: 'Queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to change playlist item in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', SetPlaylistItemRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/SetRepeatMode',
+    describeRoute({
+      operationId: 'SyncPlaySetRepeatMode',
+      responses: {
+        '204': { description: 'Play queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to set repeat mode in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', SetRepeatModeRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/SetShuffleMode',
+    describeRoute({
+      operationId: 'SyncPlaySetShuffleMode',
+      responses: {
+        '204': { description: 'Play queue update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request to set shuffle mode in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    validator('json', SetShuffleModeRequestDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Stop',
+    describeRoute({
+      operationId: 'SyncPlayStop',
+      responses: {
+        '204': { description: 'Stop update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request stop in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/SyncPlay/Unpause',
+    describeRoute({
+      operationId: 'SyncPlayUnpause',
+      responses: {
+        '204': { description: 'Unpause update sent to all group members.' },
+        '401': { description: 'Unauthorized' },
+        '403': { description: 'Forbidden' },
+      },
+      security: [{ CustomAuthentication: [] }],
+      summary: 'Request unpause in SyncPlay group.',
+      tags: ['SyncPlay'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

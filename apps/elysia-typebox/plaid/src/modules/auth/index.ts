@@ -1,0 +1,92 @@
+import { Elysia } from 'elysia'
+import {
+  APIClientIDSchema,
+  APISecretSchema,
+  AccessTokenSchema,
+  AccountBalanceSchema,
+  AccountBaseSchema,
+  AccountHolderCategorySchema,
+  AccountSubtypeSchema,
+  AccountTypeSchema,
+  AccountVerificationInsightsSchema,
+  AccountVerificationInsightsAccountNumberFormatSchema,
+  AccountVerificationInsightsNetworkStatusSchema,
+  AccountVerificationInsightsPreviousReturnsSchema,
+  AuthGetNumbersSchema,
+  AuthGetRequestSchema,
+  AuthGetRequestOptionsSchema,
+  AuthGetResponseSchema,
+  AuthVerifyNumbersACHSchema,
+  AuthVerifyRequestSchema,
+  AuthVerifyRequestNumbersSchema,
+  AuthVerifyResponseSchema,
+  ItemSchema,
+  ItemAuthMethodSchema,
+  NumbersACHSchema,
+  NumbersBACSSchema,
+  NumbersEFTSchema,
+  NumbersInternationalSchema,
+  PlaidErrorSchema,
+  PlaidErrorTypeSchema,
+  ProductsSchema,
+  RequestIDSchema,
+} from '../../components/schemas'
+import { AuthModel } from './model'
+
+export const auth = new Elysia()
+  .model({
+    APIClientID: APIClientIDSchema,
+    APISecret: APISecretSchema,
+    AccessToken: AccessTokenSchema,
+    AccountBalance: AccountBalanceSchema,
+    AccountBase: AccountBaseSchema,
+    AccountHolderCategory: AccountHolderCategorySchema,
+    AccountSubtype: AccountSubtypeSchema,
+    AccountType: AccountTypeSchema,
+    AccountVerificationInsights: AccountVerificationInsightsSchema,
+    AccountVerificationInsightsAccountNumberFormat:
+      AccountVerificationInsightsAccountNumberFormatSchema,
+    AccountVerificationInsightsNetworkStatus: AccountVerificationInsightsNetworkStatusSchema,
+    AccountVerificationInsightsPreviousReturns: AccountVerificationInsightsPreviousReturnsSchema,
+    AuthGetNumbers: AuthGetNumbersSchema,
+    AuthGetRequest: AuthGetRequestSchema,
+    AuthGetRequestOptions: AuthGetRequestOptionsSchema,
+    AuthGetResponse: AuthGetResponseSchema,
+    AuthVerifyNumbersACH: AuthVerifyNumbersACHSchema,
+    AuthVerifyRequest: AuthVerifyRequestSchema,
+    AuthVerifyRequestNumbers: AuthVerifyRequestNumbersSchema,
+    AuthVerifyResponse: AuthVerifyResponseSchema,
+    Item: ItemSchema,
+    ItemAuthMethod: ItemAuthMethodSchema,
+    NumbersACH: NumbersACHSchema,
+    NumbersBACS: NumbersBACSSchema,
+    NumbersEFT: NumbersEFTSchema,
+    NumbersInternational: NumbersInternationalSchema,
+    PlaidError: PlaidErrorSchema,
+    PlaidErrorType: PlaidErrorTypeSchema,
+    Products: ProductsSchema,
+    RequestID: RequestIDSchema,
+  })
+  .post('/auth/get', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AuthGetRequest',
+    response: { 200: 'AuthGetResponse', default: 'PlaidError' },
+    detail: {
+      tags: ['plaid'],
+      summary: 'Retrieve auth data',
+      description:
+        "The `/auth/get` endpoint returns the bank account and bank identification numbers (such as routing numbers, for US accounts) associated with an Item's checking, savings, and cash management accounts, along with high-level account data and balances when available.\n\nVersioning note: In API version 2017-03-08, the schema of the `numbers` object returned by this endpoint is substantially different. For details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2018-05-22).",
+      operationId: 'authGet',
+      security: [{ clientId: [], secret: [], plaidVersion: [] }, { oauth2: ['auth:read'] }],
+    },
+  })
+  .post('/auth/verify', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AuthVerifyRequest',
+    response: { 200: 'AuthVerifyResponse', default: 'PlaidError' },
+    detail: {
+      tags: ['plaid'],
+      summary: 'Verify auth data',
+      description:
+        "The `/auth/verify` endpoint verifies bank account and routing numbers and (optionally) account owner names against Plaid's database via [Database Auth](https://plaid.com/docs/auth/coverage/database-auth/). It can be used to verify account numbers that were not collected via the Plaid Link flow.\n\nThis endpoint is currently in Early Availability; contact sales or your Plaid account manager to request access.",
+      operationId: 'authVerify',
+    },
+  })

@@ -1,0 +1,205 @@
+import { type } from 'arktype'
+
+export const DirectionSchema = type("'LTR' | 'RTL'").describe('Writing direction of the text')
+
+export type DirectionSchema = typeof DirectionSchema.infer
+
+export const Sha1Schema = type('string')
+  .and(/^[0-9a-f]{40}$/)
+  .describe('SHA-1 checksum of a JSON file, as 40 lowercase hexadecimal characters')
+
+export type Sha1Schema = typeof Sha1Schema.infer
+
+export const Sha1FileSchema = type('string')
+  .and(/^[0-9a-f]{40}\s*$/)
+  .describe(
+    'The content of a .sha file: the SHA-1 checksum of the JSON file with the same name, as 40 lowercase hexadecimal characters followed by a newline',
+  )
+
+export type Sha1FileSchema = typeof Sha1FileSchema.infer
+
+export const TabSeparatedIndexSchema = type('string').describe(
+  'The content of a .txt index file: a header line starting with # that names the columns, then one tab-separated line per file',
+)
+
+export type TabSeparatedIndexSchema = typeof TabSeparatedIndexSchema.infer
+
+export const VerseSchema = type({
+  chapter: type('number.integer >= 1').describe('Chapter number'),
+  verse: type('number.integer >= 1').describe('Verse number'),
+  name: type('string').describe('Name of the verse, as book name, chapter and verse'),
+  text: type('string').describe('Text of the verse'),
+}).describe('One verse')
+
+export type VerseSchema = typeof VerseSchema.infer
+
+export const BookChapterSchema = type({
+  chapter: type('number.integer >= 1').describe('Chapter number'),
+  name: type('string').describe('Name of the chapter, as book name and chapter'),
+  verses: type(VerseSchema).array().describe('Verses of the chapter'),
+}).describe('One chapter with its verses')
+
+export type BookChapterSchema = typeof BookChapterSchema.infer
+
+export const TranslationBookSchema = type({
+  nr: type('number.integer >= 1').describe('Book number'),
+  name: type('string').describe('Name of the book in the translation'),
+  chapters: type(BookChapterSchema).array().describe('Chapters of the book'),
+}).describe('One book with its chapters')
+
+export type TranslationBookSchema = typeof TranslationBookSchema.infer
+
+export const TranslationSchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  description: type('string').describe('Description of the translation from the source module'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  books: type(TranslationBookSchema).array().describe('Books of the translation'),
+  distribution_lcsh: type('string').describe(
+    'Library of Congress subject heading of the source module',
+  ),
+  distribution_version: type('string').describe('Version of the source module'),
+  distribution_version_date: type('string').describe('Date of the source module version'),
+  distribution_abbreviation: type('string').describe('Abbreviation of the source module'),
+  distribution_about: type('string').describe('About text of the source module'),
+  distribution_license: type('string').describe('Distribution license of the source module text'),
+  distribution_sourcetype: type('string').describe('Markup type of the source module text'),
+  distribution_source: type('string').describe('Origin of the source module text'),
+  distribution_versification: type('string').describe('Versification of the source module'),
+  distribution_history: type({ '[string]': 'string' }).describe(
+    'Change history of the source module, keyed by history entry',
+  ),
+}).describe('A complete translation file')
+
+export type TranslationSchema = typeof TranslationSchema.infer
+
+export const TranslationSummarySchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  description: type('string').describe('Description of the translation from the source module'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  distribution_lcsh: type('string').describe(
+    'Library of Congress subject heading of the source module',
+  ),
+  distribution_version: type('string').describe('Version of the source module'),
+  distribution_version_date: type('string').describe('Date of the source module version'),
+  distribution_abbreviation: type('string').describe('Abbreviation of the source module'),
+  distribution_about: type('string').describe('About text of the source module'),
+  distribution_license: type('string').describe('Distribution license of the source module text'),
+  distribution_sourcetype: type('string').describe('Markup type of the source module text'),
+  distribution_source: type('string').describe('Origin of the source module text'),
+  distribution_versification: type('string').describe('Versification of the source module'),
+  distribution_history: type({ '[string]': 'string' }).describe(
+    'Change history of the source module, keyed by history entry',
+  ),
+  url: type('string.url').describe('Address of the translation file'),
+  sha: Sha1Schema.describe('SHA-1 checksum of the translation file'),
+}).describe('A translation as listed in translations.json (the translation file without its books)')
+
+export type TranslationSummarySchema = typeof TranslationSummarySchema.infer
+
+export const TranslationIndexSchema = type({ '[string]': TranslationSummarySchema })
+  .narrow((data) => Object.keys(data).every((key) => new RegExp('^[a-z0-9]+$').test(key)))
+  .describe('Every translation in the tree, keyed by abbreviation')
+
+export type TranslationIndexSchema = typeof TranslationIndexSchema.infer
+
+export const BookSchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  nr: type('number.integer >= 1').describe('Book number'),
+  name: type('string').describe('Name of the book in the translation'),
+  chapters: type(BookChapterSchema).array().describe('Chapters of the book'),
+}).describe('A complete book file')
+
+export type BookSchema = typeof BookSchema.infer
+
+export const BookSummarySchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  nr: type('number.integer >= 1').describe('Book number'),
+  name: type('string').describe('Name of the book in the translation'),
+  url: type('string.url').describe('Address of the book file'),
+  sha: Sha1Schema.describe('SHA-1 checksum of the book file'),
+}).describe('A book as listed in books.json (the book file without its chapters)')
+
+export type BookSummarySchema = typeof BookSummarySchema.infer
+
+export const BookIndexSchema = type({ '[string]': BookSummarySchema })
+  .narrow((data) => Object.keys(data).every((key) => new RegExp('^[0-9]+$').test(key)))
+  .describe('Every book of a translation, keyed by book number')
+
+export type BookIndexSchema = typeof BookIndexSchema.infer
+
+export const ChapterSchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  book_nr: type('number.integer >= 1').describe('Book number'),
+  book_name: type('string').describe('Name of the book in the translation'),
+  chapter: type('number.integer >= 1').describe('Chapter number'),
+  name: type('string').describe('Name of the chapter, as book name and chapter'),
+  verses: type(VerseSchema).array().describe('Verses of the chapter'),
+}).describe('A complete chapter file')
+
+export type ChapterSchema = typeof ChapterSchema.infer
+
+export const ChapterSummarySchema = type({
+  translation: type('string').describe('Name of the translation'),
+  abbreviation: type('string')
+    .and(/^[a-z0-9]+$/)
+    .describe('Abbreviation of the translation, used as its file and folder name'),
+  lang: type('string').describe('Language code of the translation'),
+  language: type('string').describe('Name of the language in English'),
+  direction: DirectionSchema,
+  encoding: type('string').describe('Character encoding of the source module'),
+  book_nr: type('number.integer >= 1').describe('Book number'),
+  book_name: type('string').describe('Name of the book in the translation'),
+  chapter: type('number.integer >= 1').describe('Chapter number'),
+  name: type('string').describe('Name of the chapter, as book name and chapter'),
+  url: type('string.url').describe('Address of the chapter file'),
+  sha: Sha1Schema.describe('SHA-1 checksum of the chapter file'),
+}).describe('A chapter as listed in chapters.json (the chapter file without its verses)')
+
+export type ChapterSummarySchema = typeof ChapterSummarySchema.infer
+
+export const ChapterIndexSchema = type({ '[string]': ChapterSummarySchema })
+  .narrow((data) => Object.keys(data).every((key) => new RegExp('^[0-9]+$').test(key)))
+  .describe('Every chapter of a book, keyed by chapter number')
+
+export type ChapterIndexSchema = typeof ChapterIndexSchema.infer
+
+export const ChecksumIndexSchema = type({ '[string]': Sha1Schema })
+  .narrow((data) => Object.keys(data).every((key) => new RegExp('^[a-z0-9]+$').test(key)))
+  .describe(
+    'The SHA-1 checksum of every JSON file at this level, keyed by file name without extension',
+  )
+
+export type ChecksumIndexSchema = typeof ChecksumIndexSchema.infer

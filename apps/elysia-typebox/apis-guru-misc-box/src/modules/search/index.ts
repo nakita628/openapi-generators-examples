@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  ClientErrorSchema,
+  FileSchema,
+  FileBaseSchema,
+  FileMiniSchema,
+  FileVersionBaseSchema,
+  FileVersionMiniSchema,
+  FolderSchema,
+  FolderBaseSchema,
+  FolderMiniSchema,
+  ItemsSchema,
+  MetadataFieldFilterDateRangeSchema,
+  MetadataFieldFilterFloatSchema,
+  MetadataFieldFilterFloatRangeSchema,
+  MetadataFieldFilterMultiSelectSchema,
+  MetadataFieldFilterStringSchema,
+  MetadataFilterSchema,
+  SearchResultWithSharedLinkSchema,
+  SearchResultsSchema,
+  SearchResultsWithSharedLinksSchema,
+  UserBaseSchema,
+  UserMiniSchema,
+  WebLinkSchema,
+  WebLinkBaseSchema,
+  WebLinkMiniSchema,
+} from '../../components/schemas'
+import { SearchModel } from './model'
+
+export const search = new Elysia()
+  .model({
+    ClientError: ClientErrorSchema,
+    File: FileSchema,
+    FileBase: FileBaseSchema,
+    FileMini: FileMiniSchema,
+    FileVersionBase: FileVersionBaseSchema,
+    FileVersionMini: FileVersionMiniSchema,
+    Folder: FolderSchema,
+    FolderBase: FolderBaseSchema,
+    FolderMini: FolderMiniSchema,
+    Items: ItemsSchema,
+    MetadataFieldFilterDateRange: MetadataFieldFilterDateRangeSchema,
+    MetadataFieldFilterFloat: MetadataFieldFilterFloatSchema,
+    MetadataFieldFilterFloatRange: MetadataFieldFilterFloatRangeSchema,
+    MetadataFieldFilterMultiSelect: MetadataFieldFilterMultiSelectSchema,
+    MetadataFieldFilterString: MetadataFieldFilterStringSchema,
+    MetadataFilter: MetadataFilterSchema,
+    SearchResultWithSharedLink: SearchResultWithSharedLinkSchema,
+    SearchResults: SearchResultsSchema,
+    SearchResultsWithSharedLinks: SearchResultsWithSharedLinksSchema,
+    UserBase: UserBaseSchema,
+    UserMini: UserMiniSchema,
+    WebLink: WebLinkSchema,
+    WebLinkBase: WebLinkBaseSchema,
+    WebLinkMini: WebLinkMiniSchema,
+  })
+  .get('/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.get_searchQuery,
+    response: {
+      200: SearchModel.get_searchResponse200,
+      400: 'ClientError',
+      403: 'ClientError',
+      404: 'ClientError',
+      default: 'ClientError',
+    },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search for content',
+      description:
+        'Searches for files, folders, web links, and shared files across the\nusers content or across the entire enterprise.',
+      operationId: 'get_search',
+    },
+  })

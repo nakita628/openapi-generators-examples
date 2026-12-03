@@ -1,0 +1,1228 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  AlertAuditReportFileInfoSchema,
+  AlertSettingsSchema,
+  DeleteRangeInfoSchema,
+  DutyAuditReportFileInfoSchema,
+  ErrorResponseContentSchema,
+  EventSourceEndpointInfoSchema,
+  InvitedUserInfoSchema,
+  ScheduleInfoSchema,
+  TeamDutySummaryInfoSchema,
+  TeamInfoSchema,
+  TeamProfileSchema,
+  TeamSetupProgressSchema,
+  UserInfoSchema,
+  UserInvitationInfoSchema,
+  UserInvitationResultSchema,
+  UserMembershipSchema,
+  UsersInvitationSchema,
+} from '../components'
+
+export const teamsHandler = new Hono()
+  .get(
+    '/teams',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(TeamInfoSchema).array()) },
+            'text/json': { schema: resolver(type(TeamInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(TeamInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Get infos of all teams.',
+      tags: ['Teams'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(TeamInfoSchema) },
+            'text/json': { schema: resolver(TeamInfoSchema) },
+            'text/plain': { schema: resolver(TeamInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Gets infos of a specific team.',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/alertReports',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(AlertAuditReportFileInfoSchema).array()) },
+            'text/json': { schema: resolver(type(AlertAuditReportFileInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(AlertAuditReportFileInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Get information about downloadable alert reports',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/alertReports/:fileName',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type('File')) },
+            'text/json': { schema: resolver(type('File')) },
+            'text/plain': { schema: resolver(type('File')) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Returns Alert Report',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string', fileName: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/alertSettings',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(AlertSettingsSchema) },
+            'text/json': { schema: resolver(AlertSettingsSchema) },
+            'text/plain': { schema: resolver(AlertSettingsSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Gets alert settings of a specific team.',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/alertSettings',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(AlertSettingsSchema) },
+            'text/json': { schema: resolver(AlertSettingsSchema) },
+            'text/plain': { schema: resolver(AlertSettingsSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Sets alert settings of a specific team.',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', AlertSettingsSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/dutyReports',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(DutyAuditReportFileInfoSchema).array()) },
+            'text/json': { schema: resolver(type(DutyAuditReportFileInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(DutyAuditReportFileInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Get Information about downloadable reports',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/dutyReports/:fileName',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type('File')) },
+            'text/json': { schema: resolver(type('File')) },
+            'text/plain': { schema: resolver(type('File')) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Download duty report with a specific fileName',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string', fileName: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/dutysummary',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(TeamDutySummaryInfoSchema) },
+            'text/json': { schema: resolver(TeamDutySummaryInfoSchema) },
+            'text/plain': { schema: resolver(TeamDutySummaryInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Get duty assistant info for a team',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator(
+      'query',
+      type({
+        'lastTwoDuties?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/eventSources',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(EventSourceEndpointInfoSchema).array()) },
+            'text/json': { schema: resolver(type(EventSourceEndpointInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(EventSourceEndpointInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Gets event sources of a specific team.',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/memberships',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(InvitedUserInfoSchema).array()) },
+            'text/json': { schema: resolver(type(InvitedUserInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(InvitedUserInfoSchema).array()) },
+          },
+          description: 'User invitations are returned.',
+        },
+        '204': { description: 'Request was canceled.' },
+        '400': {
+          description:
+            'Required parameters or authentifaction info could not be found in the request/claims.',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: "You're not allowed to request the access all required entities.",
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Required entities could not be found in the database.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Get all invites of a team.',
+      tags: ['TeamsMemberships'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/memberships',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(UserInvitationResultSchema).array()) },
+            'text/json': { schema: resolver(type(UserInvitationResultSchema).array()) },
+            'text/plain': { schema: resolver(type(UserInvitationResultSchema).array()) },
+          },
+          description: 'User invitation results are returned.',
+        },
+        '204': { description: 'Request was canceled.' },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description:
+            'Required parameters or authentifaction info could not be found in the request/claims.',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: "You're not allowed to request the access all required entities.",
+        },
+        '404': { description: 'Required entities could not be found in the database.' },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Invite users to a team',
+      tags: ['TeamsMemberships'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', UsersInvitationSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/memberships/resendInviteMail',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type('string')) },
+            'text/json': { schema: resolver(type('string')) },
+            'text/plain': { schema: resolver(type('string')) },
+          },
+          description: 'Success',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Sends invite email again if an invite exists',
+      tags: ['TeamsMemberships'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', UserInvitationInfoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/teams/:teamId/memberships/:userId',
+    describeRoute({
+      description:
+        "Updates the user's team membership. You can move the user to another team within the subscription\r\nand/or change the user's role.",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(UserInfoSchema) },
+            'text/json': { schema: resolver(UserInfoSchema) },
+            'text/plain': { schema: resolver(UserInfoSchema) },
+          },
+          description: 'User was successfully updated.',
+        },
+        '204': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Request was canceled.',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description:
+            'Required parameters or authentifaction info could not be found in the request/claims.',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: "You're not allowed to request the access all required entities.",
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Required entities could not be found in the database.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: "Update user's team membership.",
+      tags: ['TeamsMemberships'],
+    }),
+    validator('param', type({ teamId: 'string', userId: 'string' })),
+    validator('query', type({ 'requesterUserId?': 'string' })),
+    validator('json', UserMembershipSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/teams/:teamId/memberships/:userId',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type('string')) },
+            'text/json': { schema: resolver(type('string')) },
+            'text/plain': { schema: resolver(type('string')) },
+          },
+          description: 'Success message',
+        },
+        '204': { description: 'Request was canceled.' },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description:
+            'Required parameters or authentifaction info could not be found in the request/claims.',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: "You're not allowed to request the access all required entities.",
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Required entities could not be found in the database.',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary:
+        'Removes a user or invitation from a team, and may delete the user if he is not in any team.',
+      tags: ['TeamsMemberships'],
+    }),
+    validator('param', type({ teamId: 'string', userId: 'string' })),
+    validator('query', type({ 'requesterUserId?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/teams/:teamId/profile',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(TeamInfoSchema) },
+            'text/json': { schema: resolver(TeamInfoSchema) },
+            'text/plain': { schema: resolver(TeamInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '401': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Unauthorized',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Updates team profile of a team',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', TeamProfileSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/schedules',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(ScheduleInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Returns information about all duties that belong to the team.',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator(
+      'query',
+      type({
+        'UserId?': 'string',
+        'MinDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'Limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/schedules',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ScheduleInfoSchema) },
+            'text/json': { schema: resolver(ScheduleInfoSchema) },
+            'text/plain': { schema: resolver(ScheduleInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '409': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Conflict',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Create/Update given duty schedule.',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', ScheduleInfoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/schedules/deleteRange',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(ScheduleInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '409': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Conflict',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Delete duty schedules in range',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator('json', DeleteRangeInfoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/:teamId/schedules/multiple',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/json': { schema: resolver(type(ScheduleInfoSchema).array()) },
+            'text/plain': { schema: resolver(type(ScheduleInfoSchema).array()) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '409': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Conflict',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Save multiple schedules. It is possible to override existing schedules if you wish',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    validator(
+      'query',
+      type({
+        'overrideExisting?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    validator('json', type(ScheduleInfoSchema).array()),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/teams/:teamId/schedules/:dutyId',
+    describeRoute({
+      responses: {
+        '204': { description: 'Success' },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Delete a specific duty.',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string', dutyId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/schedules/:scheduleId',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ScheduleInfoSchema) },
+            'text/json': { schema: resolver(ScheduleInfoSchema) },
+            'text/plain': { schema: resolver(ScheduleInfoSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Returns information of the duty schedule with the specified Id.',
+      tags: ['Duties'],
+    }),
+    validator('param', type({ teamId: 'string', scheduleId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teams/:teamId/setupProgress',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(TeamSetupProgressSchema) },
+            'text/json': { schema: resolver(TeamSetupProgressSchema) },
+            'text/plain': { schema: resolver(TeamSetupProgressSchema) },
+          },
+          description: 'Success',
+        },
+        '400': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Bad Request',
+        },
+        '403': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Forbidden',
+        },
+        '404': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Not Found',
+        },
+        '500': {
+          content: {
+            'application/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/json': { schema: resolver(ErrorResponseContentSchema) },
+            'text/plain': { schema: resolver(ErrorResponseContentSchema) },
+          },
+          description: 'Server Error',
+        },
+      },
+      summary: 'Gets setup progress of a specific team.',
+      tags: ['Teams'],
+    }),
+    validator('param', type({ teamId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,4 @@
+import { GoogleCloudPrivatecatalogproducerV1beta1VersionSchema } from './schemas'
+
+export const GoogleCloudPrivatecatalogproducerV1beta1VersionRequestBodySchema =
+  GoogleCloudPrivatecatalogproducerV1beta1VersionSchema

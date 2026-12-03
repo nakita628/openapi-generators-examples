@@ -1,0 +1,73 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { StringSchema } from '../components'
+
+export const actionDescribeEngineDefaultClusterParametersHandler = new Hono()
+  .get(
+    '/#Action=DescribeEngineDefaultClusterParameters',
+    sValidator(
+      'query',
+      type({
+        DBParameterGroupFamily: 'string',
+        'Filters?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            type(
+              type({
+                Name: type(StringSchema).and(
+                  type('unknown').describe('This parameter is not currently supported.'),
+                ),
+                Values: type(
+                  type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(type(StringSchema).and('unknown')).array(),
+                  ),
+                ).and(type('unknown').describe('This parameter is not currently supported.')),
+              }).describe('This type is not currently supported.'),
+            ).and('unknown'),
+          ).array(),
+        ),
+        'MaxRecords?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'Marker?': 'string',
+        Action: "'DescribeEngineDefaultClusterParameters'",
+        Version: "'2014-10-31'",
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DescribeEngineDefaultClusterParameters',
+    sValidator(
+      'query',
+      type({ Action: "'DescribeEngineDefaultClusterParameters'", Version: "'2014-10-31'" }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

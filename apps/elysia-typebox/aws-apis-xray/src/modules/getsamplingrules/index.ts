@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeMapSchema,
+  AttributeValueSchema,
+  FixedRateSchema,
+  GetSamplingRulesResultSchema,
+  HTTPMethodSchema,
+  HostSchema,
+  InvalidRequestExceptionSchema,
+  PrioritySchema,
+  ReservoirSizeSchema,
+  ResourceARNSchema,
+  RuleNameSchema,
+  SamplingRuleSchema,
+  SamplingRuleRecordSchema,
+  SamplingRuleRecordListSchema,
+  ServiceNameSchema,
+  ServiceTypeSchema,
+  StringSchema,
+  ThrottledExceptionSchema,
+  TimestampSchema,
+  URLPathSchema,
+  VersionSchema,
+} from '../../components/schemas'
+import { GetsamplingrulesModel } from './model'
+
+export const getsamplingrules = new Elysia()
+  .model({
+    AttributeMap: AttributeMapSchema,
+    AttributeValue: AttributeValueSchema,
+    FixedRate: FixedRateSchema,
+    GetSamplingRulesResult: GetSamplingRulesResultSchema,
+    HTTPMethod: HTTPMethodSchema,
+    Host: HostSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    Priority: PrioritySchema,
+    ReservoirSize: ReservoirSizeSchema,
+    ResourceARN: ResourceARNSchema,
+    RuleName: RuleNameSchema,
+    SamplingRule: SamplingRuleSchema,
+    SamplingRuleRecord: SamplingRuleRecordSchema,
+    SamplingRuleRecordList: SamplingRuleRecordListSchema,
+    ServiceName: ServiceNameSchema,
+    ServiceType: ServiceTypeSchema,
+    String: StringSchema,
+    ThrottledException: ThrottledExceptionSchema,
+    Timestamp: TimestampSchema,
+    URLPath: URLPathSchema,
+    Version: VersionSchema,
+  })
+  .post('/GetSamplingRules', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: GetsamplingrulesModel.GetSamplingRulesQuery,
+    headers: GetsamplingrulesModel.GetSamplingRulesHeaders,
+    body: GetsamplingrulesModel.GetSamplingRulesBody,
+    response: {
+      200: 'GetSamplingRulesResult',
+      480: 'InvalidRequestException',
+      481: 'ThrottledException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves all sampling rules.',
+      operationId: 'GetSamplingRules',
+    },
+  })

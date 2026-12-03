@@ -1,0 +1,76 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  GetRelationalDatabaseSnapshotRequestSchema,
+  GetRelationalDatabaseSnapshotResultSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationFailureExceptionSchema,
+  RegionNameSchema,
+  RelationalDatabaseSnapshotSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  UnauthenticatedExceptionSchema,
+  IntegerSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128GetrelationaldatabasesnapshotModel } from './model'
+
+export const xAmzTargetLightsail20161128Getrelationaldatabasesnapshot = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    GetRelationalDatabaseSnapshotRequest: GetRelationalDatabaseSnapshotRequestSchema,
+    GetRelationalDatabaseSnapshotResult: GetRelationalDatabaseSnapshotResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    RegionName: RegionNameSchema,
+    RelationalDatabaseSnapshot: RelationalDatabaseSnapshotSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Integer: IntegerSchema,
+    String: StringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Lightsail_20161128.GetRelationalDatabaseSnapshot',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetLightsail20161128GetrelationaldatabasesnapshotModel.GetRelationalDatabaseSnapshotHeaders,
+      body: 'GetRelationalDatabaseSnapshotRequest',
+      response: {
+        200: 'GetRelationalDatabaseSnapshotResult',
+        480: 'ServiceException',
+        481: 'InvalidInputException',
+        482: 'NotFoundException',
+        483: 'OperationFailureException',
+        484: 'AccessDeniedException',
+        485: 'AccountSetupInProgressException',
+        486: 'UnauthenticatedException',
+      },
+      detail: {
+        tags: [],
+        description: 'Returns information about a specific database snapshot in Amazon Lightsail.',
+        operationId: 'GetRelationalDatabaseSnapshot',
+      },
+    },
+  )

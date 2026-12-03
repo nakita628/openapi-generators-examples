@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  BatchDetectTargetedSentimentItemResultSchema,
+  BatchDetectTargetedSentimentRequestSchema,
+  BatchDetectTargetedSentimentResponseSchema,
+  BatchItemErrorSchema,
+  BatchItemErrorListSchema,
+  BatchSizeLimitExceededExceptionSchema,
+  CustomerInputStringSchema,
+  CustomerInputStringListSchema,
+  FloatSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LanguageCodeSchema,
+  ListOfDescriptiveMentionIndicesSchema,
+  ListOfDetectTargetedSentimentResultSchema,
+  ListOfMentionsSchema,
+  ListOfTargetedSentimentEntitiesSchema,
+  MentionSentimentSchema,
+  SentimentScoreSchema,
+  SentimentTypeSchema,
+  StringSchema,
+  TargetedSentimentEntitySchema,
+  TargetedSentimentEntityTypeSchema,
+  TargetedSentimentMentionSchema,
+  TextSizeLimitExceededExceptionSchema,
+  UnsupportedLanguageExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehend20171127BatchdetecttargetedsentimentModel } from './model'
+
+export const xAmzTargetComprehend20171127Batchdetecttargetedsentiment = new Elysia()
+  .model({
+    BatchDetectTargetedSentimentItemResult: BatchDetectTargetedSentimentItemResultSchema,
+    BatchDetectTargetedSentimentRequest: BatchDetectTargetedSentimentRequestSchema,
+    BatchDetectTargetedSentimentResponse: BatchDetectTargetedSentimentResponseSchema,
+    BatchItemError: BatchItemErrorSchema,
+    BatchItemErrorList: BatchItemErrorListSchema,
+    BatchSizeLimitExceededException: BatchSizeLimitExceededExceptionSchema,
+    CustomerInputString: CustomerInputStringSchema,
+    CustomerInputStringList: CustomerInputStringListSchema,
+    Float: FloatSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LanguageCode: LanguageCodeSchema,
+    ListOfDescriptiveMentionIndices: ListOfDescriptiveMentionIndicesSchema,
+    ListOfDetectTargetedSentimentResult: ListOfDetectTargetedSentimentResultSchema,
+    ListOfMentions: ListOfMentionsSchema,
+    ListOfTargetedSentimentEntities: ListOfTargetedSentimentEntitiesSchema,
+    MentionSentiment: MentionSentimentSchema,
+    SentimentScore: SentimentScoreSchema,
+    SentimentType: SentimentTypeSchema,
+    String: StringSchema,
+    TargetedSentimentEntity: TargetedSentimentEntitySchema,
+    TargetedSentimentEntityType: TargetedSentimentEntityTypeSchema,
+    TargetedSentimentMention: TargetedSentimentMentionSchema,
+    TextSizeLimitExceededException: TextSizeLimitExceededExceptionSchema,
+    UnsupportedLanguageException: UnsupportedLanguageExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Comprehend_20171127.BatchDetectTargetedSentiment',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetComprehend20171127BatchdetecttargetedsentimentModel.BatchDetectTargetedSentimentHeaders,
+      body: 'BatchDetectTargetedSentimentRequest',
+      response: {
+        200: 'BatchDetectTargetedSentimentResponse',
+        480: 'InvalidRequestException',
+        481: 'TextSizeLimitExceededException',
+        482: 'UnsupportedLanguageException',
+        483: 'BatchSizeLimitExceededException',
+        484: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents.</p> <p>For more information about targeted sentiment, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html">Targeted sentiment</a>.</p>',
+        operationId: 'BatchDetectTargetedSentiment',
+      },
+    },
+  )

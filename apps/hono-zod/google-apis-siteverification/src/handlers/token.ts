@@ -1,0 +1,22 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { SiteVerificationWebResourceGettokenRequestSchema } from '../components'
+
+export const tokenHandler = new Hono().post(
+  '/token',
+  sValidator(
+    'query',
+    z.object({
+      alt: z.literal('json').exactOptional(),
+      fields: z.string().exactOptional(),
+      key: z.string().exactOptional(),
+      oauth_token: z.string().exactOptional(),
+      prettyPrint: z.stringbool().exactOptional(),
+      quotaUser: z.string().exactOptional(),
+      userIp: z.string().exactOptional(),
+    }),
+  ),
+  sValidator('json', SiteVerificationWebResourceGettokenRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

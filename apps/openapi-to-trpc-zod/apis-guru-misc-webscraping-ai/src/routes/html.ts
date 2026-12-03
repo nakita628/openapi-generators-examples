@@ -1,0 +1,28 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const htmlRouter = t.router({
+  getHtml: t.procedure
+    .input(
+      z.object({
+        url: z.string(),
+        headers: z.record(z.string(), z.string()).exactOptional(),
+        timeout: z.int().min(1).max(30000).default(10000).exactOptional(),
+        js: z.boolean().default(true).exactOptional(),
+        js_timeout: z.int().min(1).max(20000).default(2000).exactOptional(),
+        proxy: z.enum(['datacenter', 'residential']).default('datacenter').exactOptional(),
+        country: z
+          .enum(['us', 'gb', 'de', 'it', 'fr', 'ca', 'es', 'ru', 'jp', 'kr'])
+          .default('us')
+          .exactOptional(),
+        device: z.enum(['desktop', 'mobile', 'tablet']).default('desktop').exactOptional(),
+        error_on_404: z.boolean().default(false).exactOptional(),
+        error_on_redirect: z.boolean().default(false).exactOptional(),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

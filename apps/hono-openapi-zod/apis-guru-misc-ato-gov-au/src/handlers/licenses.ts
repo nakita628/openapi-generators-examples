@@ -1,0 +1,30 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { LicenseSchema, NotFoundResponse, UnauthenticatedResponse } from '../components'
+
+export const licensesHandler = new Hono().get(
+  '/licenses',
+  describeRoute({
+    description: 'Retrieve a list of licenses\n',
+    responses: {
+      '200': {
+        description: 'A list of licenses was retrieved successfully',
+        headers: {
+          Link: {
+            description:
+              'Information about pagination is provided in the [Link](https://tools.ietf.org/html/rfc5988#page-6) header.\nFor example:\n\n    Link: <https://api.abr.ato.gov.au/individuals?page=2>; rel="next",\n          <https://api.abr.ato.gov.au/individuals?page=34>; rel="last"\n\n`rel="next"` states that the next page is `page=2`. This makes sense, since by default, all paginated queries start at page `1`. `rel="last"` provides some more information, stating that the last page of results is on `page 34`. Accordingly, we have 33 more pages of information that we can consume.\n',
+            schema: { type: 'string' },
+          },
+        },
+        content: { 'application/json': { schema: resolver(z.array(LicenseSchema)) } },
+      },
+      '401': UnauthenticatedResponse,
+      '404': NotFoundResponse,
+    },
+    summary: 'Retrieve a list of licenses',
+    tags: ['Licenses'],
+  }),
+  validator('header', z.object({ apikey: z.string() })),
+  (c) => { throw new Error('Not implemented') },
+)

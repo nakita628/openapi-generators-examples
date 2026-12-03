@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// AdGuard Home 1.0.0, official OpenAPI spec:
+// https://github.com/AdguardTeam/AdGuardHome/blob/ab8364d022eda9e07eaa4b32fbacd418aab3207a/openapi/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/openapi/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })

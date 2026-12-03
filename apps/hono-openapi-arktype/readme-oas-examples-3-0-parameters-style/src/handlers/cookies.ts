@@ -1,0 +1,26 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { type } from 'arktype'
+
+export const cookiesHandler = new Hono().get(
+  '/cookies',
+  describeRoute({
+    operationId: 'cookies_standard',
+    summary: 'Standard (no style)',
+    description:
+      'Support and handling of cookie parameters without `style` serialization.\n\n📚 OpenAPI specification references:\n\n* [3.0.3 Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.3.md#parameter-object)\n\n> Please note that due to browser security restrictions surrounding cookies, cookies only will be sent if the API server URL is the same as where this guide is being served from.',
+    tags: ['Cookie'],
+    responses: { '200': { description: 'OK' } },
+  }),
+  validator(
+    'cookie',
+    type({
+      'primitive?': 'string',
+      'array?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'object?': type({ 'name?': 'string', 'description?': 'string' }),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

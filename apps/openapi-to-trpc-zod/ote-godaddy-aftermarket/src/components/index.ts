@@ -1,0 +1,105 @@
+import * as z from 'zod'
+
+export const AftermarketListingActionSchema = z.object({
+  listingActionId: z.int().meta({ description: 'Action Id' }),
+})
+
+export type AftermarketListingActionSchema = z.infer<typeof AftermarketListingActionSchema>
+
+export const AftermarketListingExpiryCreateSchema = z.object({
+  domain: z.string().meta({ description: 'Domain name' }),
+  expiresAt: z.string().meta({ description: 'Date when the domain expires' }),
+  losingRegistrarId: z
+    .int()
+    .min(1)
+    .default(1)
+    .meta({ description: 'Losing registrar id for the domain' }),
+  pageViewsMonthly: z
+    .int()
+    .meta({ description: 'Monthly traffic page view for the domain' })
+    .exactOptional(),
+  revenueMonthly: z
+    .int()
+    .meta({ description: 'Monthly parking revenue (in USD micro unit) for the domain' })
+    .exactOptional(),
+})
+
+export type AftermarketListingExpiryCreateSchema = z.infer<
+  typeof AftermarketListingExpiryCreateSchema
+>
+
+export const ErrorFieldSchema = z.object({
+  code: z
+    .string()
+    .meta({
+      description:
+        'Short identifier for the error, suitable for indicating the specific error within client code',
+    }),
+  message: z
+    .string()
+    .meta({
+      description:
+        'Human-readable, English description of the problem with the contents of the field',
+    })
+    .exactOptional(),
+  path: z
+    .string()
+    .meta({
+      description:
+        "<ul>\n<li style='margin-left: 12px;'>JSONPath referring to a field containing an error</li>\n<strong style='margin-left: 12px;'>OR</strong>\n<li style='margin-left: 12px;'>JSONPath referring to a field that refers to an object containing an error, with more detail in `pathRelated`</li>\n</ul>",
+    }),
+  pathRelated: z
+    .string()
+    .meta({
+      description:
+        'JSONPath referring to a field containing an error, which is referenced by `path`',
+    })
+    .exactOptional(),
+})
+
+export type ErrorFieldSchema = z.infer<typeof ErrorFieldSchema>
+
+export const ErrorSchema = z.object({
+  code: z
+    .string()
+    .meta({
+      description:
+        'Short identifier for the error, suitable for indicating the specific error within client code',
+    }),
+  fields: z
+    .array(ErrorFieldSchema)
+    .meta({ description: 'List of the specific fields, and the errors found with their contents' })
+    .exactOptional(),
+  message: z
+    .string()
+    .meta({ description: 'Human-readable, English description of the error' })
+    .exactOptional(),
+})
+
+export type ErrorSchema = z.infer<typeof ErrorSchema>
+
+export const ErrorLimitSchema = z.object({
+  code: z
+    .string()
+    .meta({
+      description:
+        'Short identifier for the error, suitable for indicating the specific error within client code',
+    }),
+  fields: z
+    .array(ErrorFieldSchema)
+    .meta({ description: 'List of the specific fields, and the errors found with their contents' })
+    .exactOptional(),
+  message: z
+    .string()
+    .meta({ description: 'Human-readable, English description of the error' })
+    .exactOptional(),
+  retryAfterSec: z
+    .int()
+    .meta({ description: 'Number of seconds to wait before attempting a similar request' }),
+})
+
+export type ErrorLimitSchema = z.infer<typeof ErrorLimitSchema>
+
+export const ExpirySchema = z.object({ id: z.number().exactOptional() })
+
+export type ExpirySchema = z.infer<typeof ExpirySchema>

@@ -1,0 +1,77 @@
+import { Elysia } from 'elysia'
+import {
+  DescriptionSchema,
+  EncryptionKeySchema,
+  EncryptionKeyIDSchema,
+  EncryptionKeyTypeSchema,
+  InternalServerExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  LanguageCodeStringSchema,
+  LanguageCodeStringListSchema,
+  ListParallelDataRequestSchema,
+  ListParallelDataResponseSchema,
+  LongSchema,
+  MaxResultsIntegerSchema,
+  NextTokenSchema,
+  ParallelDataArnSchema,
+  ParallelDataConfigSchema,
+  ParallelDataFormatSchema,
+  ParallelDataPropertiesSchema,
+  ParallelDataPropertiesListSchema,
+  ParallelDataStatusSchema,
+  ResourceNameSchema,
+  S3UriSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+  UnboundedLengthStringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsshinefrontendservice20170701ListparalleldataModel } from './model'
+
+export const xAmzTargetAwsshinefrontendservice20170701Listparalleldata = new Elysia()
+  .model({
+    Description: DescriptionSchema,
+    EncryptionKey: EncryptionKeySchema,
+    EncryptionKeyID: EncryptionKeyIDSchema,
+    EncryptionKeyType: EncryptionKeyTypeSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    LanguageCodeString: LanguageCodeStringSchema,
+    LanguageCodeStringList: LanguageCodeStringListSchema,
+    ListParallelDataRequest: ListParallelDataRequestSchema,
+    ListParallelDataResponse: ListParallelDataResponseSchema,
+    Long: LongSchema,
+    MaxResultsInteger: MaxResultsIntegerSchema,
+    NextToken: NextTokenSchema,
+    ParallelDataArn: ParallelDataArnSchema,
+    ParallelDataConfig: ParallelDataConfigSchema,
+    ParallelDataFormat: ParallelDataFormatSchema,
+    ParallelDataProperties: ParallelDataPropertiesSchema,
+    ParallelDataPropertiesList: ParallelDataPropertiesListSchema,
+    ParallelDataStatus: ParallelDataStatusSchema,
+    ResourceName: ResourceNameSchema,
+    S3Uri: S3UriSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UnboundedLengthString: UnboundedLengthStringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSShineFrontendService_20170701.ListParallelData',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetAwsshinefrontendservice20170701ListparalleldataModel.ListParallelDataQuery,
+      headers:
+        XAmzTargetAwsshinefrontendservice20170701ListparalleldataModel.ListParallelDataHeaders,
+      body: 'ListParallelDataRequest',
+      response: {
+        200: 'ListParallelDataResponse',
+        480: 'InvalidParameterValueException',
+        481: 'TooManyRequestsException',
+        482: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description: 'Provides a list of your parallel data resources in Amazon Translate.',
+        operationId: 'ListParallelData',
+      },
+    },
+  )

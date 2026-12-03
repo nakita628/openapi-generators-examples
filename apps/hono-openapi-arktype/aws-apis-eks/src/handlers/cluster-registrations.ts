@@ -1,0 +1,162 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidParameterExceptionSchema,
+  ClientExceptionSchema,
+  ServerExceptionSchema,
+  ResourceInUseExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  StringSchema,
+  TagValueSchema,
+  ResourceLimitExceededExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  DeregisterClusterResponseSchema,
+  AccessDeniedExceptionSchema,
+  RegisterClusterResponseSchema,
+  ConnectorConfigProviderSchema,
+  ResourcePropagationDelayExceptionSchema,
+} from '../components'
+
+export const clusterRegistrationsHandler = new Hono()
+  .delete(
+    '/cluster-registrations/:name',
+    describeRoute({
+      operationId: 'DeregisterCluster',
+      description:
+        'Deregisters a connected cluster to remove it from the Amazon EKS control plane.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(DeregisterClusterResponseSchema) } },
+        },
+        '480': {
+          description: 'ResourceInUseException',
+          content: { 'application/json': { schema: resolver(ResourceInUseExceptionSchema) } },
+        },
+        '481': {
+          description: 'ResourceNotFoundException',
+          content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+        '482': {
+          description: 'ClientException',
+          content: { 'application/json': { schema: resolver(ClientExceptionSchema) } },
+        },
+        '483': {
+          description: 'ServerException',
+          content: { 'application/json': { schema: resolver(ServerExceptionSchema) } },
+        },
+        '484': {
+          description: 'ServiceUnavailableException',
+          content: { 'application/json': { schema: resolver(ServiceUnavailableExceptionSchema) } },
+        },
+        '485': {
+          description: 'AccessDeniedException',
+          content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+        },
+      },
+    }),
+    validator('param', type({ name: 'string' })),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/cluster-registrations',
+    describeRoute({
+      operationId: 'RegisterCluster',
+      description:
+        '<p>Connects a Kubernetes cluster to the Amazon EKS control plane. </p> <p>Any Kubernetes cluster can be connected to the Amazon EKS control plane to view current information about the cluster and its nodes. </p> <p>Cluster connection requires two steps. First, send a <code> <a>RegisterClusterRequest</a> </code> to add it to the Amazon EKS control plane.</p> <p>Second, a <a href="https://amazon-eks.s3.us-west-2.amazonaws.com/eks-connector/manifests/eks-connector/latest/eks-connector.yaml">Manifest</a> containing the <code>activationID</code> and <code>activationCode</code> must be applied to the Kubernetes cluster through it\'s native provider to provide visibility.</p> <p>After the Manifest is updated and applied, then the connected cluster is visible to the Amazon EKS control plane. If the Manifest is not applied within three days, then the connected cluster will no longer be visible and must be deregistered. See <a>DeregisterCluster</a>.</p>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(RegisterClusterResponseSchema) } },
+        },
+        '480': {
+          description: 'ResourceLimitExceededException',
+          content: {
+            'application/json': { schema: resolver(ResourceLimitExceededExceptionSchema) },
+          },
+        },
+        '481': {
+          description: 'InvalidParameterException',
+          content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+        },
+        '482': {
+          description: 'ClientException',
+          content: { 'application/json': { schema: resolver(ClientExceptionSchema) } },
+        },
+        '483': {
+          description: 'ServerException',
+          content: { 'application/json': { schema: resolver(ServerExceptionSchema) } },
+        },
+        '484': {
+          description: 'ServiceUnavailableException',
+          content: { 'application/json': { schema: resolver(ServiceUnavailableExceptionSchema) } },
+        },
+        '485': {
+          description: 'AccessDeniedException',
+          content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+        },
+        '486': {
+          description: 'ResourceInUseException',
+          content: { 'application/json': { schema: resolver(ResourceInUseExceptionSchema) } },
+        },
+        '487': {
+          description: 'ResourcePropagationDelayException',
+          content: {
+            'application/json': { schema: resolver(ResourcePropagationDelayExceptionSchema) },
+          },
+        },
+      },
+    }),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    validator(
+      'json',
+      type({
+        name: type('string')
+          .and(/^[0-9A-Za-z][A-Za-z0-9\-_]*/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe('Define a unique name for this cluster for your Region.'),
+        connectorConfig: type({
+          'roleArn?': type(StringSchema).and(
+            type('unknown').describe(
+              'The Amazon Resource Name (ARN) of the role that is authorized to request the connector configuration.',
+            ),
+          ),
+          'provider?': type(ConnectorConfigProviderSchema).and(
+            type('unknown').describe('The cloud provider for the target cluster to connect.'),
+          ),
+        }).describe('The configuration sent to a cluster for configuration.'),
+        'clientRequestToken?': type('string').describe(
+          'Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.',
+        ),
+        'tags?': type({ '[string]': TagValueSchema }).describe(
+          'The metadata that you apply to the cluster to assist with categorization and organization. Each tag consists of a key and an optional value, both of which you define. Cluster tags do not propagate to any other resources associated with the cluster.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

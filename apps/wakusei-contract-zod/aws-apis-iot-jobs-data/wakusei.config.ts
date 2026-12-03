@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// AWS IoT Jobs Data Plane 2017-09-29, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/iot-jobs-data/2017-09-29/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/iot-jobs-data/2017-09-29/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

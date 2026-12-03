@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Google Play Developer Reporting API v1beta1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/playdeveloperreporting/v1beta1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/playdeveloperreporting/v1beta1/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })

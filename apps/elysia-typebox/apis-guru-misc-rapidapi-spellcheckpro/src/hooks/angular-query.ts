@@ -1,0 +1,63 @@
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getCheckSpellingKey() {
+  return ['check_spelling'] as const
+}
+
+export function getPostCheckSpellingMutationKey() {
+  return ['check_spelling', '/check_spelling', 'POST'] as const
+}
+
+export function getPostCheckSpellingMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.check_spelling.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.check_spelling.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.check_spelling.post>[0]
+      options?: Parameters<typeof client.check_spelling.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCheckSpellingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.check_spelling.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostCheckSpelling<
+  TError = Exclude<Awaited<ReturnType<typeof client.check_spelling.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.check_spelling.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.check_spelling.post>[0]
+          options?: Parameters<typeof client.check_spelling.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostCheckSpellingMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

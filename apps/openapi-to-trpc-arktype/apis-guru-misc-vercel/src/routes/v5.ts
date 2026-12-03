@@ -1,0 +1,156 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { AuthTokenSchema, PaginationSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const v5Router = t.router({
+  getV5Domains: t.procedure
+    .input(
+      type({
+        'limit?': type('number').describe('Maximum number of domains to list from a request.'),
+        'since?': type('number').describe('Get domains created after this JavaScript timestamp.'),
+        'until?': type('number').describe('Get domains created before this JavaScript timestamp.'),
+        'teamId?': 'string',
+      }),
+    )
+    .output(
+      type({
+        domains: type(
+          type({
+            boughtAt: type('number | null').describe(
+              'If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.',
+            ),
+            createdAt: type('number').describe(
+              'Timestamp in milliseconds when the domain was created in the registry.',
+            ),
+            creator: type({
+              'customerId?': 'string | null',
+              email: 'string',
+              id: 'string',
+              'isDomainReseller?': 'boolean',
+              username: 'string',
+            }).describe(
+              "An object containing information of the domain creator, including the user's id, username, and email.",
+            ),
+            'customNameservers?': type('string[]').describe(
+              'A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.',
+            ),
+            expiresAt: type('number | null').describe(
+              'Timestamp in milliseconds at which the domain is set to expire. `null` if not bought with Vercel.',
+            ),
+            id: type('string').describe('The unique identifier of the domain.'),
+            intendedNameservers: type('string[]').describe(
+              'A list of the intended nameservers for the domain to point to Vercel DNS.',
+            ),
+            name: type('string').describe('The domain name.'),
+            nameservers: type('string[]').describe(
+              'A list of the current nameservers of the domain.',
+            ),
+            'orderedAt?': type('number').describe(
+              'Timestamp in milliseconds at which the domain was ordered.',
+            ),
+            'renew?': type('boolean').describe(
+              'Indicates whether the domain is set to automatically renew.',
+            ),
+            serviceType: type("'zeit.world' | 'external' | 'na'").describe(
+              'The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.',
+            ),
+            'transferStartedAt?': type('number').describe(
+              'If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.',
+            ),
+            'transferredAt?': type('number | null').describe(
+              'Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.',
+            ),
+            verified: type('boolean').describe('If the domain has the ownership verified.'),
+          }),
+        ).array(),
+        pagination: PaginationSchema,
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV5DomainsDomain: t.procedure
+    .input(
+      type({ domain: type('string').describe('The name of the domain.'), 'teamId?': 'string' }),
+    )
+    .output(
+      type({
+        domain: type({
+          boughtAt: type('number | null').describe(
+            'If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.',
+          ),
+          createdAt: type('number').describe(
+            'Timestamp in milliseconds when the domain was created in the registry.',
+          ),
+          creator: type({
+            'customerId?': 'string | null',
+            email: 'string',
+            id: 'string',
+            'isDomainReseller?': 'boolean',
+            username: 'string',
+          }).describe(
+            "An object containing information of the domain creator, including the user's id, username, and email.",
+          ),
+          'customNameservers?': type('string[]').describe(
+            'A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.',
+          ),
+          expiresAt: type('number | null').describe(
+            'Timestamp in milliseconds at which the domain is set to expire. `null` if not bought with Vercel.',
+          ),
+          id: type('string').describe('The unique identifier of the domain.'),
+          intendedNameservers: type('string[]').describe(
+            'A list of the intended nameservers for the domain to point to Vercel DNS.',
+          ),
+          name: type('string').describe('The domain name.'),
+          nameservers: type('string[]').describe(
+            'A list of the current nameservers of the domain.',
+          ),
+          'orderedAt?': type('number').describe(
+            'Timestamp in milliseconds at which the domain was ordered.',
+          ),
+          'renew?': type('boolean').describe(
+            'Indicates whether the domain is set to automatically renew.',
+          ),
+          serviceType: type("'zeit.world' | 'external' | 'na'").describe(
+            'The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.',
+          ),
+          suffix: 'boolean',
+          'transferStartedAt?': type('number').describe(
+            'If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.',
+          ),
+          'transferredAt?': type('number | null').describe(
+            'Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.',
+          ),
+          verified: type('boolean').describe('If the domain has the ownership verified.'),
+        }),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV5UserTokens: t.procedure
+    .output(
+      type({
+        pagination: PaginationSchema,
+        testingToken: AuthTokenSchema,
+        tokens: type(AuthTokenSchema).array(),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV5UserTokensTokenId: t.procedure
+    .input(
+      type({
+        tokenId: type('string').describe(
+          'The identifier of the token to retrieve. The special value \\"current\\" may be supplied, which returns the metadata for the token that the current HTTP request is authenticated with.',
+        ),
+      }),
+    )
+    .output(type({ token: AuthTokenSchema }).describe('Successful response.'))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

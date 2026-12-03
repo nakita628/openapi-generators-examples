@@ -1,0 +1,439 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  CreateGiftCardCancellationTransactionRequestSchema,
+  CreateGiftCardTransactionRequestSchema,
+  CreateGiftCardinGiftCardProviderRequestSchema,
+  CreateUpdateGiftCardProviderbyIDRequestSchema,
+  GetGiftCardfromGiftCardProviderRequestSchema,
+} from '../components'
+
+export const giftcardprovidersHandler = new Hono()
+  .get(
+    '/giftcardproviders',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a collection of giftcard providers from a store.',
+      operationId: 'ListAllGiftCardProviders',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      security: [],
+      summary: 'List All GiftCard Providers',
+      tags: ['Provider'],
+    }),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'rest-range?': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/giftcardproviders/:giftCardProviderID',
+    describeRoute({
+      deprecated: false,
+      description: 'Create or update a giftcard provider from a store.',
+      operationId: 'Create/UpdateGiftCardProviderbyID',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Create/Update GiftCard Provider by ID',
+      tags: ['Provider'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    validator('json', CreateUpdateGiftCardProviderbyIDRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/giftcardproviders/:giftCardProviderID',
+    describeRoute({
+      deprecated: false,
+      description: 'Delete a giftcard provider from a store.',
+      operationId: 'DeleteGiftCardProviderbyID',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+        '404': { description: 'O provider não existe.\n' },
+      },
+      summary: 'Delete GiftCard Provider by ID',
+      tags: ['Provider'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/giftcardproviders/:giftCardProviderID/giftcards',
+    describeRoute({
+      deprecated: false,
+      description: 'Creates a giftcard in a giftcard provider.',
+      operationId: 'CreateGiftCardinGiftCardProvider',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Create GiftCard in GiftCard Provider',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    validator('json', CreateGiftCardinGiftCardProviderRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/giftcardproviders/:giftCardProviderID/giftcards/_search',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns all giftcards from a giftcard provider according to the filters.',
+      operationId: 'GetGiftCardfromGiftCardProvider',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Get GiftCard from GiftCard Provider',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+        'rest-range': 'string',
+      }),
+    ),
+    validator('json', GetGiftCardfromGiftCardProviderRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a specific giftcard from a giftcard provider.',
+      operationId: 'GetGiftCardfromGiftCardProviderbyID',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Get GiftCard from GiftCard Provider by ID',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions',
+    describeRoute({
+      deprecated: false,
+      description: 'Return all transaction from a giftcard.',
+      operationId: 'ListAllGiftCardTransactions',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'List All GiftCard Transactions',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions',
+    describeRoute({
+      deprecated: false,
+      description: 'Creates a transaction to a giftcard.',
+      operationId: 'CreateGiftCardTransaction',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Create GiftCard Transaction',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    validator('json', CreateGiftCardTransactionRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:tId/cancellations',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a collection of cancellation transactions from a giftcard.',
+      operationId: 'ListAllGiftCardCancellationTransactions',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'List All GiftCard Cancellation Transactions',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string', tId: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:tId/cancellations',
+    describeRoute({
+      deprecated: false,
+      description: 'Creates a cancellation transaction to a giftcard.',
+      operationId: 'CreateGiftCardCancellationTransaction',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Create GiftCard Cancellation Transaction',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string', tId: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    validator('json', CreateGiftCardCancellationTransactionRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:tId/settlements',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a collection of settlement transactions from a giftcard.',
+      operationId: 'ListAllGiftCardSettlementTransactions',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'List All GiftCard Settlement Transactions',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string', tId: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:tId/settlements',
+    describeRoute({
+      deprecated: false,
+      description: 'Creates a settlement transaction to a giftcard.',
+      operationId: 'CreateGiftCardSettlementTransaction',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Create GiftCard Settlement Transaction',
+      tags: ['Transaction'],
+    }),
+    validator('param', type({ giftCardProviderID: 'string', giftCardID: 'string', tId: 'string' })),
+    validator('header', type({ accept: 'string', 'content-type': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:transactionID',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a specific transaction from a giftcard.',
+      operationId: 'GetGiftCardTransactionbyID',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Get GiftCard Transaction by ID',
+      tags: ['Transaction'],
+    }),
+    validator(
+      'param',
+      type({ giftCardProviderID: 'string', giftCardID: 'string', transactionID: 'string' }),
+    ),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderID/giftcards/:giftCardID/transactions/:transactionID/authorization',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns the transaction authorization info.',
+      operationId: 'GetGiftCardAuthorizationTransaction',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+      },
+      summary: 'Get GiftCard Authorization Transaction',
+      tags: ['Transaction'],
+    }),
+    validator(
+      'param',
+      type({ giftCardProviderID: 'string', giftCardID: 'string', transactionID: 'string' }),
+    ),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/giftcardproviders/:giftCardProviderId',
+    describeRoute({
+      deprecated: false,
+      description: 'Returns a giftcard provider from a store.',
+      operationId: 'GetGiftCardProviderbyID',
+      responses: {
+        '200': {
+          content: { 'text/plain': { schema: resolver(type({})) } },
+          description: '',
+          headers: {},
+        },
+        '404': { description: 'O provider não existe.\n' },
+      },
+      summary: 'Get GiftCard Provider by ID',
+      tags: ['Provider'],
+    }),
+    validator('param', type({ giftCardProviderId: 'string' })),
+    validator(
+      'header',
+      type({
+        accept: 'string',
+        'content-type': 'string',
+        'x-vtex-api-appkey': 'string',
+        'x-vtex-api-apptoken': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

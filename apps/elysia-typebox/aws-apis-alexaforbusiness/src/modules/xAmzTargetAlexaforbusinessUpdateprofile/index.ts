@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AddressSchema,
+  ArnSchema,
+  BooleanSchema,
+  ConcurrentModificationExceptionSchema,
+  DeviceLocaleSchema,
+  DistanceUnitSchema,
+  EndOfMeetingReminderMinutesListSchema,
+  EndOfMeetingReminderTypeSchema,
+  MaxVolumeLimitSchema,
+  MinutesSchema,
+  NameInUseExceptionSchema,
+  NotFoundExceptionSchema,
+  ProfileNameSchema,
+  TemperatureUnitSchema,
+  TimezoneSchema,
+  UpdateEndOfMeetingReminderSchema,
+  UpdateInstantBookingSchema,
+  UpdateMeetingRoomConfigurationSchema,
+  UpdateProfileRequestSchema,
+  UpdateProfileResponseSchema,
+  UpdateRequireCheckInSchema,
+  WakeWordSchema,
+} from '../../components/schemas'
+import { XAmzTargetAlexaforbusinessUpdateprofileModel } from './model'
+
+export const xAmzTargetAlexaforbusinessUpdateprofile = new Elysia()
+  .model({
+    Address: AddressSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    DeviceLocale: DeviceLocaleSchema,
+    DistanceUnit: DistanceUnitSchema,
+    EndOfMeetingReminderMinutesList: EndOfMeetingReminderMinutesListSchema,
+    EndOfMeetingReminderType: EndOfMeetingReminderTypeSchema,
+    MaxVolumeLimit: MaxVolumeLimitSchema,
+    Minutes: MinutesSchema,
+    NameInUseException: NameInUseExceptionSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    ProfileName: ProfileNameSchema,
+    TemperatureUnit: TemperatureUnitSchema,
+    Timezone: TimezoneSchema,
+    UpdateEndOfMeetingReminder: UpdateEndOfMeetingReminderSchema,
+    UpdateInstantBooking: UpdateInstantBookingSchema,
+    UpdateMeetingRoomConfiguration: UpdateMeetingRoomConfigurationSchema,
+    UpdateProfileRequest: UpdateProfileRequestSchema,
+    UpdateProfileResponse: UpdateProfileResponseSchema,
+    UpdateRequireCheckIn: UpdateRequireCheckInSchema,
+    WakeWord: WakeWordSchema,
+  })
+  .post('/#X-Amz-Target=AlexaForBusiness.UpdateProfile', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAlexaforbusinessUpdateprofileModel.UpdateProfileHeaders,
+    body: 'UpdateProfileRequest',
+    response: {
+      200: 'UpdateProfileResponse',
+      480: 'NotFoundException',
+      481: 'NameInUseException',
+      482: 'ConcurrentModificationException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates an existing room profile by room profile ARN.',
+      operationId: 'UpdateProfile',
+    },
+  })

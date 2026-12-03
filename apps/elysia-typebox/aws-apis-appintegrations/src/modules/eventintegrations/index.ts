@@ -1,0 +1,176 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  ClientAssociationMetadataSchema,
+  ClientIdSchema,
+  CreateEventIntegrationResponseSchema,
+  DeleteEventIntegrationResponseSchema,
+  DescriptionSchema,
+  DuplicateResourceExceptionSchema,
+  EventBridgeBusSchema,
+  EventBridgeRuleNameSchema,
+  EventFilterSchema,
+  EventIntegrationSchema,
+  EventIntegrationAssociationSchema,
+  EventIntegrationAssociationsListSchema,
+  EventIntegrationsListSchema,
+  GetEventIntegrationResponseSchema,
+  InternalServiceErrorSchema,
+  InvalidRequestExceptionSchema,
+  ListEventIntegrationAssociationsResponseSchema,
+  ListEventIntegrationsResponseSchema,
+  NameSchema,
+  NextTokenSchema,
+  NonBlankStringSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceQuotaExceededExceptionSchema,
+  SourceSchema,
+  TagMapSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  UUIDSchema,
+  UpdateEventIntegrationResponseSchema,
+} from '../../components/schemas'
+import { EventintegrationsModel } from './model'
+
+export const eventintegrations = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    ClientAssociationMetadata: ClientAssociationMetadataSchema,
+    ClientId: ClientIdSchema,
+    CreateEventIntegrationResponse: CreateEventIntegrationResponseSchema,
+    DeleteEventIntegrationResponse: DeleteEventIntegrationResponseSchema,
+    Description: DescriptionSchema,
+    DuplicateResourceException: DuplicateResourceExceptionSchema,
+    EventBridgeBus: EventBridgeBusSchema,
+    EventBridgeRuleName: EventBridgeRuleNameSchema,
+    EventFilter: EventFilterSchema,
+    EventIntegration: EventIntegrationSchema,
+    EventIntegrationAssociation: EventIntegrationAssociationSchema,
+    EventIntegrationAssociationsList: EventIntegrationAssociationsListSchema,
+    EventIntegrationsList: EventIntegrationsListSchema,
+    GetEventIntegrationResponse: GetEventIntegrationResponseSchema,
+    InternalServiceError: InternalServiceErrorSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ListEventIntegrationAssociationsResponse: ListEventIntegrationAssociationsResponseSchema,
+    ListEventIntegrationsResponse: ListEventIntegrationsResponseSchema,
+    Name: NameSchema,
+    NextToken: NextTokenSchema,
+    NonBlankString: NonBlankStringSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceQuotaExceededException: ResourceQuotaExceededExceptionSchema,
+    Source: SourceSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UUID: UUIDSchema,
+    UpdateEventIntegrationResponse: UpdateEventIntegrationResponseSchema,
+  })
+  .get('/eventIntegrations', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: EventintegrationsModel.ListEventIntegrationsQuery,
+    headers: EventintegrationsModel.ListEventIntegrationsHeaders,
+    response: {
+      200: 'ListEventIntegrationsResponse',
+      480: 'InternalServiceError',
+      481: 'ThrottlingException',
+      482: 'InvalidRequestException',
+      483: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns a paginated list of event integrations in the account.',
+      operationId: 'ListEventIntegrations',
+    },
+  })
+  .post('/eventIntegrations', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: EventintegrationsModel.CreateEventIntegrationHeaders,
+    body: EventintegrationsModel.CreateEventIntegrationBody,
+    response: {
+      200: 'CreateEventIntegrationResponse',
+      480: 'InternalServiceError',
+      481: 'ResourceQuotaExceededException',
+      482: 'DuplicateResourceException',
+      483: 'ThrottlingException',
+      484: 'InvalidRequestException',
+      485: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates an EventIntegration, given a specified name, description, and a reference to an Amazon EventBridge bus in your account and a partner event source that pushes events to that bus. No objects are created in the your account, only metadata that is persisted on the EventIntegration control plane.',
+      operationId: 'CreateEventIntegration',
+    },
+  })
+  .get('/eventIntegrations/:Name', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: EventintegrationsModel.GetEventIntegrationParams,
+    headers: EventintegrationsModel.GetEventIntegrationHeaders,
+    response: {
+      200: 'GetEventIntegrationResponse',
+      480: 'InternalServiceError',
+      481: 'ThrottlingException',
+      482: 'ResourceNotFoundException',
+      483: 'InvalidRequestException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns information about the event integration.',
+      operationId: 'GetEventIntegration',
+    },
+  })
+  .delete('/eventIntegrations/:Name', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: EventintegrationsModel.DeleteEventIntegrationParams,
+    headers: EventintegrationsModel.DeleteEventIntegrationHeaders,
+    response: {
+      200: 'DeleteEventIntegrationResponse',
+      480: 'InternalServiceError',
+      481: 'ThrottlingException',
+      482: 'ResourceNotFoundException',
+      483: 'InvalidRequestException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Deletes the specified existing event integration. If the event integration is associated with clients, the request is rejected.',
+      operationId: 'DeleteEventIntegration',
+    },
+  })
+  .patch('/eventIntegrations/:Name', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: EventintegrationsModel.UpdateEventIntegrationParams,
+    headers: EventintegrationsModel.UpdateEventIntegrationHeaders,
+    body: EventintegrationsModel.UpdateEventIntegrationBody,
+    response: {
+      200: 'UpdateEventIntegrationResponse',
+      480: 'InternalServiceError',
+      481: 'ThrottlingException',
+      482: 'ResourceNotFoundException',
+      483: 'InvalidRequestException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the description of an event integration.',
+      operationId: 'UpdateEventIntegration',
+    },
+  })
+  .get('/eventIntegrations/:Name/associations', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: EventintegrationsModel.ListEventIntegrationAssociationsParams,
+    query: EventintegrationsModel.ListEventIntegrationAssociationsQuery,
+    headers: EventintegrationsModel.ListEventIntegrationAssociationsHeaders,
+    response: {
+      200: 'ListEventIntegrationAssociationsResponse',
+      480: 'InternalServiceError',
+      481: 'ThrottlingException',
+      482: 'ResourceNotFoundException',
+      483: 'InvalidRequestException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns a paginated list of event integration associations in the account. ',
+      operationId: 'ListEventIntegrationAssociations',
+    },
+  })

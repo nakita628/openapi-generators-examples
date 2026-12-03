@@ -1,0 +1,257 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  _200ExplanationsSchema,
+  _200MetricsSchema,
+  _200ProvenanceSchema,
+  _200ResultSchema,
+  _200SingleResultSchema,
+} from '../components'
+
+export const postV1Compile = os
+  .route({
+    method: 'POST',
+    path: '/v1/compile',
+    tags: ['Compile API'],
+    summary: 'Compile',
+    description:
+      'This API endpoint allows you to partially evaluate Rego queries and obtain a simplified version of the policy. The example below assumes that OPA has been given the following policy (use `PUT /v1/policies/{path}`):\n\n```yaml\npackage example\nallow {\n  input.subject.clearance_level >= data.reports[_].clearance_level\n}\n```\nCompile API **request body** so that it contain the following fields:\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| `query` | `string` | Yes | The query to partially evaluate and compile. |\n| `input` | `any` | No | The input document to use during partial evaluation (default: undefined). |\n| `unknowns` | `array[string]` | No | The terms to treat as unknown during partial evaluation (default: `["input"]`]). |\n\nFor example:\n\n```json\n{\n  "query": "data.example.allow == true",\n  "input": {\n    "subject": {\n      "clearance_level": 4\n    }\n  },\n  "unknowns": [\n    "data.reports"\n    ]\n}\n```\n### Partial evaluation\nIn some cases, the result of partial valuation is a conclusive, unconditional answer. See [the guidance](https://www.openpolicyagent.org/docs/latest/rest-api/#unconditional-results-from-partial-evaluation) for details.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      pretty: z.stringbool().exactOptional(),
+      explain: z.string().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+      instrument: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(
+    z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Config = os
+  .route({
+    method: 'GET',
+    path: '/v1/config',
+    tags: ['Config API'],
+    summary: 'Get configurations',
+    description:
+      'This API endpoint responds with active configuration (result response)\n\n---\n**Note**\nThe `credentials` field in the `services` configuration and\n\nThe `private_key` and `key` fields in the `keys` configuration will be omitted from the API response\n\n---',
+    successDescription: 'Success',
+  })
+  .input(z.object({ pretty: z.stringbool().exactOptional() }))
+  .output(_200SingleResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1DataPath = os
+  .route({
+    method: 'GET',
+    path: '/v1/data/{path}',
+    tags: ['Data API'],
+    summary: 'Get a document',
+    description:
+      'This API endpoint returns the document specified by `path`.\n\nThe server will return a *bad request* (400) response if either:\n- The query requires an input document and you do not provide it\n- You provide the input document but the query has already defined it.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      path: z.string(),
+      input: z
+        .record(z.string(), z.any())
+        .meta({ examples: [{ input: { example: { flag: true } } }] })
+        .exactOptional(),
+      pretty: z.stringbool().exactOptional(),
+      provenance: z.stringbool().exactOptional(),
+      explain: z.string().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+      instrument: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(
+    z.intersection(
+      z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+      _200ExplanationsSchema,
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1DataPath = os
+  .route({
+    method: 'POST',
+    path: '/v1/data/{path}',
+    tags: ['Data API'],
+    summary: 'Get a document (with input)',
+    description:
+      'The server will return a *bad request* (400) response if either:\n- The query requires an input document and you do not provide it\n- You provided an input document but the query has already defined it.\n\nIf `path` indexes into an array, the server will attempt to convert the array index to an integer. If the path element cannot be converted to an integer, a *not found* response (404) will be returned.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      path: z.string(),
+      pretty: z.stringbool().exactOptional(),
+      provenance: z.stringbool().exactOptional(),
+      explain: z.string().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+      instrument: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(
+    z.intersection(
+      z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+      _200ExplanationsSchema,
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1DataPath = os
+  .route({
+    method: 'PUT',
+    path: '/v1/data/{path}',
+    tags: ['Data API'],
+    summary: 'Create or overwrite a document',
+    description:
+      'If the path does not refer to an existing document (for example *us-west/servers*), the server will attempt to create all the necessary containing documents.\n\nThis behavior is similar to the Unix command [mkdir -p](https://en.wikipedia.org/wiki/Mkdir#Options).',
+    successStatus: 204,
+    successDescription: 'Success',
+  })
+  .input(z.object({ path: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1DataPath = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/data/{path}',
+    tags: ['Data API'],
+    summary: 'Delete a document',
+    description: 'This API endpoint deletes an existing document from the server',
+    successStatus: 204,
+    successDescription: 'Success',
+  })
+  .input(z.object({ path: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1DataPath = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/data/{path}',
+    tags: ['Data API'],
+    summary: 'Update a document',
+    description:
+      'This API endpoint updates an existing document on the server by describing the changes required (using [JSON patch operations](http://jsonpatch.com/))',
+    successStatus: 204,
+    successDescription: 'Success',
+  })
+  .input(z.object({ path: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Policies = os
+  .route({
+    method: 'GET',
+    path: '/v1/policies',
+    tags: ['Policy API'],
+    summary: 'List policies',
+    description:
+      'This API endpoint responds with a list of all policy modules on the server (result response)',
+    successDescription: 'Success',
+  })
+  .input(z.object({ pretty: z.stringbool().exactOptional() }))
+  .output(_200ResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PoliciesId = os
+  .route({
+    method: 'GET',
+    path: '/v1/policies/{id}',
+    tags: ['Policy API'],
+    summary: 'Get a policy module',
+    description: 'This API endpoint returns the details of the specified policy module (`{id}`)',
+    successDescription: 'Success',
+  })
+  .input(z.object({ id: z.string(), pretty: z.stringbool().exactOptional() }))
+  .output(_200ResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putV1PoliciesId = os
+  .route({
+    method: 'PUT',
+    path: '/v1/policies/{id}',
+    tags: ['Policy API'],
+    summary: 'Create or update a policy module',
+    description:
+      "- If the policy module does not exist, it is created.\n- If the policy module already exists, it is replaced.\n\nIf the policy module isn't correctly defined, a *bad request* (400) response is returned.\n\n### Example policy module\n```yaml\npackage opa.examples\n\nimport data.servers\nimport data.networks\nimport data.ports\n\npublic_servers[server] {\n  some k, m\n  \tserver := servers[_]\n  \tserver.ports[_] == ports[k].id\n  \tports[k].networks[_] == networks[m].id\n  \tnetworks[m].public == true\n}\n```",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      pretty: z.stringbool().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(_200ResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1PoliciesId = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/policies/{id}',
+    tags: ['Policy API'],
+    summary: 'Delete a policy module',
+    description: 'This API endpoint removes an existing policy module from the server',
+    successDescription: 'Success',
+  })
+  .input(z.object({ id: z.string(), pretty: z.stringbool().exactOptional() }))
+  .output(
+    z.intersection(
+      z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+      _200ExplanationsSchema,
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Query = os
+  .route({
+    method: 'GET',
+    path: '/v1/query',
+    tags: ['Query API'],
+    summary: 'Execute an ad-hoc query (simple)',
+    description:
+      'This API endpoint returns bindings for the variables in the query.\n\nFor more complex JSON queries, use `POST /v1/query` instead.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      q: z.string(),
+      pretty: z.stringbool().exactOptional(),
+      explain: z.string().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(
+    z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1Query = os
+  .route({
+    method: 'POST',
+    path: '/v1/query',
+    tags: ['Query API'],
+    summary: 'Execute an ad-hoc query (complex)',
+    description:
+      'This API endpoint returns bindings for the variables in the query.\n\nFor simpler JSON queries, you may use `GET /v1/query` instead.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      pretty: z.stringbool().exactOptional(),
+      explain: z.string().exactOptional(),
+      metrics: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(
+    z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Metadata API v1.6.0, official OpenAPI spec:
+// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/ebay.com/sell-metadata/v1.6.0/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/ebay.com/sell-metadata/v1.6.0/openapi.yaml', schema: 'zod', openapi: true })

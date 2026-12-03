@@ -1,0 +1,205 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getDatasetKey() {
+  return ['{dataset}'] as const
+}
+
+export function getIndexQueryKey() {
+  return ['', '/'] as const
+}
+
+export function getIndexQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.get>>['error'], null>,
+>(options?: Parameters<typeof client.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexQueryKey>
+  >({
+    queryKey: getIndexQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndex<
+  TData = Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getDatasetVersionFieldsQueryKey(
+  params: Parameters<typeof client>[0],
+  params2: Parameters<ReturnType<typeof client>>[0],
+) {
+  return ['{dataset}', '/{dataset}/{version}/fields', params, params2] as const
+}
+
+export function getDatasetVersionFieldsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client>[0],
+  params2: Parameters<ReturnType<typeof client>>[0],
+  options?: Parameters<ReturnType<ReturnType<typeof client>>['fields']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getDatasetVersionFieldsQueryKey>
+  >({
+    queryKey: getDatasetVersionFieldsQueryKey(params, params2),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client(params)(params2).fields.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDatasetVersionFields<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>['error'],
+    null
+  >,
+>(
+  params: () => Parameters<typeof client>[0],
+  params2: () => Parameters<ReturnType<typeof client>>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['fields']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getDatasetVersionFieldsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<ReturnType<typeof client>>['fields']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getDatasetVersionFieldsQueryOptions<TData, TError>(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPostDatasetVersionRecordsMutationKey() {
+  return ['{dataset}', '/{dataset}/{version}/records', 'POST'] as const
+}
+
+export function getPostDatasetVersionRecordsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['records']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client>[0], params2: Parameters<ReturnType<typeof client>>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['records']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<ReturnType<typeof client>>['records']['post']>[0]
+      options?: Parameters<ReturnType<ReturnType<typeof client>>['records']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostDatasetVersionRecordsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client(params)(params2).records.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostDatasetVersionRecords<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['records']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<typeof client>[0],
+  params2: () => Parameters<ReturnType<typeof client>>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<ReturnType<typeof client>>['records']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<ReturnType<typeof client>>['records']['post']>[0]
+          options?: Parameters<ReturnType<ReturnType<typeof client>>['records']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostDatasetVersionRecordsMutationOptions<TError, TOnMutateResult>(
+      params(),
+      params2(),
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

@@ -1,0 +1,100 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { BrandedFoodObjectSchema, IngredientObjectSchema } from './components'
+
+export const contract = {
+  getFoodBrandedBarcodePhp: oc
+    .route({
+      method: 'GET',
+      path: '/food/branded/barcode.php',
+      summary: 'Get a branded food item using a barcode',
+      description:
+        "## Get data for a branded food using the food's UPC/EAN barcode.\n\n**Example** \n> ```https://chompthis.com/api/v2/food/branded/barcode.php?api_key=API_KEY&code=CODE```\n\n**Tips**\n  * Read our **[Knowledge Base article](https://desk.zoho.com/portal/chompthis/kb/articles/im-having-trouble-getting-matches-for-barcodes-what-can-id-do)** for helpful tips and tricks.\n",
+      successDescription: '**Valid** - Will return an object containing any matching foods. \n',
+    })
+    .input(type({ code: type('string') }))
+    .output(BrandedFoodObjectSchema),
+  getFoodBrandedNamePhp: oc
+    .route({
+      method: 'GET',
+      path: '/food/branded/name.php',
+      summary: 'Get a branded food item by name',
+      description:
+        "## Search for branded food items by name.\n\n**Example**\n> ```https://chompthis.com/api/v2/food/branded/name.php?api_key=API_KEY&name=NAME```\n\n**Tips**\n  * Get started by using our **[food lookup tool](https://chompthis.com/api/lookup.php)**.\n\n> This API endpoint is only available to Standard and Premium API subscribers. Please consider upgrading your subscription if you are subscribed to the Limited plan. **[Read this](https://desk.zoho.com/portal/chompthis/kb/articles/can-i-upgrade-downgrade-my-subscription)** if you aren't sure how to upgrade your subscription.\n",
+      successDescription: '**Valid** - Will return an object containing any matching foods. \n',
+    })
+    .input(
+      type({
+        name: type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10'),
+        'page?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+      }),
+    )
+    .output(BrandedFoodObjectSchema),
+  getFoodBrandedSearchPhp: oc
+    .route({
+      method: 'GET',
+      path: '/food/branded/search.php',
+      summary: 'Get data for branded food items using various search parameters',
+      description:
+        "## Search for branded food items using various parameters.\n\n**Example**\n> ```https://chompthis.com/api/v2/food/branded/search.php?api_key=API_KEY&brand=BRAND&country=COUNTRY&page=1```\n\n**Tips** \n  * Get started by using the **[Query Builder](https://chompthis.com/api/build.php)**.\n\n> This API endpoint is only available to Standard and Premium API subscribers. Please consider upgrading your subscription if you are subscribed to the Limited plan. **[Read this](https://desk.zoho.com/portal/chompthis/kb/articles/can-i-upgrade-downgrade-my-subscription)** if you aren't sure how to upgrade your subscription.\n",
+      successDescription: '**Valid** - Will return an object containing any matching foods. \n',
+    })
+    .input(
+      type({
+        'allergen?': type('string'),
+        'brand?': type('string'),
+        'category?': type('string'),
+        'country?': type('string'),
+        'diet?': type("'Vegan' | 'Vegetarian' | 'Gluten Free'"),
+        'ingredient?': type('string'),
+        'keyword?': type('string'),
+        'mineral?': type('string'),
+        'nutrient?': type('string'),
+        'palm_oil?': type('string'),
+        'trace?': type('string'),
+        'vitamin?': type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10'),
+        'page?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+      }),
+    )
+    .output(BrandedFoodObjectSchema),
+  getFoodIngredientSearchPhp: oc
+    .route({
+      method: 'GET',
+      path: '/food/ingredient/search.php',
+      summary: 'Get raw/generic food ingredient item(s)',
+      description:
+        "## Get data for a specific ingredient or a specific set of ingredients.\n\n**Example #1: Single Ingredient**\n> ```https://chompthis.com/api/v2/ingredient/search.php?api_key=API_KEY&find=raw broccoli```\n\n**Example #2: Set of Ingredients**\n> ```https://chompthis.com/api/v2/ingredient/search.php?api_key=API_KEY&find=raw broccoli,mashed potatoes,chicken drumstick```\n\n**Tips**\n  * Expose ingredient endpoints by using our **[food lookup tool](https://chompthis.com/api/lookup.php)**.\n\n> This API endpoint is only available to Standard and Premium API subscribers. Please consider upgrading your subscription if you are subscribed to the Limited plan. **[Read this](https://desk.zoho.com/portal/chompthis/kb/articles/can-i-upgrade-downgrade-my-subscription)** if you aren't sure how to upgrade your subscription.\n",
+      successDescription:
+        '**Valid** - Will return an object containing any matching ingredient foods. \n',
+    })
+    .input(
+      type({
+        find: type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('1 | 2 | 3'),
+      }),
+    )
+    .output(IngredientObjectSchema),
+}

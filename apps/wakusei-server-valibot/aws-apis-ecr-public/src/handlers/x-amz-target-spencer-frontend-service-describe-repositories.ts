@@ -1,0 +1,45 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  DescribeRepositoriesResponseSchema,
+  RegistryIdSchema,
+  RepositoryNameListSchema,
+} from '../components'
+
+export const postXAmzTargetSpencerFrontendServiceDescribeRepositories = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=SpencerFrontendService.DescribeRepositories',
+    description: 'Describes repositories that are in a public registry.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      maxResults: v.optional(v.string()),
+      nextToken: v.optional(v.string()),
+      registryId: v.optional(
+        v.intersect([
+          RegistryIdSchema,
+          v.pipe(
+            v.any(),
+            v.description(
+              "The Amazon Web Services account ID that's associated with the registry that contains the repositories to be described. If you do not specify a registry, the default public registry is assumed.",
+            ),
+          ),
+        ]),
+      ),
+      repositoryNames: v.optional(
+        v.intersect([
+          RepositoryNameListSchema,
+          v.pipe(
+            v.any(),
+            v.description(
+              'A list of repositories to describe. If this parameter is omitted, then all repositories in a registry are described.',
+            ),
+          ),
+        ]),
+      ),
+    }),
+  )
+  .output(DescribeRepositoriesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

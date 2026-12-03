@@ -1,0 +1,127 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  AccountBalanceSchema,
+  AccountSettingsSchema,
+  RegisterEmailResponseSchema,
+  SecretInfoSchema,
+  SecretMgmtLinksSchema,
+  SuccessSchema,
+} from './components'
+
+export const contract = {
+  getAccountGetBalance: oc
+    .route({
+      method: 'GET',
+      path: '/account/get-balance',
+      tags: ['Balance'],
+      summary: 'Get Account Balance',
+      description: 'Retrieve the current balance of your Vonage API account',
+      successDescription: 'The current balance of your account',
+    })
+    .input(type({ api_key: type('string'), api_secret: type('string') }))
+    .output(AccountBalanceSchema),
+  postAccountRegisterSender: oc
+    .route({
+      method: 'POST',
+      path: '/account/register-sender',
+      tags: ['Configuration'],
+      summary: 'Register an email sender',
+      description: 'Register an email sender with an API Key for using email with Verify V2.',
+    })
+    .input(
+      type({
+        api_key: type('string'),
+        api_secret: type('string'),
+        'application_ids?': type({}).describe(
+          "An optional array of additional ApplicationID's that the value is to be assigned to.",
+        ),
+        'name?': type('string').describe('An optional name to be attached to this binding'),
+        provider: type("'email'").describe(
+          'The delivery method by which the value would be assigned. Always `email`',
+        ),
+        value: type('string.email').describe('The email adress to attach to the application(s)'),
+      }),
+    )
+    .output(RegisterEmailResponseSchema),
+  postAccountSettings: oc
+    .route({
+      method: 'POST',
+      path: '/account/settings',
+      tags: ['Configuration'],
+      summary: 'Change Account Settings',
+      description:
+        'Update the default webhook URLs associated with your account:\n  * Callback URL for incoming SMS messages\n  * Callback URL for delivery receipts\n\nNote that the URLs you provide must be valid and active. Vonage will check that they return a 200 OK response before the setting is saved.',
+      successDescription:
+        'OK. Settings were updated if supplied, the details of the current settings are included in the response.',
+    })
+    .input(type({ api_key: type('string'), api_secret: type('string') }))
+    .output(AccountSettingsSchema),
+  postAccountTopUp: oc
+    .route({
+      method: 'POST',
+      path: '/account/top-up',
+      tags: ['Balance'],
+      summary: 'Top Up Account Balance',
+      description:
+        'You can top up your account using this API when you have enabled auto-reload in the dashboard. The amount added by the top-up operation will be the same amount as was added in the payment when auto-reload was enabled.\nYour account balance is checked every 5-10 minutes and if it falls below the threshold and auto-reload is enabled, then it will be topped up automatically. Use this endpoint  if you need to top up at times when your credit may be exhausted more quickly than the auto-reload may occur.',
+      successDescription: 'Success',
+    })
+    .input(type({ api_key: type('string'), api_secret: type('string') }))
+    .output(SuccessSchema),
+  getAccountsApiKeySecrets: oc
+    .route({
+      method: 'GET',
+      path: '/accounts/{api_key}/secrets',
+      tags: ['Secret Management'],
+      summary: 'Retrieve API Secrets',
+      successDescription: 'The list of your current API secrets',
+    })
+    .input(type({ api_key: type('string') }))
+    .output(
+      type({
+        '_embedded?': type({
+          'secrets?': type(SecretInfoSchema).array().describe('Array of API secrets'),
+        }).describe('The single `secrets` key returns an array of API secrets'),
+        '_links?': SecretMgmtLinksSchema,
+      }),
+    ),
+  postAccountsApiKeySecrets: oc
+    .route({
+      method: 'POST',
+      path: '/accounts/{api_key}/secrets',
+      tags: ['Secret Management'],
+      summary: 'Create API Secret',
+      successStatus: 201,
+      successDescription: 'Secret created',
+    })
+    .input(
+      type({
+        api_key: type('string'),
+        secret: type('string').describe(
+          'The new secret must follow these rules:\n\n* minimum 8 characters\n* maximum 25 characters\n* minimum 1 lower case character\n* minimum 1 upper case character\n* minimum 1 digit\n',
+        ),
+      }),
+    )
+    .output(SecretInfoSchema),
+  getAccountsApiKeySecretsSecretId: oc
+    .route({
+      method: 'GET',
+      path: '/accounts/{api_key}/secrets/{secret_id}',
+      tags: ['Secret Management'],
+      summary: 'Retrieve one API Secret',
+      successDescription: 'API secret response',
+    })
+    .input(type({ api_key: type('string'), secret_id: type('string') }))
+    .output(SecretInfoSchema),
+  deleteAccountsApiKeySecretsSecretId: oc
+    .route({
+      method: 'DELETE',
+      path: '/accounts/{api_key}/secrets/{secret_id}',
+      tags: ['Secret Management'],
+      summary: 'Revoke an API Secret',
+      successStatus: 204,
+      successDescription: 'Revoked secret response (without body content)',
+    })
+    .input(type({ api_key: type('string'), secret_id: type('string') })),
+}

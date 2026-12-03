@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  CatalogIdStringSchema,
+  ColumnLFTagSchema,
+  ColumnLFTagsListSchema,
+  EntityNotFoundExceptionSchema,
+  GlueEncryptionExceptionSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  LFTagSchema,
+  LFTagKeySchema,
+  LFTagPairSchema,
+  LFTagValueSchema,
+  LFTagsListSchema,
+  NameStringSchema,
+  OperationTimeoutExceptionSchema,
+  SearchTablesByLFTagsResponseSchema,
+  TableLFTagsListSchema,
+  TableResourceSchema,
+  TableWildcardSchema,
+  TagValueListSchema,
+  TaggedTableSchema,
+  TokenSchema,
+} from '../../components/schemas'
+import { SearchtablesbylftagsModel } from './model'
+
+export const searchtablesbylftags = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    CatalogIdString: CatalogIdStringSchema,
+    ColumnLFTag: ColumnLFTagSchema,
+    ColumnLFTagsList: ColumnLFTagsListSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    GlueEncryptionException: GlueEncryptionExceptionSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    LFTag: LFTagSchema,
+    LFTagKey: LFTagKeySchema,
+    LFTagPair: LFTagPairSchema,
+    LFTagValue: LFTagValueSchema,
+    LFTagsList: LFTagsListSchema,
+    NameString: NameStringSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    SearchTablesByLFTagsResponse: SearchTablesByLFTagsResponseSchema,
+    TableLFTagsList: TableLFTagsListSchema,
+    TableResource: TableResourceSchema,
+    TableWildcard: TableWildcardSchema,
+    TagValueList: TagValueListSchema,
+    TaggedTable: TaggedTableSchema,
+    Token: TokenSchema,
+  })
+  .post('/SearchTablesByLFTags', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: SearchtablesbylftagsModel.SearchTablesByLFTagsQuery,
+    headers: SearchtablesbylftagsModel.SearchTablesByLFTagsHeaders,
+    body: SearchtablesbylftagsModel.SearchTablesByLFTagsBody,
+    response: {
+      200: 'SearchTablesByLFTagsResponse',
+      480: 'EntityNotFoundException',
+      481: 'InternalServiceException',
+      482: 'InvalidInputException',
+      483: 'OperationTimeoutException',
+      484: 'GlueEncryptionException',
+      485: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'This operation allows a search on <code>TABLE</code> resources by <code>LFTag</code>s. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use <code>SearchTablesByLFTags</code> to find all resources where the given <code>LFTag</code>s are valid to verify whether the returned resources can be shared.',
+      operationId: 'SearchTablesByLFTags',
+    },
+  })

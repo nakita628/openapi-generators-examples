@@ -1,0 +1,21 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+
+const t = initTRPC.create()
+
+export const webhookCountJsonRouter = t.router({
+  getWebhookCountJson: t.procedure
+    .input(v.partial(v.object({ entity: v.string(), action: v.string(), active: v.boolean() })))
+    .output(
+      v.partial(
+        v.object({
+          result: v.partial(v.object({ webhook_count: v.pipe(v.number(), v.integer()) })),
+          return_code: v.pipe(v.number(), v.integer()),
+          return_message: v.string(),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

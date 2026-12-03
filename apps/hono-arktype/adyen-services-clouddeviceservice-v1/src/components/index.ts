@@ -1,0 +1,58 @@
+import { type } from 'arktype'
+
+export const ConnectedDevicesResponseSchema = type({
+  'uniqueDeviceIds?': type('string[]').describe(
+    'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
+  ),
+})
+
+export type ConnectedDevicesResponse = typeof ConnectedDevicesResponseSchema.infer
+
+export const InvalidFieldSchema = type({
+  name: type('string').describe('The field that has an invalid value.'),
+  value: type('string').describe('The invalid value.'),
+  message: type('string').describe('Description of the validation error.'),
+})
+
+export type InvalidField = typeof InvalidFieldSchema.infer
+
+export const DefaultErrorResponseEntitySchema = type({
+  'detail?': type('string').describe(
+    'A human-readable explanation specific to this occurrence of the problem.',
+  ),
+  'errorCode?': type('string').describe('Unique business error code.'),
+  'instance?': type('string').describe(
+    'A URI that identifies the specific occurrence of the problem if applicable.',
+  ),
+  'invalidFields?': type(InvalidFieldSchema)
+    .array()
+    .describe('Array of fields with validation errors when applicable.'),
+  'requestId?': type('string').describe('The unique reference for the request.'),
+  'status?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'The HTTP status code.',
+  ),
+  'title?': type('string').describe('A short, human-readable summary of the problem type.'),
+  'type?': type('string').describe(
+    'A URI that identifies the validation error type. It points to human-readable documentation for the problem type.',
+  ),
+}).describe('Standardized error response following RFC-7807 format')
+
+export type DefaultErrorResponseEntity = typeof DefaultErrorResponseEntitySchema.infer
+
+export const DeviceStatusSchema = type("'ONLINE' | 'OFFLINE'")
+
+export type DeviceStatus = typeof DeviceStatusSchema.infer
+
+export const DeviceStatusResponseSchema = type({
+  'deviceId?': type('string').describe(
+    'The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. ',
+  ),
+  'status?': DeviceStatusSchema.describe(
+    'Indicates if the device has an active cloud connection. Possible values: \n* **ONLINE** \n* **OFFLINE** ',
+  ),
+})
+
+export type DeviceStatusResponse = typeof DeviceStatusResponseSchema.infer
+
+export const ApiKeyAuthSecurityScheme = { type: 'apiKey', name: 'X-API-Key', in: 'header' }
+export const BasicAuthSecurityScheme = { type: 'http', scheme: 'basic' }

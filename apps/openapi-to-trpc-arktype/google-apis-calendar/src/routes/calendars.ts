@@ -1,0 +1,1397 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  AclRuleSchema,
+  AclSchema,
+  CalendarSchema,
+  ChannelSchema,
+  ConferenceDataSchema,
+  ConferencePropertiesSchema,
+  EventAttachmentSchema,
+  EventAttendeeSchema,
+  EventDateTimeSchema,
+  EventReminderSchema,
+  EventSchema,
+  EventWorkingLocationPropertiesSchema,
+  EventsSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const calendarsRouter = t.router({
+  postCalendars: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        'conferenceProperties?': ConferencePropertiesSchema.describe(
+          'Conferencing properties for this calendar, for example what types of conferences are allowed.',
+        ),
+        'description?': type('string').describe('Description of the calendar. Optional.'),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the calendar. To retrieve IDs call the calendarList.list() method.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#calendar").'),
+        'location?': type('string').describe(
+          'Geographic location of the calendar as free-form text. Optional.',
+        ),
+        'summary?': type('string').describe('Title of the calendar.'),
+        'timeZone?': type('string').describe(
+          'The time zone of the calendar. (Formatted as an IANA Time Zone Database name, e.g. "Europe/Zurich".) Optional.',
+        ),
+      }),
+    )
+    .output(CalendarSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+      }),
+    )
+    .output(CalendarSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putCalendarsCalendarId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'conferenceProperties?': ConferencePropertiesSchema.describe(
+          'Conferencing properties for this calendar, for example what types of conferences are allowed.',
+        ),
+        'description?': type('string').describe('Description of the calendar. Optional.'),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the calendar. To retrieve IDs call the calendarList.list() method.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#calendar").'),
+        'location?': type('string').describe(
+          'Geographic location of the calendar as free-form text. Optional.',
+        ),
+        'summary?': type('string').describe('Title of the calendar.'),
+        'timeZone?': type('string').describe(
+          'The time zone of the calendar. (Formatted as an IANA Time Zone Database name, e.g. "Europe/Zurich".) Optional.',
+        ),
+      }),
+    )
+    .output(CalendarSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteCalendarsCalendarId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchCalendarsCalendarId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'conferenceProperties?': ConferencePropertiesSchema.describe(
+          'Conferencing properties for this calendar, for example what types of conferences are allowed.',
+        ),
+        'description?': type('string').describe('Description of the calendar. Optional.'),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the calendar. To retrieve IDs call the calendarList.list() method.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#calendar").'),
+        'location?': type('string').describe(
+          'Geographic location of the calendar as free-form text. Optional.',
+        ),
+        'summary?': type('string').describe('Title of the calendar.'),
+        'timeZone?': type('string').describe(
+          'The time zone of the calendar. (Formatted as an IANA Time Zone Database name, e.g. "Europe/Zurich".) Optional.',
+        ),
+      }),
+    )
+    .output(CalendarSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarIdAcl: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'maxResults?': 'number.integer >= 1',
+        'pageToken?': 'string',
+        'showDeleted?': 'boolean',
+        'syncToken?': 'string',
+      }),
+    )
+    .output(AclSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdAcl: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'sendNotifications?': 'boolean',
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the Access Control List (ACL) rule. See Sharing calendars.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#aclRule").'),
+        'role?': type('string').describe(
+          'The role assigned to the scope. Possible values are:  \n- "none" - Provides no access. \n- "freeBusyReader" - Provides read access to free/busy information. \n- "reader" - Provides read access to the calendar. Private events will appear to users with reader access, but event details will be hidden. \n- "writer" - Provides read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible. \n- "owner" - Provides ownership of the calendar. This role has all of the permissions of the writer role with the additional ability to see and manipulate ACLs.',
+        ),
+        'scope?': type({
+          'type?': type('string').describe(
+            'The type of the scope. Possible values are:  \n- "default" - The public scope. This is the default value. \n- "user" - Limits the scope to a single user. \n- "group" - Limits the scope to a group. \n- "domain" - Limits the scope to a domain.  Note: The permissions granted to the "default", or public, scope apply to any user, authenticated or not.',
+          ),
+          'value?': type('string').describe(
+            'The email address of a user or group, or the name of a domain, depending on the scope type. Omitted for type "default".',
+          ),
+        }).describe('The extent to which calendar access is granted by this ACL rule.'),
+      }),
+    )
+    .output(AclRuleSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdAclWatch: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'maxResults?': 'number.integer >= 1',
+        'pageToken?': 'string',
+        'showDeleted?': 'boolean',
+        'syncToken?': 'string',
+        'address?': type('string').describe(
+          'The address where notifications are delivered for this channel.',
+        ),
+        'expiration?': type('string').describe(
+          'Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional.',
+        ),
+        'id?': type('string').describe(
+          'A UUID or similar unique string that identifies this channel.',
+        ),
+        'kind?': type('string').describe(
+          'Identifies this as a notification channel used to watch for changes to a resource, which is "api#channel".',
+        ),
+        'params?': type({
+          '[string]': type('string').describe('Declares a new parameter by name.'),
+        }).describe('Additional parameters controlling delivery channel behavior. Optional.'),
+        'payload?': type('boolean').describe(
+          'A Boolean value to indicate whether payload is wanted. Optional.',
+        ),
+        'resourceId?': type('string').describe(
+          'An opaque ID that identifies the resource being watched on this channel. Stable across different API versions.',
+        ),
+        'resourceUri?': type('string').describe(
+          'A version-specific identifier for the watched resource.',
+        ),
+        'token?': type('string').describe(
+          'An arbitrary string delivered to the target address with each notification delivered over this channel. Optional.',
+        ),
+        'type?': type('string').describe(
+          'The type of delivery mechanism used for this channel. Valid values are "web_hook" (or "webhook"). Both values refer to a channel where Http requests are used to deliver messages.',
+        ),
+      }),
+    )
+    .output(ChannelSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarIdAclRuleId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        ruleId: 'string',
+      }),
+    )
+    .output(AclRuleSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putCalendarsCalendarIdAclRuleId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        ruleId: 'string',
+        'sendNotifications?': 'boolean',
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the Access Control List (ACL) rule. See Sharing calendars.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#aclRule").'),
+        'role?': type('string').describe(
+          'The role assigned to the scope. Possible values are:  \n- "none" - Provides no access. \n- "freeBusyReader" - Provides read access to free/busy information. \n- "reader" - Provides read access to the calendar. Private events will appear to users with reader access, but event details will be hidden. \n- "writer" - Provides read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible. \n- "owner" - Provides ownership of the calendar. This role has all of the permissions of the writer role with the additional ability to see and manipulate ACLs.',
+        ),
+        'scope?': type({
+          'type?': type('string').describe(
+            'The type of the scope. Possible values are:  \n- "default" - The public scope. This is the default value. \n- "user" - Limits the scope to a single user. \n- "group" - Limits the scope to a group. \n- "domain" - Limits the scope to a domain.  Note: The permissions granted to the "default", or public, scope apply to any user, authenticated or not.',
+          ),
+          'value?': type('string').describe(
+            'The email address of a user or group, or the name of a domain, depending on the scope type. Omitted for type "default".',
+          ),
+        }).describe('The extent to which calendar access is granted by this ACL rule.'),
+      }),
+    )
+    .output(AclRuleSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteCalendarsCalendarIdAclRuleId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        ruleId: 'string',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchCalendarsCalendarIdAclRuleId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        ruleId: 'string',
+        'sendNotifications?': 'boolean',
+        'etag?': type('string').describe('ETag of the resource.'),
+        'id?': type('string').describe(
+          'Identifier of the Access Control List (ACL) rule. See Sharing calendars.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#aclRule").'),
+        'role?': type('string').describe(
+          'The role assigned to the scope. Possible values are:  \n- "none" - Provides no access. \n- "freeBusyReader" - Provides read access to free/busy information. \n- "reader" - Provides read access to the calendar. Private events will appear to users with reader access, but event details will be hidden. \n- "writer" - Provides read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible. \n- "owner" - Provides ownership of the calendar. This role has all of the permissions of the writer role with the additional ability to see and manipulate ACLs.',
+        ),
+        'scope?': type({
+          'type?': type('string').describe(
+            'The type of the scope. Possible values are:  \n- "default" - The public scope. This is the default value. \n- "user" - Limits the scope to a single user. \n- "group" - Limits the scope to a group. \n- "domain" - Limits the scope to a domain.  Note: The permissions granted to the "default", or public, scope apply to any user, authenticated or not.',
+          ),
+          'value?': type('string').describe(
+            'The email address of a user or group, or the name of a domain, depending on the scope type. Omitted for type "default".',
+          ),
+        }).describe('The extent to which calendar access is granted by this ACL rule.'),
+      }),
+    )
+    .output(AclRuleSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdClear: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarIdEvents: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'eventTypes?': 'string[]',
+        'iCalUID?': 'string',
+        'maxAttendees?': 'number.integer >= 1',
+        'maxResults?': 'number.integer >= 1',
+        'orderBy?': "'startTime' | 'updated'",
+        'pageToken?': 'string',
+        'privateExtendedProperty?': 'string[]',
+        'q?': 'string',
+        'sharedExtendedProperty?': 'string[]',
+        'showDeleted?': 'boolean',
+        'showHiddenInvitations?': 'boolean',
+        'singleEvents?': 'boolean',
+        'syncToken?': 'string',
+        'timeMax?': 'string',
+        'timeMin?': 'string',
+        'timeZone?': 'string',
+        'updatedMin?': 'string',
+      }),
+    )
+    .output(EventsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdEvents: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'conferenceDataVersion?': 'number.integer >= 0 & number.integer <= 1',
+        'maxAttendees?': 'number.integer >= 1',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+        'supportsAttachments?': 'boolean',
+        'anyoneCanAddSelf?': type('boolean').describe(
+          'Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.',
+        ),
+        'attachments?': type(EventAttachmentSchema)
+          .array()
+          .describe(
+            'File attachments for the event.\nIn order to modify attachments the supportsAttachments request parameter should be set to true.\nThere can be at most 25 attachments per event,',
+          ),
+        'attendees?': type(EventAttendeeSchema)
+          .array()
+          .describe(
+            'The attendees of the event. See the Events with attendees guide for more information on scheduling events with other calendar users. Service accounts need to use domain-wide delegation of authority to populate the attendee list.',
+          ),
+        'attendeesOmitted?': type('boolean').describe(
+          "Whether attendees may have been omitted from the event's representation. When retrieving an event, this may be due to a restriction specified by the maxAttendee query parameter. When updating an event, this can be used to only update the participant's response. Optional. The default is False.",
+        ),
+        'colorId?': type('string').describe(
+          'The color of the event. This is an ID referring to an entry in the event section of the colors definition (see the  colors endpoint). Optional.',
+        ),
+        'conferenceData?': ConferenceDataSchema.describe(
+          'The conference-related information, such as details of a Google Meet conference. To create new conference details use the createRequest field. To persist your changes, remember to set the conferenceDataVersion request parameter to 1 for all event modification requests.',
+        ),
+        'created?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Creation time of the event (as a RFC3339 timestamp). Read-only.'),
+        'creator?': type({
+          'displayName?': type('string').describe("The creator's name, if available."),
+          'email?': type('string').describe("The creator's email address, if available."),
+          'id?': type('string').describe("The creator's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the creator corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe('The creator of the event. Read-only.'),
+        'description?': type('string').describe(
+          'Description of the event. Can contain HTML. Optional.',
+        ),
+        'end?': EventDateTimeSchema.describe(
+          'The (exclusive) end time of the event. For a recurring event, this is the end time of the first instance.',
+        ),
+        'endTimeUnspecified?': type('boolean').describe(
+          'Whether the end time is actually unspecified. An end time is still provided for compatibility reasons, even if this attribute is set to True. The default is False.',
+        ),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'eventType?': type('string').describe(
+          'Specific type of the event. Read-only. Possible values are:  \n- "default" - A regular event or not further specified. \n- "outOfOffice" - An out-of-office event. \n- "focusTime" - A focus-time event. \n- "workingLocation" - A working location event. Developer Preview.',
+        ),
+        'extendedProperties?': type({
+          'private?': type({
+            '[string]': type('string').describe(
+              'The name of the private property and the corresponding value.',
+            ),
+          }).describe(
+            'Properties that are private to the copy of the event that appears on this calendar.',
+          ),
+          'shared?': type({
+            '[string]': type('string').describe(
+              'The name of the shared property and the corresponding value.',
+            ),
+          }).describe(
+            "Properties that are shared between copies of the event on other attendees' calendars.",
+          ),
+        }).describe('Extended properties of the event.'),
+        'gadget?': type({
+          'display?': type('string').describe(
+            'The gadget\'s display mode. Deprecated. Possible values are:  \n- "icon" - The gadget displays next to the event\'s title in the calendar view. \n- "chip" - The gadget displays when the event is clicked.',
+          ),
+          'height?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's height in pixels. The height must be an integer greater than 0. Optional. Deprecated.",
+          ),
+          'iconLink?': type('string').describe(
+            "The gadget's icon URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'link?': type('string').describe(
+            "The gadget's URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'preferences?': type({
+            '[string]': type('string').describe('The preference name and corresponding value.'),
+          }).describe('Preferences.'),
+          'title?': type('string').describe("The gadget's title. Deprecated."),
+          'type?': type('string').describe("The gadget's type. Deprecated."),
+          'width?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's width in pixels. The width must be an integer greater than 0. Optional. Deprecated.",
+          ),
+        }).describe(
+          'A gadget that extends this event. Gadgets are deprecated; this structure is instead only used for returning birthday calendar metadata.',
+        ),
+        'guestsCanInviteOthers?': type('boolean').describe(
+          'Whether attendees other than the organizer can invite others to the event. Optional. The default is True.',
+        ),
+        'guestsCanModify?': type('boolean').describe(
+          'Whether attendees other than the organizer can modify the event. Optional. The default is False.',
+        ),
+        'guestsCanSeeOtherGuests?': type('boolean').describe(
+          "Whether attendees other than the organizer can see who the event's attendees are. Optional. The default is True.",
+        ),
+        'hangoutLink?': type('string').describe(
+          'An absolute link to the Google Hangout associated with this event. Read-only.',
+        ),
+        'htmlLink?': type('string').describe(
+          'An absolute link to this event in the Google Calendar Web UI. Read-only.',
+        ),
+        'iCalUID?': type('string').describe(
+          'Event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method.\nNote that the iCalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same iCalUIDs. To retrieve an event using its iCalUID, call the events.list method using the iCalUID parameter. To retrieve an event using its id, call the events.get method.',
+        ),
+        'id?': type('string').describe(
+          'Opaque identifier of the event. When creating new single or recurring events, you can specify their IDs. Provided IDs must follow these rules:  \n- characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938 \n- the length of the ID must be between 5 and 1024 characters \n- the ID must be unique per calendar  Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122.\nIf you do not specify an ID, it will be automatically generated by the server.\nNote that the icalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same icalUIDs.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#event").'),
+        'location?': type('string').describe(
+          'Geographic location of the event as free-form text. Optional.',
+        ),
+        'locked?': type('boolean').describe(
+          'Whether this is a locked event copy where no changes can be made to the main event fields "summary", "description", "location", "start", "end" or "recurrence". The default is False. Read-Only.',
+        ),
+        'organizer?': type({
+          'displayName?': type('string').describe("The organizer's name, if available."),
+          'email?': type('string').describe(
+            "The organizer's email address, if available. It must be a valid email address as per RFC5322.",
+          ),
+          'id?': type('string').describe("The organizer's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the organizer corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe(
+          'The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. To change the organizer, use the move operation. Read-only, except when importing an event.',
+        ),
+        'originalStartTime?': EventDateTimeSchema.describe(
+          'For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId. It uniquely identifies the instance within the recurring event series even if the instance was moved to a different time. Immutable.',
+        ),
+        'privateCopy?': type('boolean').describe(
+          'If set to True, Event propagation is disabled. Note that it is not the same thing as Private event properties. Optional. Immutable. The default is False.',
+        ),
+        'recurrence?': type('string[]').describe(
+          'List of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545. Note that DTSTART and DTEND lines are not allowed in this field; event start and end times are specified in the start and end fields. This field is omitted for single events or instances of recurring events.',
+        ),
+        'recurringEventId?': type('string').describe(
+          'For an instance of a recurring event, this is the id of the recurring event to which this instance belongs. Immutable.',
+        ),
+        'reminders?': type({
+          'overrides?': type(EventReminderSchema)
+            .array()
+            .describe(
+              "If the event doesn't use the default reminders, this lists the reminders specific to the event, or, if not set, indicates that no reminders are set for this event. The maximum number of override reminders is 5.",
+            ),
+          'useDefault?': type('boolean').describe(
+            'Whether the default reminders of the calendar apply to the event.',
+          ),
+        }).describe("Information about the event's reminders for the authenticated user."),
+        'sequence?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+          'Sequence number as per iCalendar.',
+        ),
+        'source?': type({
+          'title?': type('string').describe(
+            'Title of the source; for example a title of a web page or an email subject.',
+          ),
+          'url?': type('string').describe(
+            'URL of the source pointing to a resource. The URL scheme must be HTTP or HTTPS.',
+          ),
+        }).describe(
+          'Source from which the event was created. For example, a web page, an email message or any document identifiable by an URL with HTTP or HTTPS scheme. Can only be seen or modified by the creator of the event.',
+        ),
+        'start?': EventDateTimeSchema.describe(
+          'The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance.',
+        ),
+        'status?': type('string').describe(
+          'Status of the event. Optional. Possible values are:  \n- "confirmed" - The event is confirmed. This is the default status. \n- "tentative" - The event is tentatively confirmed. \n- "cancelled" - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them.\nA cancelled status represents two different states depending on the event type:  \n- Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.\nCancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty.  \n- All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely.\nDeleted events are only guaranteed to have the id field populated.   On the organizer\'s calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details.\nIf an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.',
+        ),
+        'summary?': type('string').describe('Title of the event.'),
+        'transparency?': type('string').describe(
+          'Whether the event blocks time on the calendar. Optional. Possible values are:  \n- "opaque" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. \n- "transparent" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.',
+        ),
+        'updated?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Last modification time of the event (as a RFC3339 timestamp). Read-only.'),
+        'visibility?': type('string').describe(
+          'Visibility of the event. Optional. Possible values are:  \n- "default" - Uses the default visibility for events on the calendar. This is the default value. \n- "public" - The event is public and event details are visible to all readers of the calendar. \n- "private" - The event is private and only event attendees may view event details. \n- "confidential" - The event is private. This value is provided for compatibility reasons.',
+        ),
+        'workingLocationProperties?': EventWorkingLocationPropertiesSchema.describe(
+          'Developer Preview: Working Location event data. Read-only.',
+        ),
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdEventsImport: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'conferenceDataVersion?': 'number.integer >= 0 & number.integer <= 1',
+        'supportsAttachments?': 'boolean',
+        'anyoneCanAddSelf?': type('boolean').describe(
+          'Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.',
+        ),
+        'attachments?': type(EventAttachmentSchema)
+          .array()
+          .describe(
+            'File attachments for the event.\nIn order to modify attachments the supportsAttachments request parameter should be set to true.\nThere can be at most 25 attachments per event,',
+          ),
+        'attendees?': type(EventAttendeeSchema)
+          .array()
+          .describe(
+            'The attendees of the event. See the Events with attendees guide for more information on scheduling events with other calendar users. Service accounts need to use domain-wide delegation of authority to populate the attendee list.',
+          ),
+        'attendeesOmitted?': type('boolean').describe(
+          "Whether attendees may have been omitted from the event's representation. When retrieving an event, this may be due to a restriction specified by the maxAttendee query parameter. When updating an event, this can be used to only update the participant's response. Optional. The default is False.",
+        ),
+        'colorId?': type('string').describe(
+          'The color of the event. This is an ID referring to an entry in the event section of the colors definition (see the  colors endpoint). Optional.',
+        ),
+        'conferenceData?': ConferenceDataSchema.describe(
+          'The conference-related information, such as details of a Google Meet conference. To create new conference details use the createRequest field. To persist your changes, remember to set the conferenceDataVersion request parameter to 1 for all event modification requests.',
+        ),
+        'created?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Creation time of the event (as a RFC3339 timestamp). Read-only.'),
+        'creator?': type({
+          'displayName?': type('string').describe("The creator's name, if available."),
+          'email?': type('string').describe("The creator's email address, if available."),
+          'id?': type('string').describe("The creator's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the creator corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe('The creator of the event. Read-only.'),
+        'description?': type('string').describe(
+          'Description of the event. Can contain HTML. Optional.',
+        ),
+        'end?': EventDateTimeSchema.describe(
+          'The (exclusive) end time of the event. For a recurring event, this is the end time of the first instance.',
+        ),
+        'endTimeUnspecified?': type('boolean').describe(
+          'Whether the end time is actually unspecified. An end time is still provided for compatibility reasons, even if this attribute is set to True. The default is False.',
+        ),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'eventType?': type('string').describe(
+          'Specific type of the event. Read-only. Possible values are:  \n- "default" - A regular event or not further specified. \n- "outOfOffice" - An out-of-office event. \n- "focusTime" - A focus-time event. \n- "workingLocation" - A working location event. Developer Preview.',
+        ),
+        'extendedProperties?': type({
+          'private?': type({
+            '[string]': type('string').describe(
+              'The name of the private property and the corresponding value.',
+            ),
+          }).describe(
+            'Properties that are private to the copy of the event that appears on this calendar.',
+          ),
+          'shared?': type({
+            '[string]': type('string').describe(
+              'The name of the shared property and the corresponding value.',
+            ),
+          }).describe(
+            "Properties that are shared between copies of the event on other attendees' calendars.",
+          ),
+        }).describe('Extended properties of the event.'),
+        'gadget?': type({
+          'display?': type('string').describe(
+            'The gadget\'s display mode. Deprecated. Possible values are:  \n- "icon" - The gadget displays next to the event\'s title in the calendar view. \n- "chip" - The gadget displays when the event is clicked.',
+          ),
+          'height?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's height in pixels. The height must be an integer greater than 0. Optional. Deprecated.",
+          ),
+          'iconLink?': type('string').describe(
+            "The gadget's icon URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'link?': type('string').describe(
+            "The gadget's URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'preferences?': type({
+            '[string]': type('string').describe('The preference name and corresponding value.'),
+          }).describe('Preferences.'),
+          'title?': type('string').describe("The gadget's title. Deprecated."),
+          'type?': type('string').describe("The gadget's type. Deprecated."),
+          'width?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's width in pixels. The width must be an integer greater than 0. Optional. Deprecated.",
+          ),
+        }).describe(
+          'A gadget that extends this event. Gadgets are deprecated; this structure is instead only used for returning birthday calendar metadata.',
+        ),
+        'guestsCanInviteOthers?': type('boolean').describe(
+          'Whether attendees other than the organizer can invite others to the event. Optional. The default is True.',
+        ),
+        'guestsCanModify?': type('boolean').describe(
+          'Whether attendees other than the organizer can modify the event. Optional. The default is False.',
+        ),
+        'guestsCanSeeOtherGuests?': type('boolean').describe(
+          "Whether attendees other than the organizer can see who the event's attendees are. Optional. The default is True.",
+        ),
+        'hangoutLink?': type('string').describe(
+          'An absolute link to the Google Hangout associated with this event. Read-only.',
+        ),
+        'htmlLink?': type('string').describe(
+          'An absolute link to this event in the Google Calendar Web UI. Read-only.',
+        ),
+        'iCalUID?': type('string').describe(
+          'Event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method.\nNote that the iCalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same iCalUIDs. To retrieve an event using its iCalUID, call the events.list method using the iCalUID parameter. To retrieve an event using its id, call the events.get method.',
+        ),
+        'id?': type('string').describe(
+          'Opaque identifier of the event. When creating new single or recurring events, you can specify their IDs. Provided IDs must follow these rules:  \n- characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938 \n- the length of the ID must be between 5 and 1024 characters \n- the ID must be unique per calendar  Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122.\nIf you do not specify an ID, it will be automatically generated by the server.\nNote that the icalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same icalUIDs.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#event").'),
+        'location?': type('string').describe(
+          'Geographic location of the event as free-form text. Optional.',
+        ),
+        'locked?': type('boolean').describe(
+          'Whether this is a locked event copy where no changes can be made to the main event fields "summary", "description", "location", "start", "end" or "recurrence". The default is False. Read-Only.',
+        ),
+        'organizer?': type({
+          'displayName?': type('string').describe("The organizer's name, if available."),
+          'email?': type('string').describe(
+            "The organizer's email address, if available. It must be a valid email address as per RFC5322.",
+          ),
+          'id?': type('string').describe("The organizer's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the organizer corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe(
+          'The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. To change the organizer, use the move operation. Read-only, except when importing an event.',
+        ),
+        'originalStartTime?': EventDateTimeSchema.describe(
+          'For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId. It uniquely identifies the instance within the recurring event series even if the instance was moved to a different time. Immutable.',
+        ),
+        'privateCopy?': type('boolean').describe(
+          'If set to True, Event propagation is disabled. Note that it is not the same thing as Private event properties. Optional. Immutable. The default is False.',
+        ),
+        'recurrence?': type('string[]').describe(
+          'List of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545. Note that DTSTART and DTEND lines are not allowed in this field; event start and end times are specified in the start and end fields. This field is omitted for single events or instances of recurring events.',
+        ),
+        'recurringEventId?': type('string').describe(
+          'For an instance of a recurring event, this is the id of the recurring event to which this instance belongs. Immutable.',
+        ),
+        'reminders?': type({
+          'overrides?': type(EventReminderSchema)
+            .array()
+            .describe(
+              "If the event doesn't use the default reminders, this lists the reminders specific to the event, or, if not set, indicates that no reminders are set for this event. The maximum number of override reminders is 5.",
+            ),
+          'useDefault?': type('boolean').describe(
+            'Whether the default reminders of the calendar apply to the event.',
+          ),
+        }).describe("Information about the event's reminders for the authenticated user."),
+        'sequence?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+          'Sequence number as per iCalendar.',
+        ),
+        'source?': type({
+          'title?': type('string').describe(
+            'Title of the source; for example a title of a web page or an email subject.',
+          ),
+          'url?': type('string').describe(
+            'URL of the source pointing to a resource. The URL scheme must be HTTP or HTTPS.',
+          ),
+        }).describe(
+          'Source from which the event was created. For example, a web page, an email message or any document identifiable by an URL with HTTP or HTTPS scheme. Can only be seen or modified by the creator of the event.',
+        ),
+        'start?': EventDateTimeSchema.describe(
+          'The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance.',
+        ),
+        'status?': type('string').describe(
+          'Status of the event. Optional. Possible values are:  \n- "confirmed" - The event is confirmed. This is the default status. \n- "tentative" - The event is tentatively confirmed. \n- "cancelled" - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them.\nA cancelled status represents two different states depending on the event type:  \n- Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.\nCancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty.  \n- All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely.\nDeleted events are only guaranteed to have the id field populated.   On the organizer\'s calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details.\nIf an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.',
+        ),
+        'summary?': type('string').describe('Title of the event.'),
+        'transparency?': type('string').describe(
+          'Whether the event blocks time on the calendar. Optional. Possible values are:  \n- "opaque" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. \n- "transparent" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.',
+        ),
+        'updated?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Last modification time of the event (as a RFC3339 timestamp). Read-only.'),
+        'visibility?': type('string').describe(
+          'Visibility of the event. Optional. Possible values are:  \n- "default" - Uses the default visibility for events on the calendar. This is the default value. \n- "public" - The event is public and event details are visible to all readers of the calendar. \n- "private" - The event is private and only event attendees may view event details. \n- "confidential" - The event is private. This value is provided for compatibility reasons.',
+        ),
+        'workingLocationProperties?': EventWorkingLocationPropertiesSchema.describe(
+          'Developer Preview: Working Location event data. Read-only.',
+        ),
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdEventsQuickAdd: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        text: 'string',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdEventsWatch: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'eventTypes?': 'string[]',
+        'iCalUID?': 'string',
+        'maxAttendees?': 'number.integer >= 1',
+        'maxResults?': 'number.integer >= 1',
+        'orderBy?': "'startTime' | 'updated'",
+        'pageToken?': 'string',
+        'privateExtendedProperty?': 'string[]',
+        'q?': 'string',
+        'sharedExtendedProperty?': 'string[]',
+        'showDeleted?': 'boolean',
+        'showHiddenInvitations?': 'boolean',
+        'singleEvents?': 'boolean',
+        'syncToken?': 'string',
+        'timeMax?': 'string',
+        'timeMin?': 'string',
+        'timeZone?': 'string',
+        'updatedMin?': 'string',
+        'address?': type('string').describe(
+          'The address where notifications are delivered for this channel.',
+        ),
+        'expiration?': type('string').describe(
+          'Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional.',
+        ),
+        'id?': type('string').describe(
+          'A UUID or similar unique string that identifies this channel.',
+        ),
+        'kind?': type('string').describe(
+          'Identifies this as a notification channel used to watch for changes to a resource, which is "api#channel".',
+        ),
+        'params?': type({
+          '[string]': type('string').describe('Declares a new parameter by name.'),
+        }).describe('Additional parameters controlling delivery channel behavior. Optional.'),
+        'payload?': type('boolean').describe(
+          'A Boolean value to indicate whether payload is wanted. Optional.',
+        ),
+        'resourceId?': type('string').describe(
+          'An opaque ID that identifies the resource being watched on this channel. Stable across different API versions.',
+        ),
+        'resourceUri?': type('string').describe(
+          'A version-specific identifier for the watched resource.',
+        ),
+        'token?': type('string').describe(
+          'An arbitrary string delivered to the target address with each notification delivered over this channel. Optional.',
+        ),
+        'type?': type('string').describe(
+          'The type of delivery mechanism used for this channel. Valid values are "web_hook" (or "webhook"). Both values refer to a channel where Http requests are used to deliver messages.',
+        ),
+      }),
+    )
+    .output(ChannelSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarIdEventsEventId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'maxAttendees?': 'number.integer >= 1',
+        'timeZone?': 'string',
+      }),
+    )
+    .output(EventSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putCalendarsCalendarIdEventsEventId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'conferenceDataVersion?': 'number.integer >= 0 & number.integer <= 1',
+        'maxAttendees?': 'number.integer >= 1',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+        'supportsAttachments?': 'boolean',
+        'anyoneCanAddSelf?': type('boolean').describe(
+          'Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.',
+        ),
+        'attachments?': type(EventAttachmentSchema)
+          .array()
+          .describe(
+            'File attachments for the event.\nIn order to modify attachments the supportsAttachments request parameter should be set to true.\nThere can be at most 25 attachments per event,',
+          ),
+        'attendees?': type(EventAttendeeSchema)
+          .array()
+          .describe(
+            'The attendees of the event. See the Events with attendees guide for more information on scheduling events with other calendar users. Service accounts need to use domain-wide delegation of authority to populate the attendee list.',
+          ),
+        'attendeesOmitted?': type('boolean').describe(
+          "Whether attendees may have been omitted from the event's representation. When retrieving an event, this may be due to a restriction specified by the maxAttendee query parameter. When updating an event, this can be used to only update the participant's response. Optional. The default is False.",
+        ),
+        'colorId?': type('string').describe(
+          'The color of the event. This is an ID referring to an entry in the event section of the colors definition (see the  colors endpoint). Optional.',
+        ),
+        'conferenceData?': ConferenceDataSchema.describe(
+          'The conference-related information, such as details of a Google Meet conference. To create new conference details use the createRequest field. To persist your changes, remember to set the conferenceDataVersion request parameter to 1 for all event modification requests.',
+        ),
+        'created?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Creation time of the event (as a RFC3339 timestamp). Read-only.'),
+        'creator?': type({
+          'displayName?': type('string').describe("The creator's name, if available."),
+          'email?': type('string').describe("The creator's email address, if available."),
+          'id?': type('string').describe("The creator's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the creator corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe('The creator of the event. Read-only.'),
+        'description?': type('string').describe(
+          'Description of the event. Can contain HTML. Optional.',
+        ),
+        'end?': EventDateTimeSchema.describe(
+          'The (exclusive) end time of the event. For a recurring event, this is the end time of the first instance.',
+        ),
+        'endTimeUnspecified?': type('boolean').describe(
+          'Whether the end time is actually unspecified. An end time is still provided for compatibility reasons, even if this attribute is set to True. The default is False.',
+        ),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'eventType?': type('string').describe(
+          'Specific type of the event. Read-only. Possible values are:  \n- "default" - A regular event or not further specified. \n- "outOfOffice" - An out-of-office event. \n- "focusTime" - A focus-time event. \n- "workingLocation" - A working location event. Developer Preview.',
+        ),
+        'extendedProperties?': type({
+          'private?': type({
+            '[string]': type('string').describe(
+              'The name of the private property and the corresponding value.',
+            ),
+          }).describe(
+            'Properties that are private to the copy of the event that appears on this calendar.',
+          ),
+          'shared?': type({
+            '[string]': type('string').describe(
+              'The name of the shared property and the corresponding value.',
+            ),
+          }).describe(
+            "Properties that are shared between copies of the event on other attendees' calendars.",
+          ),
+        }).describe('Extended properties of the event.'),
+        'gadget?': type({
+          'display?': type('string').describe(
+            'The gadget\'s display mode. Deprecated. Possible values are:  \n- "icon" - The gadget displays next to the event\'s title in the calendar view. \n- "chip" - The gadget displays when the event is clicked.',
+          ),
+          'height?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's height in pixels. The height must be an integer greater than 0. Optional. Deprecated.",
+          ),
+          'iconLink?': type('string').describe(
+            "The gadget's icon URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'link?': type('string').describe(
+            "The gadget's URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'preferences?': type({
+            '[string]': type('string').describe('The preference name and corresponding value.'),
+          }).describe('Preferences.'),
+          'title?': type('string').describe("The gadget's title. Deprecated."),
+          'type?': type('string').describe("The gadget's type. Deprecated."),
+          'width?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's width in pixels. The width must be an integer greater than 0. Optional. Deprecated.",
+          ),
+        }).describe(
+          'A gadget that extends this event. Gadgets are deprecated; this structure is instead only used for returning birthday calendar metadata.',
+        ),
+        'guestsCanInviteOthers?': type('boolean').describe(
+          'Whether attendees other than the organizer can invite others to the event. Optional. The default is True.',
+        ),
+        'guestsCanModify?': type('boolean').describe(
+          'Whether attendees other than the organizer can modify the event. Optional. The default is False.',
+        ),
+        'guestsCanSeeOtherGuests?': type('boolean').describe(
+          "Whether attendees other than the organizer can see who the event's attendees are. Optional. The default is True.",
+        ),
+        'hangoutLink?': type('string').describe(
+          'An absolute link to the Google Hangout associated with this event. Read-only.',
+        ),
+        'htmlLink?': type('string').describe(
+          'An absolute link to this event in the Google Calendar Web UI. Read-only.',
+        ),
+        'iCalUID?': type('string').describe(
+          'Event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method.\nNote that the iCalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same iCalUIDs. To retrieve an event using its iCalUID, call the events.list method using the iCalUID parameter. To retrieve an event using its id, call the events.get method.',
+        ),
+        'id?': type('string').describe(
+          'Opaque identifier of the event. When creating new single or recurring events, you can specify their IDs. Provided IDs must follow these rules:  \n- characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938 \n- the length of the ID must be between 5 and 1024 characters \n- the ID must be unique per calendar  Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122.\nIf you do not specify an ID, it will be automatically generated by the server.\nNote that the icalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same icalUIDs.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#event").'),
+        'location?': type('string').describe(
+          'Geographic location of the event as free-form text. Optional.',
+        ),
+        'locked?': type('boolean').describe(
+          'Whether this is a locked event copy where no changes can be made to the main event fields "summary", "description", "location", "start", "end" or "recurrence". The default is False. Read-Only.',
+        ),
+        'organizer?': type({
+          'displayName?': type('string').describe("The organizer's name, if available."),
+          'email?': type('string').describe(
+            "The organizer's email address, if available. It must be a valid email address as per RFC5322.",
+          ),
+          'id?': type('string').describe("The organizer's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the organizer corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe(
+          'The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. To change the organizer, use the move operation. Read-only, except when importing an event.',
+        ),
+        'originalStartTime?': EventDateTimeSchema.describe(
+          'For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId. It uniquely identifies the instance within the recurring event series even if the instance was moved to a different time. Immutable.',
+        ),
+        'privateCopy?': type('boolean').describe(
+          'If set to True, Event propagation is disabled. Note that it is not the same thing as Private event properties. Optional. Immutable. The default is False.',
+        ),
+        'recurrence?': type('string[]').describe(
+          'List of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545. Note that DTSTART and DTEND lines are not allowed in this field; event start and end times are specified in the start and end fields. This field is omitted for single events or instances of recurring events.',
+        ),
+        'recurringEventId?': type('string').describe(
+          'For an instance of a recurring event, this is the id of the recurring event to which this instance belongs. Immutable.',
+        ),
+        'reminders?': type({
+          'overrides?': type(EventReminderSchema)
+            .array()
+            .describe(
+              "If the event doesn't use the default reminders, this lists the reminders specific to the event, or, if not set, indicates that no reminders are set for this event. The maximum number of override reminders is 5.",
+            ),
+          'useDefault?': type('boolean').describe(
+            'Whether the default reminders of the calendar apply to the event.',
+          ),
+        }).describe("Information about the event's reminders for the authenticated user."),
+        'sequence?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+          'Sequence number as per iCalendar.',
+        ),
+        'source?': type({
+          'title?': type('string').describe(
+            'Title of the source; for example a title of a web page or an email subject.',
+          ),
+          'url?': type('string').describe(
+            'URL of the source pointing to a resource. The URL scheme must be HTTP or HTTPS.',
+          ),
+        }).describe(
+          'Source from which the event was created. For example, a web page, an email message or any document identifiable by an URL with HTTP or HTTPS scheme. Can only be seen or modified by the creator of the event.',
+        ),
+        'start?': EventDateTimeSchema.describe(
+          'The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance.',
+        ),
+        'status?': type('string').describe(
+          'Status of the event. Optional. Possible values are:  \n- "confirmed" - The event is confirmed. This is the default status. \n- "tentative" - The event is tentatively confirmed. \n- "cancelled" - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them.\nA cancelled status represents two different states depending on the event type:  \n- Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.\nCancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty.  \n- All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely.\nDeleted events are only guaranteed to have the id field populated.   On the organizer\'s calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details.\nIf an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.',
+        ),
+        'summary?': type('string').describe('Title of the event.'),
+        'transparency?': type('string').describe(
+          'Whether the event blocks time on the calendar. Optional. Possible values are:  \n- "opaque" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. \n- "transparent" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.',
+        ),
+        'updated?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Last modification time of the event (as a RFC3339 timestamp). Read-only.'),
+        'visibility?': type('string').describe(
+          'Visibility of the event. Optional. Possible values are:  \n- "default" - Uses the default visibility for events on the calendar. This is the default value. \n- "public" - The event is public and event details are visible to all readers of the calendar. \n- "private" - The event is private and only event attendees may view event details. \n- "confidential" - The event is private. This value is provided for compatibility reasons.',
+        ),
+        'workingLocationProperties?': EventWorkingLocationPropertiesSchema.describe(
+          'Developer Preview: Working Location event data. Read-only.',
+        ),
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteCalendarsCalendarIdEventsEventId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchCalendarsCalendarIdEventsEventId: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'conferenceDataVersion?': 'number.integer >= 0 & number.integer <= 1',
+        'maxAttendees?': 'number.integer >= 1',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+        'supportsAttachments?': 'boolean',
+        'anyoneCanAddSelf?': type('boolean').describe(
+          'Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.',
+        ),
+        'attachments?': type(EventAttachmentSchema)
+          .array()
+          .describe(
+            'File attachments for the event.\nIn order to modify attachments the supportsAttachments request parameter should be set to true.\nThere can be at most 25 attachments per event,',
+          ),
+        'attendees?': type(EventAttendeeSchema)
+          .array()
+          .describe(
+            'The attendees of the event. See the Events with attendees guide for more information on scheduling events with other calendar users. Service accounts need to use domain-wide delegation of authority to populate the attendee list.',
+          ),
+        'attendeesOmitted?': type('boolean').describe(
+          "Whether attendees may have been omitted from the event's representation. When retrieving an event, this may be due to a restriction specified by the maxAttendee query parameter. When updating an event, this can be used to only update the participant's response. Optional. The default is False.",
+        ),
+        'colorId?': type('string').describe(
+          'The color of the event. This is an ID referring to an entry in the event section of the colors definition (see the  colors endpoint). Optional.',
+        ),
+        'conferenceData?': ConferenceDataSchema.describe(
+          'The conference-related information, such as details of a Google Meet conference. To create new conference details use the createRequest field. To persist your changes, remember to set the conferenceDataVersion request parameter to 1 for all event modification requests.',
+        ),
+        'created?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Creation time of the event (as a RFC3339 timestamp). Read-only.'),
+        'creator?': type({
+          'displayName?': type('string').describe("The creator's name, if available."),
+          'email?': type('string').describe("The creator's email address, if available."),
+          'id?': type('string').describe("The creator's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the creator corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe('The creator of the event. Read-only.'),
+        'description?': type('string').describe(
+          'Description of the event. Can contain HTML. Optional.',
+        ),
+        'end?': EventDateTimeSchema.describe(
+          'The (exclusive) end time of the event. For a recurring event, this is the end time of the first instance.',
+        ),
+        'endTimeUnspecified?': type('boolean').describe(
+          'Whether the end time is actually unspecified. An end time is still provided for compatibility reasons, even if this attribute is set to True. The default is False.',
+        ),
+        'etag?': type('string').describe('ETag of the resource.'),
+        'eventType?': type('string').describe(
+          'Specific type of the event. Read-only. Possible values are:  \n- "default" - A regular event or not further specified. \n- "outOfOffice" - An out-of-office event. \n- "focusTime" - A focus-time event. \n- "workingLocation" - A working location event. Developer Preview.',
+        ),
+        'extendedProperties?': type({
+          'private?': type({
+            '[string]': type('string').describe(
+              'The name of the private property and the corresponding value.',
+            ),
+          }).describe(
+            'Properties that are private to the copy of the event that appears on this calendar.',
+          ),
+          'shared?': type({
+            '[string]': type('string').describe(
+              'The name of the shared property and the corresponding value.',
+            ),
+          }).describe(
+            "Properties that are shared between copies of the event on other attendees' calendars.",
+          ),
+        }).describe('Extended properties of the event.'),
+        'gadget?': type({
+          'display?': type('string').describe(
+            'The gadget\'s display mode. Deprecated. Possible values are:  \n- "icon" - The gadget displays next to the event\'s title in the calendar view. \n- "chip" - The gadget displays when the event is clicked.',
+          ),
+          'height?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's height in pixels. The height must be an integer greater than 0. Optional. Deprecated.",
+          ),
+          'iconLink?': type('string').describe(
+            "The gadget's icon URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'link?': type('string').describe(
+            "The gadget's URL. The URL scheme must be HTTPS. Deprecated.",
+          ),
+          'preferences?': type({
+            '[string]': type('string').describe('The preference name and corresponding value.'),
+          }).describe('Preferences.'),
+          'title?': type('string').describe("The gadget's title. Deprecated."),
+          'type?': type('string').describe("The gadget's type. Deprecated."),
+          'width?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            "The gadget's width in pixels. The width must be an integer greater than 0. Optional. Deprecated.",
+          ),
+        }).describe(
+          'A gadget that extends this event. Gadgets are deprecated; this structure is instead only used for returning birthday calendar metadata.',
+        ),
+        'guestsCanInviteOthers?': type('boolean').describe(
+          'Whether attendees other than the organizer can invite others to the event. Optional. The default is True.',
+        ),
+        'guestsCanModify?': type('boolean').describe(
+          'Whether attendees other than the organizer can modify the event. Optional. The default is False.',
+        ),
+        'guestsCanSeeOtherGuests?': type('boolean').describe(
+          "Whether attendees other than the organizer can see who the event's attendees are. Optional. The default is True.",
+        ),
+        'hangoutLink?': type('string').describe(
+          'An absolute link to the Google Hangout associated with this event. Read-only.',
+        ),
+        'htmlLink?': type('string').describe(
+          'An absolute link to this event in the Google Calendar Web UI. Read-only.',
+        ),
+        'iCalUID?': type('string').describe(
+          'Event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method.\nNote that the iCalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same iCalUIDs. To retrieve an event using its iCalUID, call the events.list method using the iCalUID parameter. To retrieve an event using its id, call the events.get method.',
+        ),
+        'id?': type('string').describe(
+          'Opaque identifier of the event. When creating new single or recurring events, you can specify their IDs. Provided IDs must follow these rules:  \n- characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938 \n- the length of the ID must be between 5 and 1024 characters \n- the ID must be unique per calendar  Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122.\nIf you do not specify an ID, it will be automatically generated by the server.\nNote that the icalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same icalUIDs.',
+        ),
+        'kind?': type('string').describe('Type of the resource ("calendar#event").'),
+        'location?': type('string').describe(
+          'Geographic location of the event as free-form text. Optional.',
+        ),
+        'locked?': type('boolean').describe(
+          'Whether this is a locked event copy where no changes can be made to the main event fields "summary", "description", "location", "start", "end" or "recurrence". The default is False. Read-Only.',
+        ),
+        'organizer?': type({
+          'displayName?': type('string').describe("The organizer's name, if available."),
+          'email?': type('string').describe(
+            "The organizer's email address, if available. It must be a valid email address as per RFC5322.",
+          ),
+          'id?': type('string').describe("The organizer's Profile ID, if available."),
+          'self?': type('boolean').describe(
+            'Whether the organizer corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.',
+          ),
+        }).describe(
+          'The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. To change the organizer, use the move operation. Read-only, except when importing an event.',
+        ),
+        'originalStartTime?': EventDateTimeSchema.describe(
+          'For an instance of a recurring event, this is the time at which this event would start according to the recurrence data in the recurring event identified by recurringEventId. It uniquely identifies the instance within the recurring event series even if the instance was moved to a different time. Immutable.',
+        ),
+        'privateCopy?': type('boolean').describe(
+          'If set to True, Event propagation is disabled. Note that it is not the same thing as Private event properties. Optional. Immutable. The default is False.',
+        ),
+        'recurrence?': type('string[]').describe(
+          'List of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545. Note that DTSTART and DTEND lines are not allowed in this field; event start and end times are specified in the start and end fields. This field is omitted for single events or instances of recurring events.',
+        ),
+        'recurringEventId?': type('string').describe(
+          'For an instance of a recurring event, this is the id of the recurring event to which this instance belongs. Immutable.',
+        ),
+        'reminders?': type({
+          'overrides?': type(EventReminderSchema)
+            .array()
+            .describe(
+              "If the event doesn't use the default reminders, this lists the reminders specific to the event, or, if not set, indicates that no reminders are set for this event. The maximum number of override reminders is 5.",
+            ),
+          'useDefault?': type('boolean').describe(
+            'Whether the default reminders of the calendar apply to the event.',
+          ),
+        }).describe("Information about the event's reminders for the authenticated user."),
+        'sequence?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+          'Sequence number as per iCalendar.',
+        ),
+        'source?': type({
+          'title?': type('string').describe(
+            'Title of the source; for example a title of a web page or an email subject.',
+          ),
+          'url?': type('string').describe(
+            'URL of the source pointing to a resource. The URL scheme must be HTTP or HTTPS.',
+          ),
+        }).describe(
+          'Source from which the event was created. For example, a web page, an email message or any document identifiable by an URL with HTTP or HTTPS scheme. Can only be seen or modified by the creator of the event.',
+        ),
+        'start?': EventDateTimeSchema.describe(
+          'The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance.',
+        ),
+        'status?': type('string').describe(
+          'Status of the event. Optional. Possible values are:  \n- "confirmed" - The event is confirmed. This is the default status. \n- "tentative" - The event is tentatively confirmed. \n- "cancelled" - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them.\nA cancelled status represents two different states depending on the event type:  \n- Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.\nCancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty.  \n- All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely.\nDeleted events are only guaranteed to have the id field populated.   On the organizer\'s calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details.\nIf an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.',
+        ),
+        'summary?': type('string').describe('Title of the event.'),
+        'transparency?': type('string').describe(
+          'Whether the event blocks time on the calendar. Optional. Possible values are:  \n- "opaque" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. \n- "transparent" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.',
+        ),
+        'updated?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Last modification time of the event (as a RFC3339 timestamp). Read-only.'),
+        'visibility?': type('string').describe(
+          'Visibility of the event. Optional. Possible values are:  \n- "default" - Uses the default visibility for events on the calendar. This is the default value. \n- "public" - The event is public and event details are visible to all readers of the calendar. \n- "private" - The event is private and only event attendees may view event details. \n- "confidential" - The event is private. This value is provided for compatibility reasons.',
+        ),
+        'workingLocationProperties?': EventWorkingLocationPropertiesSchema.describe(
+          'Developer Preview: Working Location event data. Read-only.',
+        ),
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCalendarsCalendarIdEventsEventIdInstances: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        'alwaysIncludeEmail?': 'boolean',
+        'maxAttendees?': 'number.integer >= 1',
+        'maxResults?': 'number.integer >= 1',
+        'originalStart?': 'string',
+        'pageToken?': 'string',
+        'showDeleted?': 'boolean',
+        'timeMax?': 'string',
+        'timeMin?': 'string',
+        'timeZone?': 'string',
+      }),
+    )
+    .output(EventsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCalendarsCalendarIdEventsEventIdMove: t.procedure
+    .input(
+      type({
+        'alt?': "'json'",
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': 'boolean',
+        'quotaUser?': 'string',
+        'userIp?': 'string',
+        calendarId: 'string',
+        eventId: 'string',
+        destination: 'string',
+        'sendNotifications?': 'boolean',
+        'sendUpdates?': "'all' | 'externalOnly' | 'none'",
+      }),
+    )
+    .output(EventSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

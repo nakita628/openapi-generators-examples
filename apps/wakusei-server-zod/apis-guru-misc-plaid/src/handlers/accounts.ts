@@ -1,0 +1,33 @@
+import { os } from '@orpc/server'
+import {
+  AccountsBalanceGetRequestSchema,
+  AccountsGetRequestSchema,
+  AccountsGetResponseSchema,
+} from '../components'
+
+export const postAccountsBalanceGet = os
+  .route({
+    method: 'POST',
+    path: '/accounts/balance/get',
+    tags: ['plaid'],
+    summary: 'Retrieve real-time balance data',
+    description:
+      "The `/accounts/balance/get` endpoint returns the real-time balance for each of an Item's accounts. While other endpoints may return a balance object, only `/accounts/balance/get` forces the available and current balance fields to be refreshed rather than cached. This endpoint can be used for existing Items that were added via any of Plaid’s other products. This endpoint can be used as long as Link has been initialized with any other product, `balance` itself is not a product that can be used to initialize Link. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints; if you encounter errors, you may find it necessary to adjust your timeout period when making requests.",
+  })
+  .input(AccountsBalanceGetRequestSchema)
+  .output(AccountsGetResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postAccountsGet = os
+  .route({
+    method: 'POST',
+    path: '/accounts/get',
+    tags: ['plaid'],
+    summary: 'Retrieve accounts',
+    description:
+      "The `/accounts/get` endpoint can be used to retrieve a list of accounts associated with any linked Item. Plaid will only return active bank accounts — that is, accounts that are not closed and are capable of carrying a balance.\nFor items that went through the updated account selection pane, this endpoint only returns accounts that were permissioned by the user when they initially created the Item. If a user creates a new account after the initial link, you can capture this event through the [`NEW_ACCOUNTS_AVAILABLE`](https://plaid.com/docs/api/items/#new_accounts_available) webhook and then use Link's [update mode](https://plaid.com/docs/link/update-mode/) to request that the user share this new account with you.\n\nThis endpoint retrieves cached information, rather than extracting fresh information from the institution. As a result, balances returned may not be up-to-date; for realtime balance information, use `/accounts/balance/get` instead. Note that some information is nullable.",
+    successDescription: 'success',
+  })
+  .input(AccountsGetRequestSchema)
+  .output(AccountsGetResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

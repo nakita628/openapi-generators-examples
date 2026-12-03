@@ -1,0 +1,34 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const startImagePipelineExecutionHandler = new Hono().put(
+  '/StartImagePipelineExecution',
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+    }),
+  ),
+  sValidator(
+    'json',
+    type({
+      imagePipelineArn: type('string')
+        .and(/^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):image-pipeline\/[a-z0-9-_]+$/)
+        .describe(
+          'The Amazon Resource Name (ARN) of the image pipeline that you want to manually invoke.',
+        ),
+      clientToken: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 36 || ctx.mustBe('at most 36 characters'))
+        .describe('The idempotency token used to make this request idempotent.'),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

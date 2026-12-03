@@ -1,0 +1,25 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { OBReadStatement2Schema } from '../components'
+
+const t = initTRPC.create()
+
+export const statementsRouter = t.router({
+  getStatements: t.procedure
+    .input(
+      z.object({
+        fromStatementDateTime: z.iso
+          .datetime({ offset: true })
+          .meta({ examples: ['2026-01-01T00:00:00'] })
+          .exactOptional(),
+        toStatementDateTime: z.iso
+          .datetime({ offset: true })
+          .meta({ examples: ['2026-12-31T23:59:59'] })
+          .exactOptional(),
+      }),
+    )
+    .output(OBReadStatement2Schema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

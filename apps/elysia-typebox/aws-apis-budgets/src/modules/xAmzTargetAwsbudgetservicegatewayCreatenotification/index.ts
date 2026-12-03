@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountIdSchema,
+  BudgetNameSchema,
+  ComparisonOperatorSchema,
+  CreateNotificationRequestSchema,
+  CreateNotificationResponseSchema,
+  CreationLimitExceededExceptionSchema,
+  DuplicateRecordExceptionSchema,
+  InternalErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  NotFoundExceptionSchema,
+  NotificationSchema,
+  NotificationStateSchema,
+  NotificationThresholdSchema,
+  NotificationTypeSchema,
+  SubscriberSchema,
+  SubscriberAddressSchema,
+  SubscribersSchema,
+  SubscriptionTypeSchema,
+  ThresholdTypeSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsbudgetservicegatewayCreatenotificationModel } from './model'
+
+export const xAmzTargetAwsbudgetservicegatewayCreatenotification = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountId: AccountIdSchema,
+    BudgetName: BudgetNameSchema,
+    ComparisonOperator: ComparisonOperatorSchema,
+    CreateNotificationRequest: CreateNotificationRequestSchema,
+    CreateNotificationResponse: CreateNotificationResponseSchema,
+    CreationLimitExceededException: CreationLimitExceededExceptionSchema,
+    DuplicateRecordException: DuplicateRecordExceptionSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Notification: NotificationSchema,
+    NotificationState: NotificationStateSchema,
+    NotificationThreshold: NotificationThresholdSchema,
+    NotificationType: NotificationTypeSchema,
+    Subscriber: SubscriberSchema,
+    SubscriberAddress: SubscriberAddressSchema,
+    Subscribers: SubscribersSchema,
+    SubscriptionType: SubscriptionTypeSchema,
+    ThresholdType: ThresholdTypeSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSBudgetServiceGateway.CreateNotification', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsbudgetservicegatewayCreatenotificationModel.CreateNotificationHeaders,
+    body: 'CreateNotificationRequest',
+    response: {
+      200: 'CreateNotificationResponse',
+      480: 'InternalErrorException',
+      481: 'InvalidParameterException',
+      482: 'NotFoundException',
+      483: 'CreationLimitExceededException',
+      484: 'DuplicateRecordException',
+      485: 'AccessDeniedException',
+      486: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a notification. You must create the budget before you create the associated notification.',
+      operationId: 'CreateNotification',
+    },
+  })

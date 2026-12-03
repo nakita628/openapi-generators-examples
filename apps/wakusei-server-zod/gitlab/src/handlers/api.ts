@@ -30635,6 +30635,33 @@ export const getApiV4NamespacesIdWorkItems = os
         .enum(['passed', 'failed', 'missing'])
         .nullable()
         .exactOptional(),
+      progress_widget: z
+        .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+        .exactOptional(),
+      'progress_widget[greater_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
+        .exactOptional(),
+      'progress_widget[less_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
+        .exactOptional(),
       order_by: z
         .enum([
           'closed_at',
@@ -31601,6 +31628,33 @@ export const getApiV4ProjectsIdWorkItems = os
         .enum(['passed', 'failed', 'missing'])
         .nullable()
         .exactOptional(),
+      progress_widget: z
+        .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+        .exactOptional(),
+      'progress_widget[greater_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
+        .exactOptional(),
+      'progress_widget[less_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
+        .exactOptional(),
       order_by: z
         .enum([
           'closed_at',
@@ -32553,6 +32607,33 @@ export const getApiV4GroupsIdWorkItems = os
       'verification_status_widget[verification_status]': z
         .enum(['passed', 'failed', 'missing'])
         .nullable()
+        .exactOptional(),
+      progress_widget: z
+        .preprocess((val) => (val === 'null' ? null : val), z.object({}).nullable())
+        .exactOptional(),
+      'progress_widget[greater_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
+        .exactOptional(),
+      'progress_widget[less_than_or_equal_to]': z
+        .preprocess(
+          (val) => (val === 'null' ? null : val),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+              z.number().int().min(0).max(100),
+            )
+            .nullable(),
+        )
         .exactOptional(),
       order_by: z
         .enum([

@@ -1,7 +1,9 @@
 import { defineConfig } from 'asphodelos'
 
+// Stripe API 2026-09-30.endive, official OpenAPI spec:
+// https://github.com/stripe/openapi/blob/5237fa08d785bc435df80fe40c2416e2848e49b7/openapi/spec3.json
 export default defineConfig({
-  input: '../../../openapi/stripe.json',
+  input: 'https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },
   'tanstack-query': { output: 'src/hooks/tanstack-query.ts' },

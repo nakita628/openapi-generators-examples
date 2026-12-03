@@ -1,0 +1,92 @@
+import { Elysia } from 'elysia'
+import {
+  AnyLengthStringSchema,
+  ComprehendArnSchema,
+  DescribeTargetedSentimentDetectionJobRequestSchema,
+  DescribeTargetedSentimentDetectionJobResponseSchema,
+  DocumentReadActionSchema,
+  DocumentReadFeatureTypesSchema,
+  DocumentReadModeSchema,
+  DocumentReaderConfigSchema,
+  IamRoleArnSchema,
+  InputDataConfigSchema,
+  InputFormatSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  JobIdSchema,
+  JobNameSchema,
+  JobNotFoundExceptionSchema,
+  JobStatusSchema,
+  KmsKeyIdSchema,
+  LanguageCodeSchema,
+  ListOfDocumentReadFeatureTypesSchema,
+  OutputDataConfigSchema,
+  S3UriSchema,
+  SecurityGroupIdSchema,
+  SecurityGroupIdsSchema,
+  SubnetIdSchema,
+  SubnetsSchema,
+  TargetedSentimentDetectionJobPropertiesSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+  VpcConfigSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehend20171127DescribetargetedsentimentdetectionjobModel } from './model'
+
+export const xAmzTargetComprehend20171127Describetargetedsentimentdetectionjob = new Elysia()
+  .model({
+    AnyLengthString: AnyLengthStringSchema,
+    ComprehendArn: ComprehendArnSchema,
+    DescribeTargetedSentimentDetectionJobRequest:
+      DescribeTargetedSentimentDetectionJobRequestSchema,
+    DescribeTargetedSentimentDetectionJobResponse:
+      DescribeTargetedSentimentDetectionJobResponseSchema,
+    DocumentReadAction: DocumentReadActionSchema,
+    DocumentReadFeatureTypes: DocumentReadFeatureTypesSchema,
+    DocumentReadMode: DocumentReadModeSchema,
+    DocumentReaderConfig: DocumentReaderConfigSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InputDataConfig: InputDataConfigSchema,
+    InputFormat: InputFormatSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    JobId: JobIdSchema,
+    JobName: JobNameSchema,
+    JobNotFoundException: JobNotFoundExceptionSchema,
+    JobStatus: JobStatusSchema,
+    KmsKeyId: KmsKeyIdSchema,
+    LanguageCode: LanguageCodeSchema,
+    ListOfDocumentReadFeatureTypes: ListOfDocumentReadFeatureTypesSchema,
+    OutputDataConfig: OutputDataConfigSchema,
+    S3Uri: S3UriSchema,
+    SecurityGroupId: SecurityGroupIdSchema,
+    SecurityGroupIds: SecurityGroupIdsSchema,
+    SubnetId: SubnetIdSchema,
+    Subnets: SubnetsSchema,
+    TargetedSentimentDetectionJobProperties: TargetedSentimentDetectionJobPropertiesSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    VpcConfig: VpcConfigSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Comprehend_20171127.DescribeTargetedSentimentDetectionJob',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetComprehend20171127DescribetargetedsentimentdetectionjobModel.DescribeTargetedSentimentDetectionJobHeaders,
+      body: 'DescribeTargetedSentimentDetectionJobRequest',
+      response: {
+        200: 'DescribeTargetedSentimentDetectionJobResponse',
+        480: 'InvalidRequestException',
+        481: 'JobNotFoundException',
+        482: 'TooManyRequestsException',
+        483: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job.',
+        operationId: 'DescribeTargetedSentimentDetectionJob',
+      },
+    },
+  )

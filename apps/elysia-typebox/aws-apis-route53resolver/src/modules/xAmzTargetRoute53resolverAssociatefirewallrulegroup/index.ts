@@ -1,0 +1,77 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  AssociateFirewallRuleGroupRequestSchema,
+  AssociateFirewallRuleGroupResponseSchema,
+  ConflictExceptionSchema,
+  CreatorRequestIdSchema,
+  FirewallRuleGroupAssociationSchema,
+  FirewallRuleGroupAssociationStatusSchema,
+  InternalServiceErrorExceptionSchema,
+  LimitExceededExceptionSchema,
+  MutationProtectionStatusSchema,
+  NameSchema,
+  PrioritySchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  Rfc3339TimeStringSchema,
+  ServicePrincipleSchema,
+  StatusMessageSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverAssociatefirewallrulegroupModel } from './model'
+
+export const xAmzTargetRoute53resolverAssociatefirewallrulegroup = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    AssociateFirewallRuleGroupRequest: AssociateFirewallRuleGroupRequestSchema,
+    AssociateFirewallRuleGroupResponse: AssociateFirewallRuleGroupResponseSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    FirewallRuleGroupAssociation: FirewallRuleGroupAssociationSchema,
+    FirewallRuleGroupAssociationStatus: FirewallRuleGroupAssociationStatusSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    MutationProtectionStatus: MutationProtectionStatusSchema,
+    Name: NameSchema,
+    Priority: PrioritySchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    ServicePrinciple: ServicePrincipleSchema,
+    StatusMessage: StatusMessageSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Route53Resolver.AssociateFirewallRuleGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      XAmzTargetRoute53resolverAssociatefirewallrulegroupModel.AssociateFirewallRuleGroupHeaders,
+    body: 'AssociateFirewallRuleGroupRequest',
+    response: {
+      200: 'AssociateFirewallRuleGroupResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+      482: 'LimitExceededException',
+      483: 'ConflictException',
+      484: 'AccessDeniedException',
+      485: 'InternalServiceErrorException',
+      486: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Associates a <a>FirewallRuleGroup</a> with a VPC, to provide DNS filtering for the VPC. ',
+      operationId: 'AssociateFirewallRuleGroup',
+    },
+  })

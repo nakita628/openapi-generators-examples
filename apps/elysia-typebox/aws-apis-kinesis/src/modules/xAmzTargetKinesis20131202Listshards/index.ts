@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ExpiredNextTokenExceptionSchema,
+  HashKeySchema,
+  HashKeyRangeSchema,
+  InvalidArgumentExceptionSchema,
+  LimitExceededExceptionSchema,
+  ListShardsInputSchema,
+  ListShardsInputLimitSchema,
+  ListShardsOutputSchema,
+  NextTokenSchema,
+  ResourceInUseExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  SequenceNumberSchema,
+  SequenceNumberRangeSchema,
+  ShardSchema,
+  ShardFilterSchema,
+  ShardFilterTypeSchema,
+  ShardIdSchema,
+  ShardListSchema,
+  StreamARNSchema,
+  StreamNameSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetKinesis20131202ListshardsModel } from './model'
+
+export const xAmzTargetKinesis20131202Listshards = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ExpiredNextTokenException: ExpiredNextTokenExceptionSchema,
+    HashKey: HashKeySchema,
+    HashKeyRange: HashKeyRangeSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListShardsInput: ListShardsInputSchema,
+    ListShardsInputLimit: ListShardsInputLimitSchema,
+    ListShardsOutput: ListShardsOutputSchema,
+    NextToken: NextTokenSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SequenceNumber: SequenceNumberSchema,
+    SequenceNumberRange: SequenceNumberRangeSchema,
+    Shard: ShardSchema,
+    ShardFilter: ShardFilterSchema,
+    ShardFilterType: ShardFilterTypeSchema,
+    ShardId: ShardIdSchema,
+    ShardList: ShardListSchema,
+    StreamARN: StreamARNSchema,
+    StreamName: StreamNameSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=Kinesis_20131202.ListShards', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetKinesis20131202ListshardsModel.ListShardsHeaders,
+    body: 'ListShardsInput',
+    response: {
+      200: 'ListShardsOutput',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidArgumentException',
+      482: 'LimitExceededException',
+      483: 'ExpiredNextTokenException',
+      484: 'ResourceInUseException',
+      485: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Lists the shards in a stream and provides information about each shard. This operation has a limit of 1000 transactions per second per data stream.</p> <note> <p>When invoking this API, it is recommended you use the <code>StreamARN</code> input parameter rather than the <code>StreamName</code> input parameter.</p> </note> <p>This action does not list expired shards. For information about expired shards, see <a href="https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing">Data Routing, Data Persistence, and Shard State after a Reshard</a>. </p> <important> <p>This API is a new operation that is used by the Amazon Kinesis Client Library (KCL). If you have a fine-grained IAM policy that only allows specific operations, you must update your policy to allow calls to this API. For more information, see <a href="https://docs.aws.amazon.com/streams/latest/dev/controlling-access.html">Controlling Access to Amazon Kinesis Data Streams Resources Using IAM</a>.</p> </important>',
+      operationId: 'ListShards',
+    },
+  })

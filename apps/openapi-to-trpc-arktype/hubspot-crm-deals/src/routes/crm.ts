@@ -1,0 +1,198 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  AssociationSpecSchema,
+  BatchInputSimplePublicObjectBatchInputForCreateSchema,
+  BatchInputSimplePublicObjectBatchInputSchema,
+  BatchInputSimplePublicObjectBatchInputUpsertSchema,
+  BatchInputSimplePublicObjectIdSchema,
+  BatchResponsePublicDefaultAssociationSchema,
+  BatchResponseSimplePublicObjectSchema,
+  BatchResponseSimplePublicUpsertObjectSchema,
+  CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema,
+  CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema,
+  CollectionResponseWithTotalSimplePublicObjectSchema,
+  LabelsBetweenObjectPairSchema,
+  PublicGdprDeleteInputSchema,
+  PublicMergeInputSchema,
+  PublicObjectSearchRequestSchema,
+  SimplePublicObjectIdSchema,
+  SimplePublicObjectInputForCreateSchema,
+  SimplePublicObjectSchema,
+  SimplePublicObjectWithAssociationsSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const crmRouter = t.router({
+  getCrmObjects20260903: t.procedure
+    .input(
+      type({
+        'after?': 'string',
+        'archived?': 'boolean',
+        'associations?': 'string[]',
+        'limit?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+        'properties?': 'string[]',
+        'propertiesWithHistory?': 'string[]',
+      }),
+    )
+    .output(CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903: t.procedure
+    .input(SimplePublicObjectInputForCreateSchema)
+    .output(SimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903BatchArchive: t.procedure
+    .input(BatchInputSimplePublicObjectIdSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903BatchCreate: t.procedure
+    .input(BatchInputSimplePublicObjectBatchInputForCreateSchema)
+    .output(BatchResponseSimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903BatchRead: t.procedure
+    .input(
+      type({
+        'archived?': 'boolean',
+        'idProperty?': type('string').describe(
+          'When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.',
+        ),
+        inputs: type(SimplePublicObjectIdSchema)
+          .array()
+          .describe(
+            'An array of SimplePublicObjectId objects, each representing an object to be read in the batch operation.',
+          ),
+        properties: type('string[]').describe(
+          'Key-value pairs for setting properties for the new object.',
+        ),
+        propertiesWithHistory: type('string[]').describe(
+          'Key-value pairs for setting properties for the new object and their histories.',
+        ),
+      }),
+    )
+    .output(BatchResponseSimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903BatchUpdate: t.procedure
+    .input(BatchInputSimplePublicObjectBatchInputSchema)
+    .output(BatchResponseSimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903BatchUpsert: t.procedure
+    .input(BatchInputSimplePublicObjectBatchInputUpsertSchema)
+    .output(BatchResponseSimplePublicUpsertObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903GdprDelete: t.procedure.input(PublicGdprDeleteInputSchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postCrmObjects20260903Merge: t.procedure
+    .input(PublicMergeInputSchema)
+    .output(SimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postCrmObjects20260903Search: t.procedure
+    .input(PublicObjectSearchRequestSchema)
+    .output(CollectionResponseWithTotalSimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCrmObjects20260903DealId: t.procedure
+    .input(
+      type({
+        dealId: type('string').and(/.+/),
+        'archived?': 'boolean',
+        'associations?': 'string[]',
+        'idProperty?': 'string',
+        'properties?': 'string[]',
+        'propertiesWithHistory?': 'string[]',
+      }),
+    )
+    .output(SimplePublicObjectWithAssociationsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteCrmObjects20260903DealId: t.procedure
+    .input(type({ dealId: type('string').and(/.+/) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchCrmObjects20260903DealId: t.procedure
+    .input(
+      type({
+        dealId: type('string').and(/.+/),
+        'idProperty?': 'string',
+        properties: type({ '[string]': 'string' }).describe(
+          'Key value pairs representing the properties of the object.',
+        ),
+      }),
+    )
+    .output(SimplePublicObjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getCrmObjects20260903DealIdAssociationsToObjectType: t.procedure
+    .input(
+      type({
+        dealId: type('string').and(/.+/),
+        toObjectType: 'string',
+        'after?': 'string',
+        'limit?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+      }),
+    )
+    .output(CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putCrmObjects202609FromObjectTypeFromObjectIdAssociationsDefaultToObjectTypeToObjectId:
+    t.procedure
+      .input(
+        type({
+          fromObjectId: 'string',
+          fromObjectType: 'string',
+          toObjectId: 'string',
+          toObjectType: 'string',
+        }),
+      )
+      .output(BatchResponsePublicDefaultAssociationSchema)
+      .mutation(() => {
+        throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+      }),
+  putCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: t.procedure
+    .input(
+      type({
+        objectId: 'string',
+        objectType: 'string',
+        toObjectId: 'string',
+        toObjectType: 'string',
+        body: type(AssociationSpecSchema).array(),
+      }),
+    )
+    .output(LabelsBetweenObjectPairSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: t.procedure
+    .input(
+      type({
+        objectId: 'string',
+        objectType: 'string',
+        toObjectId: 'string',
+        toObjectType: 'string',
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,7 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const notificationsHandler = new Hono()
+  .get('/notifications/pubkey', (c) => { throw new Error('Not implemented') })
+  .post('/notifications/register', sValidator('json', z.any()), (c) => { throw new Error('Not implemented') })

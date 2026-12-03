@@ -1,0 +1,135 @@
+import { type } from 'arktype'
+
+export const ConfigIssueSchema = type({
+  'config_file?': 'string',
+  'issues?': 'string[] | null',
+  'service_name?': 'string | null',
+  'suggestions?': 'string[] | null',
+})
+
+export type ConfigIssueSchema = typeof ConfigIssueSchema.infer
+
+export const CryptoKeySchema = type({
+  'algorithm?': 'string | null',
+  'bits?': 'number.integer | null',
+  'file_hash?': 'string',
+  'file_name?': 'string',
+  'pem_type?': 'string | null',
+})
+
+export type CryptoKeySchema = typeof CryptoKeySchema.infer
+
+export const DefaultAccountSchema = type({
+  'gid?': 'number.integer | null',
+  'hash_algorithm?': 'string | null',
+  'home_dir?': 'string | null',
+  'name?': 'string',
+  'pwd_hash?': 'string | null',
+  'shell?': 'string | null',
+  'uid?': 'number.integer | null',
+})
+
+export type DefaultAccountSchema = typeof DefaultAccountSchema.infer
+
+export const DeviceFeaturesSchema = type({
+  'ftp_banner?': 'string',
+  'hostname?': 'string',
+  'http_response?': 'string',
+  'https_response?': 'string',
+  'nic_mac?': 'string',
+  'snmp_sysdescr?': 'string',
+  'snmp_sysoid?': 'string',
+  'telnet_banner?': 'string',
+  'upnp_response?': 'string',
+})
+
+export type DeviceFeaturesSchema = typeof DeviceFeaturesSchema.infer
+
+export const VulnerabilitySchema = type({ 'cve_id?': 'string', 'cvss?': 'number' })
+
+export type VulnerabilitySchema = typeof VulnerabilitySchema.infer
+
+export const FirmwareInfoSchema = type({
+  'download_url?': 'string | null',
+  'name?': 'string | null',
+  'release_date?': 'string | null',
+  'sha2?': 'string | null',
+  'version?': 'string | null',
+})
+
+export type FirmwareInfoSchema = typeof FirmwareInfoSchema.infer
+
+export const DeviceInfoSchema = type({
+  'cve_list?': type(type(VulnerabilitySchema).array()).or('null'),
+  'device_type?': 'string | null',
+  'firmware_info?': type(FirmwareInfoSchema).or('null'),
+  'firmware_version?': 'string | null',
+  'is_discontinued?': 'boolean | null',
+  'latest_firmware_info?': type(FirmwareInfoSchema).or('null'),
+  'manufacturer?': 'string | null',
+  'model_name?': 'string | null',
+})
+
+export type DeviceInfoSchema = typeof DeviceInfoSchema.infer
+
+export const PublicKeySchema = type({ 'algorithm?': 'string', 'bits?': 'number.integer | null' })
+
+export type PublicKeySchema = typeof PublicKeySchema.infer
+
+export const ExpiredCertSchema = type({
+  'file_hash?': 'string',
+  'file_name?': 'string',
+  'public_key?': type(PublicKeySchema).or('null'),
+  'subject_name?': 'string | null',
+  'thumb_print?': 'string | null',
+  'valid_from?': 'string | null',
+  'valid_to?': 'string | null',
+})
+
+export type ExpiredCertSchema = typeof ExpiredCertSchema.infer
+
+export const RiskSummarySchema = type({
+  'client_tools_risk?': 'string',
+  'crypto_risk?': 'string',
+  'kernel_risk?': 'string',
+  'net_services_risk?': 'string',
+})
+
+export type RiskSummarySchema = typeof RiskSummarySchema.infer
+
+export const VulnerableComponentSchema = type({
+  'category?': 'string',
+  'cvss_max?': 'number',
+  'name?': 'string',
+  'version?': 'string',
+  'vulnerabilities?': type(VulnerabilitySchema).array(),
+})
+
+export type VulnerableComponentSchema = typeof VulnerableComponentSchema.infer
+
+export const FirmwareRiskSchema = type({
+  'risk_summary?': RiskSummarySchema,
+  'vulnerable_components?': type(VulnerableComponentSchema).array(),
+})
+
+export type FirmwareRiskSchema = typeof FirmwareRiskSchema.infer
+
+export const ValidationErrorSchema = type({ loc: 'string[]', msg: 'string', type: 'string' })
+
+export type ValidationErrorSchema = typeof ValidationErrorSchema.infer
+
+export const HTTPValidationErrorSchema = type({ 'detail?': type(ValidationErrorSchema).array() })
+
+export type HTTPValidationErrorSchema = typeof HTTPValidationErrorSchema.infer
+
+export const WeakCertSchema = type({
+  'file_hash?': 'string',
+  'file_name?': 'string',
+  'sign_algorithm?': 'string | null',
+  'subject_name?': 'string | null',
+  'thumb_print?': 'string | null',
+  'valid_from?': 'string | null',
+  'valid_to?': 'string | null',
+})
+
+export type WeakCertSchema = typeof WeakCertSchema.infer

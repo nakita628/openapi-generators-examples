@@ -1,0 +1,1111 @@
+import * as z from 'zod'
+
+export const AccessTokensSchema = z.array(
+  z.object({
+    access_token: z.string().exactOptional(),
+    account_id: z.int().exactOptional(),
+    expires_on_date: z.int().exactOptional(),
+    scope: z.array(z.any()).exactOptional(),
+  }),
+)
+
+export type AccessTokensSchema = z.infer<typeof AccessTokensSchema>
+
+export const AccountMergeSchema = z.array(
+  z.object({
+    merge_date: z.int().exactOptional(),
+    new_account_id: z.int().exactOptional(),
+    old_account_id: z.int().exactOptional(),
+  }),
+)
+
+export type AccountMergeSchema = z.infer<typeof AccountMergeSchema>
+
+export const AnswersSchema = z.array(
+  z.object({
+    accepted: z.boolean().exactOptional(),
+    answer_id: z.int().exactOptional(),
+    awarded_bounty_amount: z.int().exactOptional(),
+    awarded_bounty_users: z.array(z.any()).exactOptional(),
+    body: z.string().exactOptional(),
+    body_markdown: z.string().exactOptional(),
+    can_flag: z.boolean().exactOptional(),
+    comment_count: z.int().exactOptional(),
+    comments: z.array(z.any()).exactOptional(),
+    community_owned_date: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    down_vote_count: z.int().exactOptional(),
+    downvoted: z.boolean().exactOptional(),
+    is_accepted: z.boolean().exactOptional(),
+    last_activity_date: z.int().exactOptional(),
+    last_edit_date: z.int().exactOptional(),
+    last_editor: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    link: z.string().exactOptional(),
+    locked_date: z.int().exactOptional(),
+    owner: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    question_id: z.int().exactOptional(),
+    score: z.int().exactOptional(),
+    share_link: z.string().exactOptional(),
+    tags: z.array(z.any()).exactOptional(),
+    title: z.string().exactOptional(),
+    up_vote_count: z.int().exactOptional(),
+    upvoted: z.boolean().exactOptional(),
+  }),
+)
+
+export type AnswersSchema = z.infer<typeof AnswersSchema>
+
+export const BadgesSchema = z.array(
+  z.object({
+    award_count: z.int().exactOptional(),
+    badge_id: z.int().exactOptional(),
+    badge_type: z.string().exactOptional(),
+    description: z.string().exactOptional(),
+    link: z.string().exactOptional(),
+    name: z.string().exactOptional(),
+    rank: z.string().exactOptional(),
+    user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type BadgesSchema = z.infer<typeof BadgesSchema>
+
+export const CommentsSchema = z.array(
+  z.object({
+    body: z.string().exactOptional(),
+    body_markdown: z.string().exactOptional(),
+    can_flag: z.boolean().exactOptional(),
+    comment_id: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    edited: z.boolean().exactOptional(),
+    link: z.string().exactOptional(),
+    owner: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    reply_to_user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    score: z.int().exactOptional(),
+    upvoted: z.boolean().exactOptional(),
+  }),
+)
+
+export type CommentsSchema = z.infer<typeof CommentsSchema>
+
+export const CreatedCommentSchema = z.object({
+  body: z.string().exactOptional(),
+  body_markdown: z.string().exactOptional(),
+  can_flag: z.boolean().exactOptional(),
+  comment_id: z.int().exactOptional(),
+  creation_date: z.int().exactOptional(),
+  edited: z.boolean().exactOptional(),
+  link: z.string().exactOptional(),
+  owner: z
+    .object({
+      accept_rate: z.int().exactOptional(),
+      badge_counts: z
+        .object({
+          bronze: z.int().exactOptional(),
+          gold: z.int().exactOptional(),
+          silver: z.int().exactOptional(),
+        })
+        .exactOptional(),
+      display_name: z.string().exactOptional(),
+      link: z.string().exactOptional(),
+      profile_image: z.string().exactOptional(),
+      reputation: z.int().exactOptional(),
+      user_id: z.int().exactOptional(),
+      user_type: z.string().exactOptional(),
+    })
+    .exactOptional(),
+  post_id: z.int().exactOptional(),
+  post_type: z.string().exactOptional(),
+  reply_to_user: z
+    .object({
+      accept_rate: z.int().exactOptional(),
+      badge_counts: z
+        .object({
+          bronze: z.int().exactOptional(),
+          gold: z.int().exactOptional(),
+          silver: z.int().exactOptional(),
+        })
+        .exactOptional(),
+      display_name: z.string().exactOptional(),
+      link: z.string().exactOptional(),
+      profile_image: z.string().exactOptional(),
+      reputation: z.int().exactOptional(),
+      user_id: z.int().exactOptional(),
+      user_type: z.string().exactOptional(),
+    })
+    .exactOptional(),
+  score: z.int().exactOptional(),
+  upvoted: z.boolean().exactOptional(),
+})
+
+export type CreatedCommentSchema = z.infer<typeof CreatedCommentSchema>
+
+export const ErrorSchema = z.object({
+  error_id: z.number().exactOptional(),
+  error_message: z.string().exactOptional(),
+  error_name: z.string().exactOptional(),
+})
+
+export type ErrorSchema = z.infer<typeof ErrorSchema>
+
+export const ErrorsSchema = z.array(
+  z.object({
+    description: z.string().exactOptional(),
+    error_id: z.int().exactOptional(),
+    error_name: z.string().exactOptional(),
+  }),
+)
+
+export type ErrorsSchema = z.infer<typeof ErrorsSchema>
+
+export const EventsSchema = z.array(
+  z.object({
+    creation_date: z.int().exactOptional(),
+    event_type: z.string().exactOptional(),
+    excerpt: z.string().exactOptional(),
+    link: z.string().exactOptional(),
+    'the id of the object (answer, comment, question, or user) the event describes': z
+      .int()
+      .exactOptional(),
+  }),
+)
+
+export type EventsSchema = z.infer<typeof EventsSchema>
+
+export const FiltersSchema = z.array(
+  z.object({
+    filter: z.string().exactOptional(),
+    filter_type: z.string().exactOptional(),
+    included_fields: z.array(z.any()).exactOptional(),
+  }),
+)
+
+export type FiltersSchema = z.infer<typeof FiltersSchema>
+
+export const InboxItemsSchema = z.array(
+  z.object({
+    answer_id: z.int().exactOptional(),
+    body: z.string().exactOptional(),
+    comment_id: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    is_unread: z.boolean().exactOptional(),
+    item_type: z.string().exactOptional(),
+    link: z.string().exactOptional(),
+    question_id: z.int().exactOptional(),
+    site: z
+      .object({
+        aliases: z.array(z.any()).exactOptional(),
+        api_site_parameter: z.string().exactOptional(),
+        audience: z.string().exactOptional(),
+        closed_beta_date: z.int().exactOptional(),
+        favicon_url: z.string().exactOptional(),
+        high_resolution_icon_url: z.string().exactOptional(),
+        icon_url: z.string().exactOptional(),
+        launch_date: z.int().exactOptional(),
+        logo_url: z.string().exactOptional(),
+        markdown_extensions: z.array(z.any()).exactOptional(),
+        name: z.string().exactOptional(),
+        open_beta_date: z.int().exactOptional(),
+        related_sites: z.array(z.any()).exactOptional(),
+        site_state: z.string().exactOptional(),
+        site_type: z.string().exactOptional(),
+        site_url: z.string().exactOptional(),
+        styling: z
+          .object({
+            link_color: z.string().exactOptional(),
+            tag_background_color: z.string().exactOptional(),
+            tag_foreground_color: z.string().exactOptional(),
+          })
+          .exactOptional(),
+        twitter_account: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    title: z.string().exactOptional(),
+  }),
+)
+
+export type InboxItemsSchema = z.infer<typeof InboxItemsSchema>
+
+export const InfoObjectSchema = z.object({
+  answers_per_minute: z.number().exactOptional(),
+  api_revision: z.string().exactOptional(),
+  badges_per_minute: z.number().exactOptional(),
+  new_active_users: z.int().exactOptional(),
+  questions_per_minute: z.number().exactOptional(),
+  site: z
+    .object({
+      aliases: z.array(z.any()).exactOptional(),
+      api_site_parameter: z.string().exactOptional(),
+      audience: z.string().exactOptional(),
+      closed_beta_date: z.int().exactOptional(),
+      favicon_url: z.string().exactOptional(),
+      high_resolution_icon_url: z.string().exactOptional(),
+      icon_url: z.string().exactOptional(),
+      launch_date: z.int().exactOptional(),
+      logo_url: z.string().exactOptional(),
+      markdown_extensions: z.array(z.any()).exactOptional(),
+      name: z.string().exactOptional(),
+      open_beta_date: z.int().exactOptional(),
+      related_sites: z.array(z.any()).exactOptional(),
+      site_state: z.string().exactOptional(),
+      site_type: z.string().exactOptional(),
+      site_url: z.string().exactOptional(),
+      styling: z
+        .object({
+          link_color: z.string().exactOptional(),
+          tag_background_color: z.string().exactOptional(),
+          tag_foreground_color: z.string().exactOptional(),
+        })
+        .exactOptional(),
+      twitter_account: z.string().exactOptional(),
+    })
+    .exactOptional(),
+  total_accepted: z.int().exactOptional(),
+  total_answers: z.int().exactOptional(),
+  total_badges: z.int().exactOptional(),
+  total_comments: z.int().exactOptional(),
+  total_questions: z.int().exactOptional(),
+  total_unanswered: z.int().exactOptional(),
+  total_users: z.int().exactOptional(),
+  total_votes: z.int().exactOptional(),
+})
+
+export type InfoObjectSchema = z.infer<typeof InfoObjectSchema>
+
+export const NetworkUsersSchema = z.array(
+  z.object({
+    account_id: z.int().exactOptional(),
+    answer_count: z.int().exactOptional(),
+    badge_counts: z
+      .object({
+        bronze: z.int().exactOptional(),
+        gold: z.int().exactOptional(),
+        silver: z.int().exactOptional(),
+      })
+      .exactOptional(),
+    creation_date: z.int().exactOptional(),
+    last_access_date: z.int().exactOptional(),
+    question_count: z.int().exactOptional(),
+    reputation: z.int().exactOptional(),
+    site_name: z.string().exactOptional(),
+    site_url: z.string().exactOptional(),
+    top_answers: z.array(z.any()).exactOptional(),
+    top_questions: z.array(z.any()).exactOptional(),
+    user_id: z.int().exactOptional(),
+    user_type: z.string().exactOptional(),
+  }),
+)
+
+export type NetworkUsersSchema = z.infer<typeof NetworkUsersSchema>
+
+export const NotificationsSchema = z.array(
+  z.object({
+    body: z.string().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    is_unread: z.boolean().exactOptional(),
+    notification_type: z.string().exactOptional(),
+    post_id: z.int().exactOptional(),
+    site: z
+      .object({
+        aliases: z.array(z.any()).exactOptional(),
+        api_site_parameter: z.string().exactOptional(),
+        audience: z.string().exactOptional(),
+        closed_beta_date: z.int().exactOptional(),
+        favicon_url: z.string().exactOptional(),
+        high_resolution_icon_url: z.string().exactOptional(),
+        icon_url: z.string().exactOptional(),
+        launch_date: z.int().exactOptional(),
+        logo_url: z.string().exactOptional(),
+        markdown_extensions: z.array(z.any()).exactOptional(),
+        name: z.string().exactOptional(),
+        open_beta_date: z.int().exactOptional(),
+        related_sites: z.array(z.any()).exactOptional(),
+        site_state: z.string().exactOptional(),
+        site_type: z.string().exactOptional(),
+        site_url: z.string().exactOptional(),
+        styling: z
+          .object({
+            link_color: z.string().exactOptional(),
+            tag_background_color: z.string().exactOptional(),
+            tag_foreground_color: z.string().exactOptional(),
+          })
+          .exactOptional(),
+        twitter_account: z.string().exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type NotificationsSchema = z.infer<typeof NotificationsSchema>
+
+export const PostsSchema = z.array(
+  z.object({
+    body: z.string().exactOptional(),
+    body_markdown: z.string().exactOptional(),
+    comment_count: z.int().exactOptional(),
+    comments: z.array(z.any()).exactOptional(),
+    creation_date: z.int().exactOptional(),
+    down_vote_count: z.int().exactOptional(),
+    downvoted: z.boolean().exactOptional(),
+    last_activity_date: z.int().exactOptional(),
+    last_edit_date: z.int().exactOptional(),
+    last_editor: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    link: z.string().exactOptional(),
+    owner: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    score: z.int().exactOptional(),
+    share_link: z.string().exactOptional(),
+    title: z.string().exactOptional(),
+    up_vote_count: z.int().exactOptional(),
+    upvoted: z.boolean().exactOptional(),
+  }),
+)
+
+export type PostsSchema = z.infer<typeof PostsSchema>
+
+export const PrivilegesSchema = z.array(
+  z.object({
+    description: z.string().exactOptional(),
+    reputation: z.int().exactOptional(),
+    short_description: z.string().exactOptional(),
+  }),
+)
+
+export type PrivilegesSchema = z.infer<typeof PrivilegesSchema>
+
+export const QuestionTimelineEventsSchema = z.array(
+  z.object({
+    comment_id: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    down_vote_count: z.int().exactOptional(),
+    owner: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    post_id: z.int().exactOptional(),
+    question_id: z.int().exactOptional(),
+    revision_guid: z.string().exactOptional(),
+    timeline_type: z.string().exactOptional(),
+    up_vote_count: z.int().exactOptional(),
+    user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type QuestionTimelineEventsSchema = z.infer<typeof QuestionTimelineEventsSchema>
+
+export const QuestionsSchema = z.array(
+  z.object({
+    accepted_answer_id: z.int().exactOptional(),
+    answer_count: z.int().exactOptional(),
+    answers: z.array(z.any()).exactOptional(),
+    body: z.string().exactOptional(),
+    body_markdown: z.string().exactOptional(),
+    bounty_amount: z.int().exactOptional(),
+    bounty_closes_date: z.int().exactOptional(),
+    bounty_user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    can_close: z.boolean().exactOptional(),
+    can_flag: z.boolean().exactOptional(),
+    close_vote_count: z.int().exactOptional(),
+    closed_date: z.int().exactOptional(),
+    closed_details: z
+      .object({
+        by_users: z.array(z.any()).exactOptional(),
+        description: z.string().exactOptional(),
+        on_hold: z.boolean().exactOptional(),
+        original_questions: z.array(z.any()).exactOptional(),
+        reason: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    closed_reason: z.string().exactOptional(),
+    comment_count: z.int().exactOptional(),
+    comments: z.array(z.any()).exactOptional(),
+    community_owned_date: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    delete_vote_count: z.int().exactOptional(),
+    down_vote_count: z.int().exactOptional(),
+    downvoted: z.boolean().exactOptional(),
+    favorite_count: z.int().exactOptional(),
+    favorited: z.boolean().exactOptional(),
+    is_answered: z.boolean().exactOptional(),
+    last_activity_date: z.int().exactOptional(),
+    last_edit_date: z.int().exactOptional(),
+    last_editor: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    link: z.string().exactOptional(),
+    locked_date: z.int().exactOptional(),
+    migrated_from: z
+      .object({
+        on_date: z.int().exactOptional(),
+        other_site: z
+          .object({
+            aliases: z.array(z.any()).exactOptional(),
+            api_site_parameter: z.string().exactOptional(),
+            audience: z.string().exactOptional(),
+            closed_beta_date: z.int().exactOptional(),
+            favicon_url: z.string().exactOptional(),
+            high_resolution_icon_url: z.string().exactOptional(),
+            icon_url: z.string().exactOptional(),
+            launch_date: z.int().exactOptional(),
+            logo_url: z.string().exactOptional(),
+            markdown_extensions: z.array(z.any()).exactOptional(),
+            name: z.string().exactOptional(),
+            open_beta_date: z.int().exactOptional(),
+            related_sites: z.array(z.any()).exactOptional(),
+            site_state: z.string().exactOptional(),
+            site_type: z.string().exactOptional(),
+            site_url: z.string().exactOptional(),
+            styling: z
+              .object({
+                link_color: z.string().exactOptional(),
+                tag_background_color: z.string().exactOptional(),
+                tag_foreground_color: z.string().exactOptional(),
+              })
+              .exactOptional(),
+            twitter_account: z.string().exactOptional(),
+          })
+          .exactOptional(),
+        question_id: z.int().exactOptional(),
+      })
+      .exactOptional(),
+    migrated_to: z
+      .object({
+        on_date: z.int().exactOptional(),
+        other_site: z
+          .object({
+            aliases: z.array(z.any()).exactOptional(),
+            api_site_parameter: z.string().exactOptional(),
+            audience: z.string().exactOptional(),
+            closed_beta_date: z.int().exactOptional(),
+            favicon_url: z.string().exactOptional(),
+            high_resolution_icon_url: z.string().exactOptional(),
+            icon_url: z.string().exactOptional(),
+            launch_date: z.int().exactOptional(),
+            logo_url: z.string().exactOptional(),
+            markdown_extensions: z.array(z.any()).exactOptional(),
+            name: z.string().exactOptional(),
+            open_beta_date: z.int().exactOptional(),
+            related_sites: z.array(z.any()).exactOptional(),
+            site_state: z.string().exactOptional(),
+            site_type: z.string().exactOptional(),
+            site_url: z.string().exactOptional(),
+            styling: z
+              .object({
+                link_color: z.string().exactOptional(),
+                tag_background_color: z.string().exactOptional(),
+                tag_foreground_color: z.string().exactOptional(),
+              })
+              .exactOptional(),
+            twitter_account: z.string().exactOptional(),
+          })
+          .exactOptional(),
+        question_id: z.int().exactOptional(),
+      })
+      .exactOptional(),
+    notice: z
+      .object({
+        body: z.string().exactOptional(),
+        creation_date: z.int().exactOptional(),
+        owner_user_id: z.int().exactOptional(),
+      })
+      .exactOptional(),
+    owner: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    protected_date: z.int().exactOptional(),
+    question_id: z.int().exactOptional(),
+    reopen_vote_count: z.int().exactOptional(),
+    score: z.int().exactOptional(),
+    share_link: z.string().exactOptional(),
+    tags: z.array(z.any()).exactOptional(),
+    title: z.string().exactOptional(),
+    up_vote_count: z.int().exactOptional(),
+    upvoted: z.boolean().exactOptional(),
+    view_count: z.int().exactOptional(),
+  }),
+)
+
+export type QuestionsSchema = z.infer<typeof QuestionsSchema>
+
+export const ReputationChangesSchema = z.array(
+  z.object({
+    link: z.string().exactOptional(),
+    on_date: z.int().exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    reputation_change: z.int().exactOptional(),
+    title: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+    vote_type: z.string().exactOptional(),
+  }),
+)
+
+export type ReputationChangesSchema = z.infer<typeof ReputationChangesSchema>
+
+export const ReputationHistorySchema = z.array(
+  z.object({
+    creation_date: z.int().exactOptional(),
+    post_id: z.int().exactOptional(),
+    reputation_change: z.int().exactOptional(),
+    reputation_history_type: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+  }),
+)
+
+export type ReputationHistorySchema = z.infer<typeof ReputationHistorySchema>
+
+export const ReputationObjectsSchema = z.array(
+  z.object({
+    link: z.string().exactOptional(),
+    on_date: z.int().exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    reputation_change: z.int().exactOptional(),
+    title: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+    vote_type: z.string().exactOptional(),
+  }),
+)
+
+export type ReputationObjectsSchema = z.infer<typeof ReputationObjectsSchema>
+
+export const RevisionsSchema = z.array(
+  z.object({
+    body: z.string().exactOptional(),
+    comment: z.string().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    is_rollback: z.boolean().exactOptional(),
+    last_body: z.string().exactOptional(),
+    last_tags: z.array(z.any()).exactOptional(),
+    last_title: z.string().exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    revision_guid: z.string().exactOptional(),
+    revision_number: z.int().exactOptional(),
+    revision_type: z.string().exactOptional(),
+    set_community_wiki: z.boolean().exactOptional(),
+    tags: z.array(z.any()).exactOptional(),
+    title: z.string().exactOptional(),
+    user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type RevisionsSchema = z.infer<typeof RevisionsSchema>
+
+export const SingleFilterSchema = z.object({
+  filter: z.string().exactOptional(),
+  filter_type: z.string().exactOptional(),
+  included_fields: z.array(z.any()).exactOptional(),
+})
+
+export type SingleFilterSchema = z.infer<typeof SingleFilterSchema>
+
+export const SitesSchema = z.array(
+  z.object({
+    aliases: z.array(z.any()).exactOptional(),
+    api_site_parameter: z.string().exactOptional(),
+    audience: z.string().exactOptional(),
+    closed_beta_date: z.int().exactOptional(),
+    favicon_url: z.string().exactOptional(),
+    high_resolution_icon_url: z.string().exactOptional(),
+    icon_url: z.string().exactOptional(),
+    launch_date: z.int().exactOptional(),
+    logo_url: z.string().exactOptional(),
+    markdown_extensions: z.array(z.any()).exactOptional(),
+    name: z.string().exactOptional(),
+    open_beta_date: z.int().exactOptional(),
+    related_sites: z.array(z.any()).exactOptional(),
+    site_state: z.string().exactOptional(),
+    site_type: z.string().exactOptional(),
+    site_url: z.string().exactOptional(),
+    styling: z
+      .object({
+        link_color: z.string().exactOptional(),
+        tag_background_color: z.string().exactOptional(),
+        tag_foreground_color: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    twitter_account: z.string().exactOptional(),
+  }),
+)
+
+export type SitesSchema = z.infer<typeof SitesSchema>
+
+export const SuggestedEditsSchema = z.array(
+  z.object({
+    approval_date: z.int().exactOptional(),
+    body: z.string().exactOptional(),
+    comment: z.string().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    proposing_user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    rejection_date: z.int().exactOptional(),
+    suggested_edit_id: z.int().exactOptional(),
+    tags: z.array(z.any()).exactOptional(),
+    title: z.string().exactOptional(),
+  }),
+)
+
+export type SuggestedEditsSchema = z.infer<typeof SuggestedEditsSchema>
+
+export const TagScoreObjectsSchema = z.array(
+  z.object({
+    post_count: z.int().exactOptional(),
+    score: z.int().exactOptional(),
+    user: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+  }),
+)
+
+export type TagScoreObjectsSchema = z.infer<typeof TagScoreObjectsSchema>
+
+export const TagSynonymsSchema = z.array(
+  z.object({
+    applied_count: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    from_tag: z.string().exactOptional(),
+    last_applied_date: z.int().exactOptional(),
+    to_tag: z.string().exactOptional(),
+  }),
+)
+
+export type TagSynonymsSchema = z.infer<typeof TagSynonymsSchema>
+
+export const TagWikisSchema = z.array(
+  z.object({
+    body: z.string().exactOptional(),
+    body_last_edit_date: z.int().exactOptional(),
+    excerpt: z.string().exactOptional(),
+    excerpt_last_edit_date: z.int().exactOptional(),
+    last_body_editor: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    last_excerpt_editor: z
+      .object({
+        accept_rate: z.int().exactOptional(),
+        badge_counts: z
+          .object({
+            bronze: z.int().exactOptional(),
+            gold: z.int().exactOptional(),
+            silver: z.int().exactOptional(),
+          })
+          .exactOptional(),
+        display_name: z.string().exactOptional(),
+        link: z.string().exactOptional(),
+        profile_image: z.string().exactOptional(),
+        reputation: z.int().exactOptional(),
+        user_id: z.int().exactOptional(),
+        user_type: z.string().exactOptional(),
+      })
+      .exactOptional(),
+    tag_name: z.string().exactOptional(),
+  }),
+)
+
+export type TagWikisSchema = z.infer<typeof TagWikisSchema>
+
+export const TagsSchema = z.array(
+  z.object({
+    count: z.int().exactOptional(),
+    has_synonyms: z.boolean().exactOptional(),
+    is_moderator_only: z.boolean().exactOptional(),
+    is_required: z.boolean().exactOptional(),
+    last_activity_date: z.int().exactOptional(),
+    name: z.string().exactOptional(),
+    synonyms: z.array(z.any()).exactOptional(),
+    user_id: z.int().exactOptional(),
+  }),
+)
+
+export type TagsSchema = z.infer<typeof TagsSchema>
+
+export const TopTagObjectsSchema = z.array(
+  z.object({
+    answer_count: z.int().exactOptional(),
+    answer_score: z.int().exactOptional(),
+    question_count: z.int().exactOptional(),
+    question_score: z.int().exactOptional(),
+    tag_name: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+  }),
+)
+
+export type TopTagObjectsSchema = z.infer<typeof TopTagObjectsSchema>
+
+export const UserSchema = z.object({
+  about_me: z.string().exactOptional(),
+  accept_rate: z.int().exactOptional(),
+  account_id: z.int().exactOptional(),
+  age: z.int().exactOptional(),
+  answer_count: z.int().exactOptional(),
+  badge_counts: z
+    .object({
+      bronze: z.int().exactOptional(),
+      gold: z.int().exactOptional(),
+      silver: z.int().exactOptional(),
+    })
+    .exactOptional(),
+  creation_date: z.int().exactOptional(),
+  display_name: z.string().exactOptional(),
+  down_vote_count: z.int().exactOptional(),
+  is_employee: z.boolean().exactOptional(),
+  last_access_date: z.int().exactOptional(),
+  last_modified_date: z.int().exactOptional(),
+  link: z.string().exactOptional(),
+  location: z.string().exactOptional(),
+  profile_image: z.string().exactOptional(),
+  question_count: z.int().exactOptional(),
+  reputation: z.int().exactOptional(),
+  reputation_change_day: z.int().exactOptional(),
+  reputation_change_month: z.int().exactOptional(),
+  reputation_change_quarter: z.int().exactOptional(),
+  reputation_change_week: z.int().exactOptional(),
+  reputation_change_year: z.int().exactOptional(),
+  timed_penalty_date: z.int().exactOptional(),
+  up_vote_count: z.int().exactOptional(),
+  user_id: z.int().exactOptional(),
+  user_type: z.string().exactOptional(),
+  view_count: z.int().exactOptional(),
+  website_url: z.string().exactOptional(),
+})
+
+export type UserSchema = z.infer<typeof UserSchema>
+
+export const UserTimelineObjectsSchema = z.array(
+  z.object({
+    badge_id: z.int().exactOptional(),
+    comment_id: z.int().exactOptional(),
+    creation_date: z.int().exactOptional(),
+    detail: z.string().exactOptional(),
+    link: z.string().exactOptional(),
+    post_id: z.int().exactOptional(),
+    post_type: z.string().exactOptional(),
+    suggested_edit_id: z.int().exactOptional(),
+    timeline_type: z.string().exactOptional(),
+    title: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+  }),
+)
+
+export type UserTimelineObjectsSchema = z.infer<typeof UserTimelineObjectsSchema>
+
+export const UsersSchema = z.array(
+  z.object({
+    about_me: z.string().exactOptional(),
+    accept_rate: z.int().exactOptional(),
+    account_id: z.int().exactOptional(),
+    age: z.int().exactOptional(),
+    answer_count: z.int().exactOptional(),
+    badge_counts: z
+      .object({
+        bronze: z.int().exactOptional(),
+        gold: z.int().exactOptional(),
+        silver: z.int().exactOptional(),
+      })
+      .exactOptional(),
+    creation_date: z.int().exactOptional(),
+    display_name: z.string().exactOptional(),
+    down_vote_count: z.int().exactOptional(),
+    is_employee: z.boolean().exactOptional(),
+    last_access_date: z.int().exactOptional(),
+    last_modified_date: z.int().exactOptional(),
+    link: z.string().exactOptional(),
+    location: z.string().exactOptional(),
+    profile_image: z.string().exactOptional(),
+    question_count: z.int().exactOptional(),
+    reputation: z.int().exactOptional(),
+    reputation_change_day: z.int().exactOptional(),
+    reputation_change_month: z.int().exactOptional(),
+    reputation_change_quarter: z.int().exactOptional(),
+    reputation_change_week: z.int().exactOptional(),
+    reputation_change_year: z.int().exactOptional(),
+    timed_penalty_date: z.int().exactOptional(),
+    up_vote_count: z.int().exactOptional(),
+    user_id: z.int().exactOptional(),
+    user_type: z.string().exactOptional(),
+    view_count: z.int().exactOptional(),
+    website_url: z.string().exactOptional(),
+  }),
+)
+
+export type UsersSchema = z.infer<typeof UsersSchema>
+
+export const WritePermissionsSchema = z.array(
+  z.object({
+    can_add: z.boolean().exactOptional(),
+    can_delete: z.boolean().exactOptional(),
+    can_edit: z.boolean().exactOptional(),
+    max_daily_actions: z.int().exactOptional(),
+    min_seconds_between_actions: z.int().exactOptional(),
+    object_type: z.string().exactOptional(),
+    user_id: z.int().exactOptional(),
+  }),
+)
+
+export type WritePermissionsSchema = z.infer<typeof WritePermissionsSchema>

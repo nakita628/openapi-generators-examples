@@ -1,0 +1,1 @@
+export abstract class XAmzTargetComprehendmedical20181030Stopicd10cminferencejob {}

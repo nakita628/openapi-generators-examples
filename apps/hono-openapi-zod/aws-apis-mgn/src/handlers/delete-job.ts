@@ -1,0 +1,58 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  UninitializedAccountExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ConflictExceptionSchema,
+  DeleteJobResponseSchema,
+} from '../components'
+
+export const deleteJobHandler = new Hono().post(
+  '/DeleteJob',
+  describeRoute({
+    operationId: 'DeleteJob',
+    description: 'Deletes a single Job by ID.',
+    responses: {
+      '204': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(DeleteJobResponseSchema) } },
+      },
+      '480': {
+        description: 'UninitializedAccountException',
+        content: { 'application/json': { schema: resolver(UninitializedAccountExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '482': {
+        description: 'ConflictException',
+        content: { 'application/json': { schema: resolver(ConflictExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+    }),
+  ),
+  validator(
+    'json',
+    z.object({
+      jobID: z
+        .string()
+        .regex(/^mgnjob-[0-9a-zA-Z]{17}$/)
+        .length(24)
+        .meta({ description: 'Request to delete Job from service by Job ID.' }),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

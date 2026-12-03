@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  BatchGetDataQualityResultRequestSchema,
+  BatchGetDataQualityResultResponseSchema,
+  DataQualityResultSchema,
+  DataQualityResultIdsSchema,
+  DataQualityResultsListSchema,
+  DataQualityRuleResultSchema,
+  DataQualityRuleResultStatusSchema,
+  DataQualityRuleResultsSchema,
+  DataSourceSchema,
+  DescriptionStringSchema,
+  EvaluatedMetricsMapSchema,
+  GenericBoundedDoubleSchema,
+  GenericStringSchema,
+  GlueTableSchema,
+  GlueTableAdditionalOptionsSchema,
+  HashStringSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  NameStringSchema,
+  NullableDoubleSchema,
+  OperationTimeoutExceptionSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueBatchgetdataqualityresultModel } from './model'
+
+export const xAmzTargetAwsglueBatchgetdataqualityresult = new Elysia()
+  .model({
+    BatchGetDataQualityResultRequest: BatchGetDataQualityResultRequestSchema,
+    BatchGetDataQualityResultResponse: BatchGetDataQualityResultResponseSchema,
+    DataQualityResult: DataQualityResultSchema,
+    DataQualityResultIds: DataQualityResultIdsSchema,
+    DataQualityResultsList: DataQualityResultsListSchema,
+    DataQualityRuleResult: DataQualityRuleResultSchema,
+    DataQualityRuleResultStatus: DataQualityRuleResultStatusSchema,
+    DataQualityRuleResults: DataQualityRuleResultsSchema,
+    DataSource: DataSourceSchema,
+    DescriptionString: DescriptionStringSchema,
+    EvaluatedMetricsMap: EvaluatedMetricsMapSchema,
+    GenericBoundedDouble: GenericBoundedDoubleSchema,
+    GenericString: GenericStringSchema,
+    GlueTable: GlueTableSchema,
+    GlueTableAdditionalOptions: GlueTableAdditionalOptionsSchema,
+    HashString: HashStringSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    NameString: NameStringSchema,
+    NullableDouble: NullableDoubleSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.BatchGetDataQualityResult', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueBatchgetdataqualityresultModel.BatchGetDataQualityResultHeaders,
+    body: 'BatchGetDataQualityResultRequest',
+    response: {
+      200: 'BatchGetDataQualityResultResponse',
+      480: 'InvalidInputException',
+      481: 'OperationTimeoutException',
+      482: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves a list of data quality results for the specified result IDs.',
+      operationId: 'BatchGetDataQualityResult',
+    },
+  })

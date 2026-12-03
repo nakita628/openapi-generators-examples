@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import {
+  CallRateLimitExceededExceptionSchema,
+  ClientExceptionSchema,
+  DateTimeSchema,
+  ForbiddenExceptionSchema,
+  GetInfrastructureConfigurationResponseSchema,
+  HttpPutResponseHopLimitSchema,
+  HttpTokensSchema,
+  ImageBuilderArnSchema,
+  InfrastructureConfigurationSchema,
+  InstanceMetadataOptionsSchema,
+  InstanceProfileNameTypeSchema,
+  InstanceTypeSchema,
+  InstanceTypeListSchema,
+  InvalidRequestExceptionSchema,
+  LoggingSchema,
+  NonEmptyStringSchema,
+  NullableBooleanSchema,
+  ResourceNameSchema,
+  ResourceTagMapSchema,
+  S3LogsSchema,
+  SecurityGroupIdsSchema,
+  ServiceExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  TagMapSchema,
+  TagValueSchema,
+} from '../../components/schemas'
+import { GetinfrastructureconfigurationInfrastructureconfigurationarnModel } from './model'
+
+export const getinfrastructureconfigurationInfrastructureconfigurationarn = new Elysia()
+  .model({
+    CallRateLimitExceededException: CallRateLimitExceededExceptionSchema,
+    ClientException: ClientExceptionSchema,
+    DateTime: DateTimeSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    GetInfrastructureConfigurationResponse: GetInfrastructureConfigurationResponseSchema,
+    HttpPutResponseHopLimit: HttpPutResponseHopLimitSchema,
+    HttpTokens: HttpTokensSchema,
+    ImageBuilderArn: ImageBuilderArnSchema,
+    InfrastructureConfiguration: InfrastructureConfigurationSchema,
+    InstanceMetadataOptions: InstanceMetadataOptionsSchema,
+    InstanceProfileNameType: InstanceProfileNameTypeSchema,
+    InstanceType: InstanceTypeSchema,
+    InstanceTypeList: InstanceTypeListSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    Logging: LoggingSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NullableBoolean: NullableBooleanSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceTagMap: ResourceTagMapSchema,
+    S3Logs: S3LogsSchema,
+    SecurityGroupIds: SecurityGroupIdsSchema,
+    ServiceException: ServiceExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+  })
+  .get(
+    '/GetInfrastructureConfiguration#infrastructureConfigurationArn',
+    ({ query, headers }) => { throw new Error('Not implemented') },
+    {
+      query:
+        GetinfrastructureconfigurationInfrastructureconfigurationarnModel.GetInfrastructureConfigurationQuery,
+      headers:
+        GetinfrastructureconfigurationInfrastructureconfigurationarnModel.GetInfrastructureConfigurationHeaders,
+      response: {
+        200: 'GetInfrastructureConfigurationResponse',
+        480: 'ServiceException',
+        481: 'ClientException',
+        482: 'ServiceUnavailableException',
+        483: 'InvalidRequestException',
+        484: 'ForbiddenException',
+        485: 'CallRateLimitExceededException',
+      },
+      detail: {
+        tags: [],
+        description: 'Gets an infrastructure configuration.',
+        operationId: 'GetInfrastructureConfiguration',
+      },
+    },
+  )

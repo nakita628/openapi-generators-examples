@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AssociateResourceShareResponseSchema,
+  BooleanSchema,
+  DateTimeSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  InvalidClientTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidStateTransitionExceptionSchema,
+  MalformedArnExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  ResourceShareAssociationSchema,
+  ResourceShareAssociationListSchema,
+  ResourceShareAssociationStatusSchema,
+  ResourceShareAssociationTypeSchema,
+  ResourceShareLimitExceededExceptionSchema,
+  ServerInternalExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  ThrottlingExceptionSchema,
+  UnknownResourceExceptionSchema,
+} from '../../components/schemas'
+import { AssociateresourceshareModel } from './model'
+
+export const associateresourceshare = new Elysia()
+  .model({
+    AssociateResourceShareResponse: AssociateResourceShareResponseSchema,
+    Boolean: BooleanSchema,
+    DateTime: DateTimeSchema,
+    IdempotentParameterMismatchException: IdempotentParameterMismatchExceptionSchema,
+    InvalidClientTokenException: InvalidClientTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidStateTransitionException: InvalidStateTransitionExceptionSchema,
+    MalformedArnException: MalformedArnExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    ResourceShareAssociation: ResourceShareAssociationSchema,
+    ResourceShareAssociationList: ResourceShareAssociationListSchema,
+    ResourceShareAssociationStatus: ResourceShareAssociationStatusSchema,
+    ResourceShareAssociationType: ResourceShareAssociationTypeSchema,
+    ResourceShareLimitExceededException: ResourceShareLimitExceededExceptionSchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UnknownResourceException: UnknownResourceExceptionSchema,
+  })
+  .post('/associateresourceshare', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: AssociateresourceshareModel.AssociateResourceShareHeaders,
+    body: AssociateresourceshareModel.AssociateResourceShareBody,
+    response: {
+      200: 'AssociateResourceShareResponse',
+      480: 'IdempotentParameterMismatchException',
+      481: 'UnknownResourceException',
+      482: 'InvalidStateTransitionException',
+      483: 'ResourceShareLimitExceededException',
+      484: 'MalformedArnException',
+      485: 'InvalidStateTransitionException',
+      486: 'InvalidClientTokenException',
+      487: 'InvalidParameterException',
+      488: 'OperationNotPermittedException',
+      489: 'ServerInternalException',
+      490: 'ServiceUnavailableException',
+      491: 'UnknownResourceException',
+      492: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Adds the specified list of principals and list of resources to a resource share. Principals that already have access to this resource share immediately receive access to the added resources. Newly added principals immediately receive access to the resources shared in this resource share. ',
+      operationId: 'AssociateResourceShare',
+    },
+  })

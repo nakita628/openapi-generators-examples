@@ -1,0 +1,29 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { LemmatronSchema } from '../components'
+
+export const getInflectionsSourceLangWordIdFilters = os
+  .route({
+    method: 'GET',
+    path: '/inflections/{source_lang}/{word_id}/{filters}',
+    tags: ['Lemmatron'],
+    summary: 'Check a word exists in the dictionary and retrieve its root form',
+    description:
+      '\nUse this to check if a word exists in the dictionary, or what \'root\' form it links to (e.g., swimming > swim). The response tells you the possible [lemmas](documentation/glossary?term=lemma) for a given [inflected](documentation/glossary?term=inflection) word. This can then be combined with other endpoints to retrieve more information.\n\n  <div id="lemmatron"></div>\n',
+    successDescription: 'Successful response.',
+  })
+  .input(
+    type({
+      source_lang: type("'en' | 'es' | 'hi' | 'nso' | 'tn' | 'zu' | 'de' | 'pt'"),
+      filters: type('unknown')
+        .pipe((data) => {
+          if (typeof data !== 'string') return data
+          const text = data
+          return text === '' ? [] : text.split(',')
+        })
+        .to('string'),
+      word_id: type('string'),
+    }),
+  )
+  .output(LemmatronSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

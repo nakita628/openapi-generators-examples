@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeEndpointRequestSchema,
+  DescribeEndpointResponseSchema,
+  EndpointArnSchema,
+  EndpointDescriptionSchema,
+  EndpointEventBusSchema,
+  EndpointEventBusListSchema,
+  EndpointIdSchema,
+  EndpointNameSchema,
+  EndpointStateSchema,
+  EndpointStateReasonSchema,
+  EndpointUrlSchema,
+  FailoverConfigSchema,
+  HealthCheckSchema,
+  HomeRegionSchema,
+  IamRoleArnSchema,
+  InternalExceptionSchema,
+  NonPartnerEventBusArnSchema,
+  PrimarySchema,
+  ReplicationConfigSchema,
+  ReplicationStateSchema,
+  ResourceNotFoundExceptionSchema,
+  RouteSchema,
+  RoutingConfigSchema,
+  SecondarySchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwseventsDescribeendpointModel } from './model'
+
+export const xAmzTargetAwseventsDescribeendpoint = new Elysia()
+  .model({
+    DescribeEndpointRequest: DescribeEndpointRequestSchema,
+    DescribeEndpointResponse: DescribeEndpointResponseSchema,
+    EndpointArn: EndpointArnSchema,
+    EndpointDescription: EndpointDescriptionSchema,
+    EndpointEventBus: EndpointEventBusSchema,
+    EndpointEventBusList: EndpointEventBusListSchema,
+    EndpointId: EndpointIdSchema,
+    EndpointName: EndpointNameSchema,
+    EndpointState: EndpointStateSchema,
+    EndpointStateReason: EndpointStateReasonSchema,
+    EndpointUrl: EndpointUrlSchema,
+    FailoverConfig: FailoverConfigSchema,
+    HealthCheck: HealthCheckSchema,
+    HomeRegion: HomeRegionSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InternalException: InternalExceptionSchema,
+    NonPartnerEventBusArn: NonPartnerEventBusArnSchema,
+    Primary: PrimarySchema,
+    ReplicationConfig: ReplicationConfigSchema,
+    ReplicationState: ReplicationStateSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Route: RouteSchema,
+    RoutingConfig: RoutingConfigSchema,
+    Secondary: SecondarySchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=AWSEvents.DescribeEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwseventsDescribeendpointModel.DescribeEndpointHeaders,
+    body: 'DescribeEndpointRequest',
+    response: {
+      200: 'DescribeEndpointResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InternalException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Get the information about an existing global endpoint. For more information about global endpoints, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html">Making applications Regional-fault tolerant with global endpoints and event replication</a> in the Amazon EventBridge User Guide..',
+      operationId: 'DescribeEndpoint',
+    },
+  })

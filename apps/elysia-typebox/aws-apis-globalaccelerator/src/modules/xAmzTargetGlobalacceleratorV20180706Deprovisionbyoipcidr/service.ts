@@ -1,0 +1,1 @@
+export abstract class XAmzTargetGlobalacceleratorV20180706Deprovisionbyoipcidr {}

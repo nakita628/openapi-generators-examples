@@ -1,0 +1,188 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+import { TeamDriveSchema } from '../components'
+
+export const teamdrivesHandler = new Hono()
+  .get(
+    '/teamdrives',
+    tbValidator(
+      'query',
+      Type.Object({
+        alt: Type.Optional(Type.Literal('json')),
+        fields: Type.Optional(Type.String()),
+        key: Type.Optional(Type.String()),
+        oauth_token: Type.Optional(Type.String()),
+        prettyPrint: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        quotaUser: Type.Optional(Type.String()),
+        userIp: Type.Optional(Type.String()),
+        pageSize: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= 1,
+                () => 'must be >= 1',
+              ),
+              (value) => Number(value) <= 100,
+              () => 'must be <= 100',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        pageToken: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        useDomainAdminAccess: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teamdrives',
+    tbValidator(
+      'query',
+      Type.Object({
+        alt: Type.Optional(Type.Literal('json')),
+        fields: Type.Optional(Type.String()),
+        key: Type.Optional(Type.String()),
+        oauth_token: Type.Optional(Type.String()),
+        prettyPrint: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        quotaUser: Type.Optional(Type.String()),
+        userIp: Type.Optional(Type.String()),
+        requestId: Type.String(),
+      }),
+    ),
+    tbValidator('json', TeamDriveSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/teamdrives/:teamDriveId',
+    tbValidator('param', Type.Object({ teamDriveId: Type.String() })),
+    tbValidator(
+      'query',
+      Type.Object({
+        alt: Type.Optional(Type.Literal('json')),
+        fields: Type.Optional(Type.String()),
+        key: Type.Optional(Type.String()),
+        oauth_token: Type.Optional(Type.String()),
+        prettyPrint: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        quotaUser: Type.Optional(Type.String()),
+        userIp: Type.Optional(Type.String()),
+        useDomainAdminAccess: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/teamdrives/:teamDriveId',
+    tbValidator('param', Type.Object({ teamDriveId: Type.String() })),
+    tbValidator(
+      'query',
+      Type.Object({
+        alt: Type.Optional(Type.Literal('json')),
+        fields: Type.Optional(Type.String()),
+        key: Type.Optional(Type.String()),
+        oauth_token: Type.Optional(Type.String()),
+        prettyPrint: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        quotaUser: Type.Optional(Type.String()),
+        userIp: Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/teamdrives/:teamDriveId',
+    tbValidator('param', Type.Object({ teamDriveId: Type.String() })),
+    tbValidator(
+      'query',
+      Type.Object({
+        alt: Type.Optional(Type.Literal('json')),
+        fields: Type.Optional(Type.String()),
+        key: Type.Optional(Type.String()),
+        oauth_token: Type.Optional(Type.String()),
+        prettyPrint: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        quotaUser: Type.Optional(Type.String()),
+        userIp: Type.Optional(Type.String()),
+        useDomainAdminAccess: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+      }),
+    ),
+    tbValidator('json', TeamDriveSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

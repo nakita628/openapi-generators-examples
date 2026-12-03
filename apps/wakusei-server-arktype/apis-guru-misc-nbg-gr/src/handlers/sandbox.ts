@@ -1,0 +1,52 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { SandboxRequestSchema, SandboxSchema } from '../components'
+
+export const postSandbox = os
+  .route({
+    method: 'POST',
+    path: '/sandbox',
+    tags: ['Sandbox'],
+    summary: 'Create Sandbox',
+    description: 'Create Sandbox',
+    successStatus: 201,
+  })
+  .input(SandboxRequestSchema)
+  .output(SandboxSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putSandbox = os
+  .route({
+    method: 'PUT',
+    path: '/sandbox',
+    tags: ['Sandbox'],
+    summary: 'Import Sandbox',
+    description: 'Import Sandbox',
+    successStatus: 204,
+  })
+  .input(SandboxSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getSandboxSandboxId = os
+  .route({
+    method: 'GET',
+    path: '/sandbox/{sandboxId}',
+    tags: ['Sandbox'],
+    summary: 'Export Sandbox',
+    description: 'Export Sandbox',
+  })
+  .input(type({ sandboxId: type('string | null').describe('Sandbox Id') }))
+  .output(SandboxSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteSandboxSandboxId = os
+  .route({
+    method: 'DELETE',
+    path: '/sandbox/{sandboxId}',
+    tags: ['Sandbox'],
+    summary: 'Delete Sandbox',
+    description: 'Delete Sandbox',
+    successStatus: 204,
+  })
+  .input(type({ sandboxId: type('string | null').describe('Sandbox Id') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

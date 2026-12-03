@@ -1,0 +1,65 @@
+import { useMutation, mutationOptions } from '@tanstack/react-query'
+import type { UseMutationOptions, QueryClient } from '@tanstack/react-query'
+import { client } from '../lib'
+
+export function getNdcerKey() {
+  return ['ndcer'] as const
+}
+
+export function getPostNdcerCertificateMutationKey() {
+  return ['ndcer', '/ndcer/certificate', 'POST'] as const
+}
+
+export function getPostNdcerCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.ndcer.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.ndcer.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.ndcer.certificate.post>[0]
+      options?: Parameters<typeof client.ndcer.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostNdcerCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.ndcer.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostNdcerCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.ndcer.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.ndcer.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.ndcer.certificate.post>[0]
+          options?: Parameters<typeof client.ndcer.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostNdcerCertificateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

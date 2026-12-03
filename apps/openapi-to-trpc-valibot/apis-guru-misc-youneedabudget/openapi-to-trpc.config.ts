@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// YNAB API Endpoints 1.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/youneedabudget.com/1.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/youneedabudget.com/1.0.0/openapi.yaml', schema: 'valibot' })

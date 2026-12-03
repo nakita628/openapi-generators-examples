@@ -1,0 +1,131 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  AmountSchema,
+  ApproveTransfersRequestSchema,
+  CancelTransfersRequestSchema,
+  FindTransfersResponseSchema,
+  ReturnTransferResponseSchema,
+  TransferDataSchema,
+  TransferInfoSchema,
+  TransferSchema,
+} from '../components'
+
+export const getTransfers = os
+  .route({
+    method: 'GET',
+    path: '/transfers',
+    tags: ['Transfers'],
+    summary: 'Get all transfers',
+    description:
+      'Returns all the transfers related to a balance account, account holder, or balance platform.\n\nWhen making this request, you must include at least one of the following:\n- `balanceAccountId`\n- `accountHolderId`\n- `balancePlatform`.\n\nThis endpoint supports cursor-based pagination. The response returns the first page of results, and returns links to the next and previous pages when applicable. You can use the links to page through the results.\n\n',
+    successDescription: 'OK - the request has succeeded.',
+  })
+  .input(
+    type({
+      'balancePlatform?': type('string'),
+      'accountHolderId?': type('string'),
+      'balanceAccountId?': type('string'),
+      'paymentInstrumentId?': type('string'),
+      'reference?': type('string'),
+      'category?': type(
+        "'bank' | 'card' | 'grants' | 'interest' | 'internal' | 'issuedCard' | 'migration' | 'platformPayment' | 'topUp' | 'upgrade'",
+      ),
+      createdSince: type(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+      createdUntil: type(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+      'sortOrder?': type("'asc' | 'desc'"),
+      'cursor?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+    }),
+  )
+  .output(FindTransfersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postTransfers = os
+  .route({
+    method: 'POST',
+    path: '/transfers',
+    tags: ['Transfers'],
+    summary: 'Transfer funds',
+    description:
+      '>Versions 1 and 2 of the Transfers API are deprecated. If you are just starting your implementation, use the latest version.\n\nStarts a request to transfer funds to:\n- [Balance accounts](https://docs.adyen.com/api-explorer/balanceplatform/latest/post/balanceAccounts)\n- [Transfer instruments](https://docs.adyen.com/api-explorer/legalentity/latest/post/transferInstruments)\n- [Third-party bank accounts](https://docs.adyen.com/payouts/payout-service/pay-out-to-bank-accounts)\n- [Third-party cards](https://docs.adyen.com/payouts/payout-service/pay-out-to-cards)\n\nAdyen sends the outcome of the transfer request through webhooks.\n\nTo use this endpoint:\n- Your API credential must have the **TransferService Webservice Initiate** [role](https://docs.adyen.com/platforms/manage-access/webservice-roles/?tab=transfers_3).\n- The account holder must have the required [capabilities](https://docs.adyen.com/platforms/verification-overview/capabilities).\n\nReach out to your Adyen contact to set up these permissions.',
+    successDescription:
+      'OK - The request has been accepted for processing, but has not been completed.',
+  })
+  .input(TransferInfoSchema)
+  .output(TransferSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postTransfersApprove = os
+  .route({
+    method: 'POST',
+    path: '/transfers/approve',
+    tags: ['Transfers'],
+    summary: 'Approve initiated transfers',
+    description:
+      'Initiates the approval of a list of transfers that triggered an additional [review](https://docs.adyen.com/api-explorer/transfers/latest/post/transfers#request-review). Adyen sends the outcome of the approval request through webhooks.\n\nTo use this endpoint:\n- Your API credential must have the **TransferService Approve** [role](https://docs.adyen.com/platforms/manage-access/webservice-roles/?tab=transfers_3).\n- The account holder must have the required [capabilities](https://docs.adyen.com/platforms/verification-overview/capabilities).\n\nReach out to your Adyen contact to set up these permissions.',
+    successDescription:
+      'No Content - look at the actual response code for the status of the request. ',
+  })
+  .input(ApproveTransfersRequestSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postTransfersCancel = os
+  .route({
+    method: 'POST',
+    path: '/transfers/cancel',
+    tags: ['Transfers'],
+    summary: 'Cancel initiated transfers',
+    description:
+      'Initiates the cancellation of a list of transfers that triggered an additional [review](https://docs.adyen.com/api-explorer/transfers/latest/post/transfers#request-review). Adyen sends the outcome of the cancel request through webhooks.\n\nTo use this endpoint:\n- Your API credential must have the **TransferService Approve** [role](https://docs.adyen.com/platforms/manage-access/webservice-roles/?tab=transfers_3).\n- The account holder must have the required [capabilities](https://docs.adyen.com/platforms/verification-overview/capabilities).\n\nReach out to your Adyen contact to set up these permissions.',
+    successDescription:
+      'No Content - look at the actual response code for the status of the request. ',
+  })
+  .input(CancelTransfersRequestSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getTransfersId = os
+  .route({
+    method: 'GET',
+    path: '/transfers/{id}',
+    tags: ['Transfers'],
+    summary: 'Get a transfer',
+    description: 'Returns the details of a specified transfer.',
+    successDescription: 'OK - the request has succeeded.',
+  })
+  .input(type({ id: type('string') }))
+  .output(TransferDataSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postTransfersTransferIdReturns = os
+  .route({
+    method: 'POST',
+    path: '/transfers/{transferId}/returns',
+    tags: ['Transfers'],
+    summary: 'Return a transfer',
+    description:
+      'Initiates the return of previously transferred funds without creating a new `transferId`.',
+    successDescription: 'OK - the request has succeeded.',
+  })
+  .input(
+    type({
+      transferId: type('string'),
+      amount: AmountSchema,
+      'reference?': type('string')
+        .narrow((data, ctx) => [...data].length <= 80 || ctx.mustBe('at most 80 characters'))
+        .describe(
+          'Your internal reference for the return. If you don\'t provide this in the request, Adyen generates a unique reference. This reference is used in all communication with you about the instruction status.\n\nWe recommend using a unique value per instruction.\nIf you need to provide multiple references for a transaction, separate them with hyphens ("-").\n',
+        ),
+    }),
+  )
+  .output(ReturnTransferResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

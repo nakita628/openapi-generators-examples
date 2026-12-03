@@ -1,0 +1,39 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { ForecastTypeSettingPublicResponseSchema } from './components'
+
+export const contract = {
+  getForecastSettings202609ForecastTypes: oc
+    .route({
+      method: 'GET',
+      path: '/forecast-settings/2026-09/forecast-types',
+      tags: ['Basic'],
+      summary: 'Retrieve forecast types',
+      description:
+        'Returns all forecast types configured for the portal. Forecast types define which properties are used to calculate forecasts. This endpoint is useful for retrieving the different forecast configurations available in your HubSpot account, allowing you to understand how forecasts are generated based on various properties.',
+      successDescription: 'successful operation',
+    })
+    .output(ForecastTypeSettingPublicResponseSchema),
+  getForecastSettings202609ForecastTypesForecastTypeId: oc
+    .route({
+      method: 'GET',
+      path: '/forecast-settings/2026-09/forecast-types/{forecastTypeId}',
+      tags: ['Basic'],
+      summary: 'Retrieve a forecast type',
+      description:
+        'Retrieve a specific forecast type by its ID from the HubSpot account. This endpoint is useful for accessing detailed information about a particular forecast type, which defines the properties used in forecasting calculations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        forecastTypeId: type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+      }),
+    )
+    .output(ForecastTypeSettingPublicResponseSchema),
+}

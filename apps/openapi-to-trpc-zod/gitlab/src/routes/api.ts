@@ -16599,6 +16599,19 @@ export const apiRouter = t.router({
           .enum(['passed', 'failed', 'missing'])
           .nullable()
           .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
         order_by: z
           .enum([
             'closed_at',
@@ -17038,6 +17051,19 @@ export const apiRouter = t.router({
           .enum(['passed', 'failed', 'missing'])
           .nullable()
           .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
         order_by: z
           .enum([
             'closed_at',
@@ -17472,6 +17498,19 @@ export const apiRouter = t.router({
         verification_status_widget: z.object({}).nullable().exactOptional(),
         'verification_status_widget[verification_status]': z
           .enum(['passed', 'failed', 'missing'])
+          .nullable()
+          .exactOptional(),
+        progress_widget: z.object({}).nullable().exactOptional(),
+        'progress_widget[greater_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
+          .nullable()
+          .exactOptional(),
+        'progress_widget[less_than_or_equal_to]': z
+          .int()
+          .min(0)
+          .max(100)
           .nullable()
           .exactOptional(),
         order_by: z

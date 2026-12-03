@@ -1,0 +1,15 @@
+import { defineConfig } from 'asphodelos'
+
+// OpenMeter API 1.0.0, official OpenAPI spec:
+// https://github.com/openmeterio/openmeter/blob/b39e08871c5dbf3dd0a217171550bd4c6b23e332/api/openapi.yaml
+export default defineConfig({
+  input: 'https://raw.githubusercontent.com/openmeterio/openmeter/main/api/openapi.yaml',
+  client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
+  swr: { output: 'src/hooks/swr.ts' },
+  'tanstack-query': { output: 'src/hooks/tanstack-query.ts' },
+  'preact-query': { output: 'src/hooks/preact-query.ts' },
+  'solid-query': { output: 'src/hooks/solid-query.ts' },
+  'vue-query': { output: 'src/hooks/vue-query.ts' },
+  'svelte-query': { output: 'src/hooks/svelte-query.ts' },
+  'angular-query': { output: 'src/hooks/angular-query.ts' },
+})

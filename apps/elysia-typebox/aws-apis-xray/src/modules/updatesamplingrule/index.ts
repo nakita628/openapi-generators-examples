@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeMapSchema,
+  AttributeValueSchema,
+  FixedRateSchema,
+  HTTPMethodSchema,
+  HostSchema,
+  InvalidRequestExceptionSchema,
+  NullableDoubleSchema,
+  NullableIntegerSchema,
+  PrioritySchema,
+  ReservoirSizeSchema,
+  ResourceARNSchema,
+  RuleNameSchema,
+  SamplingRuleSchema,
+  SamplingRuleRecordSchema,
+  ServiceNameSchema,
+  ServiceTypeSchema,
+  StringSchema,
+  ThrottledExceptionSchema,
+  TimestampSchema,
+  URLPathSchema,
+  UpdateSamplingRuleResultSchema,
+  VersionSchema,
+} from '../../components/schemas'
+import { UpdatesamplingruleModel } from './model'
+
+export const updatesamplingrule = new Elysia()
+  .model({
+    AttributeMap: AttributeMapSchema,
+    AttributeValue: AttributeValueSchema,
+    FixedRate: FixedRateSchema,
+    HTTPMethod: HTTPMethodSchema,
+    Host: HostSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    NullableDouble: NullableDoubleSchema,
+    NullableInteger: NullableIntegerSchema,
+    Priority: PrioritySchema,
+    ReservoirSize: ReservoirSizeSchema,
+    ResourceARN: ResourceARNSchema,
+    RuleName: RuleNameSchema,
+    SamplingRule: SamplingRuleSchema,
+    SamplingRuleRecord: SamplingRuleRecordSchema,
+    ServiceName: ServiceNameSchema,
+    ServiceType: ServiceTypeSchema,
+    String: StringSchema,
+    ThrottledException: ThrottledExceptionSchema,
+    Timestamp: TimestampSchema,
+    URLPath: URLPathSchema,
+    UpdateSamplingRuleResult: UpdateSamplingRuleResultSchema,
+    Version: VersionSchema,
+  })
+  .post('/UpdateSamplingRule', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: UpdatesamplingruleModel.UpdateSamplingRuleHeaders,
+    body: UpdatesamplingruleModel.UpdateSamplingRuleBody,
+    response: {
+      200: 'UpdateSamplingRuleResult',
+      480: 'InvalidRequestException',
+      481: 'ThrottledException',
+    },
+    detail: {
+      tags: [],
+      description: "Modifies a sampling rule's configuration.",
+      operationId: 'UpdateSamplingRule',
+    },
+  })

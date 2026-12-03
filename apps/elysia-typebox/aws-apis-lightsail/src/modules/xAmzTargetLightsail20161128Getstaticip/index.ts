@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  GetStaticIpRequestSchema,
+  GetStaticIpResultSchema,
+  InvalidInputExceptionSchema,
+  IpAddressSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationFailureExceptionSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StaticIpSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128GetstaticipModel } from './model'
+
+export const xAmzTargetLightsail20161128Getstaticip = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    GetStaticIpRequest: GetStaticIpRequestSchema,
+    GetStaticIpResult: GetStaticIpResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IpAddress: IpAddressSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StaticIp: StaticIpSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.GetStaticIp', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128GetstaticipModel.GetStaticIpHeaders,
+    body: 'GetStaticIpRequest',
+    response: {
+      200: 'GetStaticIpResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns information about an Amazon Lightsail static IP.',
+      operationId: 'GetStaticIp',
+    },
+  })

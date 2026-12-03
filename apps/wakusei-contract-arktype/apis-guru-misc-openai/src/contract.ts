@@ -1,0 +1,327 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  CreateAnswerRequestSchema,
+  CreateAnswerResponseSchema,
+  CreateChatCompletionRequestSchema,
+  CreateChatCompletionResponseSchema,
+  CreateClassificationRequestSchema,
+  CreateClassificationResponseSchema,
+  CreateCompletionRequestSchema,
+  CreateCompletionResponseSchema,
+  CreateEditRequestSchema,
+  CreateEditResponseSchema,
+  CreateEmbeddingRequestSchema,
+  CreateEmbeddingResponseSchema,
+  CreateFineTuneRequestSchema,
+  CreateImageRequestSchema,
+  CreateModerationRequestSchema,
+  CreateModerationResponseSchema,
+  CreateSearchResponseSchema,
+  CreateTranscriptionResponseSchema,
+  CreateTranslationResponseSchema,
+  DeleteFileResponseSchema,
+  DeleteModelResponseSchema,
+  EngineSchema,
+  FineTuneSchema,
+  ImagesResponseSchema,
+  ListEnginesResponseSchema,
+  ListFilesResponseSchema,
+  ListFineTuneEventsResponseSchema,
+  ListFineTunesResponseSchema,
+  ListModelsResponseSchema,
+  ModelSchema,
+  OpenAIFileSchema,
+} from './components'
+
+export const contract = {
+  postAnswers: oc
+    .route({
+      method: 'POST',
+      path: '/answers',
+      tags: ['OpenAI'],
+      summary:
+        'Answers the specified question using the provided documents and examples.\n\nThe endpoint first [searches](/docs/api-reference/searches) over provided documents or files to find relevant context. The relevant context is combined with the provided examples and question to create the prompt for [completion](/docs/api-reference/completions).\n',
+      deprecated: true,
+    })
+    .input(CreateAnswerRequestSchema)
+    .output(CreateAnswerResponseSchema),
+  postAudioTranscriptions: oc
+    .route({
+      method: 'POST',
+      path: '/audio/transcriptions',
+      tags: ['OpenAI'],
+      summary: 'Transcribes audio into the input language.',
+    })
+    .output(CreateTranscriptionResponseSchema),
+  postAudioTranslations: oc
+    .route({
+      method: 'POST',
+      path: '/audio/translations',
+      tags: ['OpenAI'],
+      summary: 'Translates audio into into English.',
+    })
+    .output(CreateTranslationResponseSchema),
+  postChatCompletions: oc
+    .route({
+      method: 'POST',
+      path: '/chat/completions',
+      tags: ['OpenAI'],
+      summary: 'Creates a completion for the chat message',
+    })
+    .input(CreateChatCompletionRequestSchema)
+    .output(CreateChatCompletionResponseSchema),
+  postClassifications: oc
+    .route({
+      method: 'POST',
+      path: '/classifications',
+      tags: ['OpenAI'],
+      summary:
+        'Classifies the specified `query` using provided examples.\n\nThe endpoint first [searches](/docs/api-reference/searches) over the labeled examples\nto select the ones most relevant for the particular query. Then, the relevant examples\nare combined with the query to construct a prompt to produce the final label via the\n[completions](/docs/api-reference/completions) endpoint.\n\nLabeled examples can be provided via an uploaded `file`, or explicitly listed in the\nrequest using the `examples` parameter for quick tests and small scale use cases.\n',
+      deprecated: true,
+    })
+    .input(CreateClassificationRequestSchema)
+    .output(CreateClassificationResponseSchema),
+  postCompletions: oc
+    .route({
+      method: 'POST',
+      path: '/completions',
+      tags: ['OpenAI'],
+      summary: 'Creates a completion for the provided prompt and parameters',
+    })
+    .input(CreateCompletionRequestSchema)
+    .output(CreateCompletionResponseSchema),
+  postEdits: oc
+    .route({
+      method: 'POST',
+      path: '/edits',
+      tags: ['OpenAI'],
+      summary: 'Creates a new edit for the provided input, instruction, and parameters.',
+    })
+    .input(CreateEditRequestSchema)
+    .output(CreateEditResponseSchema),
+  postEmbeddings: oc
+    .route({
+      method: 'POST',
+      path: '/embeddings',
+      tags: ['OpenAI'],
+      summary: 'Creates an embedding vector representing the input text.',
+    })
+    .input(CreateEmbeddingRequestSchema)
+    .output(CreateEmbeddingResponseSchema),
+  getEngines: oc
+    .route({
+      method: 'GET',
+      path: '/engines',
+      tags: ['OpenAI'],
+      summary:
+        'Lists the currently available (non-finetuned) models, and provides basic information about each one such as the owner and availability.',
+      deprecated: true,
+    })
+    .output(ListEnginesResponseSchema),
+  getEnginesEngineId: oc
+    .route({
+      method: 'GET',
+      path: '/engines/{engine_id}',
+      tags: ['OpenAI'],
+      summary:
+        'Retrieves a model instance, providing basic information about it such as the owner and availability.',
+      deprecated: true,
+    })
+    .input(type({ engine_id: type('string') }))
+    .output(EngineSchema),
+  postEnginesEngineIdSearch: oc
+    .route({
+      method: 'POST',
+      path: '/engines/{engine_id}/search',
+      tags: ['OpenAI'],
+      summary:
+        'The search endpoint computes similarity scores between provided query and documents. Documents can be passed directly to the API if there are no more than 200 of them.\n\nTo go beyond the 200 document limit, documents can be processed offline and then used for efficient retrieval at query time. When `file` is set, the search endpoint searches over all the documents in the given file and returns up to the `max_rerank` number of documents. These documents will be returned along with their search scores.\n\nThe similarity score is a positive score that usually ranges from 0 to 300 (but can sometimes go higher), where a score above 200 usually means the document is semantically similar to the query.\n',
+      deprecated: true,
+    })
+    .input(
+      type({
+        engine_id: type('string'),
+        'documents?': type(type('string[]').and(type('1 <= unknown[] <= 200')))
+          .or('null')
+          .describe(
+            'Up to 200 documents to search over, provided as a list of strings.\n\nThe maximum document length (in tokens) is 2034 minus the number of tokens in the query.\n\nYou should specify either `documents` or a `file`, but not both.\n',
+          ),
+        'file?': type('string | null').describe(
+          'The ID of an uploaded file that contains documents to search over.\n\nYou should specify either `documents` or a `file`, but not both.\n',
+        ),
+        'max_rerank?': type('number.integer >= 1 | null').describe(
+          'The maximum number of documents to be re-ranked and returned by search.\n\nThis flag only takes effect when `file` is set.\n',
+        ),
+        query: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('Query to search against the documents.'),
+        'return_metadata?': type('boolean | null').describe(
+          'A special boolean flag for showing metadata. If set to `true`, each document entry in the returned JSON will contain a "metadata" field.\n\nThis flag only takes effect when `file` is set.\n',
+        ),
+        'user?': type('string').describe(
+          'A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](/docs/guides/safety-best-practices/end-user-ids).\n',
+        ),
+      }),
+    )
+    .output(CreateSearchResponseSchema),
+  getFiles: oc
+    .route({
+      method: 'GET',
+      path: '/files',
+      tags: ['OpenAI'],
+      summary: "Returns a list of files that belong to the user's organization.",
+    })
+    .output(ListFilesResponseSchema),
+  postFiles: oc
+    .route({
+      method: 'POST',
+      path: '/files',
+      tags: ['OpenAI'],
+      summary:
+        'Upload a file that contains document(s) to be used across various endpoints/features. Currently, the size of all the files uploaded by one organization can be up to 1 GB. Please contact us if you need to increase the storage limit.\n',
+    })
+    .output(OpenAIFileSchema),
+  getFilesFileId: oc
+    .route({
+      method: 'GET',
+      path: '/files/{file_id}',
+      tags: ['OpenAI'],
+      summary: 'Returns information about a specific file.',
+    })
+    .input(type({ file_id: type('string') }))
+    .output(OpenAIFileSchema),
+  deleteFilesFileId: oc
+    .route({
+      method: 'DELETE',
+      path: '/files/{file_id}',
+      tags: ['OpenAI'],
+      summary: 'Delete a file.',
+    })
+    .input(type({ file_id: type('string') }))
+    .output(DeleteFileResponseSchema),
+  getFilesFileIdContent: oc
+    .route({
+      method: 'GET',
+      path: '/files/{file_id}/content',
+      tags: ['OpenAI'],
+      summary: 'Returns the contents of the specified file',
+    })
+    .input(type({ file_id: type('string') }))
+    .output(type('string')),
+  getFineTunes: oc
+    .route({
+      method: 'GET',
+      path: '/fine-tunes',
+      tags: ['OpenAI'],
+      summary: "List your organization's fine-tuning jobs\n",
+    })
+    .output(ListFineTunesResponseSchema),
+  postFineTunes: oc
+    .route({
+      method: 'POST',
+      path: '/fine-tunes',
+      tags: ['OpenAI'],
+      summary:
+        'Creates a job that fine-tunes a specified model from a given dataset.\n\nResponse includes details of the enqueued job including job status and the name of the fine-tuned models once complete.\n\n[Learn more about Fine-tuning](/docs/guides/fine-tuning)\n',
+    })
+    .input(CreateFineTuneRequestSchema)
+    .output(FineTuneSchema),
+  getFineTunesFineTuneId: oc
+    .route({
+      method: 'GET',
+      path: '/fine-tunes/{fine_tune_id}',
+      tags: ['OpenAI'],
+      summary:
+        'Gets info about the fine-tune job.\n\n[Learn more about Fine-tuning](/docs/guides/fine-tuning)\n',
+    })
+    .input(type({ fine_tune_id: type('string') }))
+    .output(FineTuneSchema),
+  postFineTunesFineTuneIdCancel: oc
+    .route({
+      method: 'POST',
+      path: '/fine-tunes/{fine_tune_id}/cancel',
+      tags: ['OpenAI'],
+      summary: 'Immediately cancel a fine-tune job.\n',
+    })
+    .input(type({ fine_tune_id: type('string') }))
+    .output(FineTuneSchema),
+  getFineTunesFineTuneIdEvents: oc
+    .route({
+      method: 'GET',
+      path: '/fine-tunes/{fine_tune_id}/events',
+      tags: ['OpenAI'],
+      summary: 'Get fine-grained status updates for a fine-tune job.\n',
+    })
+    .input(
+      type({
+        fine_tune_id: type('string'),
+        'stream?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    )
+    .output(ListFineTuneEventsResponseSchema),
+  postImagesEdits: oc
+    .route({
+      method: 'POST',
+      path: '/images/edits',
+      tags: ['OpenAI'],
+      summary: 'Creates an edited or extended image given an original image and a prompt.',
+    })
+    .output(ImagesResponseSchema),
+  postImagesGenerations: oc
+    .route({
+      method: 'POST',
+      path: '/images/generations',
+      tags: ['OpenAI'],
+      summary: 'Creates an image given a prompt.',
+    })
+    .input(CreateImageRequestSchema)
+    .output(ImagesResponseSchema),
+  postImagesVariations: oc
+    .route({
+      method: 'POST',
+      path: '/images/variations',
+      tags: ['OpenAI'],
+      summary: 'Creates a variation of a given image.',
+    })
+    .output(ImagesResponseSchema),
+  getModels: oc
+    .route({
+      method: 'GET',
+      path: '/models',
+      tags: ['OpenAI'],
+      summary:
+        'Lists the currently available models, and provides basic information about each one such as the owner and availability.',
+    })
+    .output(ListModelsResponseSchema),
+  getModelsModel: oc
+    .route({
+      method: 'GET',
+      path: '/models/{model}',
+      tags: ['OpenAI'],
+      summary:
+        'Retrieves a model instance, providing basic information about the model such as the owner and permissioning.',
+    })
+    .input(type({ model: type('string') }))
+    .output(ModelSchema),
+  deleteModelsModel: oc
+    .route({
+      method: 'DELETE',
+      path: '/models/{model}',
+      tags: ['OpenAI'],
+      summary: 'Delete a fine-tuned model. You must have the Owner role in your organization.',
+    })
+    .input(type({ model: type('string') }))
+    .output(DeleteModelResponseSchema),
+  postModerations: oc
+    .route({
+      method: 'POST',
+      path: '/moderations',
+      tags: ['OpenAI'],
+      summary: "Classifies if text violates OpenAI's Content Policy",
+    })
+    .input(CreateModerationRequestSchema)
+    .output(CreateModerationResponseSchema),
+}

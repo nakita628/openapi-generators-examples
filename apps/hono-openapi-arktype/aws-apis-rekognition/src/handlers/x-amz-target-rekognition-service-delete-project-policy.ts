@@ -1,0 +1,76 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidParameterExceptionSchema,
+  AccessDeniedExceptionSchema,
+  InternalServerErrorSchema,
+  ThrottlingExceptionSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  DeleteProjectPolicyResponseSchema,
+  DeleteProjectPolicyRequestSchema,
+  InvalidPolicyRevisionIdExceptionSchema,
+} from '../components'
+
+export const xAmzTargetRekognitionServiceDeleteProjectPolicyHandler = new Hono().post(
+  '/#X-Amz-Target=RekognitionService.DeleteProjectPolicy',
+  describeRoute({
+    operationId: 'DeleteProjectPolicy',
+    description:
+      '<p>Deletes an existing project policy.</p> <p>To get a list of project policies attached to a project, call <a>ListProjectPolicies</a>. To attach a project policy to a project, call <a>PutProjectPolicy</a>.</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteProjectPolicy</code> action.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(DeleteProjectPolicyResponseSchema) } },
+      },
+      '480': {
+        description: 'AccessDeniedException',
+        content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+      },
+      '481': {
+        description: 'InternalServerError',
+        content: { 'application/json': { schema: resolver(InternalServerErrorSchema) } },
+      },
+      '482': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '483': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '484': {
+        description: 'ThrottlingException',
+        content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+      },
+      '485': {
+        description: 'ProvisionedThroughputExceededException',
+        content: {
+          'application/json': { schema: resolver(ProvisionedThroughputExceededExceptionSchema) },
+        },
+      },
+      '486': {
+        description: 'InvalidPolicyRevisionIdException',
+        content: {
+          'application/json': { schema: resolver(InvalidPolicyRevisionIdExceptionSchema) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'RekognitionService.DeleteProjectPolicy'",
+    }),
+  ),
+  validator('json', DeleteProjectPolicyRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

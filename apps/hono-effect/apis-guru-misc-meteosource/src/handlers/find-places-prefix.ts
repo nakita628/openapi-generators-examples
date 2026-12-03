@@ -1,0 +1,29 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Effect, Schema } from 'effect'
+import { LanguageSchema } from '../components'
+
+export const findPlacesPrefixHandler = new Hono().get(
+  '/find_places_prefix',
+  sValidator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        text: Schema.String.annotate({ description: 'Place name or ZIP code' }),
+        language: LanguageSchema.pipe(
+          Schema.withDecodingDefaultType(Effect.succeed('en')),
+        ).annotate({
+          description:
+            'The language of text summaries and place names (variable names are never translated). Available languages are:\n\n   * ``en``: English\n   * ``es``: Spanish\n   * ``fr``: French\n   * ``de``: German\n   * ``pl``: Polish\n   * ``pt``: Portuguese\n   * ``cs``: Czech\n',
+        }),
+        key: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              'Your unique API key. You can either specify it in this parameter, or set it in `X-API-Key` header.',
+          }),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

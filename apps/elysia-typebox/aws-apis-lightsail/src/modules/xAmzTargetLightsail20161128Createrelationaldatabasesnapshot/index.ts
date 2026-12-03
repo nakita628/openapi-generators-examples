@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  CreateRelationalDatabaseSnapshotRequestSchema,
+  CreateRelationalDatabaseSnapshotResultSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationListSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128CreaterelationaldatabasesnapshotModel } from './model'
+
+export const xAmzTargetLightsail20161128Createrelationaldatabasesnapshot = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    CreateRelationalDatabaseSnapshotRequest: CreateRelationalDatabaseSnapshotRequestSchema,
+    CreateRelationalDatabaseSnapshotResult: CreateRelationalDatabaseSnapshotResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationList: OperationListSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Lightsail_20161128.CreateRelationalDatabaseSnapshot',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetLightsail20161128CreaterelationaldatabasesnapshotModel.CreateRelationalDatabaseSnapshotHeaders,
+      body: 'CreateRelationalDatabaseSnapshotRequest',
+      response: {
+        200: 'CreateRelationalDatabaseSnapshotResult',
+        480: 'ServiceException',
+        481: 'InvalidInputException',
+        482: 'NotFoundException',
+        483: 'OperationFailureException',
+        484: 'AccessDeniedException',
+        485: 'AccountSetupInProgressException',
+        486: 'UnauthenticatedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Creates a snapshot of your database in Amazon Lightsail. You can use snapshots for backups, to make copies of a database, and to save data before deleting a database.</p> <p>The <code>create relational database snapshot</code> operation supports tag-based access control via request tags. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>',
+        operationId: 'CreateRelationalDatabaseSnapshot',
+      },
+    },
+  )

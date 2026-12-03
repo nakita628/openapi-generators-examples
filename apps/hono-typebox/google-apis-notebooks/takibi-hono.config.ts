@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Notebooks API v2, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/notebooks/v2/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/notebooks/v2/openapi.yaml', schema: 'typebox' })

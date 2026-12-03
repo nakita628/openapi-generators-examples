@@ -1,0 +1,166 @@
+import { Elysia } from 'elysia'
+import {
+  APIErrorSchema,
+  ActionSchema,
+  ActionRequestSchema,
+  AttachmentSchema,
+  AttachmentRequestSchema,
+  CampaignSchema,
+  CampaignDataRequestSchema,
+  CampaignSortSchema,
+  CampaignSortFieldSchema,
+  CampaignUpdateableFieldsRequestSchema,
+  ChannelSchema,
+  ChannelConfigSchema,
+  ChannelMemberSchema,
+  CreateCampaignRequestSchema,
+  CreateCampaignResponseSchema,
+  DeleteCampaignResponseSchema,
+  FieldSchema,
+  FieldRequestSchema,
+  ImageDataSchema,
+  ImageDataRequestSchema,
+  ImagesSchema,
+  ImagesRequestSchema,
+  LabelThresholdsSchema,
+  PushNotificationSettingsSchema,
+  QueryCampaignsRequestSchema,
+  QueryCampaignsResponseSchema,
+  ResumeCampaignResponseSchema,
+  ScheduleCampaignRequestSchema,
+  ScheduleCampaignResponseSchema,
+  SegmentSchema,
+  StopCampaignResponseSchema,
+  TestCampaignRequestSchema,
+  TestCampaignResponseSchema,
+  ThresholdsSchema,
+  UpdateCampaignRequestSchema,
+  UpdateCampaignResponseSchema,
+  UserObjectSchema,
+} from '../../components/schemas'
+import { CampaignsModel } from './model'
+
+export const campaigns = new Elysia()
+  .model({
+    APIError: APIErrorSchema,
+    Action: ActionSchema,
+    ActionRequest: ActionRequestSchema,
+    Attachment: AttachmentSchema,
+    AttachmentRequest: AttachmentRequestSchema,
+    Campaign: CampaignSchema,
+    CampaignDataRequest: CampaignDataRequestSchema,
+    CampaignSort: CampaignSortSchema,
+    CampaignSortField: CampaignSortFieldSchema,
+    CampaignUpdateableFieldsRequest: CampaignUpdateableFieldsRequestSchema,
+    Channel: ChannelSchema,
+    ChannelConfig: ChannelConfigSchema,
+    ChannelMember: ChannelMemberSchema,
+    CreateCampaignRequest: CreateCampaignRequestSchema,
+    CreateCampaignResponse: CreateCampaignResponseSchema,
+    DeleteCampaignResponse: DeleteCampaignResponseSchema,
+    Field: FieldSchema,
+    FieldRequest: FieldRequestSchema,
+    ImageData: ImageDataSchema,
+    ImageDataRequest: ImageDataRequestSchema,
+    Images: ImagesSchema,
+    ImagesRequest: ImagesRequestSchema,
+    LabelThresholds: LabelThresholdsSchema,
+    PushNotificationSettings: PushNotificationSettingsSchema,
+    QueryCampaignsRequest: QueryCampaignsRequestSchema,
+    QueryCampaignsResponse: QueryCampaignsResponseSchema,
+    ResumeCampaignResponse: ResumeCampaignResponseSchema,
+    ScheduleCampaignRequest: ScheduleCampaignRequestSchema,
+    ScheduleCampaignResponse: ScheduleCampaignResponseSchema,
+    Segment: SegmentSchema,
+    StopCampaignResponse: StopCampaignResponseSchema,
+    TestCampaignRequest: TestCampaignRequestSchema,
+    TestCampaignResponse: TestCampaignResponseSchema,
+    Thresholds: ThresholdsSchema,
+    UpdateCampaignRequest: UpdateCampaignRequestSchema,
+    UpdateCampaignResponse: UpdateCampaignResponseSchema,
+    UserObject: UserObjectSchema,
+  })
+  .get('/campaigns', ({ query }) => { throw new Error('Not implemented') }, {
+    query: CampaignsModel.QueryCampaignsQuery,
+    response: { 200: 'QueryCampaignsResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Query campaigns',
+      description: 'Query campaigns',
+      operationId: 'QueryCampaigns',
+    },
+  })
+  .post('/campaigns', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateCampaignRequest',
+    response: { 201: 'CreateCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Create campaign',
+      description: 'Creates a new campaign',
+      operationId: 'CreateCampaign',
+    },
+  })
+  .put('/campaigns/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.UpdateCampaignParams,
+    body: 'UpdateCampaignRequest',
+    response: { 201: 'UpdateCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Update campaign',
+      description: 'Update an existing campaign',
+      operationId: 'UpdateCampaign',
+    },
+  })
+  .delete('/campaigns/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.DeleteCampaignParams,
+    query: CampaignsModel.DeleteCampaignQuery,
+    response: { 200: 'DeleteCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Delete campaign',
+      description: 'Delete a campaign',
+      operationId: 'DeleteCampaign',
+    },
+  })
+  .patch('/campaigns/:id/resume', ({ params }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.ResumeCampaignParams,
+    response: { 200: 'ResumeCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Resume campaign',
+      description: 'Resume a stopped campaign',
+      operationId: 'ResumeCampaign',
+    },
+  })
+  .patch('/campaigns/:id/schedule', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.ScheduleCampaignParams,
+    body: 'ScheduleCampaignRequest',
+    response: { 200: 'ScheduleCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Schedule campaign',
+      description: 'Schedule a campaign',
+      operationId: 'ScheduleCampaign',
+    },
+  })
+  .patch('/campaigns/:id/stop', ({ params }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.StopCampaignParams,
+    response: { 200: 'StopCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Stop campaign',
+      description: 'Stop a running campaign',
+      operationId: 'StopCampaign',
+    },
+  })
+  .post('/campaigns/:id/test', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: CampaignsModel.TestCampaignParams,
+    body: 'TestCampaignRequest',
+    response: { 201: 'TestCampaignResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Campaigns'],
+      summary: 'Test campaign',
+      description: 'Test a campaign',
+      operationId: 'TestCampaign',
+    },
+  })

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// KeyServ 1.4.5, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/keyserv.solutions/1.4.5/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/keyserv.solutions/1.4.5/openapi.yaml', schema: 'arktype', openapi: true })

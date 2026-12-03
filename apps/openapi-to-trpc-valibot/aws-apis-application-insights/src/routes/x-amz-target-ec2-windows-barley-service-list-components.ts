@@ -1,0 +1,23 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { ListComponentsResponseSchema, ResourceGroupNameSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetEC2WindowsBarleyServiceListComponentsRouter = t.router({
+  postXAmzTargetEC2WindowsBarleyServiceListComponents: t.procedure
+    .input(
+      v.object({
+        MaxResults: v.optional(v.string()),
+        NextToken: v.optional(v.string()),
+        ResourceGroupName: v.intersect([
+          ResourceGroupNameSchema,
+          v.pipe(v.any(), v.description('The name of the resource group.')),
+        ]),
+      }),
+    )
+    .output(ListComponentsResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,13 @@
+import {
+  API2ControllersWebAPIReviewControllerPostReplyReqSchema,
+  API2ControllersWebAPIReviewControllerReviewRequestSchema,
+  BigOvenModelAPIRecipeSchema,
+} from './schemas'
+
+export const API2ControllersWebAPIReviewControllerPostReplyReqRequestBodySchema =
+  API2ControllersWebAPIReviewControllerPostReplyReqSchema
+
+export const API2ControllersWebAPIReviewControllerReviewRequestRequestBodySchema =
+  API2ControllersWebAPIReviewControllerReviewRequestSchema
+
+export const BigOvenModelAPIRecipeRequestBodySchema = BigOvenModelAPIRecipeSchema

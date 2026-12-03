@@ -1,0 +1,143 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  DerivedHoldingSummaryResponseSchema,
+  DerivedNetworthResponseSchema,
+  DerivedTransactionSummaryResponseSchema,
+  YodleeErrorSchema,
+} from '../components'
+
+export const derivedHandler = new Hono()
+  .get(
+    '/derived/holdingSummary',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get holding summary service is used to get the summary of asset classifications for the user.<br>By default, accounts with status as ACTIVE and TO BE CLOSED will be considered.<br>If the include parameter value is passed as details then a summary with holdings and account information is returned.<br>',
+      operationId: 'getHoldingSummary',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': {
+              schema: resolver(DerivedHoldingSummaryResponseSchema),
+            },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y800 : Invalid value for classificationType<br>Y814 : Exchange rate not available for currency<br>Y824 : The maximum number of accountIds permitted is 100<br>',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Holding Summary',
+      tags: ['Derived'],
+    }),
+    validator(
+      'query',
+      z.object({
+        accountIds: z.string().exactOptional(),
+        classificationType: z.string().exactOptional(),
+        include: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/derived/networth',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get networth service is used to get the networth for the user.<br>If the include parameter value is passed as details then networth with historical balances is returned. <br>',
+      operationId: 'getNetworth',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': { schema: resolver(DerivedNetworthResponseSchema) },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y800 : Invalid value for accountIds<br>Y800 : Invalid value for fromDate<br>Y800 : Invalid value for toDate<br>Y809 : Invalid date range<br>Y800 : Invalid value for interval<br>Y802 : Future date not allowed<br>Y814 : Exchange rate not available for currency<br>Y800 : Invalid value for container',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Networth Summary',
+      tags: ['Derived'],
+    }),
+    validator(
+      'query',
+      z.object({
+        accountIds: z.string().exactOptional(),
+        container: z.string().exactOptional(),
+        fromDate: z.string().exactOptional(),
+        include: z.string().exactOptional(),
+        interval: z.string().exactOptional(),
+        skip: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .exactOptional(),
+        toDate: z.string().exactOptional(),
+        top: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/derived/transactionSummary',
+    describeRoute({
+      deprecated: false,
+      description:
+        "The transaction summary service provides the summary values of transactions for the given date range by category type, high-level categories, or system-defined categories.<br><br>Yodlee has the transaction data stored for a day, month, year and week per category as per the availability of user's data. If the include parameter value is passed as details, then summary details will be returned depending on the interval passed-monthly is the default.<br><br><b>Notes:</b><ol> <li> Details can be requested for only one system-defined category<li>Passing categoryType is mandatory except when the groupBy value is CATEGORY_TYPE<li>Dates will not be respected for monthly, yearly, and weekly details<li>When monthly details are requested, only the fromDate and toDate month will be respected<li>When yearly details are requested, only the fromDate and toDate year will be respected<li>For weekly data points, details will be provided for every Sunday date available within the fromDate and toDate<li>This service supports the localization feature and accepts locale as a header parameter</li></ol>",
+      operationId: 'getTransactionSummary',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': {
+              schema: resolver(DerivedTransactionSummaryResponseSchema),
+            },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            "Y010 : Invalid session<br>Y800 : Invalid value for accountId<br>Y800 : Invalid value for groupBy<br>Y803 : groupBy required<br>Y803 : categoryType required<br>Y800 : Invalid value for categoryId<br>Y800 : Invalid value for fromDate<br>Y800 : Invalid value for toDate<br>Y800 : Invalid value for fromDate or toDate<br>Y814 : Exchange rate not available for currency<br>Y815 : Cannot apply filter on categoryId if groupBy value is CATEGORY_TYPE<br>Y816 : User-defined category details can only be requested for one system categoryId with groupBy='CATEGORY'<br>Y824 : The maximum number of accountIds permitted is 100<br>Y824 : The maximum number of categoryIds permitted is 100<br>Y824 : The maximum number of categoryTypes permitted is 100",
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Transaction Summary',
+      tags: ['Derived'],
+    }),
+    validator(
+      'query',
+      z.object({
+        accountId: z.string().exactOptional(),
+        categoryId: z.string().exactOptional(),
+        categoryType: z.string().exactOptional(),
+        fromDate: z.string().exactOptional(),
+        groupBy: z.string(),
+        include: z.string().exactOptional(),
+        includeUserCategory: z.stringbool().exactOptional(),
+        interval: z.string().exactOptional(),
+        toDate: z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

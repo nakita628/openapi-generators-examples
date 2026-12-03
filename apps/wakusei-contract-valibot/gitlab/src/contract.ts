@@ -39320,6 +39320,52 @@ export const contract = {
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
         ),
+        progress_widget: v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['object', 'null'] }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(v.object({})),
+          ),
+        ),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
+        ),
         order_by: v.optional(
           v.optional(
             v.nullable(
@@ -40798,6 +40844,52 @@ export const contract = {
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
         ),
+        progress_widget: v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['object', 'null'] }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(v.object({})),
+          ),
+        ),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
+        ),
         order_by: v.optional(
           v.optional(
             v.nullable(
@@ -42226,6 +42318,52 @@ export const contract = {
         ),
         'verification_status_widget[verification_status]': v.optional(
           v.nullable(v.picklist(['passed', 'failed', 'missing'])),
+        ),
+        progress_widget: v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['object', 'null'] }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(v.object({})),
+          ),
+        ),
+        'progress_widget[greater_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
+        ),
+        'progress_widget[less_than_or_equal_to]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: ['integer', 'null'], minimum: 0, maximum: 100 }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.nullable(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(0),
+                v.maxValue(100),
+              ),
+            ),
+          ),
         ),
         order_by: v.optional(
           v.optional(

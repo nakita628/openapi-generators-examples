@@ -1,0 +1,86 @@
+import { Elysia, t } from 'elysia'
+import {
+  BooleanSchema,
+  CloudWatchLogGroupArnSchema,
+  CloudWatchLogOptionsSpecificationSchema,
+  IKEVersionsRequestListSchema,
+  IKEVersionsRequestListValueSchema,
+  IntegerSchema,
+  Phase1DHGroupNumbersRequestListSchema,
+  Phase1DHGroupNumbersRequestListValueSchema,
+  Phase1EncryptionAlgorithmsRequestListSchema,
+  Phase1EncryptionAlgorithmsRequestListValueSchema,
+  Phase1IntegrityAlgorithmsRequestListSchema,
+  Phase1IntegrityAlgorithmsRequestListValueSchema,
+  Phase2DHGroupNumbersRequestListSchema,
+  Phase2DHGroupNumbersRequestListValueSchema,
+  Phase2EncryptionAlgorithmsRequestListSchema,
+  Phase2EncryptionAlgorithmsRequestListValueSchema,
+  Phase2IntegrityAlgorithmsRequestListSchema,
+  Phase2IntegrityAlgorithmsRequestListValueSchema,
+  ResourceTypeSchema,
+  StringSchema,
+  TagSchema,
+  TagListSchema,
+  TagSpecificationSchema,
+  TransitGatewayAttachmentIdSchema,
+  TunnelInsideIpVersionSchema,
+  VpnTunnelLogOptionsSpecificationSchema,
+  VpnTunnelOptionsSpecificationSchema,
+  VpnTunnelOptionsSpecificationsListSchema,
+} from '../../components/schemas'
+import { ActionCreatevpnconnectionModel } from './model'
+
+export const actionCreatevpnconnection = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    CloudWatchLogGroupArn: CloudWatchLogGroupArnSchema,
+    CloudWatchLogOptionsSpecification: CloudWatchLogOptionsSpecificationSchema,
+    IKEVersionsRequestList: IKEVersionsRequestListSchema,
+    IKEVersionsRequestListValue: IKEVersionsRequestListValueSchema,
+    Integer: IntegerSchema,
+    Phase1DHGroupNumbersRequestList: Phase1DHGroupNumbersRequestListSchema,
+    Phase1DHGroupNumbersRequestListValue: Phase1DHGroupNumbersRequestListValueSchema,
+    Phase1EncryptionAlgorithmsRequestList: Phase1EncryptionAlgorithmsRequestListSchema,
+    Phase1EncryptionAlgorithmsRequestListValue: Phase1EncryptionAlgorithmsRequestListValueSchema,
+    Phase1IntegrityAlgorithmsRequestList: Phase1IntegrityAlgorithmsRequestListSchema,
+    Phase1IntegrityAlgorithmsRequestListValue: Phase1IntegrityAlgorithmsRequestListValueSchema,
+    Phase2DHGroupNumbersRequestList: Phase2DHGroupNumbersRequestListSchema,
+    Phase2DHGroupNumbersRequestListValue: Phase2DHGroupNumbersRequestListValueSchema,
+    Phase2EncryptionAlgorithmsRequestList: Phase2EncryptionAlgorithmsRequestListSchema,
+    Phase2EncryptionAlgorithmsRequestListValue: Phase2EncryptionAlgorithmsRequestListValueSchema,
+    Phase2IntegrityAlgorithmsRequestList: Phase2IntegrityAlgorithmsRequestListSchema,
+    Phase2IntegrityAlgorithmsRequestListValue: Phase2IntegrityAlgorithmsRequestListValueSchema,
+    ResourceType: ResourceTypeSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagList: TagListSchema,
+    TagSpecification: TagSpecificationSchema,
+    TransitGatewayAttachmentId: TransitGatewayAttachmentIdSchema,
+    TunnelInsideIpVersion: TunnelInsideIpVersionSchema,
+    VpnTunnelLogOptionsSpecification: VpnTunnelLogOptionsSpecificationSchema,
+    VpnTunnelOptionsSpecification: VpnTunnelOptionsSpecificationSchema,
+    VpnTunnelOptionsSpecificationsList: VpnTunnelOptionsSpecificationsListSchema,
+  })
+  .get('/#Action=CreateVpnConnection', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionCreatevpnconnectionModel.GET_CreateVpnConnectionQuery,
+    headers: ActionCreatevpnconnectionModel.GET_CreateVpnConnectionHeaders,
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates a VPN connection between an existing virtual private gateway or transit gateway and a customer gateway. The supported connection type is <code>ipsec.1</code>.</p> <p>The response includes information that you need to give to your network administrator to configure your customer gateway.</p> <important> <p>We strongly recommend that you use HTTPS when calling this operation because the response contains sensitive cryptographic information for configuring your customer gateway device.</p> </important> <p>If you decide to shut down your VPN connection for any reason and later create a new VPN connection, you must reconfigure your customer gateway with the new information returned from this call.</p> <p>This is an idempotent operation. If you perform the operation more than once, Amazon EC2 doesn\'t return an error.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html">Amazon Web Services Site-to-Site VPN</a> in the <i>Amazon Web Services Site-to-Site VPN User Guide</i>.</p>',
+      operationId: 'GET_CreateVpnConnection',
+    },
+  })
+  .post('/#Action=CreateVpnConnection', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionCreatevpnconnectionModel.POST_CreateVpnConnectionQuery,
+    headers: ActionCreatevpnconnectionModel.POST_CreateVpnConnectionHeaders,
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates a VPN connection between an existing virtual private gateway or transit gateway and a customer gateway. The supported connection type is <code>ipsec.1</code>.</p> <p>The response includes information that you need to give to your network administrator to configure your customer gateway.</p> <important> <p>We strongly recommend that you use HTTPS when calling this operation because the response contains sensitive cryptographic information for configuring your customer gateway device.</p> </important> <p>If you decide to shut down your VPN connection for any reason and later create a new VPN connection, you must reconfigure your customer gateway with the new information returned from this call.</p> <p>This is an idempotent operation. If you perform the operation more than once, Amazon EC2 doesn\'t return an error.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html">Amazon Web Services Site-to-Site VPN</a> in the <i>Amazon Web Services Site-to-Site VPN User Guide</i>.</p>',
+      operationId: 'POST_CreateVpnConnection',
+    },
+  })

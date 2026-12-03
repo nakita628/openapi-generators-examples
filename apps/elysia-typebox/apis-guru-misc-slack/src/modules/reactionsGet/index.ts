@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  BlocksSchema,
+  DefsAppIdSchema,
+  DefsBotIdSchema,
+  DefsChannelSchema,
+  DefsChannelIdSchema,
+  DefsCommentIdSchema,
+  DefsDmIdSchema,
+  DefsFileIdSchema,
+  DefsGroupIdSchema,
+  DefsOkFalseSchema,
+  DefsOkTrueSchema,
+  DefsPinnedInfoSchema,
+  DefsTeamSchema,
+  DefsTsSchema,
+  DefsUserIdSchema,
+  DefsWorkspaceIdSchema,
+  ObjsBotProfileSchema,
+  ObjsCommentSchema,
+  ObjsFileSchema,
+  ObjsMessageSchema,
+  ObjsReactionSchema,
+  ObjsUserProfileShortSchema,
+} from '../../components/schemas'
+import { ReactionsGetModel } from './model'
+
+export const reactionsGet = new Elysia()
+  .model({
+    Blocks: BlocksSchema,
+    DefsAppId: DefsAppIdSchema,
+    DefsBotId: DefsBotIdSchema,
+    DefsChannel: DefsChannelSchema,
+    DefsChannelId: DefsChannelIdSchema,
+    DefsCommentId: DefsCommentIdSchema,
+    DefsDmId: DefsDmIdSchema,
+    DefsFileId: DefsFileIdSchema,
+    DefsGroupId: DefsGroupIdSchema,
+    DefsOkFalse: DefsOkFalseSchema,
+    DefsOkTrue: DefsOkTrueSchema,
+    DefsPinnedInfo: DefsPinnedInfoSchema,
+    DefsTeam: DefsTeamSchema,
+    DefsTs: DefsTsSchema,
+    DefsUserId: DefsUserIdSchema,
+    DefsWorkspaceId: DefsWorkspaceIdSchema,
+    ObjsBotProfile: ObjsBotProfileSchema,
+    ObjsComment: ObjsCommentSchema,
+    ObjsFile: ObjsFileSchema,
+    ObjsMessage: ObjsMessageSchema,
+    ObjsReaction: ObjsReactionSchema,
+    ObjsUserProfileShort: ObjsUserProfileShortSchema,
+  })
+  .get('/reactions.get', ({ query }) => { throw new Error('Not implemented') }, {
+    query: ReactionsGetModel.reactions_getQuery,
+    response: {
+      200: ReactionsGetModel.reactions_getResponse200,
+      default: ReactionsGetModel.reactions_getResponsedefault,
+    },
+    detail: {
+      tags: ['reactions'],
+      description: 'Gets reactions for an item.',
+      operationId: 'reactions_get',
+      security: [{ slackAuth: ['reactions:read'] }],
+    },
+  })

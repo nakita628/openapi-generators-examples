@@ -1,0 +1,6587 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  AccessEntrySchema,
+  AgentStateSchema,
+  ConfigCOAPSchema,
+  ConfigDHCPSchema,
+  ConfigIPMISchema,
+  ConfigMQTTSchema,
+  ConfigNETFLOWSchema,
+  ConfigPROXYSchema,
+  ConfigSFLOWSchema,
+  ConfigSNMPTCPSchema,
+  ConfigSNMPv3Schema,
+  ConfigSSHSchema,
+  ConfigSYSLOGSchema,
+  ConfigTELNETSchema,
+  ConfigTFTPSchema,
+  ConfigTODSchema,
+  ConfigWEBSchema,
+  IPAliasSchema,
+  IPSourceSchema,
+  TelnetUserSchema,
+  TimerScriptSchema,
+  TrapDestSchema,
+  TripletSchema,
+} from './components'
+
+export const contract = {
+  postMimicAccessAddUserAgentsMask: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/access/add/{user}/{agents}/{mask}',
+      tags: ['Access'],
+      summary: 'Adds/Overwrites the user entry in the access control database.',
+      description: 'Adds/Overwrites the user entry in the access control database.',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ user: z.string(), agents: z.string(), mask: z.string() }))
+    .output(z.string()),
+  deleteMimicAccessDelUser: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/access/del/{user}',
+      tags: ['Access'],
+      summary: 'Clears a users entry from access control database.',
+      description: "Using '*' for user clears all the users.",
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ user: z.string() }))
+    .output(z.string()),
+  getMimicAccessGetAcldb: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/access/get/acldb',
+      tags: ['Access'],
+      summary: 'Returns the current access control database in use.',
+      description: 'If nothing is specified then this returns "".',
+      successDescription: 'successful operation',
+    })
+    .output(z.string()),
+  getMimicAccessGetAdmindir: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/access/get/admindir',
+      tags: ['Access'],
+      summary: 'Returns the current admin directory.',
+      description:
+        'If nothing is specified in admin/settings.cfg then returns "". If no admin directory is specified then the shared area will be used where needed (e.g. for persistent info, access control data files etc. )',
+      successDescription: 'successful operation',
+    })
+    .output(z.string()),
+  getMimicAccessGetAdminuser: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/access/get/adminuser',
+      tags: ['Access'],
+      summary: 'Returns the current administrator.',
+      description: 'If nothing is specified in admin/settings.cfg then returns "".',
+      successDescription: 'successful operation',
+    })
+    .output(z.string()),
+  getMimicAccessGetEnabled: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/access/get/enabled',
+      tags: ['Access'],
+      summary: 'Returns the state of access control checking.',
+      description: '0 indicates that it is disabled, 1 indicates it is enabled.',
+      successDescription: 'successful operation',
+    })
+    .output(z.string()),
+  getMimicAccessList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/access/list',
+      tags: ['Access'],
+      summary: 'Returns an array of entries.',
+      description:
+        'Each entry consists of user, agents (in minimal range representation) and access mask (not used currently).',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(AccessEntrySchema)),
+  putMimicAccessLoadFilename: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/access/load/{filename}',
+      tags: ['Access'],
+      summary: 'Loads the specified file for access control data.',
+      description: "If filename is not specified then the currently set 'acldb' parameter is used.",
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ filename: z.string() }))
+    .output(z.array(z.string())),
+  putMimicAccessSaveFilename: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/access/save/{filename}',
+      tags: ['Access'],
+      summary: 'Saves current access control data in specified file.',
+      description: "If filename is not specified then the currently set 'acldb' parameter is used.",
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ filename: z.string() }))
+    .output(z.array(z.string())),
+  putMimicAccessSetAcldbDatabaseName: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/access/set/acldb/{databaseName}',
+      tags: ['Access'],
+      summary: 'Allows setting the name of the current access control database.',
+      description: 'This will be used for subsequent load and save operations.',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ databaseName: z.string() }))
+    .output(z.string()),
+  putMimicAccessSetEnabledEnabledOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/access/set/enabled/{enabledOrNot}',
+      tags: ['Access'],
+      summary: 'Allows the user to enable/disable the access control check.',
+      description: '0 indicates disabled, 1 indicates enabled.',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ enabledOrNot: z.string() }))
+    .output(z.string()),
+  postMimicAgentAgentNumAddIP: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/add/{IP}',
+      tags: ['Agent'],
+      summary: 'Add an agent.',
+      description: 'Add an agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumFromAddIPPort: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/from/add/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Add a source address that the agent will accept messages from.',
+      description:
+        'An empty ipaddress or 0.0.0.0 both imply any address. Similarly an empty port or 0 both imply any port. For agents with source-address-indexing enabled, messages which do not match any source address will be discarded with an ERROR message, similar to community string mismatches.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumFromDeleteIPPort: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/from/delete/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'delete a source address that the agent will accept messages from.',
+      description:
+        'An empty ipaddress or 0.0.0.0 both imply any address. Similarly an empty port or 0 both imply any port. For agents with source-address-indexing enabled, messages which do not match any source address will be discarded with an ERROR message, similar to community string mismatches.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumFromList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/from/list',
+      tags: ['Agent'],
+      summary: 'List the source addresses that the agent will accept messages from.',
+      description:
+        'This in effect implements source-address-indexing, where 2 agents with the same address can be configured, each accepting messages from different management stations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(IPSourceSchema)),
+  getMimicAgentAgentNumGetChanged: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/changed',
+      tags: ['Agent'],
+      summary: 'has the agent value space changed?',
+      description: 'has the agent value space changed?',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetConfigChanged: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/config_changed',
+      tags: ['Agent'],
+      summary: 'has the lab configuration changed?',
+      description: 'has the lab configuration changed?',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetDelay: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/delay',
+      tags: ['Agent'],
+      summary: 'one-way transit delay in msec.',
+      description: 'The minimum granularity is 10 msec.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetDrops: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/drops',
+      tags: ['Agent'],
+      summary: 'drop rate (every N-th PDU). 0 means no drops.',
+      description: 'drop rate (every N-th PDU). 0 means no drops.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetHost: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/host',
+      tags: ['Agent'],
+      summary: 'host address of the agent.',
+      description:
+        'Currently, only IPv4 addresses are allowed as the main address of the agent, but both IPv4 and IPv6 addresses are allowed as IP aliases for the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetInformTimeout: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/inform_timeout',
+      tags: ['Agent'],
+      summary: 'timeout in seconds for retransmitting INFORM PDUs.',
+      description:
+        'The agent will retransmit INFORM PDUs at this interval until it has received a reply from the manager.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetInterface: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/interface',
+      tags: ['Agent'],
+      summary: 'network interface card for the agent.',
+      description: 'network interface card for the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetMask: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/mask',
+      tags: ['Agent'],
+      summary: 'subnet mask of the agent.',
+      description: 'subnet mask of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetMibs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/mibs',
+      tags: ['Agent'],
+      summary: 'set of MIBs, simulations and scenarios',
+      description: 'set of MIBs, simulations and scenarios',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(TripletSchema)),
+  getMimicAgentAgentNumGetNumStarts: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/num_starts',
+      tags: ['Agent'],
+      summary: 'number of starts for the agent.',
+      description:
+        'This count is incremented each time an agent starts. It affects the SNMPv3 EngineBoots parameter.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetOiddir: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/oiddir',
+      tags: ['Agent'],
+      summary: 'MIB directory of the agent.',
+      description: 'MIB directory of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetOwner: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/owner',
+      tags: ['Agent'],
+      summary: 'owner of the agent.',
+      description: 'owner of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetPdusize: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/pdusize',
+      tags: ['Agent'],
+      summary: 'maximum PDU size.',
+      description: 'The limit for this configurable is 65536.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/port',
+      tags: ['Agent'],
+      summary: 'port number',
+      description: 'port number',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetPrivdir: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/privdir',
+      tags: ['Agent'],
+      summary: 'private directory of the agent.',
+      description: 'private directory of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetProtocol: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/protocol',
+      tags: ['Agent'],
+      summary: 'protocols supported by agent',
+      description: 'protocols supported by agent as an array of strings',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumGetRead: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/read',
+      tags: ['Agent'],
+      summary: 'read community string',
+      description: 'read community string',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetScen: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/scen',
+      tags: ['Agent'],
+      summary: 'first scenario name',
+      description: 'first scenario name',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetSim: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/sim',
+      tags: ['Agent'],
+      summary: 'first simulation name',
+      description: 'first simulation name',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetStart: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/start',
+      tags: ['Agent'],
+      summary: 'relative start time',
+      description: 'relative start time',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumGetState: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/state',
+      tags: ['Agent'],
+      summary: 'current running state of the agent',
+      description: '0-Unknown 1-Running 2-Stopped 3-Halted 4-Paused 5-Deleted 6-Stopping',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetStateChanged: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/state_changed',
+      tags: ['Agent'],
+      summary: 'has the agent state changed?',
+      description: 'has the agent state changed?',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/statistics',
+      tags: ['Agent'],
+      summary: 'current statistics of the agent instance',
+      description:
+        'The statistics are returned as 64-bit decimal numbers for the following statistics, total, discarded, error, GET, GETNEXT, SET, GETBULK, trap, GET variables, GETNEXT variables, SET variables, GETBULK variables, INFORM sent, INFORM re-sent, INFORM timed out, INFORM acked, INFORM REPORT',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/trace',
+      tags: ['Agent'],
+      summary: 'SNMP PDU tracing',
+      description: 'SNMP PDU tracing',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetValidate: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/validate',
+      tags: ['Agent'],
+      summary: 'SNMP SET validation policy.',
+      description:
+        'Is a bitmask in which with the following bits (from LSB) check for type, length, range, access',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumGetWrite: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/get/write',
+      tags: ['Agent'],
+      summary: 'write community string',
+      description: 'write community string',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumHalt: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/halt',
+      tags: ['Agent'],
+      summary: 'Halt the current agent.',
+      description: 'Halt the current agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumIpaliasAddIPPortMaskInterface: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/ipalias/add/{IP}/{port}/{mask}/{interface}',
+      tags: ['Agent'],
+      summary: 'Adds a new ipalias for the agent.',
+      description:
+        'port defaults to 161 if not specified. mask defaults to the class-based network mask for the address. interface defaults to the default network interface.  If port is set to 0, the system will automatically select a port number. This is useful for client-mode protocols, such as TFTP or TOD. Upon start of an IP alias with a 0 (auto-assigned) port number, its port will change to contain the value of the selected system port.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        mask: z.string(),
+        interface: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumIpaliasDeleteIPPort: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/ipalias/delete/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Deletes an existing ipalias from the agent.',
+      description: 'port defaults to 161 if not specified.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumIpaliasList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/ipalias/list',
+      tags: ['Agent'],
+      summary: 'Lists all the additional ipaliases configured for the agent.',
+      description:
+        'The agent host address (set with mimic agent set host) is not in this list, since it is already accessible separately with mimic agent get host.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(IPAliasSchema)),
+  putMimicAgentAgentNumIpaliasStartIPPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/ipalias/start/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Starts an existing ipalias for the agent.',
+      description: 'port defaults to 161 if not specified.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumIpaliasStatusIPPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/ipalias/status/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Returns the status (0=down, 1=up) of an existing ipalias for the agent.',
+      description: 'port defaults to 161 if not specified.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumIpaliasStopIPPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/ipalias/stop/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Stops an existing ipalias for the agent.',
+      description: 'port defaults to 161 if not specified.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumPause: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/pause',
+      tags: ['Agent'],
+      summary: 'Pause the current agent.',
+      description: 'Pause the current agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgCoapGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/get/args',
+      tags: ['COAP'],
+      summary: "Show the agent's COAP argument structure",
+      description: "Agent's COAP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgCoapGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/get/config',
+      tags: ['COAP'],
+      summary: "Show the agent's COAP configuration",
+      description: "Agent's COAP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigCOAPSchema),
+  getMimicAgentAgentNumProtocolMsgCoapGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/get/statistics',
+      tags: ['COAP'],
+      summary: "Show the agent's COAP statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgCoapGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/get/trace',
+      tags: ['COAP'],
+      summary: "Show the agent's COAP traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigCOAPSchema),
+  putMimicAgentAgentNumProtocolMsgCoapSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/set/config/{argument}/{value}',
+      tags: ['COAP'],
+      summary: "Set the agent's COAP configuration",
+      description: "Agent's COAP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgCoapSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/coap/set/trace/{enableOrNot}',
+      tags: ['COAP'],
+      summary: "Set the agent's COAP traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgDhcpGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/get/args',
+      tags: ['DHCP'],
+      summary: "Show the agent's DHCP argument structure",
+      description: "Agent's DHCP configuration particulars",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgDhcpGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/get/config',
+      tags: ['DHCP'],
+      summary: "Show the agent's DHCP configuration",
+      description: "Agent's DHCP configuration hwaddr,classid,add_options,script",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigDHCPSchema),
+  getMimicAgentAgentNumProtocolMsgDhcpGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/get/statistics',
+      tags: ['DHCP'],
+      summary: "Show the agent's DHCP statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgDhcpGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/get/trace',
+      tags: ['DHCP'],
+      summary: "Show the agent's DHCP traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigDHCPSchema),
+  getMimicAgentAgentNumProtocolMsgDhcpParams: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/params',
+      tags: ['DHCP'],
+      summary: 'Show the parameters configured by the server in its DHCP-OFFER message',
+      description: 'DHCP-OFFER message parameters',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.object({}))),
+  putMimicAgentAgentNumProtocolMsgDhcpSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/set/config/{argument}/{value}',
+      tags: ['DHCP'],
+      summary: "Set the agent's DHCP configuration",
+      description: "Agent's DHCP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgDhcpSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/dhcp/set/trace/{enableOrNot}',
+      tags: ['DHCP'],
+      summary: "Set the agent's DHCP traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgIpmiGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/get/args',
+      tags: ['IPMI'],
+      summary: "Show the agent's IPMI argument structure",
+      description: "Agent's IPMI configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgIpmiGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/get/config',
+      tags: ['IPMI'],
+      summary: "Show the agent's IPMI configuration",
+      description: "Agent's IPMI configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigIPMISchema),
+  getMimicAgentAgentNumProtocolMsgIpmiGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/get/statistics',
+      tags: ['IPMI'],
+      summary: "Show the agent's IPMI statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgIpmiGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/get/trace',
+      tags: ['IPMI'],
+      summary: "Show the agent's IPMI traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigIPMISchema),
+  getMimicAgentAgentNumProtocolMsgIpmiGetAttr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/get/{attr}',
+      tags: ['IPMI'],
+      summary: "Show the outgoing message's attributes",
+      description:
+        'Attribute can be working_authtype ,session_id, outbound_seq, inbound_seq , field_N',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgIpmiSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/set/config/{argument}/{value}',
+      tags: ['IPMI'],
+      summary: "Set the agent's IPMI configuration",
+      description: "Agent's IPMI configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgIpmiSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/set/trace/{enableOrNot}',
+      tags: ['IPMI'],
+      summary: "Set the agent's IPMI traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgIpmiSetAttrValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ipmi/set/{attr}/{value}',
+      tags: ['IPMI'],
+      summary: "Set the outgoing message's attributes",
+      description:
+        'Attribute can be working_authtype ,session_id, outbound_seq, inbound_seq , field_N',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgMqttClientGetProtstate: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/get/protstate',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT TCP connection state",
+      description:
+        '0 - stopped, 2 - disconnected, 3 - connecting, 4 - connected, 5 - waiting for CONNACK, 6 - waiting for SUBACK, 7 - CONNACK received, in steady state',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttClientGetState: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/get/state',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT state",
+      description: '0 means stopped, 1 means running',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttClientMessageCard: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/message/card',
+      tags: ['MQTT'],
+      summary: "Show the agent's current messages' cardinality",
+      description: '0 or more',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttClientMessageGetMsgNumAttr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/message/get/{msgNum}/{attr}',
+      tags: ['MQTT'],
+      summary: "Show the agent's message attributes",
+      description:
+        'Attribute can be topic, interval, count, sent , pre, post, properties(list of PUBLISH properties), properties.i (i-th PUBLISH property), properties.PROP-NAME (PUBLISH property with name PROP-NAME)',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        msgNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientMessageSetMsgNumAttrValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/message/set/{msgNum}/{attr}/{value}',
+      tags: ['MQTT'],
+      summary: "Set the agent's message attributes",
+      description:
+        'Attribute can not be sent or properties . Use set/{msgNum}/count/{value} together with get/{msgNum}/count to throttle the outgoing MQTT message to the broker.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        msgNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientResubscribeSubNum: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/resubscribe/{subNum}',
+      tags: ['MQTT'],
+      summary: 'Restart receiving messages from a subcription of the agent',
+      description: 'Restarts a subscription',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        subNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgMqttClientRuntimeAbort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/runtime/abort',
+      tags: ['MQTT'],
+      summary: "Abort agent's MQTT TCP session without sending DISCONNECT command",
+      description: 'Abort a connection',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientRuntimeConnect: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/runtime/connect',
+      tags: ['MQTT'],
+      summary: "Start agent's MQTT TCP session",
+      description: 'Start a connection',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientRuntimeDisconnect: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/runtime/disconnect',
+      tags: ['MQTT'],
+      summary: "Disconnect agent's MQTT TCP session by sending DISCONNECT command",
+      description: 'Graceful disconnect',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetBrokerBrokerAddr: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/broker/{brokerAddr}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT TCP connection target broker",
+      description: 'Broker IP address',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        brokerAddr: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetCleansessionCleanOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/cleansession/{cleanOrNot}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT session",
+      description: '1 for clean session , 0 not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        cleanOrNot: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetClientidClientID: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/clientid/{clientID}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT client ID",
+      description: 'MQTT client ID',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        clientID: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetKeepaliveAliveTime: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/keepalive/{aliveTime}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT TCP keepalive",
+      description: 'Keep alive the TCP connection',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        aliveTime: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetOnDisconnectAction: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/on_disconnect/{action}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT disconnection action",
+      description: 'Action to take when MQTT session is disconnected',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        action: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetPasswordPassword: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/password/{password}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT client password",
+      description: 'Client password',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        password: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetPortPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/port/{port}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT TCP connection target port",
+      description: 'target TCP port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetUsernameUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/username/{username}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT client username",
+      description: 'Client username',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        username: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetWillmsgMsg: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/willmsg/{msg}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT client's will",
+      description: 'Will message',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        msg: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetWillqosQos: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/willqos/{qos}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT will message's QOS field",
+      description: 'QOS field',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        qos: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetWillretainRetain: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/willretain/{retain}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT retained will",
+      description: 'Retaining will',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        retain: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSetWilltopicTopic: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/set/willtopic/{topic}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT client will's topic",
+      description: 'Will topic for the will message',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        topic: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttClientSubscribeCard: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/subscribe/card',
+      tags: ['MQTT'],
+      summary: "Show the agent's current subscriptions' cardinality",
+      description: '0 or more',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttClientSubscribeGetSubNumAttr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/subscribe/get/{subNum}/{attr}',
+      tags: ['MQTT'],
+      summary: "Show the agent's subscription attributes",
+      description:
+        'Attribute can be topic, properties(list of SUBSCRIBE properties), properties.i (i-th SUBSCRIBE property), properties.PROP-NAME (SUBSCRIBE property with name PROP-NAME)',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        subNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientSubscribeSetSubNumAttrValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/subscribe/set/{subNum}/{attr}/{value}',
+      tags: ['MQTT'],
+      summary: "Set the agent's subscribe attributes",
+      description: 'Attribute can not be properties .',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        subNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgMqttClientUnsubscribeSubNum: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/client/unsubscribe/{subNum}',
+      tags: ['MQTT'],
+      summary: 'Stops receiving messages from a subcription of the agent',
+      description: 'Stops a subscription',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        subNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgMqttGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/get/args',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT argument structure",
+      description: "Agent's MQTT configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgMqttGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/get/config',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT configuration",
+      description: "Agent's MQTT configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigMQTTSchema),
+  getMimicAgentAgentNumProtocolMsgMqttGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/get/statistics',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgMqttGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/get/trace',
+      tags: ['MQTT'],
+      summary: "Show the agent's MQTT traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigMQTTSchema),
+  putMimicAgentAgentNumProtocolMsgMqttSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/set/config/{argument}/{value}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT configuration",
+      description: "Agent's MQTT configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgMqttSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/mqtt/set/trace/{enableOrNot}',
+      tags: ['MQTT'],
+      summary: "Set the agent's MQTT traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowFlowChangeDfsIntervalInterval: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/flow/change/dfs_interval/{interval}',
+      tags: ['NETFLOW'],
+      summary: 'Change NETFLOW data export interval',
+      description: 'Interval in msec .',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowFlowChangeTfsIntervalInterval: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/flow/change/tfs_interval/{interval}',
+      tags: ['NETFLOW'],
+      summary: 'Change NETFLOW template export interval',
+      description: 'Interval in msec .',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowFlowChangeFlowsetUidFieldNumAttrValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/flow/change/{flowset-uid}/{field-num}/{attr}/{value}',
+      tags: ['NETFLOW'],
+      summary: 'Change NETFLOW export attributes',
+      description: 'Change attributes',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        'flowset-uid': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        'field-num': z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgNetflowFlowList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/flow/list',
+      tags: ['NETFLOW'],
+      summary: 'Show list of NETFLOW exports',
+      description: 'Show list of NETFLOW exports',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.object({}))),
+  getMimicAgentAgentNumProtocolMsgNetflowGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/get/args',
+      tags: ['NETFLOW'],
+      summary: "Show the agent's NETFLOW argument structure",
+      description:
+        "Agent's NETFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgNetflowGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/get/config',
+      tags: ['NETFLOW'],
+      summary: "Show the agent's NETFLOW configuration",
+      description:
+        "Agent's NETFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigNETFLOWSchema),
+  getMimicAgentAgentNumProtocolMsgNetflowGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/get/statistics',
+      tags: ['NETFLOW'],
+      summary: "Show the agent's NETFLOW statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgNetflowGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/get/trace',
+      tags: ['NETFLOW'],
+      summary: "Show the agent's NETFLOW traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigNETFLOWSchema),
+  putMimicAgentAgentNumProtocolMsgNetflowHalt: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/halt',
+      tags: ['NETFLOW'],
+      summary: 'Halt NETFLOW traffic',
+      description: 'Halt NETFLOW traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowReload: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/reload',
+      tags: ['NETFLOW'],
+      summary: 'Reload NETFLOW configuration before resuming traffic',
+      description: 'Reload NETFLOW configuration before resuming traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowResume: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/resume',
+      tags: ['NETFLOW'],
+      summary: 'Resuming traffic',
+      description: 'Resuming traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowSetCollectorCollectorIP: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/set/collector/{collectorIP}',
+      tags: ['NETFLOW'],
+      summary: 'Swap NETFLOW collector',
+      description: 'Allow changing collector without stopping agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        collectorIP: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/set/config/{argument}/{value}',
+      tags: ['NETFLOW'],
+      summary: "Set the agent's NETFLOW configuration",
+      description:
+        "Agent's NETFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowSetFilenameFileName: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/set/filename/{fileName}',
+      tags: ['NETFLOW'],
+      summary: 'Swap NETFLOW configuration file',
+      description: 'Allow reloading the configuration file for an agent without stopping agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        fileName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgNetflowSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/netflow/set/trace/{enableOrNot}',
+      tags: ['NETFLOW'],
+      summary: "Set the agent's NETFLOW traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgProxyGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/get/args',
+      tags: ['PROXY'],
+      summary: "Show the agent's PROXY argument structure",
+      description: "Agent's PROXY configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgProxyGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/get/config',
+      tags: ['PROXY'],
+      summary: "Show the agent's PROXY configuration",
+      description: "Agent's PROXY configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigPROXYSchema),
+  getMimicAgentAgentNumProtocolMsgProxyGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/get/statistics',
+      tags: ['PROXY'],
+      summary: "Show the agent's PROXY statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgProxyGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/get/trace',
+      tags: ['PROXY'],
+      summary: "Show the agent's PROXY traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigPROXYSchema),
+  postMimicAgentAgentNumProtocolMsgProxyPortAddPortTargetTargetPort: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/add/{port}/{target}/{targetPort}',
+      tags: ['PROXY'],
+      summary: 'Add individual proxy target on the agent and the simulator host',
+      description: 'Additional proxy target',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        target: z.string(),
+        targetPort: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgProxyPortIsStartedPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/isStarted/{port}',
+      tags: ['PROXY'],
+      summary: 'Check individual target',
+      description: 'Check individual target',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgProxyPortList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/list',
+      tags: ['PROXY'],
+      summary: 'List all proxy targets',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  deleteMimicAgentAgentNumProtocolMsgProxyPortRemovePort: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/remove/{port}',
+      tags: ['PROXY'],
+      summary: 'Remove individual proxy target on the agent and the simulator host',
+      description: 'Remove proxy target',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgProxyPortStartPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/start/{port}',
+      tags: ['PROXY'],
+      summary: 'Start additional target',
+      description: 'Start additional target',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgProxyPortStopPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/port/stop/{port}',
+      tags: ['PROXY'],
+      summary: 'Stop additional target',
+      description: 'Stop additional target',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgProxySetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/set/config/{argument}/{value}',
+      tags: ['PROXY'],
+      summary: "Set the agent's PROXY configuration",
+      description: "Agent's PROXY configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgProxySetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/proxy/set/trace/{enableOrNot}',
+      tags: ['PROXY'],
+      summary: "Set the agent's PROXY traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSflowGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/get/args',
+      tags: ['SFLOW'],
+      summary: "Show the agent's SFLOW argument structure",
+      description: "Agent's SFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgSflowGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/get/config',
+      tags: ['SFLOW'],
+      summary: "Show the agent's SFLOW configuration",
+      description: "Agent's SFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSFLOWSchema),
+  getMimicAgentAgentNumProtocolMsgSflowGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/get/statistics',
+      tags: ['SFLOW'],
+      summary: "Show the agent's SFLOW statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgSflowGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/get/trace',
+      tags: ['SFLOW'],
+      summary: "Show the agent's SFLOW traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSFLOWSchema),
+  putMimicAgentAgentNumProtocolMsgSflowHalt: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/halt',
+      tags: ['SFLOW'],
+      summary: 'Halt SFLOW traffic',
+      description: 'Halt SFLOW traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSflowReload: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/reload',
+      tags: ['SFLOW'],
+      summary: 'Reload SFLOW configuration before resuming traffic',
+      description: 'Reload SFLOW configuration before resuming traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSflowResume: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/resume',
+      tags: ['SFLOW'],
+      summary: 'Resuming traffic',
+      description: 'Resuming traffic',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSflowSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/set/config/{argument}/{value}',
+      tags: ['SFLOW'],
+      summary: "Set the agent's SFLOW configuration",
+      description: "Agent's SFLOW configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSflowSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/sflow/set/trace/{enableOrNot}',
+      tags: ['SFLOW'],
+      summary: "Set the agent's SFLOW traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmptcpGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/get/args',
+      tags: ['SNMPTCP'],
+      summary: "Show the agent's SNMPTCP argument structure",
+      description:
+        "Agent's SNMPTCP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgSnmptcpGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/get/config',
+      tags: ['SNMPTCP'],
+      summary: "Show the agent's SNMPTCP configuration",
+      description:
+        "Agent's SNMPTCP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSNMPTCPSchema),
+  getMimicAgentAgentNumProtocolMsgSnmptcpGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/get/statistics',
+      tags: ['SNMPTCP'],
+      summary: "Show the agent's SNMPTCP statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgSnmptcpGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/get/trace',
+      tags: ['SNMPTCP'],
+      summary: "Show the agent's SNMPTCP traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSNMPTCPSchema),
+  putMimicAgentAgentNumProtocolMsgSnmptcpIpaliasDisableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/ipalias/disable/{ipaddress}/{port}',
+      tags: ['SNMPTCP'],
+      summary: 'Disable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SNMPTCP server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSnmptcpIpaliasEnableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/ipalias/enable/{ipaddress}/{port}',
+      tags: ['SNMPTCP'],
+      summary: 'Enable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SNMPTCP server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmptcpIpaliasIsenabledIpaddressPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/ipalias/isenabled/{ipaddress}/{port}',
+      tags: ['SNMPTCP'],
+      summary: 'Check individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SNMPTCP server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmptcpIpaliasList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/ipalias/list',
+      tags: ['SNMPTCP'],
+      summary: 'List all IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SNMPTCP server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(IPAliasSchema)),
+  putMimicAgentAgentNumProtocolMsgSnmptcpSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/set/config/{argument}/{value}',
+      tags: ['SNMPTCP'],
+      summary: "Set the agent's SNMPTCP configuration",
+      description:
+        "Agent's SNMPTCP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSnmptcpSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmptcp/set/trace/{enableOrNot}',
+      tags: ['SNMPTCP'],
+      summary: "Set the agent's SNMPTCP traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumProtocolMsgSnmpv3AccessAddGroupNamePrefixSecurityModelSecurityLevelContextMatchReadViewWriteViewNotifyView:
+    oc
+      .route({
+        method: 'POST',
+        path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/access/add/{groupName}/{prefix}/{securityModel}/{securityLevel}/{contextMatch}/{readView}/{writeView}/{notifyView}',
+        tags: ['SNMPv3'],
+        summary: 'Adds a new access entry with the specified parameters.',
+        description: 'Adds a new access entry with the specified parameters.',
+        successDescription: 'successful operation',
+      })
+      .input(
+        z.object({
+          agentNum: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+          groupName: z.string(),
+          prefix: z.string(),
+          securityModel: z.string(),
+          securityLevel: z.string(),
+          contextMatch: z.string(),
+          readView: z.string(),
+          writeView: z.string(),
+          notifyView: z.string(),
+        }),
+      )
+      .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3AccessClear: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/access/clear',
+      tags: ['SNMPv3'],
+      summary: 'Clears all access entries.',
+      description: 'Clears all access entries.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3AccessDelAccessName: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/access/del/{accessName}',
+      tags: ['SNMPv3'],
+      summary: 'Deletes the specified access entry.',
+      description: 'Deletes the specified access entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        accessName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3AccessList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/access/list',
+      tags: ['SNMPv3'],
+      summary: 'Returns the current acccess entries as an array of strings.',
+      description: 'Returns the current acccess entries as an array of strings.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/get/config',
+      tags: ['SNMPv3'],
+      summary: 'Returns the SNMPv3 configuration.',
+      description: 'Returns the SNMPv3 configuration.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSNMPv3Schema),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GetContextEngineid: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/get/context_engineid',
+      tags: ['SNMPv3'],
+      summary: 'Retrieves the contextEngineID for the agent instance.',
+      description: 'Retrieves the contextEngineID for the agent instance.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GetEngineboots: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/get/engineboots',
+      tags: ['SNMPv3'],
+      summary: 'Retrieves the number of times the agent has been restarted.',
+      description: 'Retrieves the number of times the agent has been restarted.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GetEngineid: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/get/engineid',
+      tags: ['SNMPv3'],
+      summary: 'For started agents, retrieves the current engineID in use by the snmpv3 module.',
+      description:
+        'For stopped agents, this operation is meaningless. If not explicitly set by the user then the autogenerated engineID is returned. The format of the engineID is in the familiar hex format, eg. \\x01 23 45 67 89...',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GetEnginetime: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/get/enginetime',
+      tags: ['SNMPv3'],
+      summary: 'Retrieves the time in seconds for which the agent has been running.',
+      description: 'Retrieves the time in seconds for which the agent has been running.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  postMimicAgentAgentNumProtocolMsgSnmpv3GroupAddGroupNameSecurityModelSecurityName: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/group/add/{groupName}/{securityModel}/{securityName}',
+      tags: ['SNMPv3'],
+      summary: 'Adds a new group entry with the specified parameters.',
+      description: 'Adds a new group entry with the specified parameters.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        groupName: z.string(),
+        securityModel: z.string(),
+        securityName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3GroupClear: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/group/clear',
+      tags: ['SNMPv3'],
+      summary: 'Clears all group entries.',
+      description: 'Clears all group entries.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3GroupDelGroupName: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/group/del/{groupName}',
+      tags: ['SNMPv3'],
+      summary: 'Deletes the specified group entry.',
+      description: 'Deletes the specified group entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        groupName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3GroupList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/group/list',
+      tags: ['SNMPv3'],
+      summary: 'Returns the current group entries as an array of strings.',
+      description: 'Returns the current group entries as an array of strings.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgSnmpv3SetConfigParameterValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/set/config/{parameter}/{value}',
+      tags: ['SNMPv3'],
+      summary: 'Changes the SNMPv3 configuration.',
+      description: 'Changes the SNMPv3 configuration.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        parameter: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumProtocolMsgSnmpv3UserAddUserNameSecurityNameAuthProtocolAuthKeyPrivProtocolPrivKey:
+    oc
+      .route({
+        method: 'POST',
+        path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/user/add/{userName}/{securityName}/{authProtocol}/{authKey}/{privProtocol}/{privKey}',
+        tags: ['SNMPv3'],
+        summary: 'Adds a new user entry with the specified parameters.',
+        description: 'Adds a new user entry with the specified parameters.',
+        successDescription: 'successful operation',
+      })
+      .input(
+        z.object({
+          agentNum: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+          userName: z.string(),
+          securityName: z.string(),
+          authProtocol: z.string(),
+          authKey: z.string(),
+          privProtocol: z.string(),
+          privKey: z.string(),
+        }),
+      )
+      .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3UserClear: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/user/clear',
+      tags: ['SNMPv3'],
+      summary: 'Clears all user entries.',
+      description: 'Clears all user entries.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3UserDelUserName: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/user/del/{userName}',
+      tags: ['SNMPv3'],
+      summary: 'Deletes the specified user entry.',
+      description: 'Deletes the specified user entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        userName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3UserList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/user/list',
+      tags: ['SNMPv3'],
+      summary: 'Returns the current user entries as a Tcl list.',
+      description: 'Returns the current user entries as a Tcl list.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgSnmpv3UsmSave: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/usm/save',
+      tags: ['SNMPv3'],
+      summary: 'Saves current user settings in the currently loaded USM config file.',
+      description: 'Saves current user settings in the currently loaded USM config file.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgSnmpv3UsmSaveasFilename: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/usm/saveas/{filename}',
+      tags: ['SNMPv3'],
+      summary: 'Saves current user settings in the specified USM config file.',
+      description: 'Saves current user settings in the specified USM config file.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        filename: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgSnmpv3VacmSave: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/vacm/save',
+      tags: ['SNMPv3'],
+      summary:
+        'Saves current group, access, view settings in the currently loaded VACM config file.',
+      description:
+        'Saves current group, access, view settings in the currently loaded VACM config file.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgSnmpv3VacmSaveasFilename: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/vacm/saveas/{filename}',
+      tags: ['SNMPv3'],
+      summary: 'Saves current group, access, view settings in the specified VACM config file.',
+      description: 'Saves current group, access, view settings in the specified VACM config file.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        filename: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  postMimicAgentAgentNumProtocolMsgSnmpv3ViewAddViewNameViewTypeSubtreeMask: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/view/add/{viewName}/{viewType}/{subtree}/{mask}',
+      tags: ['SNMPv3'],
+      summary: 'Adds a new view entry with the specified parameters.',
+      description: 'Adds a new view entry with the specified parameters.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        viewName: z.string(),
+        viewType: z.string(),
+        subtree: z.string(),
+        mask: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3ViewClear: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/view/clear',
+      tags: ['SNMPv3'],
+      summary: 'Clears all view entries.',
+      description: 'Clears all view entries.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumProtocolMsgSnmpv3ViewDelViewName: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/view/del/{viewName}',
+      tags: ['SNMPv3'],
+      summary: 'Deletes the specified view entry.',
+      description: 'Deletes the specified view entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        viewName: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSnmpv3ViewList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/snmpv3/view/list',
+      tags: ['SNMPv3'],
+      summary: 'Returns the current view entries as an array of strings.',
+      description: 'Returns the current view entries as an array of strings.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgSshGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/get/args',
+      tags: ['SSH'],
+      summary: "Show the agent's SSH argument structure",
+      description: "Agent's SSH configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgSshGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/get/config',
+      tags: ['SSH'],
+      summary: "Show the agent's SSH configuration",
+      description: "Agent's SSH configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSSHSchema),
+  getMimicAgentAgentNumProtocolMsgSshGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/get/statistics',
+      tags: ['SSH'],
+      summary: "Show the agent's SSH statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgSshGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/get/trace',
+      tags: ['SSH'],
+      summary: "Show the agent's SSH traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSSHSchema),
+  putMimicAgentAgentNumProtocolMsgSshIpaliasDisableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/ipalias/disable/{ipaddress}/{port}',
+      tags: ['SSH'],
+      summary: 'Disable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SSH server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSshIpaliasEnableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/ipalias/enable/{ipaddress}/{port}',
+      tags: ['SSH'],
+      summary: 'Enable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SSH server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSshIpaliasIsenabledIpaddressPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/ipalias/isenabled/{ipaddress}/{port}',
+      tags: ['SSH'],
+      summary: 'Check individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SSH server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSshIpaliasList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/ipalias/list',
+      tags: ['SSH'],
+      summary: 'List all IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC SSH server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(IPAliasSchema)),
+  putMimicAgentAgentNumProtocolMsgSshSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/set/config/{argument}/{value}',
+      tags: ['SSH'],
+      summary: "Set the agent's SSH configuration",
+      description: "Agent's SSH configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSshSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/ssh/set/trace/{enableOrNot}',
+      tags: ['SSH'],
+      summary: "Set the agent's SSH traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgSyslogGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/get/args',
+      tags: ['SYSLOG'],
+      summary: "Show the agent's SYSLOG argument structure",
+      description: "Agent's SYSLOG configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgSyslogGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/get/config',
+      tags: ['SYSLOG'],
+      summary: "Show the agent's SYSLOG configuration",
+      description: "Agent's SYSLOG configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSYSLOGSchema),
+  getMimicAgentAgentNumProtocolMsgSyslogGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/get/statistics',
+      tags: ['SYSLOG'],
+      summary: "Show the agent's SYSLOG statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgSyslogGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/get/trace',
+      tags: ['SYSLOG'],
+      summary: "Show the agent's SYSLOG traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigSYSLOGSchema),
+  getMimicAgentAgentNumProtocolMsgSyslogGetAttr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/get/{attr}',
+      tags: ['SYSLOG'],
+      summary: "Show the outgoing message's attributes",
+      description: 'Attribute can be server , sequence , separator , hostname , timestamp',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumProtocolMsgSyslogSendPri: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/send/{pri}',
+      tags: ['SYSLOG'],
+      summary: "Set the agent's SYSLOG traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        pri: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        hostname: z.string().exactOptional(),
+        message: z.string().exactOptional(),
+        separator: z.string().exactOptional(),
+        sequence: z.string().exactOptional(),
+        timestamp: z.string().exactOptional(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSyslogSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/set/config/{argument}/{value}',
+      tags: ['SYSLOG'],
+      summary: "Set the agent's SYSLOG configuration",
+      description: "Agent's SYSLOG configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSyslogSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/set/trace/{enableOrNot}',
+      tags: ['SYSLOG'],
+      summary: "Set the agent's SYSLOG traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgSyslogSetAttrValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/syslog/set/{attr}/{value}',
+      tags: ['SYSLOG'],
+      summary: "Set the outgoing message's attributes",
+      description: 'Attribute can be server , sequence , separator , hostname , timestamp',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        attr: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTelnetConnectionLogonConnectionIDUserPassword: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/connection/logon/{connectionID}/{user}/{password}',
+      tags: ['TELNET'],
+      summary: "Changes the connection's current logon.",
+      description: 'Logon change allows (hidden) commands for a different access mode to run.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        connectionID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        user: z.string(),
+        password: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgTelnetConnectionRequestConnectionIDCommand: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/connection/request/{connectionID}/{command}',
+      tags: ['TELNET'],
+      summary: 'Executes the command asynchronously .',
+      description: 'Equivalent of the command typed in by the user.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        connectionID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        command: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgTelnetConnectionSignalConnectionIDSignalName: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/connection/signal/{connectionID}/{signalName}',
+      tags: ['TELNET'],
+      summary: 'Triggers the asynchronous signal event with the specified signal name',
+      description: 'Signal name is either connect or idle',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        connectionID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        signalName: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgTelnetGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/get/args',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET argument structure",
+      description: "Agent's TELNET configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgTelnetGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/get/config',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET configuration",
+      description: "Agent's TELNET configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTELNETSchema),
+  getMimicAgentAgentNumProtocolMsgTelnetGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/get/statistics',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgTelnetGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/get/trace',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTELNETSchema),
+  putMimicAgentAgentNumProtocolMsgTelnetIpaliasDisableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/ipalias/disable/{ipaddress}/{port}',
+      tags: ['TELNET'],
+      summary: 'Disable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC TELNET server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTelnetIpaliasEnableIpaddressPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/ipalias/enable/{ipaddress}/{port}',
+      tags: ['TELNET'],
+      summary: 'Enable individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC TELNET server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTelnetIpaliasIsenabledIpaddressPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/ipalias/isenabled/{ipaddress}/{port}',
+      tags: ['TELNET'],
+      summary: 'Check individual IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC TELNET server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        ipaddress: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTelnetIpaliasList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/ipalias/list',
+      tags: ['TELNET'],
+      summary: 'List all IP aliases on the agent and the simulator host',
+      description:
+        'By default, the MIMIC TELNET server listens on all the IP addresses (aliases) that are configured for an agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(IPAliasSchema)),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetConnections: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/connections',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET connections",
+      description: 'IDs of all connected connections',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetKeymap: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/keymap',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET keymap file name",
+      description: 'Keymap file name',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetRulesdb: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/rulesdb',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET rules db file name",
+      description: 'Rules db file name',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetState: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/state',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET server state",
+      description: 'Return 1 means accepting connections, 0 not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetUserdb: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/userdb',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET user db file name",
+      description: 'User db file name',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumProtocolMsgTelnetServerGetUsers: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/server/get/users',
+      tags: ['TELNET'],
+      summary: "Show the agent's TELNET users",
+      description: 'List of users',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(TelnetUserSchema)),
+  putMimicAgentAgentNumProtocolMsgTelnetSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/set/config/{argument}/{value}',
+      tags: ['TELNET'],
+      summary: "Set the agent's TELNET configuration",
+      description: "Agent's TELNET configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTelnetSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/telnet/set/trace/{enableOrNot}',
+      tags: ['TELNET'],
+      summary: "Set the agent's TELNET traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTftpGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/get/args',
+      tags: ['TFTP'],
+      summary: "Show the agent's TFTP argument structure",
+      description: "Agent's TFTP configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgTftpGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/get/config',
+      tags: ['TFTP'],
+      summary: "Show the agent's TFTP configuration",
+      description: "Agent's TFTP configuration",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTFTPSchema),
+  getMimicAgentAgentNumProtocolMsgTftpGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/get/statistics',
+      tags: ['TFTP'],
+      summary: "Show the agent's TFTP statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgTftpGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/get/trace',
+      tags: ['TFTP'],
+      summary: "Show the agent's TFTP traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTFTPSchema),
+  postMimicAgentAgentNumProtocolMsgTftpSessionReadServerSrcfile: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/session/read/server/{srcfile}',
+      tags: ['TFTP'],
+      summary: 'Create a read session to download srcfile from server',
+      description: 'Session ID is returned',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        srcfile: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  postMimicAgentAgentNumProtocolMsgTftpSessionWriteServerSrcfile: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/session/write/server/{srcfile}',
+      tags: ['TFTP'],
+      summary: 'Create a read session to upload srcfile to server',
+      description: 'Session ID is returned',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        srcfile: z.string(),
+      }),
+    )
+    .output(z.array(z.int32())),
+  putMimicAgentAgentNumProtocolMsgTftpSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/set/config/{argument}/{value}',
+      tags: ['TFTP'],
+      summary: "Set the agent's TFTP configuration",
+      description: "Agent's TFTP configuration",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTftpSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/set/trace/{enableOrNot}',
+      tags: ['TFTP'],
+      summary: "Set the agent's TFTP traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTftpSessionIDGetParameter: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/{sessionID}/get/{parameter}',
+      tags: ['TFTP'],
+      summary: 'Show a parameter of a TFTP sesssion',
+      description: 'Parameter is server , port , or dstfile',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        sessionID: z.string(),
+        parameter: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTftpSessionIDSetParameterValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/{sessionID}/set/{parameter}/{value}',
+      tags: ['TFTP'],
+      summary: 'Set a parameter of a TFTP sesssion',
+      description: 'Parameter is server , port , or dstfile',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        sessionID: z.string(),
+        parameter: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTftpSessionIDStart: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/{sessionID}/start',
+      tags: ['TFTP'],
+      summary: 'Start a TFTP sesssion',
+      description: 'Start uploading or downloading the file',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        sessionID: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTftpSessionIDStatus: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/{sessionID}/status',
+      tags: ['TFTP'],
+      summary: "Check a TFTP sesssion's status",
+      description: 'Status includes running state, bytes transfered, and time elapsed',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        sessionID: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTftpSessionIDStop: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tftp/{sessionID}/stop',
+      tags: ['TFTP'],
+      summary: 'Stop a TFTP sesssion',
+      description: 'Stop uploading or downloading the file',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        sessionID: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgTodGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/get/args',
+      tags: ['TOD'],
+      summary: "Show the agent's TOD argument structure",
+      description: "Agent's TOD configuration",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgTodGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/get/config',
+      tags: ['TOD'],
+      summary: "Show the agent's TOD configuration",
+      description: "Agent's TOD configuration",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTODSchema),
+  getMimicAgentAgentNumProtocolMsgTodGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/get/statistics',
+      tags: ['TOD'],
+      summary: "Show the agent's TOD statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgTodGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/get/trace',
+      tags: ['TOD'],
+      summary: "Show the agent's TOD traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigTODSchema),
+  getMimicAgentAgentNumProtocolMsgTodGettimeServerServerAddrPortPortNumScriptScriptNameTimeoutTimeSecRetriesNumRetries:
+    oc
+      .route({
+        method: 'GET',
+        path: '/mimic/agent/{agentNum}/protocol/msg/tod/gettime/server/{serverAddr}/port/{portNum}/script/{scriptName}/timeout/{timeSec}/retries/{numRetries}',
+        tags: ['TOD'],
+        summary: 'Retrieve TOD time',
+        description: 'Retrive time from server',
+        successDescription: 'successful operation',
+      })
+      .input(
+        z.object({
+          agentNum: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+          serverAddr: z.string(),
+          portNum: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+          scriptName: z.string(),
+          timeSec: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+          numRetries: z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          ),
+        }),
+      )
+      .output(z.array(z.string())),
+  putMimicAgentAgentNumProtocolMsgTodSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/set/config/{argument}/{value}',
+      tags: ['TOD'],
+      summary: "Set the agent's TOD configuration",
+      description: "Agent's TOD configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgTodSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/tod/set/trace/{enableOrNot}',
+      tags: ['TOD'],
+      summary: "Set the agent's TOD traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgWebGetArgs: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/get/args',
+      tags: ['WEB'],
+      summary: "Show the agent's WEB argument structure",
+      description: "Agent's WEB configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.object({})),
+  getMimicAgentAgentNumProtocolMsgWebGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/get/config',
+      tags: ['WEB'],
+      summary: "Show the agent's WEB configuration",
+      description: "Agent's WEB configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigWEBSchema),
+  getMimicAgentAgentNumProtocolMsgWebGetStatistics: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/get/statistics',
+      tags: ['WEB'],
+      summary: "Show the agent's WEB statistics",
+      description: 'Statistics of fields indicated in the headers',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int32())),
+  getMimicAgentAgentNumProtocolMsgWebGetTrace: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/get/trace',
+      tags: ['WEB'],
+      summary: "Show the agent's WEB traffic tracing",
+      description: 'Trace 1 means enabled, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(ConfigWEBSchema),
+  postMimicAgentAgentNumProtocolMsgWebPortAddPort: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/add/{port}',
+      tags: ['WEB'],
+      summary: "Add the agent's WEB port",
+      description: 'Add port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolMsgWebPortExistsPort: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/exists/{port}',
+      tags: ['WEB'],
+      summary: "Show the agent's WEB port",
+      description: 'Check the port. 1 means existing, 0 means not',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  deleteMimicAgentAgentNumProtocolMsgWebPortRemovePort: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/remove/{port}',
+      tags: ['WEB'],
+      summary: "Remove the agent's WEB port",
+      description: 'Remove port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgWebPortSetPortProtocolVersion: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/set/{port}/{protocol}/{version}',
+      tags: ['WEB'],
+      summary: "Set the agent's WEB port attribute",
+      description: 'Set port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        protocol: z.string(),
+        version: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgWebPortStartPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/start/{port}',
+      tags: ['WEB'],
+      summary: "Start the agent's WEB port",
+      description: 'Start port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgWebPortStopPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/port/stop/{port}',
+      tags: ['WEB'],
+      summary: "Stop the agent's WEB port",
+      description: 'Stop port',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgWebSetConfigArgumentValue: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/set/config/{argument}/{value}',
+      tags: ['WEB'],
+      summary: "Set the agent's WEB configuration",
+      description: "Agent's WEB configuration with port,rule,prompt,paging_prompt,userdb,keymap",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        argument: z.string(),
+        value: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumProtocolMsgWebSetTraceEnableOrNot: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/protocol/msg/web/set/trace/{enableOrNot}',
+      tags: ['WEB'],
+      summary: "Set the agent's WEB traffic tracing",
+      description: '1 to enable, 0 to disable',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        enableOrNot: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumProtocolProtGetConfig: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/protocol/{prot}/get/config',
+      tags: ['Agent'],
+      summary: "Returns the protocol's configuration.",
+      description: "Returns the protocol's configuration.",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        prot: z.string(),
+      }),
+    )
+    .output(z.object({})),
+  putMimicAgentAgentNumReload: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/reload',
+      tags: ['Agent'],
+      summary: 'Reload the current agent.',
+      description:
+        'This only works for halted agents. The net effect is the same as restarting an agent (ie. stop, start, halt), but without disconnecting the network (and thus existing connections).',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumRemove: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/remove',
+      tags: ['Agent'],
+      summary: 'Remove the current agent.',
+      description:
+        'For speed, this operation will complete asynchronously. The same synchronization considerations apply as in /mimic/agent/start.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumResume: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/resume',
+      tags: ['Agent'],
+      summary: 'Resume the current agent.',
+      description: 'Resume the current agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSave: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/save',
+      tags: ['Agent'],
+      summary: 'Save agent MIB values.',
+      description: 'Save agent MIB values.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetDelayDelay: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/delay/{delay}',
+      tags: ['Agent'],
+      summary: 'one-way transit delay in msec',
+      description: 'The minimum granularity is 10 msec.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        delay: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetDropsDrops: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/drops/{drops}',
+      tags: ['Agent'],
+      summary: 'drop rate (every N-th PDU)',
+      description: '0 means no drops',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        drops: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetHostHost: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/host/{host}',
+      tags: ['Agent'],
+      summary: 'host address of the agent.',
+      description:
+        'Currently, only IPv4 addresses are allowed as the main address of the agent, but both IPv4 and IPv6 addresses are allowed as IP aliases for the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        host: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetInformTimeoutInformTimeout: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/inform_timeout/{inform_timeout}',
+      tags: ['Agent'],
+      summary: 'timeout in seconds for retransmitting INFORM PDUs',
+      description:
+        'The agent will retransmit INFORM PDUs at this interval until it has received a reply from the manager.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        inform_timeout: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetInterfaceInterface: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/interface/{interface}',
+      tags: ['Agent'],
+      summary: 'network interface card for the agent',
+      description: 'network interface card for the agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        interface: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetMaskMask: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/mask/{mask}',
+      tags: ['Agent'],
+      summary: 'subnet mask of the agent.',
+      description: 'subnet mask of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        mask: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetMibs: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/mibs',
+      tags: ['Agent'],
+      summary: 'set of MIBs, simulations and scenarios',
+      description: 'set of MIBs, simulations and scenarios',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetOiddirOiddir: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/oiddir/{oiddir}',
+      tags: ['Agent'],
+      summary: 'MIB directory of the agent.',
+      description: 'MIB directory of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        oiddir: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetOwnerOwner: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/owner/{owner}',
+      tags: ['Agent'],
+      summary: 'owner of the agent',
+      description: 'owner of the agent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        owner: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetPdusizePdusize: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/pdusize/{pdusize}',
+      tags: ['Agent'],
+      summary: 'maximum PDU size',
+      description: 'The limit for this configurable is 65536',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        pdusize: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetPortPort: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/port/{port}',
+      tags: ['Agent'],
+      summary: 'port number',
+      description: 'port number',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetPrivdirPrivdir: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/privdir/{privdir}',
+      tags: ['Agent'],
+      summary: 'private directory of the agent.',
+      description: 'private directory of the agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        privdir: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetProtocol: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/protocol',
+      tags: ['Agent'],
+      summary: 'protocols supported by agent as a comma-separated list',
+      description: 'protocols supported by agent as a comma-separated list',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.int())),
+  putMimicAgentAgentNumSetReadRead: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/read/{read}',
+      tags: ['Agent'],
+      summary: 'read community string',
+      description: 'read community string',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        read: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetStartStart: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/start/{start}',
+      tags: ['Agent'],
+      summary: 'relative start time',
+      description: 'relative start time',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        start: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumSetTraceTrace: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/trace/{trace}',
+      tags: ['Agent'],
+      summary: 'SNMP PDU tracing',
+      description: 'SNMP PDU tracing',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        trace: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetValidateValidate: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/validate/{validate}',
+      tags: ['Agent'],
+      summary: 'SNMP SET validation policy',
+      description:
+        'Is a bitmask in which with the following bits (from LSB) check for type, length, range, access. A default value of 65535 does all validation checking.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        validate: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.int32()),
+  putMimicAgentAgentNumSetWriteWrite: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/set/write/{write}',
+      tags: ['Agent'],
+      summary: 'write community string',
+      description: 'write community string',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        write: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumStart: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/start',
+      tags: ['Agent'],
+      summary: 'Start the current agent.',
+      description:
+        "For speed, this operation will complete asynchronously. A successful return from this command means the starting of the agent is in progress. If you need to rely on the agent to have completed startup, you should wait for it's state to become RUNNING.",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumStop: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/stop',
+      tags: ['Agent'],
+      summary: "Show the agent's primary IP address",
+      description: 'Agent primary IP address',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumStoreCopyOtherAgent: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/store/copy/{otherAgent}',
+      tags: ['Agent'],
+      summary: 'This command copies the variable store from the other agent to this agent.',
+      description: 'This command copies the variable store from the other agent to this agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        otherAgent: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumStoreExistsVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/store/exists/{var}',
+      tags: ['Agent'],
+      summary:
+        'This command can be used as a predicate to ascertain the existence of a given variable.',
+      description: 'It returns "1" if the variable exists, else "0".',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumStoreGetVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/store/get/{var}',
+      tags: ['Agent'],
+      summary: 'Fetches the value associated with a variable.',
+      description: 'The value will be returned as a string (like all Tcl values).',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumStoreList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/store/list',
+      tags: ['Agent'],
+      summary: 'This command will return the list of variables in the said scope.',
+      description:
+        'The list will be a Tcl format list with curly braces "{}" around each list element. These elements in turn are space separated.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicAgentAgentNumStoreLreplaceVarIndex: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/store/lreplace/{var}/{index}',
+      tags: ['Agent'],
+      summary:
+        'These commands treat the variable as a list, and allow to replace an entry in the list at the specified index with the specified value. The variable has to already exist.',
+      description:
+        'These commands treat the variable as a list, and allow to replace an entry in the list at the specified index with the specified value. The variable has to already exist.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+        index: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumStorePersistsVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/store/persists/{var}',
+      tags: ['Agent'],
+      summary:
+        'This command can be used as a predicate to ascertain the persistence of a given variable.',
+      description: 'It returns "1" if the variable is persistent, else "0".',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumStoreSetVarPersist: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/store/set/{var}/{persist}',
+      tags: ['Agent'],
+      summary:
+        'These commands allow the creation of a new variable, or changing an existing value.',
+      description:
+        "The append sub-command will append the value to an existing variable, or create a new one. The set sub-command will overwrite an existing variable, or create a new one. The optional persist flag can be used to indicate if the variable is to be persistent as described above. By default a value of '0' will be implied for the persist flag. To avoid mistakes, for existing variables the persist flag can only be set. If you want to reset it, you first need to unset the variable.",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+        persist: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumStoreUnsetVar: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/store/unset/{var}',
+      tags: ['Agent'],
+      summary: 'Deletes a variable which is currently defined.',
+      description: 'This will cleanup persistent variables if needed',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        var: z.string(),
+      }),
+    )
+    .output(z.string()),
+  postMimicAgentAgentNumTimerScriptAddScriptIntervalArg: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/timer/script/add/{script}/{interval}/{arg}',
+      tags: ['Agent'],
+      summary:
+        'Add a new timer script to be executed at specified interval (in msec) with the specified argument.',
+      description:
+        'Add a new timer script to be executed at specified interval (in msec) with the specified argument.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        script: z.string(),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        arg: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumTimerScriptDeleteScriptIntervalArg: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/timer/script/delete/{script}/{interval}/{arg}',
+      tags: ['Agent'],
+      summary: 'Remove a timer script from the execution list.',
+      description:
+        'The first scheduled script that matches the script name, and optionally the interval and argument will be deleted.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        script: z.string(),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        arg: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumTimerScriptList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/timer/script/list',
+      tags: ['Agent'],
+      summary: 'List the timer scripts currently running along with the their intervals.',
+      description:
+        'The command mimic timer script list lists global timer scripts, the command /mimic/timer/script/{agentNum}/list is the per-agent equivalent NOTE Global timer scripts run globally but within them you can address individual agents using {agentNum}. To schedule timerscripts for an individual agent, use /mimic/timer/script/{agentNum}.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(TimerScriptSchema)),
+  postMimicAgentAgentNumTrapConfigAddIPPort: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/trap/config/add/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Add a trap destination to the set of destinations.',
+      description: 'Add a trap destination to the set of destinations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumTrapConfigDeleteIPPort: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/trap/config/delete/{IP}/{port}',
+      tags: ['Agent'],
+      summary: 'Remove a trap destination from the set of destinations.',
+      description: 'Remove a trap destination from the set of destinations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        IP: z.string(),
+        port: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumTrapConfigList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/trap/config/list',
+      tags: ['Agent'],
+      summary: 'List the set of trap destinations for this agent instance.',
+      description:
+        'Each trap destination is identified with an IP address and a port number. The default port number is the standard SNMP trap port 162.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(TrapDestSchema)),
+  getMimicAgentAgentNumTrapList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/trap/list',
+      tags: ['Agent'],
+      summary: 'List the outstanding asynchronous traps for this agent instance.',
+      description: 'List the outstanding asynchronous traps for this agent instance.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.array(z.string()).meta({ description: 'array of OID or Object strings' })),
+  postMimicAgentAgentNumValueAddObjectInstance: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/agent/{agentNum}/value/add/{object}/{instance}',
+      tags: ['Valuespace'],
+      summary: 'Add an entry to a table.',
+      description:
+        'The object needs to specify the MIB object with the INDEX clause, usually an object whose name ends with Entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueEvalObjectInstance: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/eval/{object}/{instance}',
+      tags: ['Valuespace'],
+      summary:
+        'Evaluate the values of the specified instance instance for each specified MIB object object and return it as it would through SNMP requests.',
+      description:
+        'Evaluate the values of the specified instance instance for each specified MIB object object and return it as it would through SNMP requests.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueGetObjectInstanceVariable: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/get/{object}/{instance}/{variable}',
+      tags: ['Valuespace'],
+      summary: 'Get a variable in the Value Space.',
+      description: 'Get a variable in the Value Space.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+        variable: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueInfoObject: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/info/{object}',
+      tags: ['Valuespace'],
+      summary:
+        'Return the syntactical information for the specified object, such as type, size, range, enumerations, and ACCESS.',
+      description:
+        'Return the syntactical information for the specified object, such as type, size, range, enumerations, and ACCESS.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueInstancesObject: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/instances/{object}',
+      tags: ['Valuespace'],
+      summary: 'Display the MIB object instances for the specified object.',
+      description: 'This enables MIB browsing of the MIB on the current agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumValueListOID: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/list/{OID}',
+      tags: ['Valuespace'],
+      summary: 'Display the MIB objects below the current position',
+      description:
+        'This command is similar to the ls or dir operating system commands to list filesystem directories.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        OID: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumValueMevalObjInsArray: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/meval/{objInsArray}',
+      tags: ['Valuespace'],
+      summary:
+        'Evaluate the values of the specified instance instance for each specified MIB object object and return it as it would through SNMP requests.',
+      description:
+        'Evaluate the values of the specified instance instance for each specified MIB object object and return it as it would through SNMP requests.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        objInsArray: z.preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumValueMgetObjInsVarArray: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/mget/{objInsVarArray}',
+      tags: ['Valuespace'],
+      summary: 'Get multiple variables in the Value Space.',
+      description:
+        'This is a performance optimization of the mimic value get command, to be used when many variables are requested.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        objInsVarArray: z.preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumValueMibObject: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/mib/{object}',
+      tags: ['Valuespace'],
+      summary: 'Return the MIB that defines the specified object.',
+      description:
+        'This will only return a MIB name if the object is unmistakeably defined in a MIB.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumValueMset: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/value/mset',
+      tags: ['Valuespace'],
+      summary: 'Set multiple variables in the Value Space.',
+      description:
+        'This is a performance optimization of the mimic value set command, to be used when many variables are to be set.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumValueMunset: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/value/munset',
+      tags: ['Valuespace'],
+      summary: 'Unset multiple variables in the Value Space',
+      description:
+        'This is a performance optimization of the mimic value unset command, to be used when many variables are to be unset.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueNameOID: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/name/{OID}',
+      tags: ['Valuespace'],
+      summary: 'Return the symbolic name of the specified object identifier.',
+      description: 'Return the symbolic name of the specified object identifier.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        OID: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueOidObject: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/oid/{object}',
+      tags: ['Valuespace'],
+      summary: 'Return the numeric OID of the specified object.',
+      description: 'Return the numeric OID of the specified object.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicAgentAgentNumValueRemoveObjectInstance: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/agent/{agentNum}/value/remove/{object}/{instance}',
+      tags: ['Valuespace'],
+      summary: 'Remove an entry from a table.',
+      description:
+        'The object needs to specify the MIB object with the INDEX clause, usually an object whose name ends with Entry.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumValueSetObjectInstanceVariable: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/value/set/{object}/{instance}/{variable}',
+      tags: ['Valuespace'],
+      summary: 'Set a variable in the Value Space.',
+      description:
+        'NOTE to set a binary string value, specify a string starting with \\\\x followed by pairs of hexadecimal digits, eg. "\\\\x 01 23 45". This command also assigns SNMP PDU action scripts for GET* and SET requests on a MIB object. The instance parameter must be 0. The following variables enable actions, g - The specified TCL script will be run on GET or GETNEXT requests. It has to exist under the simulation directory. s - The specified script will be run on SET requests. It has to exist under the simulation directory. This command also controls advanced trap generation functionality. The following variables control trap generation r, tu, c - These variables together represent the rate settings for the trap. r and tu is the actual per second rate and c represents the total duration in seconds for which the trap is sent. As soon as the c variable is set, the trap generation begins, for this reason it should be the last variable set for a particular trap. The following variables have to be set before setting the c variable to modify the behavior of the generated trap(s). OBJECT - An object name when used as a variable is looked up during the trap send and the value of that variable is included in the PDU. OBJECT.i - This type of variable will be used to assign an optional instance for the specified object in the traps varbind. The value of this variable identifies the index. e.g. The commands below will send ifIndex.2 with a value of 5 in the linkUp trap PDU. i - This variable is used to specify any extra version specific information to the trap generation code. Here is what it can be used to represent for various SNMP versions SNMPv1 - [community_string][,[enterprise][,agent_addr]] SNMPv2c - community_string SNMPv2 - source_party,destination_party,context SNMPv3 - user_name,context v - This variable lets the user override the version of the PDU being generated. The possible values are - "1", "2c", "2" and "3". o - This variable is used for traps that need extra variables to be added to the PDU along with the ones defined in the MIB as its variables. This lets the user force extra objects (along with instances if needed). All variables to be sent need to be assigned to the o variable. O - To omit any variables which are defined in the MIB you can use the O (capital o) variable. This needs to be set to the list of OIDs of the variable bindings in the order defined in the MIB. ip - The variable ip is used for generating the trap from the N-th IP alias address. a - This variable associates an action script to the trap or INFORM request. The action script specified in the value of this variable has to exist in the simulation directory. It will be executed before each instance of the trap is sent out. I - This optional variable controls the generation of INFORM PDUs. An INFORM is sent only if the variable is non-zero, else a TRAP is generated. R, T, E - This variable associates an action script to the INFORM request. The action script specified in the value of this variable has to exist in the simulation directory. The action script associated with the R variable will be executed on receiving a INFORM RESPONSE, the one associated with the T variable on a timeout (ie. no response), the one associated with the E variable on a report PDU. eid.IP-ADDRESS.PORT - control variable allows to configure message authoritative engine id for the destination specified by IP-ADDRESS and optionally by PORT. eb.IP-ADDRESS.PORT - control variable allows to configure message authoritative engine boots. et.IP-ADDRESS.PORT - control variable allows to configure message authoritative engine time.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+        variable: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueSplitOID: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/split/{OID}',
+      tags: ['Valuespace'],
+      summary: 'Split the numerical OID into the object OID and instance OID.',
+      description:
+        'This is useful if you have an OID which is a combination of object and instance.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        OID: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  getMimicAgentAgentNumValueStateGetObject: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/state/get/{object}',
+      tags: ['Valuespace'],
+      summary: 'Get the state of a MIB object object.',
+      description:
+        'To disable traversal into a MIB object and any subtree underneath, set the state to 0, else set the state to 1.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumValueStateSetObjectState: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/value/state/set/{object}/{state}',
+      tags: ['Valuespace'],
+      summary: 'Set the state of a MIB object object',
+      description:
+        'To disable traversal into a MIB object and any subtree underneath, set the state to 0, else set the state to 1.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        state: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicAgentAgentNumValueUnsetObjectInstanceVariable: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/agent/{agentNum}/value/unset/{object}/{instance}/{variable}',
+      tags: ['Valuespace'],
+      summary: 'Unset a variable in the Value Space in order to free its memory.',
+      description: 'Only variables that have previously been set can be unset.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+        variable: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicAgentAgentNumValueVariablesObjectInstance: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/agent/{agentNum}/value/variables/{object}/{instance}',
+      tags: ['Valuespace'],
+      summary:
+        'Display the variables for the specified instance instance for the specified MIB object object',
+      description: 'This enables variable browsing of the MIB on the current agent.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        agentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        object: z.string(),
+        instance: z.string(),
+      }),
+    )
+    .output(z.array(z.string())),
+  putMimicClearFirstAgentNumLastAgentNum: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/clear/{firstAgentNum}/{lastAgentNum}',
+      tags: ['Daemon'],
+      summary: 'Clear the lab configuration.',
+      description: 'Clear the lab configuration.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        firstAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        lastAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetActiveDataList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/active_data_list',
+      tags: ['Daemon'],
+      summary:
+        'The list of {agentnum {statistics}} for agents that are currently active and whose statistics have changed since the last invocation of this command.',
+      description: 'This list is guaranteed to be sorted into increasing order.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.int32())),
+  getMimicGetActiveList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/active_list',
+      tags: ['Daemon'],
+      summary: 'The list of {agentnum} that are currently active (running or paused).',
+      description: 'This list is guaranteed to be sorted into increasing order.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.int32())),
+  getMimicGetCfgfile: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/cfgfile',
+      tags: ['Daemon'],
+      summary: 'The currently loaded lab configuration file for the particular user.',
+      description:
+        'In the case of multi-user access this command returns a different configuration file loaded for each user.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetCfgfileChanged: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/cfgfile_changed',
+      tags: ['Daemon'],
+      summary:
+        'This predicate indicates if the currently loaded agent configuration file has changed.',
+      description:
+        'Whether the loaded agent configuration file has changed since the last time this predicate was queried. This allows for a client to detect agent configuration changes and to synchronize those changes from the MIMIC daemon.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetChangedConfigList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/changed_config_list',
+      tags: ['Daemon'],
+      summary: 'The list of {agentnum} for which a configurable parameter changed.',
+      description:
+        'This list contains at most 5000 agent(s), and is guaranteed to be sorted into increasing order.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.int32())),
+  getMimicGetChangedStateList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/changed_state_list',
+      tags: ['Daemon'],
+      summary: 'The list of {agentnum state} for which the state changed.',
+      description:
+        'This list contains at most 5000 agent(s), and is guaranteed to be sorted into increasing order.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(AgentStateSchema)),
+  getMimicGetClients: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/clients',
+      tags: ['Daemon'],
+      summary: 'The number of clients currently connected to the daemon.',
+      description: 'The number of clients currently connected to the daemon.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetConfiguredList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/configured_list',
+      tags: ['Daemon'],
+      summary: 'The list of {agentnum} that are currently configured.',
+      description: 'This list is guaranteed to be sorted into increasing order.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.int32())),
+  getMimicGetInterfaces: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/interfaces',
+      tags: ['Daemon'],
+      summary: 'The set of network interfaces that can be used for simulations.',
+      description: 'The set of network interfaces that can be used for simulations.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetLast: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/last',
+      tags: ['Daemon'],
+      summary: 'The last configured agent instance.',
+      description: 'The last configured agent instance.',
+      successDescription: 'successful operation',
+    })
+    .output(z.int32()),
+  getMimicGetLog: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/log',
+      tags: ['Daemon'],
+      summary: 'The current log file for the Simulator.',
+      description: 'The current log file for the Simulator.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetMax: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/max',
+      tags: ['Daemon'],
+      summary: 'The maximum number of agent instances.',
+      description: 'The maximum number of agent instances.',
+      successDescription: 'successful operation',
+    })
+    .output(z.int32()),
+  getMimicGetNetaddr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/netaddr',
+      tags: ['Daemon'],
+      summary: 'The network address of the host where the MIMIC simulator is running.',
+      description: 'The network address of the host where the MIMIC simulator is running.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetNetdev: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/netdev',
+      tags: ['Daemon'],
+      summary: 'The default network device to be used for agent addresses.',
+      description:
+        'The default network device to be used for agent addresses if the interface is not explicitly specified for an agent.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetProduct: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/product',
+      tags: ['Daemon'],
+      summary: 'The product number that is licensed.',
+      description: 'The product number that is licensed.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetProtocols: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/protocols',
+      tags: ['Daemon'],
+      summary: 'The set of protocols supported by the Simulator.',
+      description: 'The set of protocols supported by the Simulator.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetReturn: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/return',
+      tags: ['Daemon'],
+      summary: 'The return mode.',
+      description:
+        'The OpenAPI daemon operates in two modes, nocatch, where error returns from MIMIC operations return error; or catch, where the TCL catch semantics are used (these are similar to C++ exceptions)',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicGetVersion: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/get/version',
+      tags: ['Daemon'],
+      summary: 'The version of the MIMIC command interface.',
+      description: 'The version of the MIMIC command interface.',
+      successDescription: 'successful operation',
+    })
+    .output(z.string()),
+  putMimicLoadCfgFileFirstAgentNumLastAgentNumStartAgentNum: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/load/{cfgFile}/{firstAgentNum}/{lastAgentNum}/{startAgentNum}',
+      tags: ['Daemon'],
+      summary: 'Load the lab configuration file file.',
+      description:
+        'Load agents in cfgFile from firstAgentNum to lastAgentNum on startAgentNum of current configuration',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        cfgFile: z.string(),
+        firstAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        lastAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        startAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.record(z.string(), z.int32())),
+  getMimicMgetInfoArray: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/mget/{infoArray}',
+      tags: ['Daemon'],
+      summary:
+        'Get multiple sets of information about MIMIC, where infoArray is one of the parameters defined in the mimic get command.',
+      description:
+        'Get multiple sets of information about MIMIC, where infoArray is one of the parameters defined in the mimic get command.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        infoArray: z.preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.string()),
+        ),
+      }),
+    )
+    .output(z.array(z.object({}))),
+  getMimicProtocolMsgCoapGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/coap/get/stats_hdr',
+      tags: ['COAP'],
+      summary: 'Show the COAP statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgDhcpGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/dhcp/get/stats_hdr',
+      tags: ['DHCP'],
+      summary: 'Show the DHCP statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgIpmiGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/ipmi/get/stats_hdr',
+      tags: ['IPMI'],
+      summary: 'Show the IPMI statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgMqttGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/mqtt/get/stats_hdr',
+      tags: ['MQTT'],
+      summary: 'Show the MQTT statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgNetflowGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/netflow/get/stats_hdr',
+      tags: ['NETFLOW'],
+      summary: 'Show the NETFLOW statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgProxyGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/proxy/get/stats_hdr',
+      tags: ['PROXY'],
+      summary: 'Show the PROXY statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgSflowGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/sflow/get/stats_hdr',
+      tags: ['SFLOW'],
+      summary: 'Show the SFLOW statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgSnmptcpGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/snmptcp/get/stats_hdr',
+      tags: ['SNMPTCP'],
+      summary: 'Show the SNMPTCP statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgSshGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/ssh/get/stats_hdr',
+      tags: ['SSH'],
+      summary: 'Show the SSH statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgSyslogGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/syslog/get/stats_hdr',
+      tags: ['SYSLOG'],
+      summary: 'Show the SYSLOG statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgTelnetGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/telnet/get/stats_hdr',
+      tags: ['TELNET'],
+      summary: 'Show the TELNET statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgTftpGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/tftp/get/stats_hdr',
+      tags: ['TFTP'],
+      summary: 'Show the TFTP statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgTodGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/tod/get/stats_hdr',
+      tags: ['TOD'],
+      summary: 'Show the TOD statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  getMimicProtocolMsgWebGetStatsHdr: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/protocol/msg/web/get/stats_hdr',
+      tags: ['WEB'],
+      summary: 'Show the WEB statistics headers',
+      description: 'The headers of statistics fields',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  putMimicSave: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/save',
+      tags: ['Daemon'],
+      summary: 'Save the lab configuration.',
+      description: 'Save the lab configuration.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  putMimicSaveasCfgFileFirstAgentNumLastAgentNum: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/saveas/{cfgFile}/{firstAgentNum}/{lastAgentNum}',
+      tags: ['Daemon'],
+      summary: 'Save the lab configuration in file.',
+      description: 'Save the lab configuration in file.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        cfgFile: z.string(),
+        firstAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        lastAgentNum: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.record(z.string(), z.int32())),
+  putMimicSetLog: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/set/log',
+      tags: ['Daemon'],
+      summary: 'The current log file for the Simulator.',
+      description: 'The current log file for the Simulator.',
+      successDescription: 'successful operation',
+    })
+    .input(z.string())
+    .output(z.string()),
+  putMimicSetNetdev: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/set/netdev',
+      tags: ['Daemon'],
+      summary: 'The network address of the host where the MIMIC simulator is running.',
+      description: 'The network address of the host where the MIMIC simulator is running.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  putMimicSetPersistent: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/set/persistent',
+      tags: ['Daemon'],
+      summary:
+        'This operation flushes all global objects which need to be made persistent to disk.',
+      description:
+        'The MIMIC daemon caches persistent objects and their changes, and writes them to disk at program termination. If it were to crash, these changes would be lost. This operation allows to checkpoint the cache, ie. write changes to persistent objects to disk. To save the lab configuration with per-agent persistent information the mimic save operation needs to be used.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  putMimicStart: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/start',
+      tags: ['Daemon'],
+      summary: 'Start MIMIC.',
+      description: 'Start MIMIC.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  putMimicStop: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/stop',
+      tags: ['Daemon'],
+      summary: 'Stop MIMIC.',
+      description: 'Stop MIMIC.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  getMimicStoreExistsVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/store/exists/{var}',
+      tags: ['Daemon'],
+      summary:
+        'This command can be used as a predicate to ascertain the existence of a given variable.',
+      description: 'It returns "1" if the variable exists, else "0".',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ var: z.string() }))
+    .output(z.string()),
+  getMimicStoreGetVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/store/get/{var}',
+      tags: ['Daemon'],
+      summary: 'Fetches the value associated with a variable.',
+      description: 'The value will be returned as a string (like all Tcl values).',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ var: z.string() }))
+    .output(z.string()),
+  getMimicStoreList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/store/list',
+      tags: ['Daemon'],
+      summary: 'This command will return the list of variables in the said scope.',
+      description:
+        'The list will be a Tcl format list with curly braces "{}" around each list element. These elements in turn are space separated.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(z.string())),
+  putMimicStoreLreplaceVarIndex: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/store/lreplace/{var}/{index}',
+      tags: ['Daemon'],
+      summary:
+        'These commands treat the variable as a list, and allow to replace an entry in the list at the specified index with the specified value. The variable has to already exist.',
+      description:
+        'These commands treat the variable as a list, and allow to replace an entry in the list at the specified index with the specified value. The variable has to already exist.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        var: z.string(),
+        index: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  getMimicStorePersistsVar: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/store/persists/{var}',
+      tags: ['Daemon'],
+      summary:
+        'This command can be used as a predicate to ascertain the persistence of a given variable.',
+      description: 'It returns "1" if the variable is persistent, else "0".',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ var: z.string() }))
+    .output(z.string()),
+  putMimicStoreSetVarPersist: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/store/set/{var}/{persist}',
+      tags: ['Daemon'],
+      summary: 'Set the variable store for the global storage',
+      description: 'Persist 1 means persistent , 0 means non-persistent',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        var: z.string(),
+        persist: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+      }),
+    )
+    .output(z.string()),
+  putMimicStoreUnsetVar: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/store/unset/{var}',
+      tags: ['Daemon'],
+      summary: 'Deletes a variable which is currently defined.',
+      description: 'This will cleanup persistent variables if needed',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ var: z.string() }))
+    .output(z.string()),
+  putMimicTerminate: oc
+    .route({
+      method: 'PUT',
+      path: '/mimic/terminate',
+      tags: ['Daemon'],
+      summary: 'Terminate the MIMIC daemon.',
+      description: 'Terminate the MIMIC daemon.',
+      successDescription: 'successful operation',
+    })
+    .output(z.record(z.string(), z.int32())),
+  postMimicTimerScriptAddScriptIntervalArg: oc
+    .route({
+      method: 'POST',
+      path: '/mimic/timer/script/add/{script}/{interval}/{arg}',
+      tags: ['Daemon'],
+      summary:
+        'Add a new timer script to be executed at specified interval (in msec) with the specified argument.',
+      description:
+        'Add a new timer script to be executed at specified interval (in msec) with the specified argument.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        script: z.string(),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        arg: z.string(),
+      }),
+    )
+    .output(z.string()),
+  deleteMimicTimerScriptDeleteScriptIntervalArg: oc
+    .route({
+      method: 'DELETE',
+      path: '/mimic/timer/script/delete/{script}/{interval}/{arg}',
+      tags: ['Daemon'],
+      summary: 'Remove a timer script from the execution list.',
+      description:
+        'The first scheduled script that matches the script name, and optionally the interval and argument will be deleted.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        script: z.string(),
+        interval: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        ),
+        arg: z.string(),
+      }),
+    )
+    .output(z.string()),
+  getMimicTimerScriptList: oc
+    .route({
+      method: 'GET',
+      path: '/mimic/timer/script/list',
+      tags: ['Daemon'],
+      summary: 'List the timer scripts currently running along with the their intervals.',
+      description:
+        'The command mimic timer script list lists global timer scripts, the command /mimic/timer/script/{agentNum}/list is the per-agent equivalent NOTE Global timer scripts run globally but within them you can address individual agents using {agentNum}. To schedule timerscripts for an individual agent, use /mimic/timer/script/{agentNum}.',
+      successDescription: 'successful operation',
+    })
+    .output(z.array(TimerScriptSchema)),
+}

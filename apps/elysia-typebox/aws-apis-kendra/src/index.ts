@@ -1,0 +1,138 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwskendrafrontendserviceAssociateentitiestoexperience } from './modules/xAmzTargetAwskendrafrontendserviceAssociateentitiestoexperience'
+import { xAmzTargetAwskendrafrontendserviceAssociatepersonastoentities } from './modules/xAmzTargetAwskendrafrontendserviceAssociatepersonastoentities'
+import { xAmzTargetAwskendrafrontendserviceBatchdeletedocument } from './modules/xAmzTargetAwskendrafrontendserviceBatchdeletedocument'
+import { xAmzTargetAwskendrafrontendserviceBatchdeletefeaturedresultsset } from './modules/xAmzTargetAwskendrafrontendserviceBatchdeletefeaturedresultsset'
+import { xAmzTargetAwskendrafrontendserviceBatchgetdocumentstatus } from './modules/xAmzTargetAwskendrafrontendserviceBatchgetdocumentstatus'
+import { xAmzTargetAwskendrafrontendserviceBatchputdocument } from './modules/xAmzTargetAwskendrafrontendserviceBatchputdocument'
+import { xAmzTargetAwskendrafrontendserviceClearquerysuggestions } from './modules/xAmzTargetAwskendrafrontendserviceClearquerysuggestions'
+import { xAmzTargetAwskendrafrontendserviceCreateaccesscontrolconfiguration } from './modules/xAmzTargetAwskendrafrontendserviceCreateaccesscontrolconfiguration'
+import { xAmzTargetAwskendrafrontendserviceCreatedatasource } from './modules/xAmzTargetAwskendrafrontendserviceCreatedatasource'
+import { xAmzTargetAwskendrafrontendserviceCreateexperience } from './modules/xAmzTargetAwskendrafrontendserviceCreateexperience'
+import { xAmzTargetAwskendrafrontendserviceCreatefaq } from './modules/xAmzTargetAwskendrafrontendserviceCreatefaq'
+import { xAmzTargetAwskendrafrontendserviceCreatefeaturedresultsset } from './modules/xAmzTargetAwskendrafrontendserviceCreatefeaturedresultsset'
+import { xAmzTargetAwskendrafrontendserviceCreateindex } from './modules/xAmzTargetAwskendrafrontendserviceCreateindex'
+import { xAmzTargetAwskendrafrontendserviceCreatequerysuggestionsblocklist } from './modules/xAmzTargetAwskendrafrontendserviceCreatequerysuggestionsblocklist'
+import { xAmzTargetAwskendrafrontendserviceCreatethesaurus } from './modules/xAmzTargetAwskendrafrontendserviceCreatethesaurus'
+import { xAmzTargetAwskendrafrontendserviceDeleteaccesscontrolconfiguration } from './modules/xAmzTargetAwskendrafrontendserviceDeleteaccesscontrolconfiguration'
+import { xAmzTargetAwskendrafrontendserviceDeletedatasource } from './modules/xAmzTargetAwskendrafrontendserviceDeletedatasource'
+import { xAmzTargetAwskendrafrontendserviceDeleteexperience } from './modules/xAmzTargetAwskendrafrontendserviceDeleteexperience'
+import { xAmzTargetAwskendrafrontendserviceDeletefaq } from './modules/xAmzTargetAwskendrafrontendserviceDeletefaq'
+import { xAmzTargetAwskendrafrontendserviceDeleteindex } from './modules/xAmzTargetAwskendrafrontendserviceDeleteindex'
+import { xAmzTargetAwskendrafrontendserviceDeleteprincipalmapping } from './modules/xAmzTargetAwskendrafrontendserviceDeleteprincipalmapping'
+import { xAmzTargetAwskendrafrontendserviceDeletequerysuggestionsblocklist } from './modules/xAmzTargetAwskendrafrontendserviceDeletequerysuggestionsblocklist'
+import { xAmzTargetAwskendrafrontendserviceDeletethesaurus } from './modules/xAmzTargetAwskendrafrontendserviceDeletethesaurus'
+import { xAmzTargetAwskendrafrontendserviceDescribeaccesscontrolconfiguration } from './modules/xAmzTargetAwskendrafrontendserviceDescribeaccesscontrolconfiguration'
+import { xAmzTargetAwskendrafrontendserviceDescribedatasource } from './modules/xAmzTargetAwskendrafrontendserviceDescribedatasource'
+import { xAmzTargetAwskendrafrontendserviceDescribeexperience } from './modules/xAmzTargetAwskendrafrontendserviceDescribeexperience'
+import { xAmzTargetAwskendrafrontendserviceDescribefaq } from './modules/xAmzTargetAwskendrafrontendserviceDescribefaq'
+import { xAmzTargetAwskendrafrontendserviceDescribefeaturedresultsset } from './modules/xAmzTargetAwskendrafrontendserviceDescribefeaturedresultsset'
+import { xAmzTargetAwskendrafrontendserviceDescribeindex } from './modules/xAmzTargetAwskendrafrontendserviceDescribeindex'
+import { xAmzTargetAwskendrafrontendserviceDescribeprincipalmapping } from './modules/xAmzTargetAwskendrafrontendserviceDescribeprincipalmapping'
+import { xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsblocklist } from './modules/xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsblocklist'
+import { xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsconfig } from './modules/xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsconfig'
+import { xAmzTargetAwskendrafrontendserviceDescribethesaurus } from './modules/xAmzTargetAwskendrafrontendserviceDescribethesaurus'
+import { xAmzTargetAwskendrafrontendserviceDisassociateentitiesfromexperience } from './modules/xAmzTargetAwskendrafrontendserviceDisassociateentitiesfromexperience'
+import { xAmzTargetAwskendrafrontendserviceDisassociatepersonasfromentities } from './modules/xAmzTargetAwskendrafrontendserviceDisassociatepersonasfromentities'
+import { xAmzTargetAwskendrafrontendserviceGetquerysuggestions } from './modules/xAmzTargetAwskendrafrontendserviceGetquerysuggestions'
+import { xAmzTargetAwskendrafrontendserviceGetsnapshots } from './modules/xAmzTargetAwskendrafrontendserviceGetsnapshots'
+import { xAmzTargetAwskendrafrontendserviceListaccesscontrolconfigurations } from './modules/xAmzTargetAwskendrafrontendserviceListaccesscontrolconfigurations'
+import { xAmzTargetAwskendrafrontendserviceListdatasourcesyncjobs } from './modules/xAmzTargetAwskendrafrontendserviceListdatasourcesyncjobs'
+import { xAmzTargetAwskendrafrontendserviceListdatasources } from './modules/xAmzTargetAwskendrafrontendserviceListdatasources'
+import { xAmzTargetAwskendrafrontendserviceListentitypersonas } from './modules/xAmzTargetAwskendrafrontendserviceListentitypersonas'
+import { xAmzTargetAwskendrafrontendserviceListexperienceentities } from './modules/xAmzTargetAwskendrafrontendserviceListexperienceentities'
+import { xAmzTargetAwskendrafrontendserviceListexperiences } from './modules/xAmzTargetAwskendrafrontendserviceListexperiences'
+import { xAmzTargetAwskendrafrontendserviceListfaqs } from './modules/xAmzTargetAwskendrafrontendserviceListfaqs'
+import { xAmzTargetAwskendrafrontendserviceListfeaturedresultssets } from './modules/xAmzTargetAwskendrafrontendserviceListfeaturedresultssets'
+import { xAmzTargetAwskendrafrontendserviceListgroupsolderthanorderingid } from './modules/xAmzTargetAwskendrafrontendserviceListgroupsolderthanorderingid'
+import { xAmzTargetAwskendrafrontendserviceListindices } from './modules/xAmzTargetAwskendrafrontendserviceListindices'
+import { xAmzTargetAwskendrafrontendserviceListquerysuggestionsblocklists } from './modules/xAmzTargetAwskendrafrontendserviceListquerysuggestionsblocklists'
+import { xAmzTargetAwskendrafrontendserviceListtagsforresource } from './modules/xAmzTargetAwskendrafrontendserviceListtagsforresource'
+import { xAmzTargetAwskendrafrontendserviceListthesauri } from './modules/xAmzTargetAwskendrafrontendserviceListthesauri'
+import { xAmzTargetAwskendrafrontendservicePutprincipalmapping } from './modules/xAmzTargetAwskendrafrontendservicePutprincipalmapping'
+import { xAmzTargetAwskendrafrontendserviceQuery } from './modules/xAmzTargetAwskendrafrontendserviceQuery'
+import { xAmzTargetAwskendrafrontendserviceStartdatasourcesyncjob } from './modules/xAmzTargetAwskendrafrontendserviceStartdatasourcesyncjob'
+import { xAmzTargetAwskendrafrontendserviceStopdatasourcesyncjob } from './modules/xAmzTargetAwskendrafrontendserviceStopdatasourcesyncjob'
+import { xAmzTargetAwskendrafrontendserviceSubmitfeedback } from './modules/xAmzTargetAwskendrafrontendserviceSubmitfeedback'
+import { xAmzTargetAwskendrafrontendserviceTagresource } from './modules/xAmzTargetAwskendrafrontendserviceTagresource'
+import { xAmzTargetAwskendrafrontendserviceUntagresource } from './modules/xAmzTargetAwskendrafrontendserviceUntagresource'
+import { xAmzTargetAwskendrafrontendserviceUpdateaccesscontrolconfiguration } from './modules/xAmzTargetAwskendrafrontendserviceUpdateaccesscontrolconfiguration'
+import { xAmzTargetAwskendrafrontendserviceUpdatedatasource } from './modules/xAmzTargetAwskendrafrontendserviceUpdatedatasource'
+import { xAmzTargetAwskendrafrontendserviceUpdateexperience } from './modules/xAmzTargetAwskendrafrontendserviceUpdateexperience'
+import { xAmzTargetAwskendrafrontendserviceUpdatefeaturedresultsset } from './modules/xAmzTargetAwskendrafrontendserviceUpdatefeaturedresultsset'
+import { xAmzTargetAwskendrafrontendserviceUpdateindex } from './modules/xAmzTargetAwskendrafrontendserviceUpdateindex'
+import { xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsblocklist } from './modules/xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsblocklist'
+import { xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsconfig } from './modules/xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsconfig'
+import { xAmzTargetAwskendrafrontendserviceUpdatethesaurus } from './modules/xAmzTargetAwskendrafrontendserviceUpdatethesaurus'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwskendrafrontendserviceAssociateentitiestoexperience)
+  .use(xAmzTargetAwskendrafrontendserviceAssociatepersonastoentities)
+  .use(xAmzTargetAwskendrafrontendserviceBatchdeletedocument)
+  .use(xAmzTargetAwskendrafrontendserviceBatchdeletefeaturedresultsset)
+  .use(xAmzTargetAwskendrafrontendserviceBatchgetdocumentstatus)
+  .use(xAmzTargetAwskendrafrontendserviceBatchputdocument)
+  .use(xAmzTargetAwskendrafrontendserviceClearquerysuggestions)
+  .use(xAmzTargetAwskendrafrontendserviceCreateaccesscontrolconfiguration)
+  .use(xAmzTargetAwskendrafrontendserviceCreatedatasource)
+  .use(xAmzTargetAwskendrafrontendserviceCreateexperience)
+  .use(xAmzTargetAwskendrafrontendserviceCreatefaq)
+  .use(xAmzTargetAwskendrafrontendserviceCreatefeaturedresultsset)
+  .use(xAmzTargetAwskendrafrontendserviceCreateindex)
+  .use(xAmzTargetAwskendrafrontendserviceCreatequerysuggestionsblocklist)
+  .use(xAmzTargetAwskendrafrontendserviceCreatethesaurus)
+  .use(xAmzTargetAwskendrafrontendserviceDeleteaccesscontrolconfiguration)
+  .use(xAmzTargetAwskendrafrontendserviceDeletedatasource)
+  .use(xAmzTargetAwskendrafrontendserviceDeleteexperience)
+  .use(xAmzTargetAwskendrafrontendserviceDeletefaq)
+  .use(xAmzTargetAwskendrafrontendserviceDeleteindex)
+  .use(xAmzTargetAwskendrafrontendserviceDeleteprincipalmapping)
+  .use(xAmzTargetAwskendrafrontendserviceDeletequerysuggestionsblocklist)
+  .use(xAmzTargetAwskendrafrontendserviceDeletethesaurus)
+  .use(xAmzTargetAwskendrafrontendserviceDescribeaccesscontrolconfiguration)
+  .use(xAmzTargetAwskendrafrontendserviceDescribedatasource)
+  .use(xAmzTargetAwskendrafrontendserviceDescribeexperience)
+  .use(xAmzTargetAwskendrafrontendserviceDescribefaq)
+  .use(xAmzTargetAwskendrafrontendserviceDescribefeaturedresultsset)
+  .use(xAmzTargetAwskendrafrontendserviceDescribeindex)
+  .use(xAmzTargetAwskendrafrontendserviceDescribeprincipalmapping)
+  .use(xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsblocklist)
+  .use(xAmzTargetAwskendrafrontendserviceDescribequerysuggestionsconfig)
+  .use(xAmzTargetAwskendrafrontendserviceDescribethesaurus)
+  .use(xAmzTargetAwskendrafrontendserviceDisassociateentitiesfromexperience)
+  .use(xAmzTargetAwskendrafrontendserviceDisassociatepersonasfromentities)
+  .use(xAmzTargetAwskendrafrontendserviceGetquerysuggestions)
+  .use(xAmzTargetAwskendrafrontendserviceGetsnapshots)
+  .use(xAmzTargetAwskendrafrontendserviceListaccesscontrolconfigurations)
+  .use(xAmzTargetAwskendrafrontendserviceListdatasourcesyncjobs)
+  .use(xAmzTargetAwskendrafrontendserviceListdatasources)
+  .use(xAmzTargetAwskendrafrontendserviceListentitypersonas)
+  .use(xAmzTargetAwskendrafrontendserviceListexperienceentities)
+  .use(xAmzTargetAwskendrafrontendserviceListexperiences)
+  .use(xAmzTargetAwskendrafrontendserviceListfaqs)
+  .use(xAmzTargetAwskendrafrontendserviceListfeaturedresultssets)
+  .use(xAmzTargetAwskendrafrontendserviceListgroupsolderthanorderingid)
+  .use(xAmzTargetAwskendrafrontendserviceListindices)
+  .use(xAmzTargetAwskendrafrontendserviceListquerysuggestionsblocklists)
+  .use(xAmzTargetAwskendrafrontendserviceListtagsforresource)
+  .use(xAmzTargetAwskendrafrontendserviceListthesauri)
+  .use(xAmzTargetAwskendrafrontendservicePutprincipalmapping)
+  .use(xAmzTargetAwskendrafrontendserviceQuery)
+  .use(xAmzTargetAwskendrafrontendserviceStartdatasourcesyncjob)
+  .use(xAmzTargetAwskendrafrontendserviceStopdatasourcesyncjob)
+  .use(xAmzTargetAwskendrafrontendserviceSubmitfeedback)
+  .use(xAmzTargetAwskendrafrontendserviceTagresource)
+  .use(xAmzTargetAwskendrafrontendserviceUntagresource)
+  .use(xAmzTargetAwskendrafrontendserviceUpdateaccesscontrolconfiguration)
+  .use(xAmzTargetAwskendrafrontendserviceUpdatedatasource)
+  .use(xAmzTargetAwskendrafrontendserviceUpdateexperience)
+  .use(xAmzTargetAwskendrafrontendserviceUpdatefeaturedresultsset)
+  .use(xAmzTargetAwskendrafrontendserviceUpdateindex)
+  .use(xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsblocklist)
+  .use(xAmzTargetAwskendrafrontendserviceUpdatequerysuggestionsconfig)
+  .use(xAmzTargetAwskendrafrontendserviceUpdatethesaurus)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

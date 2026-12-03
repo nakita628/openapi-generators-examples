@@ -1,3 +1,5 @@
 import { defineConfig } from 'wakusei'
 
-export default defineConfig({ input: '../../../openapi/line-messaging-api.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })
+// LINE Messaging API 0.0.1, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/messaging-api.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/line/line-openapi/main/messaging-api.yml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

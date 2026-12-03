@@ -1,0 +1,32 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { FilterSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionSearchTransitGatewayRoutesRouter = t.router({
+  getActionSearchTransitGatewayRoutes: t.procedure
+    .input(
+      z.object({
+        TransitGatewayRouteTableId: z.string(),
+        Filter: z.array(z.intersection(FilterSchema, z.any())),
+        MaxResults: z.int().min(5).max(1000).exactOptional(),
+        DryRun: z.boolean().exactOptional(),
+        Action: z.literal('SearchTransitGatewayRoutes'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionSearchTransitGatewayRoutes: t.procedure
+    .input(
+      z.object({
+        Action: z.literal('SearchTransitGatewayRoutes'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

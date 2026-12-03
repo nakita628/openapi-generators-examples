@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// HERE Network Positioning API v2 2.1.1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/here.com/positioning/2.1.1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/here.com/positioning/2.1.1/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

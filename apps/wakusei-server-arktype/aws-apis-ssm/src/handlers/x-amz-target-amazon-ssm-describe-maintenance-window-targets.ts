@@ -1,0 +1,33 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  DescribeMaintenanceWindowTargetsResultSchema,
+  MaintenanceWindowFilterListSchema,
+  MaintenanceWindowIdSchema,
+} from '../components'
+
+export const postXAmzTargetAmazonSSMDescribeMaintenanceWindowTargets = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=AmazonSSM.DescribeMaintenanceWindowTargets',
+    description: 'Lists the targets registered with the maintenance window.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'MaxResults?': type('string'),
+      'NextToken?': type('string'),
+      WindowId: type(MaintenanceWindowIdSchema).and(
+        type('unknown').describe(
+          'The ID of the maintenance window whose targets should be retrieved.',
+        ),
+      ),
+      'Filters?': type(MaintenanceWindowFilterListSchema).and(
+        type('unknown').describe(
+          'Optional filters that can be used to narrow down the scope of the returned window targets. The supported filter keys are <code>Type</code>, <code>WindowTargetId</code>, and <code>OwnerInformation</code>.',
+        ),
+      ),
+    }),
+  )
+  .output(DescribeMaintenanceWindowTargetsResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

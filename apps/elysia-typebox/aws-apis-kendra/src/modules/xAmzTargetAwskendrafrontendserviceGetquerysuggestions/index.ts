@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ConflictExceptionSchema,
+  GetQuerySuggestionsRequestSchema,
+  GetQuerySuggestionsResponseSchema,
+  IndexIdSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  QuerySuggestionsIdSchema,
+  ResourceNotFoundExceptionSchema,
+  ResultIdSchema,
+  ServiceQuotaExceededExceptionSchema,
+  StringSchema,
+  SuggestionSchema,
+  SuggestionHighlightSchema,
+  SuggestionHighlightListSchema,
+  SuggestionListSchema,
+  SuggestionQueryTextSchema,
+  SuggestionTextWithHighlightsSchema,
+  SuggestionValueSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwskendrafrontendserviceGetquerysuggestionsModel } from './model'
+
+export const xAmzTargetAwskendrafrontendserviceGetquerysuggestions = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    GetQuerySuggestionsRequest: GetQuerySuggestionsRequestSchema,
+    GetQuerySuggestionsResponse: GetQuerySuggestionsResponseSchema,
+    IndexId: IndexIdSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    QuerySuggestionsId: QuerySuggestionsIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResultId: ResultIdSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    String: StringSchema,
+    Suggestion: SuggestionSchema,
+    SuggestionHighlight: SuggestionHighlightSchema,
+    SuggestionHighlightList: SuggestionHighlightListSchema,
+    SuggestionList: SuggestionListSchema,
+    SuggestionQueryText: SuggestionQueryTextSchema,
+    SuggestionTextWithHighlights: SuggestionTextWithHighlightsSchema,
+    SuggestionValue: SuggestionValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSKendraFrontendService.GetQuerySuggestions', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwskendrafrontendserviceGetquerysuggestionsModel.GetQuerySuggestionsHeaders,
+    body: 'GetQuerySuggestionsRequest',
+    response: {
+      200: 'GetQuerySuggestionsResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'ServiceQuotaExceededException',
+      485: 'ConflictException',
+      486: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Fetches the queries that are suggested to your users.</p> <p> <code>GetQuerySuggestions</code> is currently not supported in the Amazon Web Services GovCloud (US-West) region.</p>',
+      operationId: 'GetQuerySuggestions',
+    },
+  })

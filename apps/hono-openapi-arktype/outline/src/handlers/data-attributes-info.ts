@@ -1,0 +1,37 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  DataAttributeSchema,
+  NotFoundResponse,
+  UnauthorizedResponse,
+  UnauthenticatedResponse,
+  RateLimitedResponse,
+} from '../components'
+
+export const dataAttributesInfoHandler = new Hono().post(
+  '/dataAttributes.info',
+  describeRoute({
+    tags: ['DataAttributes'],
+    summary: 'Retrieve a data attribute',
+    description: 'Retrieve a data attribute by its unique identifier.',
+    responses: {
+      '200': {
+        description: 'OK',
+        content: {
+          'application/json': { schema: resolver(type({ 'data?': DataAttributeSchema })) },
+        },
+      },
+      '401': UnauthenticatedResponse,
+      '403': UnauthorizedResponse,
+      '404': NotFoundResponse,
+      '429': RateLimitedResponse,
+    },
+    operationId: 'dataAttributesInfo',
+  }),
+  validator(
+    'json',
+    type({ id: type('string.uuid').describe('Unique identifier for the data attribute.') }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

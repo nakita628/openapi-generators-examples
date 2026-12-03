@@ -1,0 +1,180 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { PointOfPresenceSchema, ProblemResponseSchema } from '../components'
+
+export const popsHandler = new Hono()
+  .get(
+    '/pops',
+    describeRoute({
+      description: 'List all PoPs',
+      operationId: 'pops_list',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(PointOfPresenceSchema).array()) },
+          },
+          description: 'List of: Point Of Presence',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?': "'https://errors.ix-api.net/v2/validation-error.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'ValidationError',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?':
+                        "'https://errors.ix-api.net/v2/authentication-error.html' | 'https://errors.ix-api.net/v2/signature-expired.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'Authentication',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?': "'https://errors.ix-api.net/v2/permission-denied.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'PermissionDenied',
+        },
+      },
+      tags: ['pops'],
+    }),
+    validator(
+      'query',
+      type({
+        'id?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'facility?': 'string',
+        'metro_area_network?': 'string',
+        'capability_media_type?': 'string',
+        'capability_speed?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'capability_speed__lt?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'capability_speed__lte?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'capability_speed__gt?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'capability_speed__gte?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/pops/:id',
+    describeRoute({
+      description: 'Get a single point of presence',
+      operationId: 'pops_read',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(PointOfPresenceSchema) } },
+          description: 'Point Of Presence',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?':
+                        "'https://errors.ix-api.net/v2/authentication-error.html' | 'https://errors.ix-api.net/v2/signature-expired.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'Authentication',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?': "'https://errors.ix-api.net/v2/permission-denied.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'PermissionDenied',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type(
+                  type(ProblemResponseSchema).and(
+                    type({
+                      'status?': 'unknown',
+                      'title?': 'unknown',
+                      'type?': "'https://errors.ix-api.net/v2/not-found.html'",
+                    }),
+                  ),
+                ).and('unknown'),
+              ),
+            },
+          },
+          description: 'NotFound',
+        },
+      },
+      tags: ['pops'],
+    }),
+    validator('param', type({ id: type('string').describe('') })),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,92 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { Type, Codec, type StaticDecode, type StaticEncode, type TSchema } from 'typebox'
+import { Compile } from 'typebox/compile'
+import {
+  IdSchema,
+  FrameworkResponse,
+  FrameworkListResponse,
+  NotFoundErrorResponse,
+  UnauthorizedErrorResponse,
+} from '../components'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const frameworksHandler = new Hono()
+  .get(
+    '/frameworks/',
+    describeRoute({
+      responses: { '200': FrameworkListResponse, '401': UnauthorizedErrorResponse },
+      summary: 'List frameworks',
+      tags: ['Frameworks'],
+    }),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          page: Type.Optional(
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+          ),
+          length: Type.Optional(
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '10' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+          ),
+          ordering: Type.Optional(Type.String({ examples: ['-changed'] })),
+          search: Type.Optional(Type.String()),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/frameworks/:id/',
+    describeRoute({
+      responses: {
+        '200': FrameworkResponse,
+        '401': UnauthorizedErrorResponse,
+        '404': NotFoundErrorResponse,
+      },
+      summary: 'Retrieve framework',
+      tags: ['Frameworks'],
+    }),
+    validator('param', toStandardSchemaV1(Type.Object({ id: IdSchema }))),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,107 @@
+import * as v from 'valibot'
+
+export const AuthenticationErrorSchema = v.object({
+  error: v.string(),
+  status: v.optional(v.literal('error')),
+})
+
+export type AuthenticationErrorSchema = v.InferOutput<typeof AuthenticationErrorSchema>
+
+export const CombinedSubmissionActionSchema = v.object({
+  action_category: v.picklist(['notification', 'file_upload']),
+  action_type: v.picklist(['webhook', 'slack_webhook', 'email', 'aws_s3_upload']),
+  id: v.string(),
+  integration_id: v.nullable(v.string()),
+  result_data: v.object({}),
+  state: v.picklist(['pending', 'processed', 'failed', 'error']),
+})
+
+export type CombinedSubmissionActionSchema = v.InferOutput<typeof CombinedSubmissionActionSchema>
+
+export const ErrorSchema = v.object({ error: v.string(), status: v.literal('error') })
+
+export type ErrorSchema = v.InferOutput<typeof ErrorSchema>
+
+export const InvalidRequestSchema = v.object({
+  errors: v.array(v.string()),
+  status: v.literal('error'),
+})
+
+export type InvalidRequestSchema = v.InferOutput<typeof InvalidRequestSchema>
+
+export const SubmissionActionSchema = v.object({
+  action_category: v.picklist(['notification', 'file_upload']),
+  action_type: v.picklist(['webhook', 'slack_webhook', 'email', 'aws_s3_upload']),
+  id: v.string(),
+  integration_id: v.nullable(v.string()),
+  result_data: v.object({}),
+  state: v.picklist(['pending', 'processed', 'failed', 'error']),
+})
+
+export type SubmissionActionSchema = v.InferOutput<typeof SubmissionActionSchema>
+
+export const SubmissionDataRequestSchema = v.object({
+  auth_phone_number_hash: v.optional(v.nullable(v.string())),
+  auth_provider: v.optional(v.nullable(v.string())),
+  auth_second_factor_type: v.optional(
+    v.picklist(['none', 'phone_number', 'totp', 'mobile_push', 'security_key', 'fingerprint']),
+  ),
+  auth_session_id_hash: v.optional(v.nullable(v.string())),
+  auth_session_started_at: v.optional(v.nullable(v.string())),
+  auth_type: v.optional(
+    v.picklist(['none', 'password', 'oauth', 'email_link', 'phone_number', 'ldap', 'saml']),
+  ),
+  auth_user_id_hash: v.optional(v.nullable(v.string())),
+  auth_username_hash: v.optional(v.nullable(v.string())),
+  completed_at: v.optional(v.nullable(v.string())),
+  email: v.nullable(v.string()),
+  fields: v.nullable(v.array(v.string())),
+  id: v.string(),
+  ip_address: v.optional(v.nullable(v.string())),
+  metadata: v.object({}),
+  name: v.nullable(v.string()),
+  order: v.pipe(v.number(), v.integer()),
+  sort_order: v.pipe(v.number(), v.integer()),
+  state: v.picklist(['pending', 'completed']),
+  submission_id: v.optional(v.string()),
+  user_agent: v.optional(v.nullable(v.string())),
+  viewed_at: v.optional(v.nullable(v.string())),
+})
+
+export type SubmissionDataRequestSchema = v.InferOutput<typeof SubmissionDataRequestSchema>
+
+export const SubmissionSchema = v.object({
+  actions: v.optional(v.array(SubmissionActionSchema)),
+  batch_id: v.optional(v.nullable(v.string())),
+  data: v.optional(v.nullable(v.object({}))),
+  data_requests: v.optional(v.array(SubmissionDataRequestSchema)),
+  download_url: v.optional(v.nullable(v.string())),
+  editable: v.optional(v.nullable(v.boolean())),
+  expired: v.boolean(),
+  expires_at: v.optional(v.nullable(v.string())),
+  id: v.string(),
+  metadata: v.optional(v.object({})),
+  pdf_hash: v.optional(v.nullable(v.string())),
+  permanent_download_url: v.optional(v.nullable(v.string())),
+  processed_at: v.optional(v.nullable(v.string())),
+  referrer: v.optional(v.nullable(v.string())),
+  source: v.optional(v.nullable(v.string())),
+  state: v.picklist([
+    'pending',
+    'processed',
+    'invalid_data',
+    'error',
+    'image_download_failed',
+    'image_processing_failed',
+    'waiting_for_data_requests',
+    'syntax_error',
+    'account_suspended',
+    'license_revoked',
+    'accidental',
+  ]),
+  template_id: v.optional(v.string()),
+  test: v.boolean(),
+  truncated_text: v.optional(v.object({})),
+})
+
+export type SubmissionSchema = v.InferOutput<typeof SubmissionSchema>

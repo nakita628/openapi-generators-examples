@@ -28179,6 +28179,32 @@ export const getApiV4NamespacesIdWorkItems = os
       'verification_status_widget[verification_status]?': type(
         "'passed' | 'failed' | 'missing' | null",
       ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
       'order_by?': type(
         type.enumerated(
           'closed_at',
@@ -29086,6 +29112,32 @@ export const getApiV4ProjectsIdWorkItems = os
       'verification_status_widget[verification_status]?': type(
         "'passed' | 'failed' | 'missing' | null",
       ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
       'order_by?': type(
         type.enumerated(
           'closed_at',
@@ -29967,6 +30019,32 @@ export const getApiV4GroupsIdWorkItems = os
       ),
       'verification_status_widget[verification_status]?': type(
         "'passed' | 'failed' | 'missing' | null",
+      ),
+      'progress_widget?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({})).or('null'),
+      ),
+      'progress_widget[greater_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
+      ),
+      'progress_widget[less_than_or_equal_to]?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= 0 & number.integer <= 100'),
+        ).or('null'),
       ),
       'order_by?': type(
         type.enumerated(

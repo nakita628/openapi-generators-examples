@@ -1,0 +1,119 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const contactsRouter = t.router({
+  getContacts: t.procedure
+    .input(
+      z.object({
+        search_key: z.string(),
+        query_presence_status: z.string().exactOptional(),
+        page_size: z.int().max(25).default(1).exactOptional(),
+        next_page_token: z.string().exactOptional(),
+      }),
+    )
+    .output(
+      z.object({
+        contacts: z
+          .array(
+            z.object({
+              dept: z
+                .string()
+                .meta({
+                  description: "Department of the contact as provided in the user's Zoom profile.",
+                })
+                .exactOptional(),
+              direct_numbers: z
+                .array(z.string())
+                .meta({
+                  description: 'Direct Number(s) of a user who has Zoom Phone license assigned.',
+                })
+                .exactOptional(),
+              email: z
+                .string()
+                .meta({ description: 'Email address of the contact.' })
+                .exactOptional(),
+              extension_number: z
+                .string()
+                .meta({
+                  description: 'Extension Number of a user who has Zoom Phone license assigned.',
+                })
+                .exactOptional(),
+              first_name: z
+                .string()
+                .meta({ description: 'First name of the contact.' })
+                .exactOptional(),
+              id: z.string().meta({ description: 'User ID of the contact.' }).exactOptional(),
+              im_group_id: z
+                .string()
+                .meta({
+                  description:
+                    'Unique Identifier of the [IM directory group](https://support.zoom.us/hc/en-us/articles/203749815-IM-Management) in which the user has been added. An IM Directory group is not the same as a channel. IM Directory allows administrators to assign users in their account to groups that display within the Contacts list on Zoom clients. ',
+                })
+                .exactOptional(),
+              im_group_name: z
+                .string()
+                .meta({
+                  description:
+                    'Name of the [IM directory group](https://support.zoom.us/hc/en-us/articles/203749815-IM-Management) in which the user has been added. An IM Directory group is not the same as a channel. IM Directory allows administrators to assign users in their account to groups that display within the Contacts list on Zoom clients. ',
+                })
+                .exactOptional(),
+              job_title: z
+                .string()
+                .meta({
+                  description: "Department of the user as provided in the user's Zoom profile.",
+                })
+                .exactOptional(),
+              last_name: z
+                .string()
+                .meta({ description: 'Last name of the contact.' })
+                .exactOptional(),
+              location: z
+                .string()
+                .meta({
+                  description: "Location of the user as provided in the user's Zoom profile.",
+                })
+                .exactOptional(),
+              phone_number: z
+                .string()
+                .meta({ description: 'Phone number of the user.' })
+                .exactOptional(),
+              presence_status: z
+                .enum(['Do_Not_Disturb', 'Away', 'Available', 'Offline'])
+                .meta({
+                  description:
+                    'Presence status of the contact in Zoom Client. The value of this field can be one of the following:\n`Do_Not_Disturb`<br> `away`<br> `Available`<br> `Offline`',
+                })
+                .exactOptional(),
+              sip_phone_number: z
+                .string()
+                .meta({
+                  description:
+                    'SIP Phone number of the user. Returned only if user has SIP phone enabled.',
+                })
+                .exactOptional(),
+            }),
+          )
+          .exactOptional(),
+        next_page_token: z
+          .string()
+          .meta({
+            description:
+              'The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.',
+          })
+          .exactOptional(),
+        page_size: z
+          .int()
+          .max(25)
+          .meta({
+            description:
+              'The number of records returned with a single API call. Default value is `1`.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

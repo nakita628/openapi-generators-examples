@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  AssociateResolverEndpointIpAddressRequestSchema,
+  AssociateResolverEndpointIpAddressResponseSchema,
+  CreatorRequestIdSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidRequestExceptionSchema,
+  IpSchema,
+  IpAddressCountSchema,
+  IpAddressUpdateSchema,
+  Ipv6Schema,
+  LimitExceededExceptionSchema,
+  NameSchema,
+  ResolverEndpointSchema,
+  ResolverEndpointDirectionSchema,
+  ResolverEndpointStatusSchema,
+  ResolverEndpointTypeSchema,
+  ResourceExistsExceptionSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  Rfc3339TimeStringSchema,
+  SecurityGroupIdsSchema,
+  StatusMessageSchema,
+  SubnetIdSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverAssociateresolverendpointipaddressModel } from './model'
+
+export const xAmzTargetRoute53resolverAssociateresolverendpointipaddress = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    AssociateResolverEndpointIpAddressRequest: AssociateResolverEndpointIpAddressRequestSchema,
+    AssociateResolverEndpointIpAddressResponse: AssociateResolverEndpointIpAddressResponseSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    Ip: IpSchema,
+    IpAddressCount: IpAddressCountSchema,
+    IpAddressUpdate: IpAddressUpdateSchema,
+    Ipv6: Ipv6Schema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    Name: NameSchema,
+    ResolverEndpoint: ResolverEndpointSchema,
+    ResolverEndpointDirection: ResolverEndpointDirectionSchema,
+    ResolverEndpointStatus: ResolverEndpointStatusSchema,
+    ResolverEndpointType: ResolverEndpointTypeSchema,
+    ResourceExistsException: ResourceExistsExceptionSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    SecurityGroupIds: SecurityGroupIdsSchema,
+    StatusMessage: StatusMessageSchema,
+    SubnetId: SubnetIdSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Route53Resolver.AssociateResolverEndpointIpAddress',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetRoute53resolverAssociateresolverendpointipaddressModel.AssociateResolverEndpointIpAddressHeaders,
+      body: 'AssociateResolverEndpointIpAddressRequest',
+      response: {
+        200: 'AssociateResolverEndpointIpAddressResponse',
+        480: 'ResourceNotFoundException',
+        481: 'InvalidParameterException',
+        482: 'InvalidRequestException',
+        483: 'ResourceExistsException',
+        484: 'InternalServiceErrorException',
+        485: 'LimitExceededException',
+        486: 'ThrottlingException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Adds IP addresses to an inbound or an outbound Resolver endpoint. If you want to add more than one IP address, submit one <code>AssociateResolverEndpointIpAddress</code> request for each IP address.</p> <p>To remove an IP address from an endpoint, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverEndpointIpAddress.html">DisassociateResolverEndpointIpAddress</a>. </p>',
+        operationId: 'AssociateResolverEndpointIpAddress',
+      },
+    },
+  )

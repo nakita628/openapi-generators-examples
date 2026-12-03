@@ -1,0 +1,53 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  NotFoundResponse,
+  ValidationResponse,
+  UnauthorizedResponse,
+  UnauthenticatedResponse,
+  RateLimitedResponse,
+} from '../components'
+
+export const documentsDeleteHandler = new Hono().post(
+  '/documents.delete',
+  describeRoute({
+    tags: ['Documents'],
+    summary: 'Delete a document',
+    description:
+      'Deleting a document moves it to the trash. If not restored within 30 days it is permanently deleted.',
+    responses: {
+      '200': {
+        description: 'OK',
+        content: { 'application/json': { schema: resolver(type({ 'success?': 'boolean' })) } },
+      },
+      '400': ValidationResponse,
+      '401': UnauthenticatedResponse,
+      '403': UnauthorizedResponse,
+      '404': NotFoundResponse,
+      '429': RateLimitedResponse,
+    },
+    operationId: 'documentsDelete',
+  }),
+  validator(
+    'json',
+    type({
+      id: type('string').describe(
+        'Unique identifier for the document. Either the UUID or the urlId is acceptable.',
+      ),
+      'permanent?': type('boolean').describe(
+        'If set to true the document will be destroyed with no way to recover rather than moved to the trash.',
+      ),
+      'reason?': type(
+        type('string').narrow(
+          (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+        ),
+      )
+        .or('null')
+        .describe(
+          'An optional reason for deleting the document. This is stored and returned as `deprecatedReason`.',
+        ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

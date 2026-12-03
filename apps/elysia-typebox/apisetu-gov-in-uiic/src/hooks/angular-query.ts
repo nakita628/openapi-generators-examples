@@ -1,0 +1,123 @@
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getCripcKey() {
+  return ['cripc'] as const
+}
+
+export function getTwipcKey() {
+  return ['twipc'] as const
+}
+
+export function getPostCripcCertificateMutationKey() {
+  return ['cripc', '/cripc/certificate', 'POST'] as const
+}
+
+export function getPostCripcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.cripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.cripc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.cripc.certificate.post>[0]
+      options?: Parameters<typeof client.cripc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCripcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.cripc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostCripcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.cripc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.cripc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.cripc.certificate.post>[0]
+          options?: Parameters<typeof client.cripc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostCripcCertificateMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostTwipcCertificateMutationKey() {
+  return ['twipc', '/twipc/certificate', 'POST'] as const
+}
+
+export function getPostTwipcCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.twipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.twipc.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.twipc.certificate.post>[0]
+      options?: Parameters<typeof client.twipc.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTwipcCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.twipc.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostTwipcCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.twipc.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.twipc.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.twipc.certificate.post>[0]
+          options?: Parameters<typeof client.twipc.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostTwipcCertificateMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

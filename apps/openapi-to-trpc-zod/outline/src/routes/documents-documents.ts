@@ -1,0 +1,23 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { NavigationNodeSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const documentsDocumentsRouter = t.router({
+  postDocumentsDocuments: t.procedure
+    .input(
+      z.object({
+        id: z
+          .string()
+          .meta({
+            description:
+              'Unique identifier for the document. Either the UUID or the urlId is acceptable.',
+          }),
+      }),
+    )
+    .output(z.object({ data: NavigationNodeSchema.exactOptional() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

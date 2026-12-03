@@ -1,0 +1,19 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const taxInfoHandler = new Hono().get(
+  '/tax_info',
+  sValidator(
+    'query',
+    z.object({
+      symbol: z.string().exactOptional(),
+      isin: z.string().exactOptional(),
+      figi: z.string().exactOptional(),
+      cusip: z.string().exactOptional(),
+      exchange: z.string().exactOptional(),
+      mic_code: z.string().exactOptional(),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

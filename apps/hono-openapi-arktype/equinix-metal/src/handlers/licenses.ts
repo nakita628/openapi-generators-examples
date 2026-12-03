@@ -1,0 +1,117 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { ErrorSchema, LicenseSchema, LicenseUpdateInputSchema } from '../components'
+
+export const licensesHandler = new Hono()
+  .get(
+    '/licenses/:id',
+    describeRoute({
+      description: 'Returns a license',
+      operationId: 'findLicenseById',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LicenseSchema) } },
+          description: 'ok',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'unauthorized',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'forbidden',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'not found',
+        },
+      },
+      summary: 'Retrieve a license',
+      tags: ['Licenses'],
+    }),
+    validator('param', type({ id: 'string.uuid' })),
+    validator(
+      'query',
+      type({
+        'include?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'exclude?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/licenses/:id',
+    describeRoute({
+      description: 'Updates the license.',
+      operationId: 'updateLicense',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LicenseSchema) } },
+          description: 'ok',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'unauthorized',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'forbidden',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'not found',
+        },
+        '422': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'unprocessable entity',
+        },
+      },
+      summary: 'Update the license',
+      tags: ['Licenses'],
+    }),
+    validator('param', type({ id: 'string.uuid' })),
+    validator(
+      'query',
+      type({
+        'include?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'exclude?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    validator('json', LicenseUpdateInputSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/licenses/:id',
+    describeRoute({
+      description: 'Deletes a license.',
+      operationId: 'deleteLicense',
+      responses: {
+        '204': { description: 'no content' },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'unauthorized',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'forbidden',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'not found',
+        },
+      },
+      summary: 'Delete the license',
+      tags: ['Licenses'],
+    }),
+    validator('param', type({ id: 'string.uuid' })),
+    (c) => { throw new Error('Not implemented') },
+  )

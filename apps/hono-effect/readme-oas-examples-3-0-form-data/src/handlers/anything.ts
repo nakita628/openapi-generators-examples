@@ -1,0 +1,30 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const anythingHandler = new Hono().post(
+  '/anything',
+  sValidator(
+    'form',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        client_id: Schema.String,
+        client_secret: Schema.String,
+        scope: Schema.optionalKey(
+          Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt32()),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

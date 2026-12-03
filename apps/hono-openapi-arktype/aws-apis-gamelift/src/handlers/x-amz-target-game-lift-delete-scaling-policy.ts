@@ -1,0 +1,53 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidRequestExceptionSchema,
+  NotFoundExceptionSchema,
+  InternalServiceExceptionSchema,
+  UnauthorizedExceptionSchema,
+  DeleteScalingPolicyInputSchema,
+} from '../components'
+
+export const xAmzTargetGameLiftDeleteScalingPolicyHandler = new Hono().post(
+  '/#X-Amz-Target=GameLift.DeleteScalingPolicy',
+  describeRoute({
+    operationId: 'DeleteScalingPolicy',
+    description:
+      '<p>Deletes a fleet scaling policy. Once deleted, the policy is no longer in force and Amazon GameLift removes all record of it. To delete a scaling policy, specify both the scaling policy name and the fleet ID it is associated with.</p> <p>To temporarily suspend scaling policies, use <a href="https://docs.aws.amazon.com/gamelift/latest/apireference/API_StopFleetActions.html">StopFleetActions</a>. This operation suspends all policies for the fleet.</p>',
+    responses: {
+      '200': { description: 'Success' },
+      '480': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '482': {
+        description: 'UnauthorizedException',
+        content: { 'application/json': { schema: resolver(UnauthorizedExceptionSchema) } },
+      },
+      '483': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'GameLift.DeleteScalingPolicy'",
+    }),
+  ),
+  validator('json', DeleteScalingPolicyInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

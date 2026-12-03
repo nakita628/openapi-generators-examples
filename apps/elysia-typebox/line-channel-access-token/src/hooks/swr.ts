@@ -3,13 +3,7 @@ import useSWRImmutable from 'swr/immutable'
 import type { Key, SWRConfiguration } from 'swr'
 import useSWRMutation from 'swr/mutation'
 import type { SWRMutationConfiguration } from 'swr/mutation'
-import type { Static } from 'elysia'
-import type {
-  ChannelAccessTokenKeyIdsResponseSchema,
-  IssueChannelAccessTokenResponseSchema,
-  VerifyChannelAccessTokenResponseSchema,
-} from '../components/schemas'
-import { client, clientOrigin } from '../lib'
+import { client } from '../lib'
 
 export function getOauth2Key() {
   return ['oauth2'] as const
@@ -71,22 +65,29 @@ export function usePostOauth2V3Token<
   }
 }
 
-export function getGetOauth2V21TokensKidKey(options?: {
-  headers?: Record<string, string>
-  query?: Record<string, unknown>
-}) {
-  const { headers: _a, ...keyArgs } = options ?? {}
+export function getGetOauth2V21TokensKidKey(
+  options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return ['oauth2', '/oauth2/v2.1/tokens/kid', keyArgs] as const
 }
 
-export function useGetOauth2V21TokensKid<TError = unknown>(options?: {
-  swr?: SWRConfiguration<Static<typeof ChannelAccessTokenKeyIdsResponseSchema>, TError> & {
-    swrKey?: Key
-    enabled?: boolean
-  }
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+export function useGetOauth2V21TokensKid<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>['error'],
+    null
+  >,
+>(options: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0]
 }) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swr: swrOptions, options: clientOptions } = options
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
@@ -96,40 +97,40 @@ export function useGetOauth2V21TokensKid<TError = unknown>(options?: {
       : null
   return {
     swrKey,
-    ...useSWR<Static<typeof ChannelAccessTokenKeyIdsResponseSchema>, TError>(
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
       swrKey,
       async () => {
-        const search = new URLSearchParams()
-        for (const [k, v] of Object.entries(clientOptions?.query ?? {})) {
-          if (v === undefined) continue
-          if (Array.isArray(v)) {
-            for (const x of v) {
-              search.append(k, String(x))
-            }
-          } else {
-            search.set(k, String(v))
-          }
-        }
-        const res = await fetch(
-          `${clientOrigin}/oauth2/v2.1/tokens/kid${search.size ? `?${search}` : ''}`,
-          { headers: clientOptions?.headers },
-        )
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].tokens.kid.get(clientOptions)
+        if (error) throw error
+        return data
       },
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetOauth2V21TokensKid<TError = unknown>(options?: {
-  swr?: SWRConfiguration<Static<typeof ChannelAccessTokenKeyIdsResponseSchema>, TError> & {
-    swrKey?: Key
-    enabled?: boolean
-  }
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+export function useImmutableGetOauth2V21TokensKid<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>['error'],
+    null
+  >,
+>(options: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0]
 }) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swr: swrOptions, options: clientOptions } = options
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
@@ -139,26 +140,18 @@ export function useImmutableGetOauth2V21TokensKid<TError = unknown>(options?: {
       : null
   return {
     swrKey,
-    ...useSWRImmutable<Static<typeof ChannelAccessTokenKeyIdsResponseSchema>, TError>(
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
       swrKey,
       async () => {
-        const search = new URLSearchParams()
-        for (const [k, v] of Object.entries(clientOptions?.query ?? {})) {
-          if (v === undefined) continue
-          if (Array.isArray(v)) {
-            for (const x of v) {
-              search.append(k, String(x))
-            }
-          } else {
-            search.set(k, String(v))
-          }
-        }
-        const res = await fetch(
-          `${clientOrigin}/oauth2/v2.1/tokens/kid${search.size ? `?${search}` : ''}`,
-          { headers: clientOptions?.headers },
-        )
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].tokens.kid.get(clientOptions)
+        if (error) throw error
+        return data
       },
       restSwrOptions,
     ),
@@ -169,12 +162,23 @@ export function getPostOauth2V21TokenKey() {
   return ['oauth2', '/oauth2/v2.1/token', 'POST'] as const
 }
 
-export function usePostOauth2V21Token<TError = unknown>(options?: {
+export function usePostOauth2V21Token<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>['error'],
+    null
+  >,
+>(options?: {
   mutation?: SWRMutationConfiguration<
-    Static<typeof IssueChannelAccessTokenResponseSchema>,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>,
+      { error: null }
+    >['data'],
     TError,
     Key,
-    { body?: unknown; options?: { headers?: Record<string, string> } }
+    {
+      body: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[0]
+      options?: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[1]
+    }
   > & { swrKey?: Key; throwOnError?: boolean }
 }) {
   const { mutation: mutationOptions } = options ?? {}
@@ -183,45 +187,61 @@ export function usePostOauth2V21Token<TError = unknown>(options?: {
   return {
     swrKey,
     ...useSWRMutation<
-      Static<typeof IssueChannelAccessTokenResponseSchema>,
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>,
+        { error: null }
+      >['data'],
       TError,
       Key,
-      { body?: unknown; options?: { headers?: Record<string, string> } }
+      {
+        body: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[0]
+        options?: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[1]
+      }
     >(
       swrKey,
       async (
         _key: Key,
-        { arg }: { arg: { body?: unknown; options?: { headers?: Record<string, string> } } },
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[0]
+            options?: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[1]
+          }
+        },
       ) => {
-        const res = await fetch(`${clientOrigin}/oauth2/v2.1/token`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', ...arg.options?.headers },
-          body: arg.body === undefined ? undefined : JSON.stringify(arg.body),
-        })
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].token.post(arg.body, arg.options)
+        if (error) throw error
+        return data
       },
       restMutationOptions,
     ),
   }
 }
 
-export function getGetOauth2V21VerifyKey(options?: {
-  headers?: Record<string, string>
-  query?: Record<string, unknown>
-}) {
-  const { headers: _a, ...keyArgs } = options ?? {}
+export function getGetOauth2V21VerifyKey(
+  options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return ['oauth2', '/oauth2/v2.1/verify', keyArgs] as const
 }
 
-export function useGetOauth2V21Verify<TError = unknown>(options?: {
-  swr?: SWRConfiguration<Static<typeof VerifyChannelAccessTokenResponseSchema>, TError> & {
-    swrKey?: Key
-    enabled?: boolean
-  }
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+export function useGetOauth2V21Verify<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>['error'],
+    null
+  >,
+>(options: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0]
 }) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swr: swrOptions, options: clientOptions } = options
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
@@ -231,40 +251,40 @@ export function useGetOauth2V21Verify<TError = unknown>(options?: {
       : null
   return {
     swrKey,
-    ...useSWR<Static<typeof VerifyChannelAccessTokenResponseSchema>, TError>(
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
       swrKey,
       async () => {
-        const search = new URLSearchParams()
-        for (const [k, v] of Object.entries(clientOptions?.query ?? {})) {
-          if (v === undefined) continue
-          if (Array.isArray(v)) {
-            for (const x of v) {
-              search.append(k, String(x))
-            }
-          } else {
-            search.set(k, String(v))
-          }
-        }
-        const res = await fetch(
-          `${clientOrigin}/oauth2/v2.1/verify${search.size ? `?${search}` : ''}`,
-          { headers: clientOptions?.headers },
-        )
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].verify.get(clientOptions)
+        if (error) throw error
+        return data
       },
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetOauth2V21Verify<TError = unknown>(options?: {
-  swr?: SWRConfiguration<Static<typeof VerifyChannelAccessTokenResponseSchema>, TError> & {
-    swrKey?: Key
-    enabled?: boolean
-  }
-  options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+export function useImmutableGetOauth2V21Verify<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>['error'],
+    null
+  >,
+>(options: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0]
 }) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swr: swrOptions, options: clientOptions } = options
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
@@ -274,26 +294,18 @@ export function useImmutableGetOauth2V21Verify<TError = unknown>(options?: {
       : null
   return {
     swrKey,
-    ...useSWRImmutable<Static<typeof VerifyChannelAccessTokenResponseSchema>, TError>(
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
       swrKey,
       async () => {
-        const search = new URLSearchParams()
-        for (const [k, v] of Object.entries(clientOptions?.query ?? {})) {
-          if (v === undefined) continue
-          if (Array.isArray(v)) {
-            for (const x of v) {
-              search.append(k, String(x))
-            }
-          } else {
-            search.set(k, String(v))
-          }
-        }
-        const res = await fetch(
-          `${clientOrigin}/oauth2/v2.1/verify${search.size ? `?${search}` : ''}`,
-          { headers: clientOptions?.headers },
-        )
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].verify.get(clientOptions)
+        if (error) throw error
+        return data
       },
       restSwrOptions,
     ),
@@ -304,12 +316,23 @@ export function getPostOauth2V21RevokeKey() {
   return ['oauth2', '/oauth2/v2.1/revoke', 'POST'] as const
 }
 
-export function usePostOauth2V21Revoke<TError = unknown>(options?: {
+export function usePostOauth2V21Revoke<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>['error'],
+    null
+  >,
+>(options?: {
   mutation?: SWRMutationConfiguration<
-    void,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>,
+      { error: null }
+    >['data'],
     TError,
     Key,
-    { body?: unknown; options?: { headers?: Record<string, string> } }
+    {
+      body: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[0]
+      options?: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[1]
+    }
   > & { swrKey?: Key; throwOnError?: boolean }
 }) {
   const { mutation: mutationOptions } = options ?? {}
@@ -318,23 +341,32 @@ export function usePostOauth2V21Revoke<TError = unknown>(options?: {
   return {
     swrKey,
     ...useSWRMutation<
-      void,
+      Extract<
+        Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>,
+        { error: null }
+      >['data'],
       TError,
       Key,
-      { body?: unknown; options?: { headers?: Record<string, string> } }
+      {
+        body: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[0]
+        options?: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[1]
+      }
     >(
       swrKey,
       async (
         _key: Key,
-        { arg }: { arg: { body?: unknown; options?: { headers?: Record<string, string> } } },
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[0]
+            options?: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[1]
+          }
+        },
       ) => {
-        const res = await fetch(`${clientOrigin}/oauth2/v2.1/revoke`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', ...arg.options?.headers },
-          body: arg.body === undefined ? undefined : JSON.stringify(arg.body),
-        })
-        if (!res.ok) throw await res.json()
-        return JSON.parse(await res.text())
+        const { data, error } = await client.oauth2['v2.1'].revoke.post(arg.body, arg.options)
+        if (error) throw error
+        return data
       },
       restMutationOptions,
     ),

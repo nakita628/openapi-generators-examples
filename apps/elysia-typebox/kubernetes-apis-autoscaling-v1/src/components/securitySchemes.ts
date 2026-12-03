@@ -1,0 +1,6 @@
+export const BearerTokenSecurityScheme = {
+  description: 'Bearer Token authentication',
+  in: 'header',
+  name: 'authorization',
+  type: 'apiKey',
+} as const

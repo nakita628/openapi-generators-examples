@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ConflictExceptionSchema,
+  CreatePermissionSetRequestSchema,
+  CreatePermissionSetResponseSchema,
+  DateSchema,
+  DurationSchema,
+  InstanceArnSchema,
+  InternalServerExceptionSchema,
+  PermissionSetSchema,
+  PermissionSetArnSchema,
+  PermissionSetDescriptionSchema,
+  PermissionSetNameSchema,
+  RelayStateSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetSwbexternalserviceCreatepermissionsetModel } from './model'
+
+export const xAmzTargetSwbexternalserviceCreatepermissionset = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreatePermissionSetRequest: CreatePermissionSetRequestSchema,
+    CreatePermissionSetResponse: CreatePermissionSetResponseSchema,
+    Date: DateSchema,
+    Duration: DurationSchema,
+    InstanceArn: InstanceArnSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    PermissionSet: PermissionSetSchema,
+    PermissionSetArn: PermissionSetArnSchema,
+    PermissionSetDescription: PermissionSetDescriptionSchema,
+    PermissionSetName: PermissionSetNameSchema,
+    RelayState: RelayStateSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=SWBExternalService.CreatePermissionSet', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSwbexternalserviceCreatepermissionsetModel.CreatePermissionSetHeaders,
+    body: 'CreatePermissionSetRequest',
+    response: {
+      200: 'CreatePermissionSetResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'ThrottlingException',
+      484: 'ValidationException',
+      485: 'AccessDeniedException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates a permission set within a specified IAM Identity Center instance.</p> <note> <p>To grant users and groups access to AWS account resources, use <code> <a>CreateAccountAssignment</a> </code>.</p> </note>',
+      operationId: 'CreatePermissionSet',
+    },
+  })

@@ -1,0 +1,360 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  TypesAcknowledgedResponseBaseSchema,
+  TypesDurationSchema,
+  TypesDurationValueUnitMillisSchema,
+  TypesNameSchema,
+  TypesLifecycleOperationModeSchema,
+  SlmTypesConfigurationSchema,
+  SlmTypesRetentionSchema,
+  WatcherTypesCronExpressionSchema,
+  SlmTypesSnapshotPolicyStatsSchema,
+  SlmGetLifecycle200Response,
+} from '../components'
+
+export const slmHandler = new Hono()
+  .get(
+    '/_slm/policy/:policy_id',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Get policy information',
+      description:
+        'Get snapshot lifecycle policy definitions and information about the latest snapshot attempts.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-get-lifecycle',
+      responses: { '200': SlmGetLifecycle200Response },
+    }),
+    validator(
+      'param',
+      v.object({
+        policy_id: v.union([
+          TypesNameSchema,
+          v.pipe(
+            v.unknown(),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(TypesNameSchema),
+          ),
+        ]),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/_slm/policy/:policy_id',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Create or update a policy',
+      description:
+        'Create or update a snapshot lifecycle policy.\nIf the policy already exists, this request increments the policy version.\nOnly the latest version of a policy is stored.\n\n## Required authorization\n\n* Index privileges: `manage`\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-put-lifecycle',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': { schema: resolver(TypesAcknowledgedResponseBaseSchema) },
+          },
+        },
+      },
+    }),
+    validator('param', v.object({ policy_id: TypesNameSchema })),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    validator(
+      'json',
+      v.partial(
+        v.object({
+          config: v.pipe(
+            SlmTypesConfigurationSchema,
+            v.description('Configuration for each snapshot created by the policy.'),
+          ),
+          name: v.pipe(
+            TypesNameSchema,
+            v.description(
+              'Name automatically assigned to each snapshot created by the policy. Date math is supported. To prevent conflicting snapshot names, a UUID is automatically appended to each snapshot name.',
+            ),
+          ),
+          repository: v.pipe(
+            v.string(),
+            v.description(
+              'Repository used to store snapshots created by this policy. This repository must exist prior to the policy’s creation. You can create a repository using the snapshot repository API.',
+            ),
+          ),
+          retention: v.pipe(
+            SlmTypesRetentionSchema,
+            v.description(
+              'Retention rules used to retain and delete snapshots created by the policy.',
+            ),
+          ),
+          schedule: v.pipe(
+            WatcherTypesCronExpressionSchema,
+            v.description(
+              'Periodic or absolute schedule at which the policy creates snapshots. SLM applies schedule changes immediately.',
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/_slm/policy/:policy_id',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Delete a policy',
+      description:
+        'Delete a snapshot lifecycle policy definition.\nThis operation prevents any future snapshots from being taken but does not cancel in-progress snapshots or remove previously-taken snapshots.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-delete-lifecycle',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': { schema: resolver(TypesAcknowledgedResponseBaseSchema) },
+          },
+        },
+      },
+    }),
+    validator('param', v.object({ policy_id: TypesNameSchema })),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/_slm/policy/:policy_id/_execute',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Run a policy',
+      description:
+        'Immediately create a snapshot according to the snapshot lifecycle policy without waiting for the scheduled time.\nThe snapshot policy is normally applied according to its schedule, but you might want to manually run a policy before performing an upgrade or other maintenance.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-execute-lifecycle',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': {
+              schema: resolver(v.object({ snapshot_name: TypesNameSchema })),
+              examples: {
+                ExecuteSnapshotLifecycleResponseExample1: {
+                  description:
+                    'Run `POST /_slm/policy/daily-snapshots/_execute` to take an immediate snapshot according to the `daily-snapshots` policy.\n',
+                  value: '{\n  "snapshot_name": "daily-snap-2019.04.24-gwrqoo2xtea3q57vvg0uea"\n}',
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    validator('param', v.object({ policy_id: TypesNameSchema })),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_slm/_execute_retention',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Run a retention policy',
+      description:
+        'Manually apply the retention policy to force immediate removal of snapshots that are expired according to the snapshot lifecycle policy retention rules.\nThe retention policy is normally applied according to its schedule.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-execute-retention',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': { schema: resolver(TypesAcknowledgedResponseBaseSchema) },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/_slm/policy',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Get policy information',
+      description:
+        'Get snapshot lifecycle policy definitions and information about the latest snapshot attempts.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-get-lifecycle-1',
+      responses: { '200': SlmGetLifecycle200Response },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/_slm/stats',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Get snapshot lifecycle management statistics',
+      description:
+        'Get global and policy-level statistics about actions taken by snapshot lifecycle management.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-get-stats',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.object({
+                  retention_deletion_time: TypesDurationSchema,
+                  retention_deletion_time_millis: TypesDurationValueUnitMillisSchema,
+                  retention_failed: v.number(),
+                  retention_runs: v.number(),
+                  retention_timed_out: v.number(),
+                  total_snapshots_deleted: v.number(),
+                  total_snapshot_deletion_failures: v.number(),
+                  total_snapshots_failed: v.number(),
+                  total_snapshots_taken: v.number(),
+                  policy_stats: v.array(SlmTypesSnapshotPolicyStatsSchema),
+                }),
+              ),
+              examples: {
+                GetSnapshotLifecycleManagementStatsResponseExample1: {
+                  description: 'A successful response from `GET /_slm/stats`.',
+                  value:
+                    '{\n  "retention_runs": 13,\n  "retention_failed": 0,\n  "retention_timed_out": 0,\n  "retention_deletion_time": "1.4s",\n  "retention_deletion_time_millis": 1404,\n  "policy_stats": [ ],\n  "total_snapshots_taken": 1,\n  "total_snapshots_failed": 1,\n  "total_snapshots_deleted": 0,\n  "total_snapshot_deletion_failures": 0\n}',
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/_slm/status',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Get the snapshot lifecycle management status',
+      description: '\n\n## Required authorization\n\n* Cluster privileges: `read_slm`\n',
+      operationId: 'slm-get-status',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': {
+              schema: resolver(v.object({ operation_mode: TypesLifecycleOperationModeSchema })),
+              examples: {
+                GetSnapshotLifecycleManagementStatusResponseExample1: {
+                  description: 'A successful response from `GET _slm/status`.',
+                  value: '{\n  "operation_mode": "RUNNING"\n}',
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_slm/start',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Start snapshot lifecycle management',
+      description:
+        'Snapshot lifecycle management (SLM) starts automatically when a cluster is formed.\nManually starting SLM is necessary only if it has been stopped using the stop SLM API.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-start',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': {
+              schema: resolver(TypesAcknowledgedResponseBaseSchema),
+              examples: {
+                StartSnapshotLifecycleManagementResponseExample1: {
+                  description: 'A successful response from `POST _slm/start`.',
+                  value: '{\n  "acknowledged": true\n}',
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_slm/stop',
+    describeRoute({
+      tags: ['slm'],
+      summary: 'Stop snapshot lifecycle management',
+      description:
+        'Stop all snapshot lifecycle management (SLM) operations and the SLM plugin.\nThis API is useful when you are performing maintenance on a cluster and need to prevent SLM from performing any actions on your data streams or indices.\nStopping SLM does not stop any snapshots that are in progress.\nYou can manually trigger snapshots with the run snapshot lifecycle policy API even if SLM is stopped.\n\nThe API returns a response as soon as the request is acknowledged, but the plugin might continue to run until in-progress operations complete and it can be safely stopped.\nUse the get snapshot lifecycle management status API to see if SLM is running.\n\n## Required authorization\n\n* Cluster privileges: `manage_slm`\n',
+      operationId: 'slm-stop',
+      responses: {
+        '200': {
+          description: '',
+          content: {
+            'application/json': { schema: resolver(TypesAcknowledgedResponseBaseSchema) },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        master_timeout: v.optional(TypesDurationSchema, '30s'),
+        timeout: v.optional(TypesDurationSchema, '30s'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

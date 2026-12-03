@@ -1,0 +1,183 @@
+import { resolver } from 'hono-openapi'
+import * as z from 'zod'
+
+export const ErrorDetailSchema = z
+  .object({
+    code: z
+      .string()
+      .meta({ description: 'The status code associated with the error detail', examples: [null] })
+      .exactOptional(),
+    context: z
+      .record(z.string(), z.array(z.string().meta({ examples: [null] })).meta({ examples: [null] }))
+      .meta({
+        description: 'Context about the error condition',
+        examples: ['{missingScopes=[scope1, scope2]}'],
+      })
+      .exactOptional(),
+    in: z
+      .string()
+      .meta({
+        description: 'The name of the field or parameter in which the error was found.',
+        examples: [null],
+      })
+      .exactOptional(),
+    message: z
+      .string()
+      .meta({
+        description:
+          'A human readable message describing the error along with remediation steps where appropriate',
+        examples: [null],
+      }),
+    subCategory: z
+      .string()
+      .meta({
+        description: 'A specific category that contains more specific detail about the error',
+        examples: [null],
+      })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response.',
+    examples: [null],
+  })
+  .meta({ ref: 'ErrorDetail' })
+
+export type ErrorDetail = z.infer<typeof ErrorDetailSchema>
+
+export const ErrorSchema = z
+  .object({
+    category: z.string().meta({ description: 'The error category', examples: [null] }),
+    context: z
+      .record(z.string(), z.array(z.string().meta({ examples: [null] })).meta({ examples: [null] }))
+      .meta({
+        description: 'Context about the error condition',
+        examples: ['{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}'],
+      })
+      .exactOptional(),
+    correlationId: z
+      .uuid()
+      .meta({
+        description:
+          'A unique identifier for the request. Include this value with any error reports or support tickets',
+        examples: ['aeb5f871-7f07-4993-9211-075dc63e7cbf'],
+      }),
+    errors: z
+      .array(ErrorDetailSchema)
+      .meta({ description: 'further information about the error', examples: [null] })
+      .exactOptional(),
+    links: z
+      .record(z.string(), z.string().meta({ examples: [null] }))
+      .meta({
+        description:
+          'A map of link names to associated URIs containing documentation about the error or recommended remediation steps',
+        examples: [null],
+      })
+      .exactOptional(),
+    message: z
+      .string()
+      .meta({
+        description:
+          'A human readable message describing the error along with remediation steps where appropriate',
+        examples: ['An error occurred'],
+      }),
+    subCategory: z
+      .string()
+      .meta({
+        description: 'A specific category that contains more specific detail about the error',
+        examples: [null],
+      })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.',
+    examples: [
+      {
+        message: 'Invalid input (details will vary based on the error)',
+        correlationId: 'aeb5f871-7f07-4993-9211-075dc63e7cbf',
+        category: 'VALIDATION_ERROR',
+        links: { 'knowledge-base': 'https://www.hubspot.com/products/service/knowledge-base' },
+      },
+    ],
+  })
+  .meta({ ref: 'Error' })
+
+export type Error = z.infer<typeof ErrorSchema>
+
+export const IdentificationTokenGenerationRequestSchema = z
+  .object({
+    email: z
+      .string()
+      .meta({
+        description: 'The email of the visitor that you wish to identify',
+        examples: [null],
+      }),
+    firstName: z
+      .string()
+      .meta({
+        description:
+          'The first name of the visitor that you wish to identify. This value will only be set in HubSpot for new contacts and existing contacts where first name is unknown. Optional.',
+        examples: [null],
+      })
+      .exactOptional(),
+    hsCustomerAgentContext: z
+      .record(z.string(), z.string().meta({ examples: [null] }))
+      .meta({
+        description:
+          'An object containing additional context about the customer agent. This field is required and can include various string properties.',
+        examples: [null],
+      }),
+    lastName: z
+      .string()
+      .meta({
+        description:
+          'The last name of the visitor that you wish to identify. This value will only be set in HubSpot for new contacts and existing contacts where last name is unknown. Optional.',
+        examples: [null],
+      })
+      .exactOptional(),
+  })
+  .meta({ examples: [null] })
+  .meta({ ref: 'IdentificationTokenGenerationRequest' })
+
+export type IdentificationTokenGenerationRequest = z.infer<
+  typeof IdentificationTokenGenerationRequestSchema
+>
+
+export const IdentificationTokenResponseSchema = z
+  .object({
+    token: z
+      .string()
+      .meta({
+        description:
+          'An identification token that allows the visitor to be treated as a known contact.',
+        examples: [null],
+      }),
+  })
+  .meta({ examples: [null] })
+  .meta({ ref: 'IdentificationTokenResponse' })
+
+export type IdentificationTokenResponse = z.infer<typeof IdentificationTokenResponseSchema>
+
+export const DeveloperHapikeySecurityScheme = { type: 'apiKey', name: 'hapikey', in: 'query' }
+export const Oauth2SecurityScheme = {
+  type: 'oauth2',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
+      tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
+      scopes: { 'conversations.visitor_identification.tokens.create': '' },
+    },
+  },
+  'x-hubspot-app-availability': {
+    'conversations.visitor_identification.tokens.create': {
+      portal: ['public', 'private'],
+      developer: false,
+    },
+  },
+}
+
+export const ErrorResponse = {
+  description: 'An error occurred.',
+  content: { '*/*': { schema: resolver(ErrorSchema), example: null } },
+}

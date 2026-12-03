@@ -1,0 +1,25 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { UpdatePaymentInfoSchema } from '../components'
+
+export const paymentHandler = new Hono()
+  .get('/payment', (c) => { throw new Error('Not implemented') })
+  .post('/payment', sValidator('json', UpdatePaymentInfoSchema), (c) => { throw new Error('Not implemented') })
+  .post('/payment/reset-corporate-payment-code', (c) => { throw new Error('Not implemented') })
+  .post('/payment/toggle-corporate-auto-charge', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/payment/:cardId',
+    sValidator('param', z.object({ cardId: z.coerce.bigint().pipe(z.int64()) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/payment/:cardId/delete',
+    sValidator('param', z.object({ cardId: z.coerce.bigint().pipe(z.int64()) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/payment/:cardId/reset-payment-code',
+    sValidator('param', z.object({ cardId: z.coerce.bigint().pipe(z.int64()) })),
+    (c) => { throw new Error('Not implemented') },
+  )

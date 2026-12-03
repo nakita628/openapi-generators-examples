@@ -1,0 +1,3286 @@
+import * as z from 'zod'
+
+export const AnnotationLayerSchema = z.object({
+  annotationType: z
+    .enum(['FORMULA', 'INTERVAL', 'EVENT', 'TIME_SERIES'])
+    .meta({ description: 'Type of annotation layer' })
+    .exactOptional(),
+  color: z.string().nullable().meta({ description: 'Layer color' }).exactOptional(),
+  descriptionColumns: z
+    .array(z.string())
+    .meta({
+      description: 'Columns to use as the description. If none are provided, all will be shown.',
+    })
+    .exactOptional(),
+  hideLine: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Should line be hidden. Only applies to line annotations' })
+    .exactOptional(),
+  intervalEndColumn: z
+    .string()
+    .nullable()
+    .meta({ description: 'Column containing end of interval. Only applies to interval layers' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'Name of layer' }),
+  opacity: z
+    .enum(['', 'opacityLow', 'opacityMedium', 'opacityHigh'])
+    .nullable()
+    .meta({ description: 'Opacity of layer' })
+    .exactOptional(),
+  overrides: z
+    .record(z.string(), z.any().nullable())
+    .nullable()
+    .meta({ description: 'which properties should be overridable' })
+    .exactOptional(),
+  show: z.boolean().meta({ description: 'Should the layer be shown' }),
+  showMarkers: z
+    .boolean()
+    .meta({ description: 'Should markers be shown. Only applies to line annotations.' }),
+  sourceType: z
+    .enum(['', 'line', 'NATIVE', 'table'])
+    .meta({ description: 'Type of source for annotation data' })
+    .exactOptional(),
+  style: z
+    .enum(['dashed', 'dotted', 'solid', 'longDashed'])
+    .meta({ description: 'Line style. Only applies to time-series annotations' })
+    .exactOptional(),
+  timeColumn: z
+    .string()
+    .nullable()
+    .meta({ description: 'Column with event date or interval start date' })
+    .exactOptional(),
+  titleColumn: z.string().nullable().meta({ description: 'Column with title' }).exactOptional(),
+  value: z
+    .any()
+    .meta({
+      description:
+        'For formula annotations, this contains the formula. For other types, this is the primary key of the source object.',
+    }),
+  width: z.float32().min(0).meta({ description: 'Width of annotation line' }).exactOptional(),
+})
+
+export type AnnotationLayerSchema = z.infer<typeof AnnotationLayerSchema>
+
+export const AnnotationLayerRestApiGetSchema = z.object({
+  descr: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type AnnotationLayerRestApiGetSchema = z.infer<typeof AnnotationLayerRestApiGetSchema>
+
+export const Meta4Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta4Schema = z.infer<typeof Meta4Schema>
+
+export const Meta3Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta3Schema = z.infer<typeof Meta3Schema>
+
+export const AnnotationLayerRestApiGetListSchema = z.object({
+  changed_by: Meta4Schema.exactOptional(),
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta3Schema.exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  descr: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type AnnotationLayerRestApiGetListSchema = z.infer<
+  typeof AnnotationLayerRestApiGetListSchema
+>
+
+export const AnnotationLayerRestApiPostSchema = z.object({
+  descr: z
+    .string()
+    .nullable()
+    .meta({ description: 'Give a description for this annotation layer' })
+    .exactOptional(),
+  name: z
+    .string()
+    .min(1)
+    .max(250)
+    .meta({ description: 'The annotation layer name' })
+    .exactOptional(),
+})
+
+export type AnnotationLayerRestApiPostSchema = z.infer<typeof AnnotationLayerRestApiPostSchema>
+
+export const AnnotationLayerRestApiPutSchema = z.object({
+  descr: z
+    .string()
+    .meta({ description: 'Give a description for this annotation layer' })
+    .exactOptional(),
+  name: z
+    .string()
+    .min(1)
+    .max(250)
+    .meta({ description: 'The annotation layer name' })
+    .exactOptional(),
+})
+
+export type AnnotationLayerRestApiPutSchema = z.infer<typeof AnnotationLayerRestApiPutSchema>
+
+export const Meta2Schema = z.object({
+  id: z.int32().exactOptional(),
+  name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type Meta2Schema = z.infer<typeof Meta2Schema>
+
+export const AnnotationRestApiGetSchema = z.object({
+  end_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  json_metadata: z.string().nullable().exactOptional(),
+  layer: Meta2Schema,
+  long_descr: z.string().nullable().exactOptional(),
+  short_descr: z.string().max(500).nullable().exactOptional(),
+  start_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+})
+
+export type AnnotationRestApiGetSchema = z.infer<typeof AnnotationRestApiGetSchema>
+
+export const Meta1Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta1Schema = z.infer<typeof Meta1Schema>
+
+export const MetaSchema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+})
+
+export type MetaSchema = z.infer<typeof MetaSchema>
+
+export const AnnotationRestApiGetListSchema = z.object({
+  changed_by: Meta1Schema.exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: MetaSchema.exactOptional(),
+  end_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  long_descr: z.string().nullable().exactOptional(),
+  short_descr: z.string().max(500).nullable().exactOptional(),
+  start_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+})
+
+export type AnnotationRestApiGetListSchema = z.infer<typeof AnnotationRestApiGetListSchema>
+
+export const AnnotationRestApiPostSchema = z.object({
+  end_dttm: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'The annotation end date time' })
+    .exactOptional(),
+  json_metadata: z.string().nullable().meta({ description: 'JSON metadata' }).exactOptional(),
+  long_descr: z.string().nullable().meta({ description: 'A long description' }).exactOptional(),
+  short_descr: z
+    .string()
+    .min(1)
+    .max(500)
+    .meta({ description: 'A short description' })
+    .exactOptional(),
+  start_dttm: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'The annotation start date time' })
+    .exactOptional(),
+})
+
+export type AnnotationRestApiPostSchema = z.infer<typeof AnnotationRestApiPostSchema>
+
+export const AnnotationRestApiPutSchema = z.object({
+  end_dttm: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'The annotation end date time' })
+    .exactOptional(),
+  json_metadata: z.string().meta({ description: 'JSON metadata' }).exactOptional(),
+  long_descr: z.string().meta({ description: 'A long description' }).exactOptional(),
+  short_descr: z
+    .string()
+    .min(1)
+    .max(500)
+    .meta({ description: 'A short description' })
+    .exactOptional(),
+  start_dttm: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'The annotation start date time' })
+    .exactOptional(),
+})
+
+export type AnnotationRestApiPutSchema = z.infer<typeof AnnotationRestApiPutSchema>
+
+export const DatasourceSchema = z.object({
+  database_name: z.string().meta({ description: 'Datasource name' }).exactOptional(),
+  datasource_name: z.string().meta({ description: 'The datasource name.' }).exactOptional(),
+  datasource_type: z
+    .enum(['druid', 'table', 'view'])
+    .meta({ description: 'The type of dataset/datasource identified on `datasource_id`.' }),
+  schema: z.string().meta({ description: 'Datasource schema' }).exactOptional(),
+})
+
+export type DatasourceSchema = z.infer<typeof DatasourceSchema>
+
+export const CacheInvalidationRequestSchemaSchema = z.object({
+  datasource_uids: z
+    .array(z.string())
+    .meta({
+      description:
+        'The uid of the dataset/datasource this new chart will use. A complete datasource identification needs `datasouce_uid` ',
+    })
+    .exactOptional(),
+  datasources: z
+    .array(DatasourceSchema)
+    .meta({ description: 'A list of the data source and database names' })
+    .exactOptional(),
+})
+
+export type CacheInvalidationRequestSchemaSchema = z.infer<
+  typeof CacheInvalidationRequestSchemaSchema
+>
+
+export const CacheRestApiGetSchema = z.object({ id: z.int32().exactOptional() })
+
+export type CacheRestApiGetSchema = z.infer<typeof CacheRestApiGetSchema>
+
+export const CacheRestApiGetListSchema = z.object({ id: z.int32().exactOptional() })
+
+export type CacheRestApiGetListSchema = z.infer<typeof CacheRestApiGetListSchema>
+
+export const CacheRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type CacheRestApiPostSchema = z.infer<typeof CacheRestApiPostSchema>
+
+export const CacheRestApiPutSchema = z.object({ id: z.int32().exactOptional() })
+
+export type CacheRestApiPutSchema = z.infer<typeof CacheRestApiPutSchema>
+
+export const ChartCacheScreenshotResponseSchemaSchema = z.object({
+  cache_key: z.string().meta({ description: 'The cache key' }).exactOptional(),
+  chart_url: z.string().meta({ description: 'The url to render the chart' }).exactOptional(),
+  image_url: z.string().meta({ description: 'The url to fetch the screenshot' }).exactOptional(),
+})
+
+export type ChartCacheScreenshotResponseSchemaSchema = z.infer<
+  typeof ChartCacheScreenshotResponseSchemaSchema
+>
+
+export const ChartDataColumnSchema = z.object({
+  column_name: z
+    .string()
+    .meta({ description: 'The name of the target column', examples: ['mycol'] })
+    .exactOptional(),
+  type: z
+    .string()
+    .meta({ description: 'Type of target column', examples: ['BIGINT'] })
+    .exactOptional(),
+})
+
+export type ChartDataColumnSchema = z.infer<typeof ChartDataColumnSchema>
+
+export const ChartDataAdhocMetricSchemaSchema = z.object({
+  aggregate: z
+    .enum(['AVG', 'COUNT', 'COUNT_DISTINCT', 'MAX', 'MIN', 'SUM'])
+    .meta({ description: 'Aggregation operator. Only required for simple expression types.' })
+    .exactOptional(),
+  column: ChartDataColumnSchema.exactOptional(),
+  expressionType: z
+    .enum(['SIMPLE', 'SQL'])
+    .meta({ description: 'Simple or SQL metric', examples: ['SQL'] }),
+  hasCustomLabel: z
+    .boolean()
+    .meta({
+      description:
+        'When false, the label will be automatically generated based on the aggregate expression. When true, a custom label has to be specified.',
+      examples: [true],
+    })
+    .exactOptional(),
+  label: z
+    .string()
+    .meta({
+      description:
+        'Label for the metric. Is automatically generated unless hasCustomLabel is true, in which case label must be defined.',
+      examples: ['Weighted observations'],
+    })
+    .exactOptional(),
+  optionName: z
+    .string()
+    .meta({
+      description:
+        'Unique identifier. Can be any string value, as long as all metrics have a unique identifier. If undefined, a random name will be generated.',
+      examples: ['metric_aec60732-fac0-4b17-b736-93f1a5c93e30'],
+    })
+    .exactOptional(),
+  sqlExpression: z
+    .string()
+    .meta({
+      description:
+        'The metric as defined by a SQL aggregate expression. Only required for SQL expression type.',
+      examples: ['SUM(weight * observations) / SUM(weight)'],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataAdhocMetricSchemaSchema = z.infer<typeof ChartDataAdhocMetricSchemaSchema>
+
+export const ChartDataAggregateOptionsSchemaSchema = z.object({
+  aggregates: z
+    .object({})
+    .meta({
+      description:
+        'The keys are the name of the aggregate column to be created, and the values specify the details of how to apply the aggregation. If an operator requires additional options, these can be passed here to be unpacked in the operator call. The following numpy operators are supported: average, argmin, argmax, cumsum, cumprod, max, mean, median, nansum, nanmin, nanmax, nanmean, nanmedian, min, percentile, prod, product, std, sum, var. Any options required by the operator can be passed to the `options` object.\n\nIn the example, a new column `first_quantile` is created based on values in the column `my_col` using the `percentile` operator with the `q=0.25` parameter.',
+      examples: [
+        { first_quantile: { column: 'my_col', operator: 'percentile', options: { q: 0.25 } } },
+      ],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataAggregateOptionsSchemaSchema = z.infer<
+  typeof ChartDataAggregateOptionsSchemaSchema
+>
+
+export const ChartDataAsyncResponseSchemaSchema = z.object({
+  channel_id: z.string().meta({ description: 'Unique session async channel ID' }).exactOptional(),
+  job_id: z.string().meta({ description: 'Unique async job ID' }).exactOptional(),
+  result_url: z
+    .string()
+    .meta({ description: 'Unique result URL for fetching async query data' })
+    .exactOptional(),
+  status: z.string().meta({ description: 'Status value for async job' }).exactOptional(),
+  user_id: z.string().nullable().meta({ description: 'Requesting user ID' }).exactOptional(),
+})
+
+export type ChartDataAsyncResponseSchemaSchema = z.infer<typeof ChartDataAsyncResponseSchemaSchema>
+
+export const ChartDataBoxplotOptionsSchemaSchema = z.object({
+  groupby: z
+    .array(z.string().meta({ description: 'Columns by which to group the query.' }))
+    .nullable()
+    .exactOptional(),
+  metrics: z
+    .array(z.any())
+    .meta({
+      description:
+        'Aggregate expressions. Metrics can be passed as both references to datasource metrics (strings), or ad-hoc metricswhich are defined only within the query object. See `ChartDataAdhocMetricSchema` for the structure of ad-hoc metrics.',
+    })
+    .exactOptional(),
+  percentiles: z
+    .any()
+    .meta({
+      description: 'Upper and lower percentiles for percentile whisker type.',
+      examples: [[1, 99]],
+    })
+    .exactOptional(),
+  whisker_type: z
+    .enum(['tukey', 'min/max', 'percentile'])
+    .meta({ description: 'Whisker type. Any numpy function will work.', examples: ['tukey'] }),
+})
+
+export type ChartDataBoxplotOptionsSchemaSchema = z.infer<
+  typeof ChartDataBoxplotOptionsSchemaSchema
+>
+
+export const ChartDataContributionOptionsSchemaSchema = z.object({
+  orientation: z
+    .enum(['row', 'column'])
+    .meta({
+      description: 'Should cell values be calculated across the row or column.',
+      examples: ['row'],
+    }),
+})
+
+export type ChartDataContributionOptionsSchemaSchema = z.infer<
+  typeof ChartDataContributionOptionsSchemaSchema
+>
+
+export const ChartDataDatasourceSchema = z.object({
+  id: z.int32().meta({ description: 'Datasource id' }),
+  type: z.enum(['druid', 'table']).meta({ description: 'Datasource type' }).exactOptional(),
+})
+
+export type ChartDataDatasourceSchema = z.infer<typeof ChartDataDatasourceSchema>
+
+export const ChartDataFilterSchema = z.object({
+  col: z.string().meta({ description: 'The column to filter.', examples: ['country'] }),
+  op: z
+    .enum([
+      '==',
+      '!=',
+      '>',
+      '<',
+      '>=',
+      '<=',
+      'LIKE',
+      'ILIKE',
+      'IS NULL',
+      'IS NOT NULL',
+      'IN',
+      'NOT IN',
+      'REGEX',
+      'IS TRUE',
+      'IS FALSE',
+    ])
+    .meta({ description: 'The comparison operator.', examples: ['IN'] }),
+  val: z
+    .any()
+    .meta({
+      description:
+        'The value or values to compare against. Can be a string, integer, decimal or list, depending on the operator.',
+      examples: [['China', 'France', 'Japan']],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataFilterSchema = z.infer<typeof ChartDataFilterSchema>
+
+export const ChartDataExtrasSchema = z.object({
+  druid_time_origin: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Starting point for time grain counting on legacy Druid datasources. Used to change e.g. Monday/Sunday first-day-of-week.',
+    })
+    .exactOptional(),
+  having: z
+    .string()
+    .meta({ description: 'HAVING clause to be added to aggregate queries using AND operator.' })
+    .exactOptional(),
+  having_druid: z
+    .array(ChartDataFilterSchema)
+    .meta({ description: 'HAVING filters to be added to legacy Druid datasource queries.' })
+    .exactOptional(),
+  relative_end: z
+    .enum(['today', 'now'])
+    .meta({
+      description:
+        'End time for relative time deltas. Default: `config["DEFAULT_RELATIVE_START_TIME"]`',
+    })
+    .exactOptional(),
+  relative_start: z
+    .enum(['today', 'now'])
+    .meta({
+      description:
+        'Start time for relative time deltas. Default: `config["DEFAULT_RELATIVE_START_TIME"]`',
+    })
+    .exactOptional(),
+  time_grain_sqla: z
+    .enum([
+      'PT1S',
+      'PT5S',
+      'PT30S',
+      'PT1M',
+      'PT5M',
+      'PT10M',
+      'PT15M',
+      'PT0.5H',
+      'PT1H',
+      'PT6H',
+      'P1D',
+      'P1W',
+      'P1M',
+      'P0.25Y',
+      'P1Y',
+      '1969-12-28T00:00:00Z/P1W',
+      '1969-12-29T00:00:00Z/P1W',
+      'P1W/1970-01-03T00:00:00Z',
+      'P1W/1970-01-04T00:00:00Z',
+    ])
+    .nullable()
+    .meta({
+      description:
+        'To what level of granularity should the temporal column be aggregated. Supports [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) durations.',
+      examples: ['P1D'],
+    })
+    .exactOptional(),
+  time_range_endpoints: z.array(z.any()).exactOptional(),
+  where: z
+    .string()
+    .meta({ description: 'WHERE clause to be added to queries using AND operator.' })
+    .exactOptional(),
+})
+
+export type ChartDataExtrasSchema = z.infer<typeof ChartDataExtrasSchema>
+
+export const ChartDataGeodeticParseOptionsSchemaSchema = z.object({
+  altitude: z
+    .string()
+    .meta({
+      description:
+        'Name of target column for decoded altitude. If omitted, altitude information in geodetic string is ignored.',
+    })
+    .exactOptional(),
+  geodetic: z
+    .string()
+    .meta({ description: 'Name of source column containing geodetic point strings' }),
+  latitude: z.string().meta({ description: 'Name of target column for decoded latitude' }),
+  longitude: z.string().meta({ description: 'Name of target column for decoded longitude' }),
+})
+
+export type ChartDataGeodeticParseOptionsSchemaSchema = z.infer<
+  typeof ChartDataGeodeticParseOptionsSchemaSchema
+>
+
+export const ChartDataGeohashDecodeOptionsSchemaSchema = z.object({
+  geohash: z.string().meta({ description: 'Name of source column containing geohash string' }),
+  latitude: z.string().meta({ description: 'Name of target column for decoded latitude' }),
+  longitude: z.string().meta({ description: 'Name of target column for decoded longitude' }),
+})
+
+export type ChartDataGeohashDecodeOptionsSchemaSchema = z.infer<
+  typeof ChartDataGeohashDecodeOptionsSchemaSchema
+>
+
+export const ChartDataGeohashEncodeOptionsSchemaSchema = z.object({
+  geohash: z.string().meta({ description: 'Name of target column for encoded geohash string' }),
+  latitude: z.string().meta({ description: 'Name of source latitude column' }),
+  longitude: z.string().meta({ description: 'Name of source longitude column' }),
+})
+
+export type ChartDataGeohashEncodeOptionsSchemaSchema = z.infer<
+  typeof ChartDataGeohashEncodeOptionsSchemaSchema
+>
+
+export const ChartDataPivotOptionsSchemaSchema = z.object({
+  aggregates: z
+    .object({})
+    .meta({
+      description:
+        'The keys are the name of the aggregate column to be created, and the values specify the details of how to apply the aggregation. If an operator requires additional options, these can be passed here to be unpacked in the operator call. The following numpy operators are supported: average, argmin, argmax, cumsum, cumprod, max, mean, median, nansum, nanmin, nanmax, nanmean, nanmedian, min, percentile, prod, product, std, sum, var. Any options required by the operator can be passed to the `options` object.\n\nIn the example, a new column `first_quantile` is created based on values in the column `my_col` using the `percentile` operator with the `q=0.25` parameter.',
+      examples: [
+        { first_quantile: { column: 'my_col', operator: 'percentile', options: { q: 0.25 } } },
+      ],
+    })
+    .exactOptional(),
+  column_fill_value: z
+    .string()
+    .meta({ description: 'Value to replace missing pivot columns names with.' })
+    .exactOptional(),
+  columns: z
+    .array(z.string().meta({ description: 'Columns to group by on the table columns' }))
+    .exactOptional(),
+  drop_missing_columns: z
+    .boolean()
+    .meta({
+      description: 'Do not include columns whose entries are all missing (default: `true`).',
+    })
+    .exactOptional(),
+  marginal_distribution_name: z
+    .string()
+    .meta({ description: 'Name of marginal distribution row/column. (default: `All`)' })
+    .exactOptional(),
+  marginal_distributions: z
+    .boolean()
+    .meta({ description: 'Add totals for row/column. (default: `false`)' })
+    .exactOptional(),
+  metric_fill_value: z
+    .number()
+    .meta({ description: 'Value to replace missing values with in aggregate calculations.' })
+    .exactOptional(),
+})
+
+export type ChartDataPivotOptionsSchemaSchema = z.infer<typeof ChartDataPivotOptionsSchemaSchema>
+
+export const ChartDataPostProcessingOperationSchema = z.object({
+  operation: z
+    .enum([
+      'aggregate',
+      'boxplot',
+      'contribution',
+      'cum',
+      'geodetic_parse',
+      'geohash_decode',
+      'geohash_encode',
+      'pivot',
+      'prophet',
+      'rolling',
+      'select',
+      'sort',
+      'diff',
+      'compare',
+    ])
+    .meta({ description: 'Post processing operation type', examples: ['aggregate'] }),
+  options: z
+    .object({})
+    .meta({
+      description:
+        'Options specifying how to perform the operation. Please refer to the respective post processing operation option schemas. For example, `ChartDataPostProcessingOperationOptions` specifies the required options for the pivot operation.',
+      examples: [
+        {
+          aggregates: {
+            age_mean: { column: 'age', operator: 'mean' },
+            age_q1: { column: 'age', operator: 'percentile', options: { q: 0.25 } },
+          },
+          groupby: ['country', 'gender'],
+        },
+      ],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataPostProcessingOperationSchema = z.infer<
+  typeof ChartDataPostProcessingOperationSchema
+>
+
+export const ChartDataProphetOptionsSchemaSchema = z.object({
+  confidence_interval: z
+    .float32()
+    .min(0)
+    .max(1)
+    .meta({ description: 'Width of predicted confidence interval', examples: [0.8] }),
+  monthly_seasonality: z
+    .any()
+    .meta({
+      description:
+        'Should monthly seasonality be applied. An integer value will specify Fourier order of seasonality, `None` will automatically detect seasonality.',
+      examples: [false],
+    })
+    .exactOptional(),
+  periods: z.int32().meta({ examples: [7] }),
+  time_grain: z
+    .enum([
+      'PT1S',
+      'PT5S',
+      'PT30S',
+      'PT1M',
+      'PT5M',
+      'PT10M',
+      'PT15M',
+      'PT0.5H',
+      'PT1H',
+      'PT6H',
+      'P1D',
+      'P1W',
+      'P1M',
+      'P0.25Y',
+      'P1Y',
+      '1969-12-28T00:00:00Z/P1W',
+      '1969-12-29T00:00:00Z/P1W',
+      'P1W/1970-01-03T00:00:00Z',
+      'P1W/1970-01-04T00:00:00Z',
+    ])
+    .meta({
+      description:
+        'Time grain used to specify time period increments in prediction. Supports [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) durations.',
+      examples: ['P1D'],
+    }),
+  weekly_seasonality: z
+    .any()
+    .meta({
+      description:
+        'Should weekly seasonality be applied. An integer value will specify Fourier order of seasonality, `None` will automatically detect seasonality.',
+      examples: [false],
+    })
+    .exactOptional(),
+  yearly_seasonality: z
+    .any()
+    .meta({
+      description:
+        'Should yearly seasonality be applied. An integer value will specify Fourier order of seasonality, `None` will automatically detect seasonality.',
+      examples: [false],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataProphetOptionsSchemaSchema = z.infer<
+  typeof ChartDataProphetOptionsSchemaSchema
+>
+
+export const ChartDataQueryObjectSchema = z.object({
+  annotation_layers: z
+    .array(AnnotationLayerSchema)
+    .nullable()
+    .meta({ description: 'Annotation layers to apply to chart' })
+    .exactOptional(),
+  applied_time_extras: z
+    .object({})
+    .nullable()
+    .meta({
+      description: 'A mapping of temporal extras that have been applied to the query',
+      examples: [{ __time_range: '1 year ago : now' }],
+    })
+    .exactOptional(),
+  apply_fetch_values_predicate: z
+    .boolean()
+    .nullable()
+    .meta({
+      description: 'Add fetch values predicate (where clause) to query if defined in datasource',
+    })
+    .exactOptional(),
+  columns: z
+    .array(z.string())
+    .nullable()
+    .meta({ description: 'Columns which to select in the query.' })
+    .exactOptional(),
+  datasource: ChartDataDatasourceSchema.nullable().exactOptional(),
+  druid_time_origin: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Starting point for time grain counting on legacy Druid datasources. Used to change e.g. Monday/Sunday first-day-of-week. This field is deprecated and should be passed to `extras` as `druid_time_origin`.',
+    })
+    .exactOptional(),
+  extras: ChartDataExtrasSchema.nullable()
+    .meta({ description: 'Extra parameters to add to the query.' })
+    .exactOptional(),
+  filters: z.array(ChartDataFilterSchema).nullable().exactOptional(),
+  granularity: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Name of temporal column used for time filtering. For legacy Druid datasources this defines the time grain.',
+    })
+    .exactOptional(),
+  granularity_sqla: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Name of temporal column used for time filtering for SQL datasources. This field is deprecated, use `granularity` instead.',
+    })
+    .exactOptional(),
+  groupby: z
+    .array(z.string().meta({ description: 'Columns by which to group the query.' }))
+    .nullable()
+    .exactOptional(),
+  having: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'HAVING clause to be added to aggregate queries using AND operator. This field is deprecated and should be passed to `extras`.',
+    })
+    .exactOptional(),
+  having_filters: z
+    .array(ChartDataFilterSchema)
+    .nullable()
+    .meta({
+      description:
+        'HAVING filters to be added to legacy Druid datasource queries. This field is deprecated and should be passed to `extras` as `having_druid`.',
+    })
+    .exactOptional(),
+  is_rowcount: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Should the rowcount of the actual query be returned' })
+    .exactOptional(),
+  is_timeseries: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Is the `query_object` a timeseries.' })
+    .exactOptional(),
+  metrics: z
+    .array(z.any())
+    .nullable()
+    .meta({
+      description:
+        'Aggregate expressions. Metrics can be passed as both references to datasource metrics (strings), or ad-hoc metricswhich are defined only within the query object. See `ChartDataAdhocMetricSchema` for the structure of ad-hoc metrics.',
+    })
+    .exactOptional(),
+  order_desc: z
+    .boolean()
+    .nullable()
+    .meta({ description: 'Reverse order. Default: `false`' })
+    .exactOptional(),
+  orderby: z
+    .array(z.any())
+    .nullable()
+    .meta({
+      description:
+        'Expects a list of lists where the first element is the column name which to sort by, and the second element is a boolean.',
+      examples: [
+        [
+          ['my_col_1', false],
+          ['my_col_2', true],
+        ],
+      ],
+    })
+    .exactOptional(),
+  post_processing: z
+    .array(ChartDataPostProcessingOperationSchema.nullable())
+    .nullable()
+    .meta({
+      description:
+        'Post processing operations to be applied to the result set. Operations are applied to the result set in sequential order.',
+    })
+    .exactOptional(),
+  result_type: z.any().nullable().exactOptional(),
+  row_limit: z
+    .int32()
+    .min(0)
+    .nullable()
+    .meta({ description: 'Maximum row count (0=disabled). Default: `config["ROW_LIMIT"]`' })
+    .exactOptional(),
+  row_offset: z
+    .int32()
+    .min(0)
+    .nullable()
+    .meta({ description: 'Number of rows to skip. Default: `0`' })
+    .exactOptional(),
+  time_offsets: z.array(z.string()).nullable().exactOptional(),
+  time_range: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'A time rage, either expressed as a colon separated string `since : until` or human readable freeform. Valid formats for `since` and `until` are: \n- ISO 8601\n- X days/years/hours/day/year/weeks\n- X days/years/hours/day/year/weeks ago\n- X days/years/hours/day/year/weeks from now\n\nAdditionally, the following freeform can be used:\n\n- Last day\n- Last week\n- Last month\n- Last quarter\n- Last year\n- No filter\n- Last X seconds/minutes/hours/days/weeks/months/years\n- Next X seconds/minutes/hours/days/weeks/months/years\n',
+      examples: ['Last week'],
+    })
+    .exactOptional(),
+  time_shift: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'A human-readable date/time string. Please refer to [parsdatetime](https://github.com/bear/parsedatetime) documentation for details on valid values.',
+    })
+    .exactOptional(),
+  timeseries_limit: z
+    .int32()
+    .nullable()
+    .meta({ description: 'Maximum row count for timeseries queries. Default: `0`' })
+    .exactOptional(),
+  timeseries_limit_metric: z
+    .any()
+    .nullable()
+    .meta({ description: 'Metric used to limit timeseries queries by.' })
+    .exactOptional(),
+  url_params: z
+    .record(z.string(), z.string().meta({ description: 'The value of the query parameter' }))
+    .nullable()
+    .meta({ description: 'Optional query parameters passed to a dashboard or Explore view' })
+    .exactOptional(),
+  where: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'WHERE clause to be added to queries using AND operator.This field is deprecated and should be passed to `extras`.',
+    })
+    .exactOptional(),
+})
+
+export type ChartDataQueryObjectSchema = z.infer<typeof ChartDataQueryObjectSchema>
+
+export const ChartDataQueryContextSchemaSchema = z.object({
+  datasource: ChartDataDatasourceSchema.exactOptional(),
+  force: z
+    .boolean()
+    .meta({ description: 'Should the queries be forced to load from the source. Default: `false`' })
+    .exactOptional(),
+  queries: z.array(ChartDataQueryObjectSchema).exactOptional(),
+  result_format: z.any().exactOptional(),
+  result_type: z.any().exactOptional(),
+})
+
+export type ChartDataQueryContextSchemaSchema = z.infer<typeof ChartDataQueryContextSchemaSchema>
+
+export const ChartDataResponseResultSchema = z.object({
+  annotation_data: z
+    .array(z.record(z.string(), z.string()))
+    .nullable()
+    .meta({ description: 'All requested annotation data' })
+    .exactOptional(),
+  applied_filters: z
+    .array(z.object({}))
+    .meta({ description: 'A list with applied filters' })
+    .exactOptional(),
+  cache_key: z.string().nullable().meta({ description: 'Unique cache key for query object' }),
+  cache_timeout: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'Cache timeout in following order: custom timeout, datasource timeout, default config timeout.',
+    }),
+  cached_dttm: z.string().nullable().meta({ description: 'Cache timestamp' }),
+  data: z.array(z.object({})).meta({ description: 'A list with results' }).exactOptional(),
+  error: z.string().nullable().meta({ description: 'Error' }).exactOptional(),
+  is_cached: z.boolean().meta({ description: 'Is the result cached' }),
+  query: z.string().meta({ description: 'The executed query statement' }),
+  rejected_filters: z
+    .array(z.object({}))
+    .meta({ description: 'A list with rejected filters' })
+    .exactOptional(),
+  rowcount: z.int32().meta({ description: 'Amount of rows in result set' }).exactOptional(),
+  stacktrace: z.string().nullable().exactOptional(),
+  status: z
+    .enum(['stopped', 'failed', 'pending', 'running', 'scheduled', 'success', 'timed_out'])
+    .meta({ description: 'Status of the query' })
+    .exactOptional(),
+})
+
+export type ChartDataResponseResultSchema = z.infer<typeof ChartDataResponseResultSchema>
+
+export const ChartDataResponseSchemaSchema = z.object({
+  result: z
+    .array(ChartDataResponseResultSchema)
+    .meta({ description: 'A list of results for each corresponding query in the request.' })
+    .exactOptional(),
+})
+
+export type ChartDataResponseSchemaSchema = z.infer<typeof ChartDataResponseSchemaSchema>
+
+export const ChartDataRollingOptionsSchemaSchema = z.object({
+  center: z
+    .boolean()
+    .meta({
+      description: 'Should the label be at the center of the window. Default: `false`',
+      examples: [false],
+    })
+    .exactOptional(),
+  min_periods: z
+    .int32()
+    .meta({
+      description:
+        'The minimum amount of periods required for a row to be included in the result set.',
+      examples: [7],
+    })
+    .exactOptional(),
+  rolling_type: z
+    .enum([
+      'average',
+      'argmin',
+      'argmax',
+      'cumsum',
+      'cumprod',
+      'max',
+      'mean',
+      'median',
+      'nansum',
+      'nanmin',
+      'nanmax',
+      'nanmean',
+      'nanmedian',
+      'nanpercentile',
+      'min',
+      'percentile',
+      'prod',
+      'product',
+      'std',
+      'sum',
+      'var',
+    ])
+    .meta({
+      description: 'Type of rolling window. Any numpy function will work.',
+      examples: ['percentile'],
+    }),
+  rolling_type_options: z
+    .object({})
+    .meta({ examples: [{}] })
+    .exactOptional(),
+  win_type: z
+    .enum([
+      'boxcar',
+      'triang',
+      'blackman',
+      'hamming',
+      'bartlett',
+      'parzen',
+      'bohman',
+      'blackmanharris',
+      'nuttall',
+      'barthann',
+      'kaiser',
+      'gaussian',
+      'general_gaussian',
+      'slepian',
+      'exponential',
+    ])
+    .meta({
+      description:
+        'Type of window function. See [SciPy window functions](https://docs.scipy.org/doc/scipy/reference/signal.windows.html#module-scipy.signal.windows) for more details. Some window functions require passing additional parameters to `rolling_type_options`. For instance, to use `gaussian`, the parameter `std` needs to be provided.',
+    })
+    .exactOptional(),
+  window: z.int32().meta({ description: 'Size of the rolling window in days.', examples: [7] }),
+})
+
+export type ChartDataRollingOptionsSchemaSchema = z.infer<
+  typeof ChartDataRollingOptionsSchemaSchema
+>
+
+export const ChartDataSelectOptionsSchemaSchema = z.object({
+  columns: z
+    .array(z.string())
+    .meta({
+      description:
+        'Columns which to select from the input data, in the desired order. If columns are renamed, the original column name should be referenced here.',
+      examples: [['country', 'gender', 'age']],
+    })
+    .exactOptional(),
+  exclude: z
+    .array(z.string())
+    .meta({ description: 'Columns to exclude from selection.', examples: [['my_temp_column']] })
+    .exactOptional(),
+  rename: z
+    .array(z.object({}))
+    .meta({
+      description:
+        "columns which to rename, mapping source column to target column. For instance, `{'y': 'y2'}` will rename the column `y` to `y2`.",
+      examples: [[{ age: 'average_age' }]],
+    })
+    .exactOptional(),
+})
+
+export type ChartDataSelectOptionsSchemaSchema = z.infer<typeof ChartDataSelectOptionsSchemaSchema>
+
+export const ChartDataSortOptionsSchemaSchema = z.object({
+  aggregates: z
+    .object({})
+    .meta({
+      description:
+        'The keys are the name of the aggregate column to be created, and the values specify the details of how to apply the aggregation. If an operator requires additional options, these can be passed here to be unpacked in the operator call. The following numpy operators are supported: average, argmin, argmax, cumsum, cumprod, max, mean, median, nansum, nanmin, nanmax, nanmean, nanmedian, min, percentile, prod, product, std, sum, var. Any options required by the operator can be passed to the `options` object.\n\nIn the example, a new column `first_quantile` is created based on values in the column `my_col` using the `percentile` operator with the `q=0.25` parameter.',
+      examples: [
+        { first_quantile: { column: 'my_col', operator: 'percentile', options: { q: 0.25 } } },
+      ],
+    })
+    .exactOptional(),
+  columns: z
+    .object({})
+    .meta({
+      description:
+        'columns by by which to sort. The key specifies the column name, value specifies if sorting in ascending order.',
+      examples: [{ country: true, gender: false }],
+    }),
+})
+
+export type ChartDataSortOptionsSchemaSchema = z.infer<typeof ChartDataSortOptionsSchemaSchema>
+
+export const ChartEntityResponseSchemaSchema = z.object({
+  cache_timeout: z
+    .int32()
+    .meta({
+      description:
+        'Duration (in seconds) of the caching timeout for this chart. Note this defaults to the datasource/table timeout if undefined.',
+    })
+    .exactOptional(),
+  changed_on: z
+    .string()
+    .meta({ description: 'The ISO date that the chart was last changed.' })
+    .exactOptional(),
+  datasource: z.string().meta({ description: 'The datasource name.' }).exactOptional(),
+  description: z
+    .string()
+    .meta({ description: 'A description of the chart propose.' })
+    .exactOptional(),
+  description_markeddown: z
+    .string()
+    .meta({ description: 'Sanitized HTML version of the chart description.' })
+    .exactOptional(),
+  form_data: z
+    .object({})
+    .meta({
+      description: "Form data from the Explore controls used to form the chart's data query.",
+    })
+    .exactOptional(),
+  modified: z.string().exactOptional(),
+  slice_id: z.int32().exactOptional(),
+  slice_name: z.string().meta({ description: 'The name of the chart.' }).exactOptional(),
+  slice_url: z.string().meta({ description: 'The URL of the chart.' }).exactOptional(),
+})
+
+export type ChartEntityResponseSchemaSchema = z.infer<typeof ChartEntityResponseSchemaSchema>
+
+export const ChartFavStarResponseResultSchema = z.object({
+  id: z.int32().meta({ description: 'The Chart id' }).exactOptional(),
+  value: z.boolean().meta({ description: 'The FaveStar value' }).exactOptional(),
+})
+
+export type ChartFavStarResponseResultSchema = z.infer<typeof ChartFavStarResponseResultSchema>
+
+export const ChartGetDatasourceObjectDataResponseSchema = z.object({
+  datasource_id: z.int32().meta({ description: 'The datasource identifier' }).exactOptional(),
+  datasource_type: z.int32().meta({ description: 'The datasource type' }).exactOptional(),
+})
+
+export type ChartGetDatasourceObjectDataResponseSchema = z.infer<
+  typeof ChartGetDatasourceObjectDataResponseSchema
+>
+
+export const ChartGetDatasourceObjectResponseSchema = z.object({
+  label: z.string().meta({ description: 'The name of the datasource' }).exactOptional(),
+  value: ChartGetDatasourceObjectDataResponseSchema.exactOptional(),
+})
+
+export type ChartGetDatasourceObjectResponseSchema = z.infer<
+  typeof ChartGetDatasourceObjectResponseSchema
+>
+
+export const ChartGetDatasourceResponseSchemaSchema = z.object({
+  count: z.int32().meta({ description: 'The total number of datasources' }).exactOptional(),
+  result: ChartGetDatasourceObjectResponseSchema.exactOptional(),
+})
+
+export type ChartGetDatasourceResponseSchemaSchema = z.infer<
+  typeof ChartGetDatasourceResponseSchemaSchema
+>
+
+export const Meta9Schema = z.object({
+  dashboard_title: z.string().max(500).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta9Schema = z.infer<typeof Meta9Schema>
+
+export const Meta10Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta10Schema = z.infer<typeof Meta10Schema>
+
+export const ChartRestApiGetSchema = z.object({
+  cache_timeout: z.int32().nullable().exactOptional(),
+  dashboards: Meta9Schema.exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  owners: Meta10Schema.exactOptional(),
+  params: z.string().nullable().exactOptional(),
+  query_context: z.string().nullable().exactOptional(),
+  slice_name: z.string().max(250).nullable().exactOptional(),
+  viz_type: z.string().max(250).nullable().exactOptional(),
+})
+
+export type ChartRestApiGetSchema = z.infer<typeof ChartRestApiGetSchema>
+
+export const Meta8Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta8Schema = z.infer<typeof Meta8Schema>
+
+export const Meta5Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta5Schema = z.infer<typeof Meta5Schema>
+
+export const Meta7Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta7Schema = z.infer<typeof Meta7Schema>
+
+export const Meta6Schema = z.object({
+  default_endpoint: z.string().nullable().exactOptional(),
+  table_name: z.string().max(250),
+})
+
+export type Meta6Schema = z.infer<typeof Meta6Schema>
+
+export const ChartRestApiGetListSchema = z.object({
+  cache_timeout: z.int32().nullable().exactOptional(),
+  changed_by: Meta8Schema.exactOptional(),
+  changed_by_name: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_by_url: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_utc: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta5Schema.exactOptional(),
+  datasource_id: z.int32().nullable().exactOptional(),
+  datasource_name_text: z.any().meta({ readOnly: true }).exactOptional(),
+  datasource_type: z.string().max(200).nullable().exactOptional(),
+  datasource_url: z.any().meta({ readOnly: true }).exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  description_markeddown: z.any().meta({ readOnly: true }).exactOptional(),
+  edit_url: z.any().meta({ readOnly: true }).exactOptional(),
+  id: z.int32().exactOptional(),
+  owners: Meta7Schema.exactOptional(),
+  params: z.string().nullable().exactOptional(),
+  slice_name: z.string().max(250).nullable().exactOptional(),
+  table: Meta6Schema.exactOptional(),
+  thumbnail_url: z.any().meta({ readOnly: true }).exactOptional(),
+  url: z.any().meta({ readOnly: true }).exactOptional(),
+  viz_type: z.string().max(250).nullable().exactOptional(),
+})
+
+export type ChartRestApiGetListSchema = z.infer<typeof ChartRestApiGetListSchema>
+
+export const ChartRestApiPostSchema = z.object({
+  cache_timeout: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'Duration (in seconds) of the caching timeout for this chart. Note this defaults to the datasource/table timeout if undefined.',
+    })
+    .exactOptional(),
+  dashboards: z
+    .array(z.int32().meta({ description: 'A list of dashboards to include this new chart to.' }))
+    .exactOptional(),
+  datasource_id: z
+    .int32()
+    .meta({
+      description:
+        'The id of the dataset/datasource this new chart will use. A complete datasource identification needs `datasouce_id` and `datasource_type`.',
+    }),
+  datasource_name: z
+    .string()
+    .nullable()
+    .meta({ description: 'The datasource name.' })
+    .exactOptional(),
+  datasource_type: z
+    .enum(['druid', 'table', 'view'])
+    .meta({ description: 'The type of dataset/datasource identified on `datasource_id`.' }),
+  description: z
+    .string()
+    .nullable()
+    .meta({ description: 'A description of the chart propose.' })
+    .exactOptional(),
+  owners: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this chart. If left empty you will be one of the owners of the chart.',
+        }),
+    )
+    .exactOptional(),
+  params: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Parameters are generated dynamically when clicking the save or overwrite button in the explore view. This JSON object for power users who may want to alter specific parameters.',
+    })
+    .exactOptional(),
+  query_context: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'The query context represents the queries that need to run in order to generate the data the visualization, and in what format the data should be returned.',
+    })
+    .exactOptional(),
+  slice_name: z.string().min(1).max(250).meta({ description: 'The name of the chart.' }),
+  viz_type: z
+    .string()
+    .min(0)
+    .max(250)
+    .meta({
+      description: 'The type of chart visualization used.',
+      examples: [['bar', 'line_multi', 'area', 'table']],
+    })
+    .exactOptional(),
+})
+
+export type ChartRestApiPostSchema = z.infer<typeof ChartRestApiPostSchema>
+
+export const ChartRestApiPutSchema = z.object({
+  cache_timeout: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'Duration (in seconds) of the caching timeout for this chart. Note this defaults to the datasource/table timeout if undefined.',
+    })
+    .exactOptional(),
+  dashboards: z
+    .array(z.int32().meta({ description: 'A list of dashboards to include this new chart to.' }))
+    .exactOptional(),
+  datasource_id: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'The id of the dataset/datasource this new chart will use. A complete datasource identification needs `datasouce_id` and `datasource_type`.',
+    })
+    .exactOptional(),
+  datasource_type: z
+    .enum(['druid', 'table', 'view'])
+    .nullable()
+    .meta({ description: 'The type of dataset/datasource identified on `datasource_id`.' })
+    .exactOptional(),
+  description: z
+    .string()
+    .nullable()
+    .meta({ description: 'A description of the chart propose.' })
+    .exactOptional(),
+  owners: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this chart. If left empty you will be one of the owners of the chart.',
+        }),
+    )
+    .exactOptional(),
+  params: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'Parameters are generated dynamically when clicking the save or overwrite button in the explore view. This JSON object for power users who may want to alter specific parameters.',
+    })
+    .exactOptional(),
+  query_context: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'The query context represents the queries that need to run in order to generate the data the visualization, and in what format the data should be returned.',
+    })
+    .exactOptional(),
+  slice_name: z
+    .string()
+    .min(0)
+    .max(250)
+    .nullable()
+    .meta({ description: 'The name of the chart.' })
+    .exactOptional(),
+  viz_type: z
+    .string()
+    .min(0)
+    .max(250)
+    .nullable()
+    .meta({
+      description: 'The type of chart visualization used.',
+      examples: [['bar', 'line_multi', 'area', 'table']],
+    })
+    .exactOptional(),
+})
+
+export type ChartRestApiPutSchema = z.infer<typeof ChartRestApiPutSchema>
+
+export const Meta13Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta13Schema = z.infer<typeof Meta13Schema>
+
+export const CssTemplateRestApiGetSchema = z.object({
+  created_by: Meta13Schema.exactOptional(),
+  css: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  template_name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type CssTemplateRestApiGetSchema = z.infer<typeof CssTemplateRestApiGetSchema>
+
+export const Meta12Schema = z.object({
+  active: z.boolean().nullable().exactOptional(),
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  email: z.string().max(64),
+  fail_login_count: z.int32().nullable().exactOptional(),
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_login: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  last_name: z.string().max(64),
+  login_count: z.int32().nullable().exactOptional(),
+  password: z.string().max(256).nullable().exactOptional(),
+  username: z.string().max(64),
+})
+
+export type Meta12Schema = z.infer<typeof Meta12Schema>
+
+export const Meta11Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta11Schema = z.infer<typeof Meta11Schema>
+
+export const CssTemplateRestApiGetListSchema = z.object({
+  changed_by: Meta12Schema.exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta11Schema.exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  css: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  template_name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type CssTemplateRestApiGetListSchema = z.infer<typeof CssTemplateRestApiGetListSchema>
+
+export const CssTemplateRestApiPostSchema = z.object({
+  css: z.string().nullable().exactOptional(),
+  template_name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type CssTemplateRestApiPostSchema = z.infer<typeof CssTemplateRestApiPostSchema>
+
+export const CssTemplateRestApiPutSchema = z.object({
+  css: z.string().nullable().exactOptional(),
+  template_name: z.string().max(250).nullable().exactOptional(),
+})
+
+export type CssTemplateRestApiPutSchema = z.infer<typeof CssTemplateRestApiPutSchema>
+
+export const DatabaseSchema = z.object({
+  allow_multi_schema_metadata_fetch: z.boolean().exactOptional(),
+  allows_cost_estimate: z.boolean().exactOptional(),
+  allows_subquery: z.boolean().exactOptional(),
+  allows_virtual_table_explore: z.boolean().exactOptional(),
+  backend: z.string().exactOptional(),
+  explore_database_id: z.int32().exactOptional(),
+  id: z.int32().exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type DatabaseSchema = z.infer<typeof DatabaseSchema>
+
+export const DashboardDatasetSchemaSchema = z.object({
+  cache_timeout: z.int32().exactOptional(),
+  column_formats: z.object({}).exactOptional(),
+  column_types: z.array(z.int32()).exactOptional(),
+  columns: z.array(z.object({})).exactOptional(),
+  database: DatabaseSchema.exactOptional(),
+  datasource_name: z.string().exactOptional(),
+  default_endpoint: z.string().exactOptional(),
+  edit_url: z.string().exactOptional(),
+  fetch_values_predicate: z.string().exactOptional(),
+  filter_select: z.boolean().exactOptional(),
+  filter_select_enabled: z.boolean().exactOptional(),
+  granularity_sqla: z.array(z.array(z.string())).exactOptional(),
+  health_check_message: z.string().exactOptional(),
+  id: z.int32().exactOptional(),
+  is_sqllab_view: z.boolean().exactOptional(),
+  main_dttm_col: z.string().exactOptional(),
+  metrics: z.array(z.object({})).exactOptional(),
+  name: z.string().exactOptional(),
+  offset: z.int32().exactOptional(),
+  order_by_choices: z.array(z.array(z.string())).exactOptional(),
+  owners: z.array(z.int32()).exactOptional(),
+  params: z.string().exactOptional(),
+  perm: z.string().exactOptional(),
+  schema: z.string().exactOptional(),
+  select_star: z.string().exactOptional(),
+  sql: z.string().exactOptional(),
+  table_name: z.string().exactOptional(),
+  template_params: z.string().exactOptional(),
+  time_grain_sqla: z.array(z.array(z.string())).exactOptional(),
+  type: z.string().exactOptional(),
+  uid: z.string().exactOptional(),
+  verbose_map: z.record(z.string(), z.string()).exactOptional(),
+})
+
+export type DashboardDatasetSchemaSchema = z.infer<typeof DashboardDatasetSchemaSchema>
+
+export const UserSchema = z.object({
+  first_name: z.string().exactOptional(),
+  id: z.int32().exactOptional(),
+  last_name: z.string().exactOptional(),
+  username: z.string().exactOptional(),
+})
+
+export type UserSchema = z.infer<typeof UserSchema>
+
+export const RolesSchema = z.object({
+  id: z.int32().exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type RolesSchema = z.infer<typeof RolesSchema>
+
+export const DashboardGetResponseSchemaSchema = z.object({
+  changed_by: UserSchema.exactOptional(),
+  changed_by_name: z.string().exactOptional(),
+  changed_by_url: z.string().exactOptional(),
+  changed_on: z.iso.datetime({ offset: true }).exactOptional(),
+  changed_on_delta_humanized: z.string().exactOptional(),
+  charts: z
+    .array(
+      z
+        .string()
+        .meta({
+          description: "The names of the dashboard's charts. Names are used for legacy reasons.",
+        }),
+    )
+    .exactOptional(),
+  css: z.string().meta({ description: 'Override CSS for the dashboard.' }).exactOptional(),
+  dashboard_title: z.string().meta({ description: 'A title for the dashboard.' }).exactOptional(),
+  id: z.int32().exactOptional(),
+  json_metadata: z
+    .string()
+    .meta({
+      description:
+        'This JSON object is generated dynamically when clicking the save or overwrite button in the dashboard view. It is exposed here for reference and for power users who may want to alter  specific parameters.',
+    })
+    .exactOptional(),
+  owners: z.array(UserSchema).exactOptional(),
+  position_json: z
+    .string()
+    .meta({
+      description:
+        'This json object describes the positioning of the widgets in the dashboard. It is dynamically generated when adjusting the widgets size and positions by using drag & drop in the dashboard view',
+    })
+    .exactOptional(),
+  published: z.boolean().exactOptional(),
+  roles: z.array(RolesSchema).exactOptional(),
+  slug: z.string().exactOptional(),
+  table_names: z.string().exactOptional(),
+  thumbnail_url: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type DashboardGetResponseSchemaSchema = z.infer<typeof DashboardGetResponseSchemaSchema>
+
+export const DashboardRestApiGetSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DashboardRestApiGetSchema = z.infer<typeof DashboardRestApiGetSchema>
+
+export const Meta15Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta15Schema = z.infer<typeof Meta15Schema>
+
+export const Meta14Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta14Schema = z.infer<typeof Meta14Schema>
+
+export const Meta17Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta17Schema = z.infer<typeof Meta17Schema>
+
+export const Meta16Schema = z.object({ id: z.int32().exactOptional(), name: z.string().max(64) })
+
+export type Meta16Schema = z.infer<typeof Meta16Schema>
+
+export const DashboardRestApiGetListSchema = z.object({
+  changed_by: Meta15Schema.exactOptional(),
+  changed_by_name: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_by_url: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_utc: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta14Schema.exactOptional(),
+  css: z.string().nullable().exactOptional(),
+  dashboard_title: z.string().max(500).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  json_metadata: z.string().nullable().exactOptional(),
+  owners: Meta17Schema.exactOptional(),
+  position_json: z.string().nullable().exactOptional(),
+  published: z.boolean().nullable().exactOptional(),
+  roles: Meta16Schema.exactOptional(),
+  slug: z.string().max(255).nullable().exactOptional(),
+  status: z.any().meta({ readOnly: true }).exactOptional(),
+  thumbnail_url: z.any().meta({ readOnly: true }).exactOptional(),
+  url: z.any().meta({ readOnly: true }).exactOptional(),
+})
+
+export type DashboardRestApiGetListSchema = z.infer<typeof DashboardRestApiGetListSchema>
+
+export const DashboardRestApiPostSchema = z.object({
+  css: z.string().exactOptional(),
+  dashboard_title: z
+    .string()
+    .min(0)
+    .max(500)
+    .nullable()
+    .meta({ description: 'A title for the dashboard.' })
+    .exactOptional(),
+  json_metadata: z
+    .string()
+    .meta({
+      description:
+        'This JSON object is generated dynamically when clicking the save or overwrite button in the dashboard view. It is exposed here for reference and for power users who may want to alter  specific parameters.',
+    })
+    .exactOptional(),
+  owners: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this dashboard. If left empty you will be one of the owners of the dashboard.',
+        }),
+    )
+    .exactOptional(),
+  position_json: z
+    .string()
+    .meta({
+      description:
+        'This json object describes the positioning of the widgets in the dashboard. It is dynamically generated when adjusting the widgets size and positions by using drag & drop in the dashboard view',
+    })
+    .exactOptional(),
+  published: z
+    .boolean()
+    .meta({
+      description:
+        'Determines whether or not this dashboard is visible in the list of all dashboards.',
+    })
+    .exactOptional(),
+  roles: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Roles is a list which defines access to the dashboard. These roles are always applied in addition to restrictions on dataset level access. If no roles defined then the dashboard is available to all roles.',
+        }),
+    )
+    .exactOptional(),
+  slug: z
+    .string()
+    .min(1)
+    .max(255)
+    .nullable()
+    .meta({ description: 'Unique identifying part for the web address of the dashboard.' })
+    .exactOptional(),
+})
+
+export type DashboardRestApiPostSchema = z.infer<typeof DashboardRestApiPostSchema>
+
+export const DashboardRestApiPutSchema = z.object({
+  css: z
+    .string()
+    .nullable()
+    .meta({ description: 'Override CSS for the dashboard.' })
+    .exactOptional(),
+  dashboard_title: z
+    .string()
+    .min(0)
+    .max(500)
+    .nullable()
+    .meta({ description: 'A title for the dashboard.' })
+    .exactOptional(),
+  json_metadata: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'This JSON object is generated dynamically when clicking the save or overwrite button in the dashboard view. It is exposed here for reference and for power users who may want to alter  specific parameters.',
+    })
+    .exactOptional(),
+  owners: z
+    .array(
+      z
+        .int32()
+        .nullable()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this dashboard. If left empty you will be one of the owners of the dashboard.',
+        }),
+    )
+    .exactOptional(),
+  position_json: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'This json object describes the positioning of the widgets in the dashboard. It is dynamically generated when adjusting the widgets size and positions by using drag & drop in the dashboard view',
+    })
+    .exactOptional(),
+  published: z
+    .boolean()
+    .nullable()
+    .meta({
+      description:
+        'Determines whether or not this dashboard is visible in the list of all dashboards.',
+    })
+    .exactOptional(),
+  roles: z
+    .array(
+      z
+        .int32()
+        .nullable()
+        .meta({
+          description:
+            'Roles is a list which defines access to the dashboard. These roles are always applied in addition to restrictions on dataset level access. If no roles defined then the dashboard is available to all roles.',
+        }),
+    )
+    .exactOptional(),
+  slug: z
+    .string()
+    .min(0)
+    .max(255)
+    .nullable()
+    .meta({ description: 'Unique identifying part for the web address of the dashboard.' })
+    .exactOptional(),
+})
+
+export type DashboardRestApiPutSchema = z.infer<typeof DashboardRestApiPutSchema>
+
+export const DatabaseFunctionNamesResponseSchema = z.object({
+  function_names: z.array(z.string()).exactOptional(),
+})
+
+export type DatabaseFunctionNamesResponseSchema = z.infer<
+  typeof DatabaseFunctionNamesResponseSchema
+>
+
+export const DatabaseRelatedChartSchema = z.object({
+  id: z.int32().exactOptional(),
+  slice_name: z.string().exactOptional(),
+  viz_type: z.string().exactOptional(),
+})
+
+export type DatabaseRelatedChartSchema = z.infer<typeof DatabaseRelatedChartSchema>
+
+export const DatabaseRelatedChartsSchema = z.object({
+  count: z.int32().meta({ description: 'Chart count' }).exactOptional(),
+  result: z
+    .array(DatabaseRelatedChartSchema)
+    .meta({ description: 'A list of dashboards' })
+    .exactOptional(),
+})
+
+export type DatabaseRelatedChartsSchema = z.infer<typeof DatabaseRelatedChartsSchema>
+
+export const DatabaseRelatedDashboardSchema = z.object({
+  id: z.int32().exactOptional(),
+  json_metadata: z.object({}).exactOptional(),
+  slug: z.string().exactOptional(),
+  title: z.string().exactOptional(),
+})
+
+export type DatabaseRelatedDashboardSchema = z.infer<typeof DatabaseRelatedDashboardSchema>
+
+export const DatabaseRelatedDashboardsSchema = z.object({
+  count: z.int32().meta({ description: 'Dashboard count' }).exactOptional(),
+  result: z
+    .array(DatabaseRelatedDashboardSchema)
+    .meta({ description: 'A list of dashboards' })
+    .exactOptional(),
+})
+
+export type DatabaseRelatedDashboardsSchema = z.infer<typeof DatabaseRelatedDashboardsSchema>
+
+export const DatabaseRelatedObjectsResponseSchema = z.object({
+  charts: DatabaseRelatedChartsSchema.exactOptional(),
+  dashboards: DatabaseRelatedDashboardsSchema.exactOptional(),
+})
+
+export type DatabaseRelatedObjectsResponseSchema = z.infer<
+  typeof DatabaseRelatedObjectsResponseSchema
+>
+
+export const DatabaseRestApiGetSchema = z.object({
+  allow_csv_upload: z.boolean().nullable().exactOptional(),
+  allow_ctas: z.boolean().nullable().exactOptional(),
+  allow_cvas: z.boolean().nullable().exactOptional(),
+  allow_dml: z.boolean().nullable().exactOptional(),
+  allow_multi_schema_metadata_fetch: z.boolean().nullable().exactOptional(),
+  allow_run_async: z.boolean().nullable().exactOptional(),
+  backend: z.any().meta({ readOnly: true }).exactOptional(),
+  cache_timeout: z.int32().nullable().exactOptional(),
+  configuration_method: z.string().max(255).nullable().exactOptional(),
+  database_name: z.string().max(250),
+  encrypted_extra: z.string().nullable().exactOptional(),
+  expose_in_sqllab: z.boolean().nullable().exactOptional(),
+  extra: z.string().nullable().exactOptional(),
+  force_ctas_schema: z.string().max(250).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  impersonate_user: z.boolean().nullable().exactOptional(),
+  parameters: z.any().meta({ readOnly: true }).exactOptional(),
+  server_cert: z.string().nullable().exactOptional(),
+  sqlalchemy_uri: z.string().max(1024),
+})
+
+export type DatabaseRestApiGetSchema = z.infer<typeof DatabaseRestApiGetSchema>
+
+export const Meta18Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta18Schema = z.infer<typeof Meta18Schema>
+
+export const DatabaseRestApiGetListSchema = z.object({
+  allow_csv_upload: z.boolean().nullable().exactOptional(),
+  allow_ctas: z.boolean().nullable().exactOptional(),
+  allow_cvas: z.boolean().nullable().exactOptional(),
+  allow_dml: z.boolean().nullable().exactOptional(),
+  allow_multi_schema_metadata_fetch: z.boolean().nullable().exactOptional(),
+  allow_run_async: z.boolean().nullable().exactOptional(),
+  allows_cost_estimate: z.any().meta({ readOnly: true }).exactOptional(),
+  allows_subquery: z.any().meta({ readOnly: true }).exactOptional(),
+  allows_virtual_table_explore: z.any().meta({ readOnly: true }).exactOptional(),
+  backend: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta18Schema.exactOptional(),
+  database_name: z.string().max(250),
+  explore_database_id: z.any().meta({ readOnly: true }).exactOptional(),
+  expose_in_sqllab: z.boolean().nullable().exactOptional(),
+  extra: z.string().nullable().exactOptional(),
+  force_ctas_schema: z.string().max(250).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+})
+
+export type DatabaseRestApiGetListSchema = z.infer<typeof DatabaseRestApiGetListSchema>
+
+export const DatabaseRestApiPostSchema = z.object({
+  allow_csv_upload: z
+    .boolean()
+    .meta({
+      description:
+        'Allow to upload CSV file data into this databaseIf selected, please set the schemas allowed for csv upload in Extra.',
+    })
+    .exactOptional(),
+  allow_ctas: z
+    .boolean()
+    .meta({ description: 'Allow CREATE TABLE AS option in SQL Lab' })
+    .exactOptional(),
+  allow_cvas: z
+    .boolean()
+    .meta({ description: 'Allow CREATE VIEW AS option in SQL Lab' })
+    .exactOptional(),
+  allow_dml: z
+    .boolean()
+    .meta({
+      description:
+        'Allow users to run non-SELECT statements (UPDATE, DELETE, CREATE, ...) in SQL Lab',
+    })
+    .exactOptional(),
+  allow_multi_schema_metadata_fetch: z
+    .boolean()
+    .meta({
+      description:
+        'Allow SQL Lab to fetch a list of all tables and all views across all database schemas. For large data warehouse with thousands of tables, this can be expensive and put strain on the system.',
+    })
+    .exactOptional(),
+  allow_run_async: z
+    .boolean()
+    .meta({
+      description:
+        'Operate the database in asynchronous mode, meaning  that the queries are executed on remote workers as opposed to on the web server itself. This assumes that you have a Celery worker setup as well as a results backend. Refer to the installation docs for more information.',
+    })
+    .exactOptional(),
+  cache_timeout: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'Duration (in seconds) of the caching timeout for charts of this database. A timeout of 0 indicates that the cache never expires. Note this defaults to the global timeout if undefined.',
+    })
+    .exactOptional(),
+  configuration_method: z
+    .any()
+    .default('sqlalchemy_form')
+    .meta({
+      description:
+        'Configuration_method is used on the frontend to inform the backend whether to explode parameters or to provide only a sqlalchemy_uri.',
+    })
+    .exactOptional(),
+  database_name: z
+    .string()
+    .min(1)
+    .max(250)
+    .meta({ description: 'A database name to identify this connection.' }),
+  encrypted_extra: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>JSON string containing additional connection configuration.<br>This is used to provide connection information for systems like Hive, Presto, and BigQuery, which do not conform to the username:password syntax normally used by SQLAlchemy.</p>',
+    })
+    .exactOptional(),
+  engine: z.string().nullable().meta({ description: 'SQLAlchemy engine to use' }).exactOptional(),
+  expose_in_sqllab: z
+    .boolean()
+    .meta({ description: 'Expose this database to SQLLab' })
+    .exactOptional(),
+  extra: z
+    .string()
+    .meta({
+      description:
+        '<p>JSON string containing extra configuration elements.<br>1. The <code>engine_params</code> object gets unpacked into the <a href="https://docs.sqlalchemy.org/en/latest/core/engines.html#sqlalchemy.create_engine">sqlalchemy.create_engine</a> call, while the <code>metadata_params</code> gets unpacked into the <a href="https://docs.sqlalchemy.org/en/rel_1_0/core/metadata.html#sqlalchemy.schema.MetaData">sqlalchemy.MetaData</a> call.<br>2. The <code>metadata_cache_timeout</code> is a cache timeout setting in seconds for metadata fetch of this database. Specify it as <strong>"metadata_cache_timeout": {"schema_cache_timeout": 600, "table_cache_timeout": 600}</strong>. If unset, cache will not be enabled for the functionality. A timeout of 0 indicates that the cache never expires.<br>3. The <code>schemas_allowed_for_csv_upload</code> is a comma separated list of schemas that CSVs are allowed to upload to. Specify it as <strong>"schemas_allowed_for_csv_upload": ["public", "csv_upload"]</strong>. If database flavor does not support schema or any schema is allowed to be accessed, just leave the list empty<br>4. the <code>version</code> field is a string specifying the this db\'s version. This should be used with Presto DBs so that the syntax is correct<br>5. The <code>allows_virtual_table_explore</code> field is a boolean specifying whether or not the Explore button in SQL Lab results is shown.</p>',
+    })
+    .exactOptional(),
+  force_ctas_schema: z
+    .string()
+    .min(0)
+    .max(250)
+    .nullable()
+    .meta({
+      description:
+        'When allowing CREATE TABLE AS option in SQL Lab, this option forces the table to be created in this schema',
+    })
+    .exactOptional(),
+  impersonate_user: z
+    .boolean()
+    .meta({
+      description:
+        'If Presto, all the queries in SQL Lab are going to be executed as the currently logged on user who must have permission to run them.<br/>If Hive and hive.server2.enable.doAs is enabled, will run the queries as service account, but impersonate the currently logged on user via hive.server2.proxy.user property.',
+    })
+    .exactOptional(),
+  parameters: z
+    .record(z.string(), z.any())
+    .meta({ description: 'DB-specific parameters for configuration' })
+    .exactOptional(),
+  server_cert: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>Optional CA_BUNDLE contents to validate HTTPS requests. Only available on certain database engines.</p>',
+    })
+    .exactOptional(),
+  sqlalchemy_uri: z
+    .string()
+    .min(1)
+    .max(1024)
+    .meta({
+      description:
+        '<p>Refer to the <a href="https://docs.sqlalchemy.org/en/rel_1_2/core/engines.html#database-urls">SqlAlchemy docs</a> for more information on how to structure your URI.</p>',
+    })
+    .exactOptional(),
+})
+
+export type DatabaseRestApiPostSchema = z.infer<typeof DatabaseRestApiPostSchema>
+
+export const DatabaseRestApiPutSchema = z.object({
+  allow_csv_upload: z
+    .boolean()
+    .meta({
+      description:
+        'Allow to upload CSV file data into this databaseIf selected, please set the schemas allowed for csv upload in Extra.',
+    })
+    .exactOptional(),
+  allow_ctas: z
+    .boolean()
+    .meta({ description: 'Allow CREATE TABLE AS option in SQL Lab' })
+    .exactOptional(),
+  allow_cvas: z
+    .boolean()
+    .meta({ description: 'Allow CREATE VIEW AS option in SQL Lab' })
+    .exactOptional(),
+  allow_dml: z
+    .boolean()
+    .meta({
+      description:
+        'Allow users to run non-SELECT statements (UPDATE, DELETE, CREATE, ...) in SQL Lab',
+    })
+    .exactOptional(),
+  allow_multi_schema_metadata_fetch: z
+    .boolean()
+    .meta({
+      description:
+        'Allow SQL Lab to fetch a list of all tables and all views across all database schemas. For large data warehouse with thousands of tables, this can be expensive and put strain on the system.',
+    })
+    .exactOptional(),
+  allow_run_async: z
+    .boolean()
+    .meta({
+      description:
+        'Operate the database in asynchronous mode, meaning  that the queries are executed on remote workers as opposed to on the web server itself. This assumes that you have a Celery worker setup as well as a results backend. Refer to the installation docs for more information.',
+    })
+    .exactOptional(),
+  cache_timeout: z
+    .int32()
+    .nullable()
+    .meta({
+      description:
+        'Duration (in seconds) of the caching timeout for charts of this database. A timeout of 0 indicates that the cache never expires. Note this defaults to the global timeout if undefined.',
+    })
+    .exactOptional(),
+  configuration_method: z
+    .any()
+    .default('sqlalchemy_form')
+    .meta({
+      description:
+        'Configuration_method is used on the frontend to inform the backend whether to explode parameters or to provide only a sqlalchemy_uri.',
+    })
+    .exactOptional(),
+  database_name: z
+    .string()
+    .min(1)
+    .max(250)
+    .nullable()
+    .meta({ description: 'A database name to identify this connection.' })
+    .exactOptional(),
+  encrypted_extra: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>JSON string containing additional connection configuration.<br>This is used to provide connection information for systems like Hive, Presto, and BigQuery, which do not conform to the username:password syntax normally used by SQLAlchemy.</p>',
+    })
+    .exactOptional(),
+  engine: z.string().nullable().meta({ description: 'SQLAlchemy engine to use' }).exactOptional(),
+  expose_in_sqllab: z
+    .boolean()
+    .meta({ description: 'Expose this database to SQLLab' })
+    .exactOptional(),
+  extra: z
+    .string()
+    .meta({
+      description:
+        '<p>JSON string containing extra configuration elements.<br>1. The <code>engine_params</code> object gets unpacked into the <a href="https://docs.sqlalchemy.org/en/latest/core/engines.html#sqlalchemy.create_engine">sqlalchemy.create_engine</a> call, while the <code>metadata_params</code> gets unpacked into the <a href="https://docs.sqlalchemy.org/en/rel_1_0/core/metadata.html#sqlalchemy.schema.MetaData">sqlalchemy.MetaData</a> call.<br>2. The <code>metadata_cache_timeout</code> is a cache timeout setting in seconds for metadata fetch of this database. Specify it as <strong>"metadata_cache_timeout": {"schema_cache_timeout": 600, "table_cache_timeout": 600}</strong>. If unset, cache will not be enabled for the functionality. A timeout of 0 indicates that the cache never expires.<br>3. The <code>schemas_allowed_for_csv_upload</code> is a comma separated list of schemas that CSVs are allowed to upload to. Specify it as <strong>"schemas_allowed_for_csv_upload": ["public", "csv_upload"]</strong>. If database flavor does not support schema or any schema is allowed to be accessed, just leave the list empty<br>4. the <code>version</code> field is a string specifying the this db\'s version. This should be used with Presto DBs so that the syntax is correct<br>5. The <code>allows_virtual_table_explore</code> field is a boolean specifying whether or not the Explore button in SQL Lab results is shown.</p>',
+    })
+    .exactOptional(),
+  force_ctas_schema: z
+    .string()
+    .min(0)
+    .max(250)
+    .nullable()
+    .meta({
+      description:
+        'When allowing CREATE TABLE AS option in SQL Lab, this option forces the table to be created in this schema',
+    })
+    .exactOptional(),
+  impersonate_user: z
+    .boolean()
+    .meta({
+      description:
+        'If Presto, all the queries in SQL Lab are going to be executed as the currently logged on user who must have permission to run them.<br/>If Hive and hive.server2.enable.doAs is enabled, will run the queries as service account, but impersonate the currently logged on user via hive.server2.proxy.user property.',
+    })
+    .exactOptional(),
+  parameters: z
+    .record(z.string(), z.any())
+    .meta({ description: 'DB-specific parameters for configuration' })
+    .exactOptional(),
+  server_cert: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>Optional CA_BUNDLE contents to validate HTTPS requests. Only available on certain database engines.</p>',
+    })
+    .exactOptional(),
+  sqlalchemy_uri: z
+    .string()
+    .min(0)
+    .max(1024)
+    .meta({
+      description:
+        '<p>Refer to the <a href="https://docs.sqlalchemy.org/en/rel_1_2/core/engines.html#database-urls">SqlAlchemy docs</a> for more information on how to structure your URI.</p>',
+    })
+    .exactOptional(),
+})
+
+export type DatabaseRestApiPutSchema = z.infer<typeof DatabaseRestApiPutSchema>
+
+export const DatabaseTestConnectionSchemaSchema = z.object({
+  configuration_method: z
+    .any()
+    .default('sqlalchemy_form')
+    .meta({
+      description:
+        'Configuration_method is used on the frontend to inform the backend whether to explode parameters or to provide only a sqlalchemy_uri.',
+    })
+    .exactOptional(),
+  database_name: z
+    .string()
+    .min(1)
+    .max(250)
+    .nullable()
+    .meta({ description: 'A database name to identify this connection.' })
+    .exactOptional(),
+  encrypted_extra: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>JSON string containing additional connection configuration.<br>This is used to provide connection information for systems like Hive, Presto, and BigQuery, which do not conform to the username:password syntax normally used by SQLAlchemy.</p>',
+    })
+    .exactOptional(),
+  engine: z.string().nullable().meta({ description: 'SQLAlchemy engine to use' }).exactOptional(),
+  extra: z
+    .string()
+    .meta({
+      description:
+        '<p>JSON string containing extra configuration elements.<br>1. The <code>engine_params</code> object gets unpacked into the <a href="https://docs.sqlalchemy.org/en/latest/core/engines.html#sqlalchemy.create_engine">sqlalchemy.create_engine</a> call, while the <code>metadata_params</code> gets unpacked into the <a href="https://docs.sqlalchemy.org/en/rel_1_0/core/metadata.html#sqlalchemy.schema.MetaData">sqlalchemy.MetaData</a> call.<br>2. The <code>metadata_cache_timeout</code> is a cache timeout setting in seconds for metadata fetch of this database. Specify it as <strong>"metadata_cache_timeout": {"schema_cache_timeout": 600, "table_cache_timeout": 600}</strong>. If unset, cache will not be enabled for the functionality. A timeout of 0 indicates that the cache never expires.<br>3. The <code>schemas_allowed_for_csv_upload</code> is a comma separated list of schemas that CSVs are allowed to upload to. Specify it as <strong>"schemas_allowed_for_csv_upload": ["public", "csv_upload"]</strong>. If database flavor does not support schema or any schema is allowed to be accessed, just leave the list empty<br>4. the <code>version</code> field is a string specifying the this db\'s version. This should be used with Presto DBs so that the syntax is correct<br>5. The <code>allows_virtual_table_explore</code> field is a boolean specifying whether or not the Explore button in SQL Lab results is shown.</p>',
+    })
+    .exactOptional(),
+  impersonate_user: z
+    .boolean()
+    .meta({
+      description:
+        'If Presto, all the queries in SQL Lab are going to be executed as the currently logged on user who must have permission to run them.<br/>If Hive and hive.server2.enable.doAs is enabled, will run the queries as service account, but impersonate the currently logged on user via hive.server2.proxy.user property.',
+    })
+    .exactOptional(),
+  parameters: z
+    .record(z.string(), z.any())
+    .meta({ description: 'DB-specific parameters for configuration' })
+    .exactOptional(),
+  server_cert: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>Optional CA_BUNDLE contents to validate HTTPS requests. Only available on certain database engines.</p>',
+    })
+    .exactOptional(),
+  sqlalchemy_uri: z
+    .string()
+    .min(1)
+    .max(1024)
+    .meta({
+      description:
+        '<p>Refer to the <a href="https://docs.sqlalchemy.org/en/rel_1_2/core/engines.html#database-urls">SqlAlchemy docs</a> for more information on how to structure your URI.</p>',
+    })
+    .exactOptional(),
+})
+
+export type DatabaseTestConnectionSchemaSchema = z.infer<typeof DatabaseTestConnectionSchemaSchema>
+
+export const DatabaseValidateParametersSchemaSchema = z.object({
+  configuration_method: z
+    .any()
+    .meta({
+      description:
+        'Configuration_method is used on the frontend to inform the backend whether to explode parameters or to provide only a sqlalchemy_uri.',
+    }),
+  database_name: z
+    .string()
+    .min(1)
+    .max(250)
+    .nullable()
+    .meta({ description: 'A database name to identify this connection.' })
+    .exactOptional(),
+  encrypted_extra: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>JSON string containing additional connection configuration.<br>This is used to provide connection information for systems like Hive, Presto, and BigQuery, which do not conform to the username:password syntax normally used by SQLAlchemy.</p>',
+    })
+    .exactOptional(),
+  engine: z.string().meta({ description: 'SQLAlchemy engine to use' }),
+  extra: z
+    .string()
+    .meta({
+      description:
+        '<p>JSON string containing extra configuration elements.<br>1. The <code>engine_params</code> object gets unpacked into the <a href="https://docs.sqlalchemy.org/en/latest/core/engines.html#sqlalchemy.create_engine">sqlalchemy.create_engine</a> call, while the <code>metadata_params</code> gets unpacked into the <a href="https://docs.sqlalchemy.org/en/rel_1_0/core/metadata.html#sqlalchemy.schema.MetaData">sqlalchemy.MetaData</a> call.<br>2. The <code>metadata_cache_timeout</code> is a cache timeout setting in seconds for metadata fetch of this database. Specify it as <strong>"metadata_cache_timeout": {"schema_cache_timeout": 600, "table_cache_timeout": 600}</strong>. If unset, cache will not be enabled for the functionality. A timeout of 0 indicates that the cache never expires.<br>3. The <code>schemas_allowed_for_csv_upload</code> is a comma separated list of schemas that CSVs are allowed to upload to. Specify it as <strong>"schemas_allowed_for_csv_upload": ["public", "csv_upload"]</strong>. If database flavor does not support schema or any schema is allowed to be accessed, just leave the list empty<br>4. the <code>version</code> field is a string specifying the this db\'s version. This should be used with Presto DBs so that the syntax is correct<br>5. The <code>allows_virtual_table_explore</code> field is a boolean specifying whether or not the Explore button in SQL Lab results is shown.</p>',
+    })
+    .exactOptional(),
+  impersonate_user: z
+    .boolean()
+    .meta({
+      description:
+        'If Presto, all the queries in SQL Lab are going to be executed as the currently logged on user who must have permission to run them.<br/>If Hive and hive.server2.enable.doAs is enabled, will run the queries as service account, but impersonate the currently logged on user via hive.server2.proxy.user property.',
+    })
+    .exactOptional(),
+  parameters: z
+    .record(z.string(), z.any().nullable())
+    .meta({ description: 'DB-specific parameters for configuration' })
+    .exactOptional(),
+  server_cert: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        '<p>Optional CA_BUNDLE contents to validate HTTPS requests. Only available on certain database engines.</p>',
+    })
+    .exactOptional(),
+})
+
+export type DatabaseValidateParametersSchemaSchema = z.infer<
+  typeof DatabaseValidateParametersSchemaSchema
+>
+
+export const DatasetColumnsPutSchema = z.object({
+  column_name: z.string().min(1).max(255),
+  description: z.string().nullable().exactOptional(),
+  expression: z.string().nullable().exactOptional(),
+  filterable: z.boolean().exactOptional(),
+  groupby: z.boolean().exactOptional(),
+  id: z.int32().exactOptional(),
+  is_active: z.boolean().exactOptional(),
+  is_dttm: z.boolean().exactOptional(),
+  python_date_format: z.string().min(1).max(255).nullable().exactOptional(),
+  type: z.string().min(1).max(32).exactOptional(),
+  uuid: z.string().nullable().exactOptional(),
+  verbose_name: z.string().nullable().exactOptional(),
+})
+
+export type DatasetColumnsPutSchema = z.infer<typeof DatasetColumnsPutSchema>
+
+export const DatasetColumnsRestApiGetSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetColumnsRestApiGetSchema = z.infer<typeof DatasetColumnsRestApiGetSchema>
+
+export const DatasetColumnsRestApiGetListSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetColumnsRestApiGetListSchema = z.infer<typeof DatasetColumnsRestApiGetListSchema>
+
+export const DatasetColumnsRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetColumnsRestApiPostSchema = z.infer<typeof DatasetColumnsRestApiPostSchema>
+
+export const DatasetColumnsRestApiPutSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetColumnsRestApiPutSchema = z.infer<typeof DatasetColumnsRestApiPutSchema>
+
+export const DatasetMetricRestApiGetSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetMetricRestApiGetSchema = z.infer<typeof DatasetMetricRestApiGetSchema>
+
+export const DatasetMetricRestApiGetListSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetMetricRestApiGetListSchema = z.infer<typeof DatasetMetricRestApiGetListSchema>
+
+export const DatasetMetricRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetMetricRestApiPostSchema = z.infer<typeof DatasetMetricRestApiPostSchema>
+
+export const DatasetMetricRestApiPutSchema = z.object({ id: z.int32().exactOptional() })
+
+export type DatasetMetricRestApiPutSchema = z.infer<typeof DatasetMetricRestApiPutSchema>
+
+export const DatasetMetricsPutSchema = z.object({
+  d3format: z.string().min(1).max(128).nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  expression: z.string(),
+  id: z.int32().exactOptional(),
+  metric_name: z.string().min(1).max(255),
+  metric_type: z.string().min(1).max(32).nullable().exactOptional(),
+  warning_text: z.string().nullable().exactOptional(),
+})
+
+export type DatasetMetricsPutSchema = z.infer<typeof DatasetMetricsPutSchema>
+
+export const DatasetRelatedChartSchema = z.object({
+  id: z.int32().exactOptional(),
+  slice_name: z.string().exactOptional(),
+  viz_type: z.string().exactOptional(),
+})
+
+export type DatasetRelatedChartSchema = z.infer<typeof DatasetRelatedChartSchema>
+
+export const DatasetRelatedChartsSchema = z.object({
+  count: z.int32().meta({ description: 'Chart count' }).exactOptional(),
+  result: z
+    .array(DatasetRelatedChartSchema)
+    .meta({ description: 'A list of dashboards' })
+    .exactOptional(),
+})
+
+export type DatasetRelatedChartsSchema = z.infer<typeof DatasetRelatedChartsSchema>
+
+export const DatasetRelatedDashboardSchema = z.object({
+  id: z.int32().exactOptional(),
+  json_metadata: z.object({}).exactOptional(),
+  slug: z.string().exactOptional(),
+  title: z.string().exactOptional(),
+})
+
+export type DatasetRelatedDashboardSchema = z.infer<typeof DatasetRelatedDashboardSchema>
+
+export const DatasetRelatedDashboardsSchema = z.object({
+  count: z.int32().meta({ description: 'Dashboard count' }).exactOptional(),
+  result: z
+    .array(DatasetRelatedDashboardSchema)
+    .meta({ description: 'A list of dashboards' })
+    .exactOptional(),
+})
+
+export type DatasetRelatedDashboardsSchema = z.infer<typeof DatasetRelatedDashboardsSchema>
+
+export const DatasetRelatedObjectsResponseSchema = z.object({
+  charts: DatasetRelatedChartsSchema.exactOptional(),
+  dashboards: DatasetRelatedDashboardsSchema.exactOptional(),
+})
+
+export type DatasetRelatedObjectsResponseSchema = z.infer<
+  typeof DatasetRelatedObjectsResponseSchema
+>
+
+export const Meta22Schema = z.object({
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  column_name: z.string().max(255),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  expression: z.string().nullable().exactOptional(),
+  filterable: z.boolean().nullable().exactOptional(),
+  groupby: z.boolean().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  is_active: z.boolean().nullable().exactOptional(),
+  is_dttm: z.boolean().nullable().exactOptional(),
+  python_date_format: z.string().max(255).nullable().exactOptional(),
+  type: z.string().max(32).nullable().exactOptional(),
+  type_generic: z.any().meta({ readOnly: true }).exactOptional(),
+  uuid: z.uuid().nullable().exactOptional(),
+  verbose_name: z.string().max(1024).nullable().exactOptional(),
+})
+
+export type Meta22Schema = z.infer<typeof Meta22Schema>
+
+export const Meta23Schema = z.object({
+  database_name: z.string().max(250),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta23Schema = z.infer<typeof Meta23Schema>
+
+export const Meta25Schema = z.object({
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  d3format: z.string().max(128).nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  expression: z.string(),
+  extra: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  metric_name: z.string().max(255),
+  metric_type: z.string().max(32).nullable().exactOptional(),
+  uuid: z.uuid().nullable().exactOptional(),
+  verbose_name: z.string().max(1024).nullable().exactOptional(),
+  warning_text: z.string().nullable().exactOptional(),
+})
+
+export type Meta25Schema = z.infer<typeof Meta25Schema>
+
+export const Meta24Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta24Schema = z.infer<typeof Meta24Schema>
+
+export const DatasetRestApiGetSchema = z.object({
+  cache_timeout: z.int32().nullable().exactOptional(),
+  columns: Meta22Schema,
+  database: Meta23Schema,
+  datasource_type: z.any().meta({ readOnly: true }).exactOptional(),
+  default_endpoint: z.string().nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  extra: z.string().nullable().exactOptional(),
+  fetch_values_predicate: z.string().max(1000).nullable().exactOptional(),
+  filter_select_enabled: z.boolean().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  is_sqllab_view: z.boolean().nullable().exactOptional(),
+  main_dttm_col: z.string().max(250).nullable().exactOptional(),
+  metrics: Meta25Schema,
+  offset: z.int32().nullable().exactOptional(),
+  owners: Meta24Schema.exactOptional(),
+  schema: z.string().max(255).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  table_name: z.string().max(250),
+  template_params: z.string().nullable().exactOptional(),
+  url: z.any().meta({ readOnly: true }).exactOptional(),
+})
+
+export type DatasetRestApiGetSchema = z.infer<typeof DatasetRestApiGetSchema>
+
+export const Meta19Schema = z.object({
+  first_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta19Schema = z.infer<typeof Meta19Schema>
+
+export const Meta21Schema = z.object({
+  database_name: z.string().max(250),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta21Schema = z.infer<typeof Meta21Schema>
+
+export const Meta20Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta20Schema = z.infer<typeof Meta20Schema>
+
+export const DatasetRestApiGetListSchema = z.object({
+  changed_by: Meta19Schema.exactOptional(),
+  changed_by_name: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_by_url: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  changed_on_utc: z.any().meta({ readOnly: true }).exactOptional(),
+  database: Meta21Schema,
+  default_endpoint: z.string().nullable().exactOptional(),
+  explore_url: z.any().meta({ readOnly: true }).exactOptional(),
+  extra: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  kind: z.any().meta({ readOnly: true }).exactOptional(),
+  owners: Meta20Schema.exactOptional(),
+  schema: z.string().max(255).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  table_name: z.string().max(250),
+})
+
+export type DatasetRestApiGetListSchema = z.infer<typeof DatasetRestApiGetListSchema>
+
+export const DatasetRestApiPostSchema = z.object({
+  database: z.int32(),
+  owners: z.array(z.int32()).exactOptional(),
+  schema: z.string().min(0).max(250).exactOptional(),
+  table_name: z.string().min(1).max(250),
+})
+
+export type DatasetRestApiPostSchema = z.infer<typeof DatasetRestApiPostSchema>
+
+export const DatasetRestApiPutSchema = z.object({
+  cache_timeout: z.int32().nullable().exactOptional(),
+  columns: z.array(DatasetColumnsPutSchema).exactOptional(),
+  database_id: z.int32().exactOptional(),
+  default_endpoint: z.string().nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  extra: z.string().nullable().exactOptional(),
+  fetch_values_predicate: z.string().min(0).max(1000).nullable().exactOptional(),
+  filter_select_enabled: z.boolean().nullable().exactOptional(),
+  is_sqllab_view: z.boolean().nullable().exactOptional(),
+  main_dttm_col: z.string().nullable().exactOptional(),
+  metrics: z.array(DatasetMetricsPutSchema).exactOptional(),
+  offset: z.int32().nullable().exactOptional(),
+  owners: z.array(z.int32()).exactOptional(),
+  schema: z.string().min(0).max(255).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  table_name: z.string().min(1).max(250).nullable().exactOptional(),
+  template_params: z.string().nullable().exactOptional(),
+})
+
+export type DatasetRestApiPutSchema = z.infer<typeof DatasetRestApiPutSchema>
+
+export const DistinctResultResponseSchema = z.object({
+  text: z.string().meta({ description: 'The distinct item' }).exactOptional(),
+})
+
+export type DistinctResultResponseSchema = z.infer<typeof DistinctResultResponseSchema>
+
+export const DistincResponseSchemaSchema = z.object({
+  count: z.int32().meta({ description: 'The total number of distinct values' }).exactOptional(),
+  result: z.array(DistinctResultResponseSchema).exactOptional(),
+})
+
+export type DistincResponseSchemaSchema = z.infer<typeof DistincResponseSchemaSchema>
+
+export const GetFavStarIdsSchemaSchema = z.object({
+  result: z
+    .array(ChartFavStarResponseResultSchema)
+    .meta({ description: 'A list of results for each corresponding chart in the request' })
+    .exactOptional(),
+})
+
+export type GetFavStarIdsSchemaSchema = z.infer<typeof GetFavStarIdsSchemaSchema>
+
+export const Meta43Schema = z.object({ username: z.string().max(64) })
+
+export type Meta43Schema = z.infer<typeof Meta43Schema>
+
+export const LogRestApiGetSchema = z.object({
+  action: z.string().max(512).nullable().exactOptional(),
+  dashboard_id: z.int32().nullable().exactOptional(),
+  dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  duration_ms: z.int32().nullable().exactOptional(),
+  json: z.string().nullable().exactOptional(),
+  referrer: z.string().max(1024).nullable().exactOptional(),
+  slice_id: z.int32().nullable().exactOptional(),
+  user: Meta43Schema.exactOptional(),
+  user_id: z.int32().nullable().exactOptional(),
+})
+
+export type LogRestApiGetSchema = z.infer<typeof LogRestApiGetSchema>
+
+export const Meta42Schema = z.object({ username: z.string().max(64) })
+
+export type Meta42Schema = z.infer<typeof Meta42Schema>
+
+export const LogRestApiGetListSchema = z.object({
+  action: z.string().max(512).nullable().exactOptional(),
+  dashboard_id: z.int32().nullable().exactOptional(),
+  dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  duration_ms: z.int32().nullable().exactOptional(),
+  json: z.string().nullable().exactOptional(),
+  referrer: z.string().max(1024).nullable().exactOptional(),
+  slice_id: z.int32().nullable().exactOptional(),
+  user: Meta42Schema.exactOptional(),
+  user_id: z.int32().nullable().exactOptional(),
+})
+
+export type LogRestApiGetListSchema = z.infer<typeof LogRestApiGetListSchema>
+
+export const LogRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type LogRestApiPostSchema = z.infer<typeof LogRestApiPostSchema>
+
+export const LogRestApiPutSchema = z.object({
+  action: z.string().max(512).nullable().exactOptional(),
+  dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  json: z.string().nullable().exactOptional(),
+  user: z.any().nullable().exactOptional(),
+})
+
+export type LogRestApiPutSchema = z.infer<typeof LogRestApiPutSchema>
+
+export const Meta26Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+  username: z.string().max(64),
+})
+
+export type Meta26Schema = z.infer<typeof Meta26Schema>
+
+export const Meta27Schema = z.object({ database_name: z.string().max(250) })
+
+export type Meta27Schema = z.infer<typeof Meta27Schema>
+
+export const Meta28Schema = z.object({ id: z.int32().exactOptional() })
+
+export type Meta28Schema = z.infer<typeof Meta28Schema>
+
+export const Meta29Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta29Schema = z.infer<typeof Meta29Schema>
+
+export const Meta30Schema = z.object({
+  database_name: z.string().max(250),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta30Schema = z.infer<typeof Meta30Schema>
+
+export const Meta31Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta31Schema = z.infer<typeof Meta31Schema>
+
+export const Meta32Schema = z.object({
+  database_name: z.string().max(250),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta32Schema = z.infer<typeof Meta32Schema>
+
+export const Meta33Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta33Schema = z.infer<typeof Meta33Schema>
+
+export const Meta34Schema = z.object({
+  first_name: z.string().max(64),
+  last_name: z.string().max(64),
+})
+
+export type Meta34Schema = z.infer<typeof Meta34Schema>
+
+export const Meta35Schema = z.object({ id: z.int32().exactOptional(), type: z.string().max(50) })
+
+export type Meta35Schema = z.infer<typeof Meta35Schema>
+
+export const Meta36Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta36Schema = z.infer<typeof Meta36Schema>
+
+export const Meta37Schema = z.object({
+  database_name: z.string().max(250),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta37Schema = z.infer<typeof Meta37Schema>
+
+export const Meta38Schema = z.object({
+  id: z.int32().exactOptional(),
+  recipient_config_json: z.string().nullable().exactOptional(),
+  type: z.string().max(50),
+})
+
+export type Meta38Schema = z.infer<typeof Meta38Schema>
+
+export const Meta39Schema = z.object({
+  first_name: z.string().max(64),
+  id: z.int32().exactOptional(),
+  last_name: z.string().max(64),
+})
+
+export type Meta39Schema = z.infer<typeof Meta39Schema>
+
+export const Meta40Schema = z.object({
+  id: z.int32().exactOptional(),
+  slice_name: z.string().max(250).nullable().exactOptional(),
+  viz_type: z.string().max(250).nullable().exactOptional(),
+})
+
+export type Meta40Schema = z.infer<typeof Meta40Schema>
+
+export const Meta41Schema = z.object({
+  dashboard_title: z.string().max(500).nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+})
+
+export type Meta41Schema = z.infer<typeof Meta41Schema>
+
+export const QueryRestApiGetSchema = z.object({
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  client_id: z.string().max(11),
+  database: Meta28Schema,
+  end_result_backend_time: z.number().nullable().exactOptional(),
+  end_time: z.number().nullable().exactOptional(),
+  error_message: z.string().nullable().exactOptional(),
+  executed_sql: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  limit: z.int32().nullable().exactOptional(),
+  progress: z.int32().nullable().exactOptional(),
+  results_key: z.string().max(64).nullable().exactOptional(),
+  rows: z.int32().nullable().exactOptional(),
+  schema: z.string().max(256).nullable().exactOptional(),
+  select_as_cta: z.boolean().nullable().exactOptional(),
+  select_as_cta_used: z.boolean().nullable().exactOptional(),
+  select_sql: z.string().nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  sql_editor_id: z.string().max(256).nullable().exactOptional(),
+  start_running_time: z.number().nullable().exactOptional(),
+  start_time: z.number().nullable().exactOptional(),
+  status: z.string().max(16).nullable().exactOptional(),
+  tab_name: z.string().max(256).nullable().exactOptional(),
+  tmp_schema_name: z.string().max(256).nullable().exactOptional(),
+  tmp_table_name: z.string().max(256).nullable().exactOptional(),
+  tracking_url: z.string().nullable().exactOptional(),
+})
+
+export type QueryRestApiGetSchema = z.infer<typeof QueryRestApiGetSchema>
+
+export const QueryRestApiGetListSchema = z.object({
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  database: Meta27Schema,
+  end_time: z.number().nullable().exactOptional(),
+  executed_sql: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  rows: z.int32().nullable().exactOptional(),
+  schema: z.string().max(256).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  sql_tables: z.any().meta({ readOnly: true }).exactOptional(),
+  start_time: z.number().nullable().exactOptional(),
+  status: z.string().max(16).nullable().exactOptional(),
+  tab_name: z.string().max(256).nullable().exactOptional(),
+  tmp_table_name: z.string().max(256).nullable().exactOptional(),
+  tracking_url: z.string().nullable().exactOptional(),
+  user: Meta26Schema.exactOptional(),
+})
+
+export type QueryRestApiGetListSchema = z.infer<typeof QueryRestApiGetListSchema>
+
+export const QueryRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type QueryRestApiPostSchema = z.infer<typeof QueryRestApiPostSchema>
+
+export const QueryRestApiPutSchema = z.object({ id: z.int32().exactOptional() })
+
+export type QueryRestApiPutSchema = z.infer<typeof QueryRestApiPutSchema>
+
+export const RelatedResultResponseSchema = z.object({
+  text: z.string().meta({ description: 'The related item string representation' }).exactOptional(),
+  value: z.int32().meta({ description: 'The related item identifier' }).exactOptional(),
+})
+
+export type RelatedResultResponseSchema = z.infer<typeof RelatedResultResponseSchema>
+
+export const RelatedResponseSchemaSchema = z.object({
+  count: z.int32().meta({ description: 'The total number of related values' }).exactOptional(),
+  result: z.array(RelatedResultResponseSchema).exactOptional(),
+})
+
+export type RelatedResponseSchemaSchema = z.infer<typeof RelatedResponseSchemaSchema>
+
+export const ReportExecutionLogRestApiGetSchema = z.object({
+  end_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  error_message: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  scheduled_dttm: z.iso.datetime({ offset: true }),
+  start_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  state: z.string().max(50),
+  uuid: z.uuid().nullable().exactOptional(),
+  value: z.float32().nullable().exactOptional(),
+  value_row_json: z.string().nullable().exactOptional(),
+})
+
+export type ReportExecutionLogRestApiGetSchema = z.infer<typeof ReportExecutionLogRestApiGetSchema>
+
+export const ReportExecutionLogRestApiGetListSchema = z.object({
+  end_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  error_message: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  scheduled_dttm: z.iso.datetime({ offset: true }),
+  start_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  state: z.string().max(50),
+  uuid: z.uuid().nullable().exactOptional(),
+  value: z.float32().nullable().exactOptional(),
+  value_row_json: z.string().nullable().exactOptional(),
+})
+
+export type ReportExecutionLogRestApiGetListSchema = z.infer<
+  typeof ReportExecutionLogRestApiGetListSchema
+>
+
+export const ReportExecutionLogRestApiPostSchema = z.object({ id: z.int32().exactOptional() })
+
+export type ReportExecutionLogRestApiPostSchema = z.infer<
+  typeof ReportExecutionLogRestApiPostSchema
+>
+
+export const ReportExecutionLogRestApiPutSchema = z.object({ id: z.int32().exactOptional() })
+
+export type ReportExecutionLogRestApiPutSchema = z.infer<typeof ReportExecutionLogRestApiPutSchema>
+
+export const ReportRecipientConfigJSONSchema = z.object({ target: z.string().exactOptional() })
+
+export type ReportRecipientConfigJSONSchema = z.infer<typeof ReportRecipientConfigJSONSchema>
+
+export const ReportRecipientSchema = z.object({
+  recipient_config_json: ReportRecipientConfigJSONSchema.exactOptional(),
+  type: z
+    .enum(['Email', 'Slack'])
+    .meta({ description: 'The recipient type, check spec for valid options' }),
+})
+
+export type ReportRecipientSchema = z.infer<typeof ReportRecipientSchema>
+
+export const ReportScheduleRestApiGetSchema = z.object({
+  active: z.boolean().nullable().exactOptional(),
+  chart: Meta40Schema.exactOptional(),
+  context_markdown: z.string().nullable().exactOptional(),
+  creation_method: z.string().max(255).nullable().exactOptional(),
+  crontab: z.string().max(1000),
+  dashboard: Meta41Schema.exactOptional(),
+  database: Meta37Schema.exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  grace_period: z.int32().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  last_eval_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  last_state: z.string().max(50).nullable().exactOptional(),
+  last_value: z.float32().nullable().exactOptional(),
+  last_value_row_json: z.string().nullable().exactOptional(),
+  log_retention: z.int32().nullable().exactOptional(),
+  name: z.string().max(150),
+  owners: Meta39Schema.exactOptional(),
+  recipients: Meta38Schema,
+  report_format: z.string().max(50).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  timezone: z.string().max(100).exactOptional(),
+  type: z.string().max(50),
+  validator_config_json: z.string().nullable().exactOptional(),
+  validator_type: z.string().max(100).nullable().exactOptional(),
+  working_timeout: z.int32().nullable().exactOptional(),
+})
+
+export type ReportScheduleRestApiGetSchema = z.infer<typeof ReportScheduleRestApiGetSchema>
+
+export const ReportScheduleRestApiGetListSchema = z.object({
+  active: z.boolean().nullable().exactOptional(),
+  changed_by: Meta34Schema.exactOptional(),
+  changed_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta33Schema.exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  creation_method: z.string().max(255).nullable().exactOptional(),
+  crontab: z.string().max(1000),
+  crontab_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  last_eval_dttm: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  last_state: z.string().max(50).nullable().exactOptional(),
+  name: z.string().max(150),
+  owners: Meta36Schema.exactOptional(),
+  recipients: Meta35Schema,
+  timezone: z.string().max(100).exactOptional(),
+  type: z.string().max(50),
+})
+
+export type ReportScheduleRestApiGetListSchema = z.infer<typeof ReportScheduleRestApiGetListSchema>
+
+export const ValidatorConfigJSONSchema = z.object({
+  op: z
+    .enum(['<', '<=', '>', '>=', '==', '!='])
+    .meta({ description: 'The operation to compare with a threshold to apply to the SQL output\n' })
+    .exactOptional(),
+  threshold: z.int32().exactOptional(),
+})
+
+export type ValidatorConfigJSONSchema = z.infer<typeof ValidatorConfigJSONSchema>
+
+export const ReportScheduleRestApiPostSchema = z.object({
+  active: z.boolean().exactOptional(),
+  chart: z.int32().nullable().exactOptional(),
+  context_markdown: z
+    .string()
+    .nullable()
+    .meta({ description: 'Markdown description' })
+    .exactOptional(),
+  creation_method: z
+    .any()
+    .meta({
+      description:
+        'Creation method is used to inform the frontend whether the report/alert was created in the dashboard, chart, or alerts and reports UI.',
+    })
+    .exactOptional(),
+  crontab: z
+    .string()
+    .min(1)
+    .max(1000)
+    .meta({
+      description:
+        'A CRON expression.[Crontab Guru](https://crontab.guru/) is a helpful resource that can help you craft a CRON expression.',
+      examples: ['*/5 * * * *'],
+    }),
+  dashboard: z.int32().nullable().exactOptional(),
+  database: z.int32().exactOptional(),
+  description: z
+    .string()
+    .nullable()
+    .meta({
+      description: 'Use a nice description to give context to this Alert/Report',
+      examples: ['Daily sales dashboard to marketing'],
+    })
+    .exactOptional(),
+  grace_period: z
+    .int32()
+    .min(1)
+    .meta({
+      description:
+        'Once an alert is triggered, how long, in seconds, before Superset nags you again. (in seconds)',
+      examples: [14400],
+    })
+    .exactOptional(),
+  log_retention: z
+    .int32()
+    .min(1)
+    .meta({
+      description: 'How long to keep the logs around for this report (in days)',
+      examples: [90],
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .min(1)
+    .max(150)
+    .meta({ description: 'The report schedule name.', examples: ['Daily dashboard email'] }),
+  owners: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this report. If left empty you will be one of the owners of the report.',
+        }),
+    )
+    .exactOptional(),
+  recipients: z.array(ReportRecipientSchema).exactOptional(),
+  report_format: z.enum(['PNG', 'CSV', 'TEXT']).exactOptional(),
+  sql: z
+    .string()
+    .meta({
+      description:
+        'A SQL statement that defines whether the alert should get triggered or not. The query is expected to return either NULL or a number value.',
+      examples: ['SELECT value FROM time_series_table'],
+    })
+    .exactOptional(),
+  timezone: z
+    .string()
+    .meta({ description: 'A timezone string that represents the location of the timezone.' })
+    .exactOptional(),
+  type: z.enum(['Alert', 'Report']).meta({ description: 'The report schedule type' }),
+  validator_config_json: ValidatorConfigJSONSchema.exactOptional(),
+  validator_type: z
+    .enum(['not null', 'operator'])
+    .meta({
+      description:
+        'Determines when to trigger alert based off value from alert query. Alerts will be triggered with these validator types:\n- Not Null - When the return value is Not NULL, Empty, or 0\n- Operator - When `sql_return_value comparison_operator threshold` is True e.g. `50 <= 75`<br>Supports the comparison operators <, <=, >, >=, ==, and !=',
+    })
+    .exactOptional(),
+  working_timeout: z
+    .int32()
+    .min(1)
+    .meta({
+      description:
+        "If an alert is staled at a working state, how long until it's state is reseted to error",
+      examples: [3600],
+    })
+    .exactOptional(),
+})
+
+export type ReportScheduleRestApiPostSchema = z.infer<typeof ReportScheduleRestApiPostSchema>
+
+export const ReportScheduleRestApiPutSchema = z.object({
+  active: z.boolean().exactOptional(),
+  chart: z.int32().nullable().exactOptional(),
+  context_markdown: z
+    .string()
+    .nullable()
+    .meta({ description: 'Markdown description' })
+    .exactOptional(),
+  creation_method: z
+    .any()
+    .nullable()
+    .meta({
+      description:
+        'Creation method is used to inform the frontend whether the report/alert was created in the dashboard, chart, or alerts and reports UI.',
+    })
+    .exactOptional(),
+  crontab: z
+    .string()
+    .min(1)
+    .max(1000)
+    .meta({
+      description:
+        'A CRON expression.[Crontab Guru](https://crontab.guru/) is a helpful resource that can help you craft a CRON expression.',
+    })
+    .exactOptional(),
+  dashboard: z.int32().nullable().exactOptional(),
+  database: z.int32().exactOptional(),
+  description: z
+    .string()
+    .nullable()
+    .meta({
+      description: 'Use a nice description to give context to this Alert/Report',
+      examples: ['Daily sales dashboard to marketing'],
+    })
+    .exactOptional(),
+  grace_period: z
+    .int32()
+    .min(1)
+    .meta({
+      description:
+        'Once an alert is triggered, how long, in seconds, before Superset nags you again. (in seconds)',
+      examples: [14400],
+    })
+    .exactOptional(),
+  log_retention: z
+    .int32()
+    .min(1)
+    .meta({
+      description: 'How long to keep the logs around for this report (in days)',
+      examples: [90],
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .min(1)
+    .max(150)
+    .meta({ description: 'The report schedule name.' })
+    .exactOptional(),
+  owners: z
+    .array(
+      z
+        .int32()
+        .meta({
+          description:
+            'Owner are users ids allowed to delete or change this report. If left empty you will be one of the owners of the report.',
+        }),
+    )
+    .exactOptional(),
+  recipients: z.array(ReportRecipientSchema).exactOptional(),
+  report_format: z.enum(['PNG', 'CSV', 'TEXT']).exactOptional(),
+  sql: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'A SQL statement that defines whether the alert should get triggered or not. The query is expected to return either NULL or a number value.',
+      examples: ['SELECT value FROM time_series_table'],
+    })
+    .exactOptional(),
+  timezone: z
+    .string()
+    .meta({ description: 'A timezone string that represents the location of the timezone.' })
+    .exactOptional(),
+  type: z
+    .enum(['Alert', 'Report'])
+    .meta({ description: 'The report schedule type' })
+    .exactOptional(),
+  validator_config_json: ValidatorConfigJSONSchema.exactOptional(),
+  validator_type: z
+    .enum(['not null', 'operator'])
+    .nullable()
+    .meta({
+      description:
+        'Determines when to trigger alert based off value from alert query. Alerts will be triggered with these validator types:\n- Not Null - When the return value is Not NULL, Empty, or 0\n- Operator - When `sql_return_value comparison_operator threshold` is True e.g. `50 <= 75`<br>Supports the comparison operators <, <=, >, >=, ==, and !=',
+    })
+    .exactOptional(),
+  working_timeout: z
+    .int32()
+    .min(1)
+    .nullable()
+    .meta({
+      description:
+        "If an alert is staled at a working state, how long until it's state is reseted to error",
+      examples: [3600],
+    })
+    .exactOptional(),
+})
+
+export type ReportScheduleRestApiPutSchema = z.infer<typeof ReportScheduleRestApiPutSchema>
+
+export const SavedQueryRestApiGetSchema = z.object({
+  created_by: Meta31Schema.exactOptional(),
+  database: Meta32Schema.exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  id: z.int32().exactOptional(),
+  label: z.string().max(256).nullable().exactOptional(),
+  schema: z.string().max(128).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  sql_tables: z.any().meta({ readOnly: true }).exactOptional(),
+})
+
+export type SavedQueryRestApiGetSchema = z.infer<typeof SavedQueryRestApiGetSchema>
+
+export const SavedQueryRestApiGetListSchema = z.object({
+  changed_on_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  created_by: Meta29Schema.exactOptional(),
+  created_on: z.iso.datetime({ offset: true }).nullable().exactOptional(),
+  database: Meta30Schema.exactOptional(),
+  db_id: z.int32().nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  extra: z.any().meta({ readOnly: true }).exactOptional(),
+  id: z.int32().exactOptional(),
+  label: z.string().max(256).nullable().exactOptional(),
+  last_run_delta_humanized: z.any().meta({ readOnly: true }).exactOptional(),
+  rows: z.int32().nullable().exactOptional(),
+  schema: z.string().max(128).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+  sql_tables: z.any().meta({ readOnly: true }).exactOptional(),
+})
+
+export type SavedQueryRestApiGetListSchema = z.infer<typeof SavedQueryRestApiGetListSchema>
+
+export const SavedQueryRestApiPostSchema = z.object({
+  db_id: z.int32().nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  label: z.string().max(256).nullable().exactOptional(),
+  schema: z.string().max(128).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+})
+
+export type SavedQueryRestApiPostSchema = z.infer<typeof SavedQueryRestApiPostSchema>
+
+export const SavedQueryRestApiPutSchema = z.object({
+  db_id: z.int32().nullable().exactOptional(),
+  description: z.string().nullable().exactOptional(),
+  label: z.string().max(256).nullable().exactOptional(),
+  schema: z.string().max(128).nullable().exactOptional(),
+  sql: z.string().nullable().exactOptional(),
+})
+
+export type SavedQueryRestApiPutSchema = z.infer<typeof SavedQueryRestApiPutSchema>
+
+export const SchemasResponseSchemaSchema = z.object({
+  result: z.array(z.string().meta({ description: 'A database schema name' })).exactOptional(),
+})
+
+export type SchemasResponseSchemaSchema = z.infer<typeof SchemasResponseSchemaSchema>
+
+export const SelectStarResponseSchemaSchema = z.object({
+  result: z.string().meta({ description: 'SQL select star' }).exactOptional(),
+})
+
+export type SelectStarResponseSchemaSchema = z.infer<typeof SelectStarResponseSchemaSchema>
+
+export const TableMetadataColumnsResponseSchema = z.object({
+  duplicates_constraint: z.string().exactOptional(),
+  keys: z.array(z.string()).meta({ description: '' }).exactOptional(),
+  longType: z
+    .string()
+    .meta({ description: 'The actual backend long type for the column' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'The column name' }).exactOptional(),
+  type: z.string().meta({ description: 'The column type' }).exactOptional(),
+})
+
+export type TableMetadataColumnsResponseSchema = z.infer<typeof TableMetadataColumnsResponseSchema>
+
+export const TableMetadataOptionsResponseSchema = z.object({
+  deferrable: z.boolean().exactOptional(),
+  initially: z.boolean().exactOptional(),
+  match: z.boolean().exactOptional(),
+  ondelete: z.boolean().exactOptional(),
+  onupdate: z.boolean().exactOptional(),
+})
+
+export type TableMetadataOptionsResponseSchema = z.infer<typeof TableMetadataOptionsResponseSchema>
+
+export const TableMetadataForeignKeysIndexesResponseSchema = z.object({
+  column_names: z
+    .array(
+      z
+        .string()
+        .meta({ description: 'A list of column names that compose the foreign key or index' }),
+    )
+    .exactOptional(),
+  name: z.string().meta({ description: 'The name of the foreign key or index' }).exactOptional(),
+  options: TableMetadataOptionsResponseSchema.exactOptional(),
+  referred_columns: z.array(z.string()).exactOptional(),
+  referred_schema: z.string().exactOptional(),
+  referred_table: z.string().exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type TableMetadataForeignKeysIndexesResponseSchema = z.infer<
+  typeof TableMetadataForeignKeysIndexesResponseSchema
+>
+
+export const TableMetadataPrimaryKeyResponseSchema = z.object({
+  column_names: z
+    .array(z.string().meta({ description: 'A list of column names that compose the primary key' }))
+    .exactOptional(),
+  name: z.string().meta({ description: 'The primary key index name' }).exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type TableMetadataPrimaryKeyResponseSchema = z.infer<
+  typeof TableMetadataPrimaryKeyResponseSchema
+>
+
+export const TableMetadataResponseSchemaSchema = z.object({
+  columns: z
+    .array(TableMetadataColumnsResponseSchema)
+    .meta({ description: 'A list of columns and their metadata' })
+    .exactOptional(),
+  foreignKeys: z
+    .array(TableMetadataForeignKeysIndexesResponseSchema)
+    .meta({ description: 'A list of foreign keys and their metadata' })
+    .exactOptional(),
+  indexes: z
+    .array(TableMetadataForeignKeysIndexesResponseSchema)
+    .meta({ description: 'A list of indexes and their metadata' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'The name of the table' }).exactOptional(),
+  primaryKey: TableMetadataPrimaryKeyResponseSchema.meta({
+    description: 'Primary keys metadata',
+  }).exactOptional(),
+  selectStar: z.string().meta({ description: 'SQL select star' }).exactOptional(),
+})
+
+export type TableMetadataResponseSchemaSchema = z.infer<typeof TableMetadataResponseSchemaSchema>
+
+export const DatabaseSchemasQuerySchemaSchema = z.object({ force: z.boolean().exactOptional() })
+
+export type DatabaseSchemasQuerySchemaSchema = z.infer<typeof DatabaseSchemasQuerySchemaSchema>
+
+export const GetDeleteIdsSchemaSchema = z.array(z.int())
+
+export type GetDeleteIdsSchemaSchema = z.infer<typeof GetDeleteIdsSchemaSchema>
+
+export const GetExportIdsSchemaSchema = z.array(z.int())
+
+export type GetExportIdsSchemaSchema = z.infer<typeof GetExportIdsSchemaSchema>
+
+export const GetFavStarIdsSchema2Schema = z.array(z.int())
+
+export type GetFavStarIdsSchema2Schema = z.infer<typeof GetFavStarIdsSchema2Schema>
+
+export const GetInfoSchemaSchema = z.object({
+  add_columns: z
+    .record(
+      z.string(),
+      z.object({ page: z.int().exactOptional(), page_size: z.int().exactOptional() }),
+    )
+    .exactOptional(),
+  edit_columns: z
+    .record(
+      z.string(),
+      z.object({ page: z.int().exactOptional(), page_size: z.int().exactOptional() }),
+    )
+    .exactOptional(),
+  keys: z
+    .array(
+      z.enum([
+        'add_columns',
+        'edit_columns',
+        'filters',
+        'permissions',
+        'add_title',
+        'edit_title',
+        'none',
+      ]),
+    )
+    .exactOptional(),
+})
+
+export type GetInfoSchemaSchema = z.infer<typeof GetInfoSchemaSchema>
+
+export const GetItemSchemaSchema = z.object({
+  columns: z.array(z.string()).exactOptional(),
+  keys: z
+    .array(z.enum(['show_columns', 'description_columns', 'label_columns', 'show_title', 'none']))
+    .exactOptional(),
+})
+
+export type GetItemSchemaSchema = z.infer<typeof GetItemSchemaSchema>
+
+export const GetListSchemaSchema = z.object({
+  columns: z.array(z.string()).exactOptional(),
+  filters: z
+    .array(
+      z.object({
+        col: z.string(),
+        opr: z.string(),
+        value: z.union([z.number(), z.string(), z.boolean(), z.array(z.any())]),
+      }),
+    )
+    .exactOptional(),
+  keys: z
+    .array(
+      z.enum([
+        'list_columns',
+        'order_columns',
+        'label_columns',
+        'description_columns',
+        'list_title',
+        'none',
+      ]),
+    )
+    .exactOptional(),
+  order_column: z.string().exactOptional(),
+  order_direction: z.enum(['asc', 'desc']).exactOptional(),
+  page: z.int().exactOptional(),
+  page_size: z.int().exactOptional(),
+})
+
+export type GetListSchemaSchema = z.infer<typeof GetListSchemaSchema>
+
+export const GetRelatedSchemaSchema = z.object({
+  filter: z.string().exactOptional(),
+  include_ids: z.array(z.int()).exactOptional(),
+  page: z.int().exactOptional(),
+  page_size: z.int().exactOptional(),
+})
+
+export type GetRelatedSchemaSchema = z.infer<typeof GetRelatedSchemaSchema>
+
+export const ScreenshotQuerySchemaSchema = z.object({
+  force: z.boolean().exactOptional(),
+  thumb_size: z.array(z.int()).exactOptional(),
+  window_size: z.array(z.int()).exactOptional(),
+})
+
+export type ScreenshotQuerySchemaSchema = z.infer<typeof ScreenshotQuerySchemaSchema>
+
+export const ThumbnailQuerySchemaSchema = z.object({ force: z.boolean().exactOptional() })
+
+export type ThumbnailQuerySchemaSchema = z.infer<typeof ThumbnailQuerySchemaSchema>

@@ -1,0 +1,68 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const tmxHandler = new Hono().get(
+  '/tmx/v1/corporate-events',
+  sValidator(
+    'query',
+    z.object({
+      date: z.string().exactOptional(),
+      'date.any_of': z.string().exactOptional(),
+      'date.gt': z.string().exactOptional(),
+      'date.gte': z.string().exactOptional(),
+      'date.lt': z.string().exactOptional(),
+      'date.lte': z.string().exactOptional(),
+      type: z.string().exactOptional(),
+      'type.any_of': z.string().exactOptional(),
+      'type.gt': z.string().exactOptional(),
+      'type.gte': z.string().exactOptional(),
+      'type.lt': z.string().exactOptional(),
+      'type.lte': z.string().exactOptional(),
+      status: z.string().exactOptional(),
+      'status.any_of': z.string().exactOptional(),
+      'status.gt': z.string().exactOptional(),
+      'status.gte': z.string().exactOptional(),
+      'status.lt': z.string().exactOptional(),
+      'status.lte': z.string().exactOptional(),
+      ticker: z.string().exactOptional(),
+      'ticker.any_of': z.string().exactOptional(),
+      'ticker.gt': z.string().exactOptional(),
+      'ticker.gte': z.string().exactOptional(),
+      'ticker.lt': z.string().exactOptional(),
+      'ticker.lte': z.string().exactOptional(),
+      isin: z.string().exactOptional(),
+      'isin.any_of': z.string().exactOptional(),
+      'isin.gt': z.string().exactOptional(),
+      'isin.gte': z.string().exactOptional(),
+      'isin.lt': z.string().exactOptional(),
+      'isin.lte': z.string().exactOptional(),
+      trading_venue: z.string().exactOptional(),
+      'trading_venue.any_of': z.string().exactOptional(),
+      'trading_venue.gt': z.string().exactOptional(),
+      'trading_venue.gte': z.string().exactOptional(),
+      'trading_venue.lt': z.string().exactOptional(),
+      'trading_venue.lte': z.string().exactOptional(),
+      tmx_company_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      'tmx_company_id.gt': z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      'tmx_company_id.gte': z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      'tmx_company_id.lt': z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      'tmx_company_id.lte': z.coerce.bigint().pipe(z.int64()).exactOptional(),
+      tmx_record_id: z.string().exactOptional(),
+      'tmx_record_id.any_of': z.string().exactOptional(),
+      'tmx_record_id.gt': z.string().exactOptional(),
+      'tmx_record_id.gte': z.string().exactOptional(),
+      'tmx_record_id.lt': z.string().exactOptional(),
+      'tmx_record_id.lte': z.string().exactOptional(),
+      limit: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1).max(50000),
+        )
+        .default(100)
+        .exactOptional(),
+      sort: z.string().default('date.desc').exactOptional(),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

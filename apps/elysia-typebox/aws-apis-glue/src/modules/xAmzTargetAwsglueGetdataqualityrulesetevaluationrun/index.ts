@@ -1,0 +1,76 @@
+import { Elysia } from 'elysia'
+import {
+  DataQualityEvaluationRunAdditionalRunOptionsSchema,
+  DataQualityResultIdListSchema,
+  DataSourceSchema,
+  DataSourceMapSchema,
+  DescriptionStringSchema,
+  EntityNotFoundExceptionSchema,
+  ExecutionTimeSchema,
+  GenericStringSchema,
+  GetDataQualityRulesetEvaluationRunRequestSchema,
+  GetDataQualityRulesetEvaluationRunResponseSchema,
+  GlueTableSchema,
+  GlueTableAdditionalOptionsSchema,
+  HashStringSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  NameStringSchema,
+  NullableBooleanSchema,
+  NullableIntegerSchema,
+  OperationTimeoutExceptionSchema,
+  RoleStringSchema,
+  RulesetNamesSchema,
+  TaskStatusTypeSchema,
+  TimeoutSchema,
+  TimestampSchema,
+  UriStringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueGetdataqualityrulesetevaluationrunModel } from './model'
+
+export const xAmzTargetAwsglueGetdataqualityrulesetevaluationrun = new Elysia()
+  .model({
+    DataQualityEvaluationRunAdditionalRunOptions:
+      DataQualityEvaluationRunAdditionalRunOptionsSchema,
+    DataQualityResultIdList: DataQualityResultIdListSchema,
+    DataSource: DataSourceSchema,
+    DataSourceMap: DataSourceMapSchema,
+    DescriptionString: DescriptionStringSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    ExecutionTime: ExecutionTimeSchema,
+    GenericString: GenericStringSchema,
+    GetDataQualityRulesetEvaluationRunRequest: GetDataQualityRulesetEvaluationRunRequestSchema,
+    GetDataQualityRulesetEvaluationRunResponse: GetDataQualityRulesetEvaluationRunResponseSchema,
+    GlueTable: GlueTableSchema,
+    GlueTableAdditionalOptions: GlueTableAdditionalOptionsSchema,
+    HashString: HashStringSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    NameString: NameStringSchema,
+    NullableBoolean: NullableBooleanSchema,
+    NullableInteger: NullableIntegerSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    RoleString: RoleStringSchema,
+    RulesetNames: RulesetNamesSchema,
+    TaskStatusType: TaskStatusTypeSchema,
+    Timeout: TimeoutSchema,
+    Timestamp: TimestampSchema,
+    UriString: UriStringSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.GetDataQualityRulesetEvaluationRun', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      XAmzTargetAwsglueGetdataqualityrulesetevaluationrunModel.GetDataQualityRulesetEvaluationRunHeaders,
+    body: 'GetDataQualityRulesetEvaluationRunRequest',
+    response: {
+      200: 'GetDataQualityRulesetEvaluationRunResponse',
+      480: 'EntityNotFoundException',
+      481: 'InvalidInputException',
+      482: 'OperationTimeoutException',
+      483: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves a specific run where a ruleset is evaluated against a data source.',
+      operationId: 'GetDataQualityRulesetEvaluationRun',
+    },
+  })

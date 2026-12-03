@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  DeploymentStatusSchema,
+  DescriptionSchema,
+  GetServiceInputSchema,
+  GetServiceOutputSchema,
+  GitBranchNameSchema,
+  InternalServerExceptionSchema,
+  RepositoryIdSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceSchema,
+  ServiceArnSchema,
+  ServicePipelineSchema,
+  ServiceStatusSchema,
+  SpecContentsSchema,
+  StatusMessageSchema,
+  TemplateVersionPartSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsproton20200720GetserviceModel } from './model'
+
+export const xAmzTargetAwsproton20200720Getservice = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    DeploymentStatus: DeploymentStatusSchema,
+    Description: DescriptionSchema,
+    GetServiceInput: GetServiceInputSchema,
+    GetServiceOutput: GetServiceOutputSchema,
+    GitBranchName: GitBranchNameSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    RepositoryId: RepositoryIdSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Service: ServiceSchema,
+    ServiceArn: ServiceArnSchema,
+    ServicePipeline: ServicePipelineSchema,
+    ServiceStatus: ServiceStatusSchema,
+    SpecContents: SpecContentsSchema,
+    StatusMessage: StatusMessageSchema,
+    TemplateVersionPart: TemplateVersionPartSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AwsProton20200720.GetService', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsproton20200720GetserviceModel.GetServiceHeaders,
+    body: 'GetServiceInput',
+    response: {
+      200: 'GetServiceOutput',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ThrottlingException',
+      483: 'ResourceNotFoundException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Get detailed data for a service.',
+      operationId: 'GetService',
+    },
+  })

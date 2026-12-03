@@ -1,0 +1,10 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { HealthStatusSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const healthRouter = t.router({
+  getHealth: t.procedure.output(HealthStatusSchema).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+})

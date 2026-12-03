@@ -1,0 +1,162 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import {
+  DescribeJobExecutionResponseSchema,
+  DetailsValueSchema,
+  GetPendingJobExecutionsResponseSchema,
+  StartNextPendingJobExecutionResponseSchema,
+  UpdateJobExecutionResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const thingsRouter = t.router({
+  getThingsThingNameJobsJobId: t.procedure
+    .input(
+      v.object({
+        jobId: v.pipe(v.string(), v.regex(/[a-zA-Z0-9_-]+|^\$next/)),
+        thingName: v.pipe(
+          v.string(),
+          v.regex(/[a-zA-Z0-9:_-]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(128),
+        ),
+        includeJobDocument: v.optional(v.boolean()),
+        executionNumber: v.optional(v.pipe(v.number(), v.integer())),
+      }),
+    )
+    .output(DescribeJobExecutionResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postThingsThingNameJobsJobId: t.procedure
+    .input(
+      v.object({
+        jobId: v.pipe(
+          v.string(),
+          v.regex(/[a-zA-Z0-9_-]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(64),
+        ),
+        thingName: v.pipe(
+          v.string(),
+          v.regex(/[a-zA-Z0-9:_-]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(128),
+        ),
+        status: v.pipe(
+          v.picklist([
+            'QUEUED',
+            'IN_PROGRESS',
+            'SUCCEEDED',
+            'FAILED',
+            'TIMED_OUT',
+            'REJECTED',
+            'REMOVED',
+            'CANCELED',
+          ]),
+          v.description(
+            'The new status for the job execution (IN_PROGRESS, FAILED, SUCCESS, or REJECTED). This must be specified on every update.',
+          ),
+        ),
+        statusDetails: v.optional(
+          v.pipe(
+            v.record(v.string(), DetailsValueSchema),
+            v.description(
+              ' Optional. A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.',
+            ),
+          ),
+        ),
+        stepTimeoutInMinutes: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description(
+              'Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by again calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code> and specifying a new timeout value in this field) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting or resetting this timeout has no effect on that job execution timeout which may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).',
+            ),
+          ),
+        ),
+        expectedVersion: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description(
+              'Optional. The expected current version of the job execution. Each time you update the job execution, its version is incremented. If the version of the job execution stored in Jobs does not match, the update is rejected with a VersionMismatch error, and an ErrorResponse that contains the current job execution status data is returned. (This makes it unnecessary to perform a separate DescribeJobExecution request in order to obtain the job execution status data.)',
+            ),
+          ),
+        ),
+        includeJobExecutionState: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Optional. When included and set to true, the response contains the JobExecutionState data. The default is false.',
+            ),
+          ),
+        ),
+        includeJobDocument: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Optional. When set to true, the response contains the job document. The default is false.',
+            ),
+          ),
+        ),
+        executionNumber: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description(
+              'Optional. A number that identifies a particular job execution on a particular device.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(UpdateJobExecutionResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getThingsThingNameJobs: t.procedure
+    .input(
+      v.object({
+        thingName: v.pipe(
+          v.string(),
+          v.regex(/[a-zA-Z0-9:_-]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(128),
+        ),
+      }),
+    )
+    .output(GetPendingJobExecutionsResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putThingsThingNameJobsNext: t.procedure
+    .input(
+      v.object({
+        thingName: v.pipe(
+          v.string(),
+          v.regex(/[a-zA-Z0-9:_-]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(128),
+        ),
+        statusDetails: v.optional(
+          v.pipe(
+            v.record(v.string(), DetailsValueSchema),
+            v.description(
+              'A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.',
+            ),
+          ),
+        ),
+        stepTimeoutInMinutes: v.optional(
+          v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description(
+              'Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code> and specifying a new timeout value in field <code>stepTimeoutInMinutes</code>) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting this timeout has no effect on that job execution timeout which may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(StartNextPendingJobExecutionResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

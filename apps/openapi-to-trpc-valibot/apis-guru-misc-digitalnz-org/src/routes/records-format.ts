@@ -1,0 +1,141 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { RecordSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const recordsFormatRouter = t.router({
+  getRecordsFormat: t.procedure
+    .input(
+      v.object({
+        format: v.picklist(['json', 'xml']),
+        text: v.optional(v.string()),
+        'and[category][]': v.optional(
+          v.picklist([
+            'Newspapers',
+            'Images',
+            'Books',
+            'Articles',
+            'Journals',
+            'Archives',
+            'Audio',
+            'Other',
+            'Manuscripts',
+            'Reference sources',
+            'Research papers',
+            'Videos',
+            'Music Score',
+            'Groups',
+            'Data',
+            'Websites',
+            'Sets',
+          ]),
+        ),
+        'and[content_partner][]': v.optional(v.string()),
+        'and[primary_collection][]': v.optional(v.string()),
+        'and[collection][]': v.optional(v.string()),
+        'and[usage][]': v.optional(
+          v.picklist(['Share', 'Modify', 'Use commercially', 'All rights reserved', 'Unknown']),
+        ),
+        'and[subject][]': v.optional(v.string()),
+        'and[dc_type][]': v.optional(v.string()),
+        'and[format][]': v.optional(v.string()),
+        'and[placename][]': v.optional(v.string()),
+        'and[creator][]': v.optional(v.string()),
+        'and[title][]': v.optional(v.string()),
+        'and[date]': v.optional(v.string()),
+        'and[year]': v.optional(v.string()),
+        'and[decade]': v.optional(v.string()),
+        'and[century]': v.optional(v.string()),
+        'without[{filter_field}]': v.optional(v.string()),
+        'and[or][{filter_field}][]': v.optional(v.string()),
+        'and[is_commercial_use]': v.optional(v.boolean()),
+        'and[has_large_thumbnail_url]': v.optional(v.literal('Y')),
+        'and[has_lat_lng]': v.optional(v.union([v.literal(true), v.literal(false)])),
+        geo_bbox: v.optional(v.string()),
+        fields: v.optional(v.string()),
+        sort: v.optional(v.picklist(['syndication_date', 'date'])),
+        direction: v.optional(v.picklist(['asc', 'desc']), 'asc'),
+        page: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1)), 1),
+        per_page: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)), 20),
+        facets: v.optional(
+          v.array(
+            v.picklist([
+              'category',
+              'content_partner',
+              'display_collection',
+              'collection',
+              'creator',
+              'placename',
+              'date',
+              'year',
+              'decade',
+              'century',
+              'language',
+              'rights',
+              'usage',
+              'copyright',
+              'subject',
+              'format',
+              'dc_type',
+            ]),
+          ),
+        ),
+        facets_page: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
+        facets_per_page: v.optional(v.pipe(v.number(), v.integer(), v.maxValue(350)), 10),
+        exclude_filters_from_facets: v.optional(v.boolean(), false),
+      }),
+    )
+    .output(
+      v.partial(
+        v.object({
+          facets: v.pipe(
+            v.record(v.string(), v.record(v.string(), v.pipe(v.number(), v.integer()))),
+            v.description(
+              'Each field you request from the list of facetable fields will be returned as separate elements. Each of those will contain a sorted list of elements that are made up of a value (eg collection name, subject, date) and the number of results associated with that value.  \n',
+            ),
+            v.metadata({
+              examples: [
+                {
+                  display_collection: {
+                    'Canterbury Museum': 39109,
+                    'Figure.NZ': 40185,
+                    'Napier Public Libraries': 39343,
+                  },
+                  year: { '1997': 4, '1998': 10, '1999': 16 },
+                },
+              ],
+            }),
+          ),
+          page: v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description('Current page.'),
+            v.metadata({ examples: [3] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description('Requested amount of records shown per page of results.'),
+            v.metadata({ examples: [20] }),
+          ),
+          records: v.array(RecordSchema),
+          request_url: v.pipe(
+            v.string(),
+            v.description('The URL of current page of results.'),
+            v.metadata({
+              examples: [
+                'https://api.digitalnz.org/v3/records.json?per_page=10&facets_per_page=100&facets=category&text=Wainuiomata',
+              ],
+            }),
+          ),
+          result_count: v.pipe(
+            v.pipe(v.number(), v.integer()),
+            v.description('Total number of matching search results.'),
+            v.metadata({ examples: [8190] }),
+          ),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

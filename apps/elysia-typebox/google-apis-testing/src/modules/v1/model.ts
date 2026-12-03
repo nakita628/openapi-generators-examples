@@ -1,0 +1,78 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const V1Model = {
+  testingApplicationDetailServiceGetApkDetailsQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  testingProjectsTestMatricesCreateParams: t.Object({ projectId: t.String() }),
+  testingProjectsTestMatricesCreateQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    requestId: t.Optional(t.String()),
+  }),
+  testingProjectsTestMatricesGetParams: t.Object({
+    projectId: t.String(),
+    testMatrixId: t.String(),
+  }),
+  testingProjectsTestMatricesGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  testingTestEnvironmentCatalogGetParams: t.Object({
+    environmentType: t.UnionEnum(
+      [
+        'ENVIRONMENT_TYPE_UNSPECIFIED',
+        'ANDROID',
+        'IOS',
+        'NETWORK_CONFIGURATION',
+        'PROVIDED_SOFTWARE',
+        'DEVICE_IP_BLOCKS',
+      ],
+      { default: undefined },
+    ),
+  }),
+  testingTestEnvironmentCatalogGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    projectId: t.Optional(t.String()),
+  }),
+} as const
+
+export type V1Model = { [k in keyof typeof V1Model]: UnwrapSchema<(typeof V1Model)[k]> }

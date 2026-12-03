@@ -1,3 +1,5 @@
 import { defineConfig } from 'openapi-to-trpc'
 
-export default defineConfig({ input: '../../../openapi/line-messaging-api.yaml', schema: 'effect' })
+// LINE Messaging API 0.0.1, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/messaging-api.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/line/line-openapi/main/messaging-api.yml', schema: 'effect' })

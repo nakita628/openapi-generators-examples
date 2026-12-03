@@ -1,0 +1,93 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import { ResourceContentionFaultSchema, CompleteLifecycleActionAnswerSchema } from '../components'
+
+export const actionCompleteLifecycleActionHandler = new Hono()
+  .get(
+    '/#Action=CompleteLifecycleAction',
+    describeRoute({
+      operationId: 'GET_CompleteLifecycleAction',
+      description:
+        '<p>Completes the lifecycle action for the specified token or instance with the specified result.</p> <p>This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:</p> <ol> <li> <p>(Optional) Create a launch template or launch configuration with a user data script that runs while an instance is in a wait state due to a lifecycle hook.</p> </li> <li> <p>(Optional) Create a Lambda function and a rule that allows Amazon EventBridge to invoke your Lambda function when an instance is put into a wait state due to a lifecycle hook.</p> </li> <li> <p>(Optional) Create a notification target and an IAM role. The target can be either an Amazon SQS queue or an Amazon SNS topic. The role allows Amazon EC2 Auto Scaling to publish lifecycle notifications to the target.</p> </li> <li> <p>Create the lifecycle hook. Specify whether the hook is used when the instances launch or terminate.</p> </li> <li> <p>If you need more time, record the lifecycle action heartbeat to keep the instance in a wait state.</p> </li> <li> <p> <b>If you finish before the timeout period ends, send a callback by using the <a>CompleteLifecycleAction</a> API call.</b> </p> </li> </ol> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/completing-lifecycle-hooks.html">Complete a lifecycle action</a> in the <i>Amazon EC2 Auto Scaling User Guide</i>.</p>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(CompleteLifecycleActionAnswerSchema) } },
+        },
+        '480': {
+          description: 'ResourceContentionFault',
+          content: { 'text/xml': { schema: resolver(ResourceContentionFaultSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({
+        LifecycleHookName: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9\-_\/]+/),
+          v.minCodePoints(1),
+          v.maxCodePoints(255),
+        ),
+        AutoScalingGroupName: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(1600)),
+        LifecycleActionToken: v.optional(v.pipe(v.string(), v.codePoints(36))),
+        LifecycleActionResult: v.string(),
+        InstanceId: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(19))),
+        Action: v.literal('CompleteLifecycleAction'),
+        Version: v.literal('2011-01-01'),
+      }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=CompleteLifecycleAction',
+    describeRoute({
+      operationId: 'POST_CompleteLifecycleAction',
+      description:
+        '<p>Completes the lifecycle action for the specified token or instance with the specified result.</p> <p>This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:</p> <ol> <li> <p>(Optional) Create a launch template or launch configuration with a user data script that runs while an instance is in a wait state due to a lifecycle hook.</p> </li> <li> <p>(Optional) Create a Lambda function and a rule that allows Amazon EventBridge to invoke your Lambda function when an instance is put into a wait state due to a lifecycle hook.</p> </li> <li> <p>(Optional) Create a notification target and an IAM role. The target can be either an Amazon SQS queue or an Amazon SNS topic. The role allows Amazon EC2 Auto Scaling to publish lifecycle notifications to the target.</p> </li> <li> <p>Create the lifecycle hook. Specify whether the hook is used when the instances launch or terminate.</p> </li> <li> <p>If you need more time, record the lifecycle action heartbeat to keep the instance in a wait state.</p> </li> <li> <p> <b>If you finish before the timeout period ends, send a callback by using the <a>CompleteLifecycleAction</a> API call.</b> </p> </li> </ol> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/completing-lifecycle-hooks.html">Complete a lifecycle action</a> in the <i>Amazon EC2 Auto Scaling User Guide</i>.</p>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(CompleteLifecycleActionAnswerSchema) } },
+        },
+        '480': {
+          description: 'ResourceContentionFault',
+          content: { 'text/xml': { schema: resolver(ResourceContentionFaultSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      v.object({ Action: v.literal('CompleteLifecycleAction'), Version: v.literal('2011-01-01') }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-amz-content-sha256': v.string(),
+          'x-amz-date': v.string(),
+          'x-amz-algorithm': v.string(),
+          'x-amz-credential': v.string(),
+          'x-amz-security-token': v.string(),
+          'x-amz-signature': v.string(),
+          'x-amz-signedheaders': v.string(),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

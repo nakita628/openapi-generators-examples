@@ -1,0 +1,374 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const differentialPricesHandler = new Hono()
+  .post(
+    '/differential_prices/:differential-price-id/delete',
+    sValidator('param', type({ 'differential-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        item_price_id: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'The id of the item price (`addon`\nor `charge`\n) whose price should change according to the plan-item it is applied to.\n',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/differential_prices',
+    sValidator(
+      'query',
+      type({
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to(
+            'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1 & number.integer <= 100',
+          ),
+        'offset?': type('string').narrow(
+          (data, ctx) => [...data].length <= 1000 || ctx.mustBe('at most 1000 characters'),
+        ),
+        'item_price_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'item_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+        'parent_item_id?': type({
+          'is?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'is_not?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'starts_with?': type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          'in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+          'not_in?': type('string').and(/^\[(.*)(,.*)*\]$/),
+        }),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/differential_prices/:differential-price-id',
+    sValidator('param', type({ 'differential-price-id': 'string' })),
+    sValidator(
+      'query',
+      type({
+        item_price_id: type('string').narrow(
+          (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+        ),
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/differential_prices/:differential-price-id',
+    sValidator('param', type({ 'differential-price-id': 'string' })),
+    sValidator(
+      'header',
+      type({
+        'chargebee-request-origin-device?': type('string').describe(
+          'The device from which the customer has made the request',
+        ),
+        'chargebee-request-origin-user?': type('string.email').describe(
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+        ),
+        'chargebee-request-origin-user-encoded?': type('string.email').describe(
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+        ),
+        'chargebee-request-origin-ip?': type('string')
+          .and(
+            /^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\-]*[a-fA-F0-9])\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$/,
+          )
+          .describe('The IP address of the customer where the request originated'),
+        'chargebee-event-actions?': type("'all-disabled'").describe(
+          'skip all actions to be done on the events',
+        ),
+        'chargebee-event-email?': type("'all-disabled'").describe('skip only emails'),
+        'chargebee-event-webhook?': type("'all-disabled'").describe(' skip only webhooks'),
+        'chargebee-business-entity-id?': type('string')
+          .narrow((data, ctx) => [...data].length <= 50 || ctx.mustBe('at most 50 characters'))
+          .describe(
+            'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+          ),
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        item_price_id: type('string')
+          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+          .describe(
+            'The id of the item price (`addon`\nor `charge`\n) whose price should change according to the plan-item it is applied to.\n',
+          ),
+        'price?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0'))
+          .describe(
+            'The differential price. If the pricing model of the `item_price_id`\nis `tiered`\n, `volume`\n, or `stairstep`\n, pass `tiers`\ninstead of this.\n',
+          ),
+        'price_in_decimal?': type('string')
+          .narrow((data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'))
+          .describe(
+            'The price of the item when the pricing_model is `flat_fee`.\nWhen the pricing model is `per_unit`\n, it is the price per unit quantity of the item. Not applicable for the other pricing models. The value is in decimal and in major units of the currency. Also, this is only applicable when [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+          ),
+        'parent_periods?': type({
+          period_unit: type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'day' | 'week' | 'month' | 'year'").describe(
+                'The unit of time for `period`\n.\n\n* month - A period of 1 calendar month.\n* day - A period of 24 hours.\n* week - A period of 7 days.\n* year - A period of 1 calendar year.\n',
+              ),
+            ).array(),
+          ),
+          'period?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('unknown')
+                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+                  .to('unknown[]'),
+              ).array(),
+            )
+            .describe(
+              'The billing period of the plan in `period_unit`\ns. For example, a 6 month plan has `period`\nas 6 and `period_unit`\nas `month`.  \n**Note**\nFor a [charge-item price](/docs/api/item_prices),\n\n* When `parent_periods[period_unit]` and `parent_periods[period]` values are **passed** , then the [price](/docs/api/differential_prices/create-a-differential-price#price) is applied to a **specific** billing frequency of the plan-item.\n* When `parent_periods[period_unit]` and `parent_periods[period]` values are **not passed** , then the [price](/docs/api/differential_prices/create-a-differential-price#price) is applied to **all** billing frequencies of the plan-item.\n* When parent_periods\\[period_unit\\] is **passed** (eg. month) and the `parent_periods[period]` value is **not passed** , then the price is applied to all `parent_periods[period_unit]` (eg. monthly) frequencies of the plan-item. Updating or deleting the [price](/docs/api/differential_prices/create-a-differential-price#price) after creation will impact all of its related plan-item frequencies.\n',
+            ),
+        }).describe('Parameters for parent_periods\n'),
+        'tiers?': type({
+          'starting_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe('The lower limit of a range of units for the tier\n'),
+          'ending_unit?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+              ).array(),
+            )
+            .describe('The upper limit of a range of units for the tier\n'),
+          'price?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) =>
+                    /^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                      ctx.mustBe('an int64'),
+                  )
+                  .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0')),
+              ).array(),
+            )
+            .describe(
+              'The per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`\n; the total cost for the item price when the `pricing_model`\nis `stairstep`.\nThe value is in the [minor unit of the currency](/docs/api/currencies)\n.\n',
+            ),
+          'starting_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the lowest value of quantity in this tier. This is zero for the lowest tier. For all other tiers, it is the same as `ending_unit_in_decimal`\nof the next lower tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'ending_unit_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 33 || ctx.mustBe('at most 33 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the highest value of quantity in this tier. This attribute is not applicable for the highest tier. For all other tiers, it must be equal to the `starting_unit_in_decimal`\nof the next higher tier. Returned only when the `pricing_model`\nis `tiered`\n, `volume`\nor `stairstep`\nand [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'price_in_decimal?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string').narrow(
+                  (data, ctx) => [...data].length <= 39 || ctx.mustBe('at most 39 characters'),
+                ),
+              ).array(),
+            )
+            .describe(
+              'The decimal representation of the per-unit price for the tier when the `pricing_model`\nis `tiered`\nor `volume`.\nWhen the `pricing_model`\nis `stairstep`\n, it is the decimal representation of the total price for the addon. The value is in major units of the currency. Returned when the plan is quantity-based and [multi-decimal pricing](/docs/api/currencies)\nis enabled.\n',
+            ),
+          'pricing_type?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              type("'per_unit' | 'flat_fee' | 'package'").describe(
+                'Pricing type for the tier.\n\n* package - Indicates that the tier pricing is based on a package of units. Customers are charged for each block or package of units. For example, if the package size is 100 units and the cost per block is $20 consuming 400 units will result in a charge of $80 (4 × $20).\n* flat_fee -\n  Indicates that the tier pricing is a flat fee, applied to the entire tier regardless of the number of units consumed. For the **stairstep**\n  pricing model, `pricing_type`\n  will be set to `flat_fee`\n  by default. For example, if the flat fee for a tier is $100, the customer pays $100 whether they consume 1 unit or the maximum number of units within that tier.\n* per_unit - Indicates that the tier pricing is based on individual units. Customers are charged a fixed price per unit. For example, if the price per unit is $2 and the customer consumes 150 units, they will be charged $300 (150 × $2).\n',
+              ),
+            ).array(),
+          ),
+          'package_size?': type('unknown')
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                type('string')
+                  .pipe((data, ctx) => {
+                    const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+                    return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+                  })
+                  .to(
+                    'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 1',
+                  ),
+              ).array(),
+            )
+            .describe(
+              'Package size for the tier when pricing type is `package`.\nSpecify the number of units that make up one package. For example, if 1000 API hits are grouped into a single package, set the package size to 1000.\n',
+            ),
+        }).describe('Parameters for tiers\n'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

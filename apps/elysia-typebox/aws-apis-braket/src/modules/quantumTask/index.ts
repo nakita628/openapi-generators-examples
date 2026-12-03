@@ -1,0 +1,103 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  CancelQuantumTaskResponseSchema,
+  CancellationStatusSchema,
+  ConflictExceptionSchema,
+  CreateQuantumTaskResponseSchema,
+  DeviceArnSchema,
+  DeviceOfflineExceptionSchema,
+  DeviceRetiredExceptionSchema,
+  GetQuantumTaskResponseSchema,
+  InternalServiceExceptionSchema,
+  JobArnSchema,
+  JsonValueSchema,
+  LongSchema,
+  QuantumTaskArnSchema,
+  QuantumTaskStatusSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  StringSchema,
+  SyntheticTimestampDateTimeSchema,
+  TagsMapSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { QuantumTaskModel } from './model'
+
+export const quantumTask = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    CancelQuantumTaskResponse: CancelQuantumTaskResponseSchema,
+    CancellationStatus: CancellationStatusSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateQuantumTaskResponse: CreateQuantumTaskResponseSchema,
+    DeviceArn: DeviceArnSchema,
+    DeviceOfflineException: DeviceOfflineExceptionSchema,
+    DeviceRetiredException: DeviceRetiredExceptionSchema,
+    GetQuantumTaskResponse: GetQuantumTaskResponseSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    JobArn: JobArnSchema,
+    JsonValue: JsonValueSchema,
+    Long: LongSchema,
+    QuantumTaskArn: QuantumTaskArnSchema,
+    QuantumTaskStatus: QuantumTaskStatusSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    String: StringSchema,
+    SyntheticTimestampDateTime: SyntheticTimestampDateTimeSchema,
+    TagsMap: TagsMapSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .put('/quantum-task/:quantumTaskArn/cancel', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: QuantumTaskModel.CancelQuantumTaskParams,
+    headers: QuantumTaskModel.CancelQuantumTaskHeaders,
+    body: QuantumTaskModel.CancelQuantumTaskBody,
+    response: {
+      200: 'CancelQuantumTaskResponse',
+      480: 'ResourceNotFoundException',
+      481: 'AccessDeniedException',
+      482: 'ConflictException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+      485: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description: 'Cancels the specified task.',
+      operationId: 'CancelQuantumTask',
+    },
+  })
+  .post('/quantum-task', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: QuantumTaskModel.CreateQuantumTaskHeaders,
+    body: QuantumTaskModel.CreateQuantumTaskBody,
+    response: {
+      201: 'CreateQuantumTaskResponse',
+      480: 'AccessDeniedException',
+      481: 'ThrottlingException',
+      482: 'DeviceOfflineException',
+      483: 'DeviceRetiredException',
+      484: 'InternalServiceException',
+      485: 'ServiceQuotaExceededException',
+      486: 'ValidationException',
+    },
+    detail: { tags: [], description: 'Creates a quantum task.', operationId: 'CreateQuantumTask' },
+  })
+  .get('/quantum-task/:quantumTaskArn', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: QuantumTaskModel.GetQuantumTaskParams,
+    headers: QuantumTaskModel.GetQuantumTaskHeaders,
+    response: {
+      200: 'GetQuantumTaskResponse',
+      480: 'ResourceNotFoundException',
+      481: 'AccessDeniedException',
+      482: 'ThrottlingException',
+      483: 'InternalServiceException',
+      484: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves the specified quantum task.',
+      operationId: 'GetQuantumTask',
+    },
+  })

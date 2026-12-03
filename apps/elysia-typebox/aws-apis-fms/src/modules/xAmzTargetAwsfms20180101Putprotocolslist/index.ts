@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  InternalErrorExceptionSchema,
+  InvalidInputExceptionSchema,
+  InvalidOperationExceptionSchema,
+  LimitExceededExceptionSchema,
+  ListIdSchema,
+  PreviousProtocolsListSchema,
+  ProtocolSchema,
+  ProtocolsListSchema,
+  ProtocolsListDataSchema,
+  PutProtocolsListRequestSchema,
+  PutProtocolsListResponseSchema,
+  ResourceArnSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TimeStampSchema,
+  UpdateTokenSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsfms20180101PutprotocolslistModel } from './model'
+
+export const xAmzTargetAwsfms20180101Putprotocolslist = new Elysia()
+  .model({
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    InvalidOperationException: InvalidOperationExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListId: ListIdSchema,
+    PreviousProtocolsList: PreviousProtocolsListSchema,
+    Protocol: ProtocolSchema,
+    ProtocolsList: ProtocolsListSchema,
+    ProtocolsListData: ProtocolsListDataSchema,
+    PutProtocolsListRequest: PutProtocolsListRequestSchema,
+    PutProtocolsListResponse: PutProtocolsListResponseSchema,
+    ResourceArn: ResourceArnSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TimeStamp: TimeStampSchema,
+    UpdateToken: UpdateTokenSchema,
+  })
+  .post('/#X-Amz-Target=AWSFMS_20180101.PutProtocolsList', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsfms20180101PutprotocolslistModel.PutProtocolsListHeaders,
+    body: 'PutProtocolsListRequest',
+    response: {
+      200: 'PutProtocolsListResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidOperationException',
+      482: 'InvalidInputException',
+      483: 'LimitExceededException',
+      484: 'InternalErrorException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates an Firewall Manager protocols list.',
+      operationId: 'PutProtocolsList',
+    },
+  })

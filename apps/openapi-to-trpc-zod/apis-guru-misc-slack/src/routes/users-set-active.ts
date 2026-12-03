@@ -1,0 +1,17 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { DefsOkTrueSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const usersSetActiveRouter = t.router({
+  postUsersSetActive: t.procedure
+    .output(
+      z
+        .strictObject({ ok: DefsOkTrueSchema })
+        .meta({ description: 'Schema for successful response from users.setActive method' }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

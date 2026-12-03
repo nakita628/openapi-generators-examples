@@ -1,0 +1,35 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const getActionDeleteDBClusterParameterGroup = os
+  .route({
+    method: 'GET',
+    path: '/#Action=DeleteDBClusterParameterGroup',
+    description:
+      "Deletes a specified cluster parameter group. The cluster parameter group to be deleted can't be associated with any clusters.",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      DBClusterParameterGroupName: z.string(),
+      Action: z.literal('DeleteDBClusterParameterGroup'),
+      Version: z.literal('2014-10-31'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionDeleteDBClusterParameterGroup = os
+  .route({
+    method: 'POST',
+    path: '/#Action=DeleteDBClusterParameterGroup',
+    description:
+      "Deletes a specified cluster parameter group. The cluster parameter group to be deleted can't be associated with any clusters.",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      Action: z.literal('DeleteDBClusterParameterGroup'),
+      Version: z.literal('2014-10-31'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

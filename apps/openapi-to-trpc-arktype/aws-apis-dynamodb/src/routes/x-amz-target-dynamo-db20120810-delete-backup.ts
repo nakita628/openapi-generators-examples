@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { DeleteBackupInputSchema, DeleteBackupOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetDynamoDB20120810DeleteBackupRouter = t.router({
+  postXAmzTargetDynamoDB20120810DeleteBackup: t.procedure
+    .input(DeleteBackupInputSchema)
+    .output(DeleteBackupOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

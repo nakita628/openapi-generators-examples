@@ -1,0 +1,24 @@
+import {
+  ApplicationPropertySchema,
+  BitbucketAppsPermissionsSerializersProjectPermissionUpdateSchemaSchema,
+  BitbucketAppsPermissionsSerializersRepoPermissionUpdateSchemaSchema,
+  PipelineVariableSchema,
+  ProjectSchema,
+  SnippetSchema,
+} from './schemas'
+
+export const BitbucketAppsPermissionsSerializersProjectPermissionUpdateSchemaRequestBodySchema =
+  BitbucketAppsPermissionsSerializersProjectPermissionUpdateSchemaSchema
+
+export const ApplicationPropertyRequestBodySchema = ApplicationPropertySchema
+
+export const PipelineVariableRequestBodySchema = PipelineVariableSchema
+
+export const SnippetRequestBodySchema = SnippetSchema
+
+export const BitbucketAppsPermissionsSerializersRepoPermissionUpdateSchemaRequestBodySchema =
+  BitbucketAppsPermissionsSerializersRepoPermissionUpdateSchemaSchema
+
+export const PipelineVariable2RequestBodySchema = PipelineVariableSchema
+
+export const ProjectRequestBodySchema = ProjectSchema

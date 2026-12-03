@@ -1,0 +1,191 @@
+import { type } from 'arktype'
+
+export const CapabilitiesSchema = type({
+  files: type({
+    windows_compatible_filenames: 'boolean',
+    bigfilechunking: 'boolean',
+    chunked_upload: type({
+      max_size: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+      max_parallel_count: type('bigint | number.integer')
+        .or(/^-?\d+$/)
+        .pipe((data) => BigInt(data))
+        .narrow(
+          (data, ctx) =>
+            (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+            ctx.mustBe('an int64'),
+        ),
+    }),
+    file_conversions: type(
+      type({ from: 'string', to: 'string', extension: 'string', displayName: 'string' }),
+    ).array(),
+    directEditing: type({ url: 'string', etag: 'string', supportsFileId: 'boolean' }),
+  }),
+})
+
+export type CapabilitiesSchema = typeof CapabilitiesSchema.infer
+
+export const FolderTreeSchema = type(
+  type({
+    id: type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+    basename: 'string',
+    'displayName?': 'string',
+    children: type(type({})).array(),
+  }),
+).array()
+
+export type FolderTreeSchema = typeof FolderTreeSchema.infer
+
+export const OCSMetaSchema = type({
+  status: 'string',
+  statuscode: 'number.integer',
+  'message?': 'string',
+  'totalitems?': 'string',
+  'itemsperpage?': 'string',
+})
+
+export type OCSMetaSchema = typeof OCSMetaSchema.infer
+
+export const PublicCapabilitiesSchema = type({
+  files: type({
+    $comment: 'string | null',
+    blacklisted_files: type(type({})).array(),
+    forbidden_filenames: 'string[]',
+    forbidden_filename_basenames: 'string[]',
+    forbidden_filename_characters: 'string[]',
+    forbidden_filename_extensions: 'string[]',
+  }),
+})
+
+export type PublicCapabilitiesSchema = typeof PublicCapabilitiesSchema.infer
+
+export const TemplateFieldSchema = type({
+  index: 'string',
+  type: 'string',
+  alias: 'string | null',
+  tag: 'string | null',
+  id: type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'content?': 'string',
+  'checked?': 'boolean',
+})
+
+export type TemplateFieldSchema = typeof TemplateFieldSchema.infer
+
+export const TemplateSchema = type({
+  templateType: 'string',
+  templateId: 'string',
+  basename: 'string',
+  etag: 'string',
+  fileid: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  filename: 'string',
+  lastmod: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  mime: 'string',
+  size: type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('number'),
+  type: 'string',
+  hasPreview: 'boolean',
+  previewUrl: 'string | null',
+  fields: type(TemplateFieldSchema).array(),
+})
+
+export type TemplateSchema = typeof TemplateSchema.infer
+
+export const TemplateFileSchema = type({
+  basename: 'string',
+  etag: 'string',
+  fileid: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  filename: 'string | null',
+  lastmod: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  mime: 'string',
+  size: type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('number'),
+  type: 'string',
+  hasPreview: 'boolean',
+  permissions: type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+})
+
+export type TemplateFileSchema = typeof TemplateFileSchema.infer
+
+export const TemplateFileCreatorSchema = type({
+  app: 'string',
+  label: 'string',
+  extension: 'string',
+  iconClass: 'string | null',
+  iconSvgInline: 'string | null',
+  mimetypes: 'string[]',
+  ratio: 'number | null',
+  actionLabel: 'string',
+})
+
+export type TemplateFileCreatorSchema = typeof TemplateFileCreatorSchema.infer
+
+export const TemplateFileCreatorWithTemplatesSchema = type(TemplateFileCreatorSchema).and(
+  type({ templates: type(TemplateSchema).array() }),
+)
+
+export type TemplateFileCreatorWithTemplatesSchema =
+  typeof TemplateFileCreatorWithTemplatesSchema.infer

@@ -1,0 +1,1096 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  GetPolicyOptionsSchema,
+  LienSchema,
+  ListEffectiveTagsResponseSchema,
+  ListFoldersResponseSchema,
+  ListLiensResponseSchema,
+  ListProjectsResponseSchema,
+  ListTagBindingsResponseSchema,
+  ListTagHoldsResponseSchema,
+  ListTagKeysResponseSchema,
+  ListTagValuesResponseSchema,
+  OperationSchema,
+  PolicySchema,
+  SearchFoldersResponseSchema,
+  SearchOrganizationsResponseSchema,
+  SearchProjectsResponseSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TestIamPermissionsResponseSchema,
+} from '../components'
+
+export const getV3EffectiveTags = os
+  .route({
+    method: 'GET',
+    path: '/v3/effectiveTags',
+    tags: ['effectiveTags'],
+    description:
+      'Return a list of effective tags for the given Google Cloud resource, as specified in `parent`.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+    }),
+  )
+  .output(ListEffectiveTagsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3Folders = os
+  .route({
+    method: 'GET',
+    path: '/v3/folders',
+    tags: ['folders'],
+    description:
+      'Lists the folders that are direct descendants of supplied parent resource. `list()` provides a strongly consistent view of the folders underneath the specified parent resource. `list()` returns folders sorted based upon the (ascending) lexical ordering of their display_name. The caller must have `resourcemanager.folders.list` permission on the identified parent.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+      'showDeleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(ListFoldersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3Folders = os
+  .route({
+    method: 'POST',
+    path: '/v3/folders',
+    tags: ['folders'],
+    description:
+      "Creates a folder in the resource hierarchy. Returns an `Operation` which can be used to track the progress of the folder creation workflow. Upon success, the `Operation.response` field will be populated with the created Folder. In order to succeed, the addition of this new folder must not violate the folder naming, height, or fanout constraints. + The folder's `display_name` must be distinct from all other folders that share its parent. + The addition of the folder must not cause the active folder hierarchy to exceed a height of 10. Note, the full active + deleted folder hierarchy is allowed to reach a height of 20; this provides additional headroom when moving folders that contain deleted folders. + The addition of the folder must not cause the total number of folders under its parent to exceed 300. If the operation fails due to a folder constraint violation, some errors may be returned by the `CreateFolder` request, with status code `FAILED_PRECONDITION` and an error description. Other folder constraint violations will be communicated in the `Operation`, with the specific `PreconditionFailure` returned in the details list in the `Operation.error` field. The caller must have `resourcemanager.folders.create` permission on the identified parent.",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'createTime?': type('string').describe('Output only. Timestamp when the folder was created.'),
+      'deleteTime?': type('string').describe(
+        'Output only. Timestamp when the folder was requested to be deleted.',
+      ),
+      'displayName?': type('string').describe(
+        "The folder's display name. A folder's display name must be unique amongst its siblings. For example, no two folders with the same parent can share the same display name. The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters. This is captured by the regular expression: `[\\p{L}\\p{N}]([\\p{L}\\p{N}_- ]{0,28}[\\p{L}\\p{N}])?`.",
+      ),
+      'etag?': type('string').describe(
+        'Output only. A checksum computed by the server based on the current value of the folder resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.',
+      ),
+      'name?': type('string').describe(
+        'Output only. The resource name of the folder. Its format is `folders/{folder_id}`, for example: "folders/1234".',
+      ),
+      'parent?': type('string').describe(
+        "Required. The folder's parent's resource name. Updates to the folder's parent must be performed using MoveFolder.",
+      ),
+      'state?': type("'STATE_UNSPECIFIED' | 'ACTIVE' | 'DELETE_REQUESTED'").describe(
+        'Output only. The lifecycle state of the folder. Updates to the state must be performed using DeleteFolder and UndeleteFolder.',
+      ),
+      'updateTime?': type('string').describe(
+        'Output only. Timestamp when the folder was last modified.',
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3FoldersSearch = os
+  .route({
+    method: 'GET',
+    path: '/v3/folders:search',
+    tags: ['folders'],
+    description:
+      'Search for folders that match specific filter criteria. `search()` provides an eventually consistent view of the folders a user has access to which meet the specified filter criteria. This will only return folders on which the caller has the permission `resourcemanager.folders.get`.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'query?': type('string'),
+    }),
+  )
+  .output(SearchFoldersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3Liens = os
+  .route({
+    method: 'GET',
+    path: '/v3/liens',
+    tags: ['liens'],
+    description:
+      'List all Liens applied to the `parent` resource. Callers of this method will require permission on the `parent` resource. For example, a Lien with a `parent` of `projects/1234` requires permission `resourcemanager.projects.get`.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+    }),
+  )
+  .output(ListLiensResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3Liens = os
+  .route({
+    method: 'POST',
+    path: '/v3/liens',
+    tags: ['liens'],
+    description:
+      'Create a Lien which applies to the resource denoted by the `parent` field. Callers of this method will require permission on the `parent` resource. For example, applying to `projects/1234` requires permission `resourcemanager.projects.updateLiens`. NOTE: Some resources may limit the number of Liens which may be applied.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'createTime?': type('string').describe('The creation time of this Lien.'),
+      'name?': type('string').describe(
+        'A system-generated unique identifier for this Lien. Example: `liens/1234abcd`',
+      ),
+      'origin?': type('string').describe(
+        "A stable, user-visible/meaningful string identifying the origin of the Lien, intended to be inspected programmatically. Maximum length of 200 characters. Example: 'compute.googleapis.com'",
+      ),
+      'parent?': type('string').describe(
+        'A reference to the resource this Lien is attached to. The server will validate the parent against those for which Liens are supported. Example: `projects/1234`',
+      ),
+      'reason?': type('string').describe(
+        "Concise user-visible strings indicating why an action cannot be performed on a resource. Maximum length of 200 characters. Example: 'Holds production API key'",
+      ),
+      'restrictions?': type('string[]').describe(
+        "The types of operations which should be blocked as a result of this Lien. Each value should correspond to an IAM permission. The server will validate the permissions against those for which Liens are supported. An empty list is meaningless and will be rejected. Example: ['resourcemanager.projects.delete']",
+      ),
+    }),
+  )
+  .output(LienSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3OrganizationsSearch = os
+  .route({
+    method: 'GET',
+    path: '/v3/organizations:search',
+    tags: ['organizations'],
+    description:
+      'Searches organization resources that are visible to the user and satisfy the specified filter. This method returns organizations in an unspecified order. New organizations do not necessarily appear at the end of the results, and may take a small amount of time to appear. Search will only return organizations on which the user has the permission `resourcemanager.organizations.get` or has super admin privileges.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'query?': type('string'),
+    }),
+  )
+  .output(SearchOrganizationsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3Projects = os
+  .route({
+    method: 'GET',
+    path: '/v3/projects',
+    tags: ['projects'],
+    description:
+      'Lists projects that are direct children of the specified folder or organization resource. `list()` provides a strongly consistent view of the projects underneath the specified parent resource. `list()` returns projects sorted based upon the (ascending) lexical ordering of their `display_name`. The caller must have `resourcemanager.projects.list` permission on the identified parent.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+      'showDeleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(ListProjectsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3Projects = os
+  .route({
+    method: 'POST',
+    path: '/v3/projects',
+    tags: ['projects'],
+    description:
+      'Request that a new project be created. The result is an `Operation` which can be used to track the creation process. This process usually takes a few seconds, but can sometimes take much longer. The tracking `Operation` is automatically deleted after a few hours, so there is no need to call `DeleteOperation`.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'createTime?': type('string').describe('Output only. Creation time.'),
+      'deleteTime?': type('string').describe(
+        'Output only. The time at which this resource was requested for deletion.',
+      ),
+      'displayName?': type('string').describe(
+        'Optional. A user-assigned display name of the project. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `My Project`',
+      ),
+      'etag?': type('string').describe(
+        'Output only. A checksum computed by the server based on the current value of the Project resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.',
+      ),
+      'labels?': type({ '[string]': 'string' }).describe(
+        'Optional. The labels associated with this project. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: \\[a-z\\](\\[-a-z0-9\\]*\\[a-z0-9\\])?. Label values must be between 0 and 63 characters long and must conform to the regular expression (\\[a-z\\](\\[-a-z0-9\\]*\\[a-z0-9\\])?)?. No more than 64 labels can be associated with a given resource. Clients should store labels in a representation such as JSON that does not depend on specific characters being disallowed. Example: `"myBusinessDimension" : "businessValue"`',
+      ),
+      'name?': type('string').describe(
+        'Output only. The unique resource name of the project. It is an int64 generated number prefixed by "projects/". Example: `projects/415104041262`',
+      ),
+      'parent?': type('string').describe(
+        'Optional. A reference to a parent Resource. eg., `organizations/123` or `folders/876`.',
+      ),
+      'projectId?': type('string').describe(
+        'Immutable. The unique, user-assigned id of the project. It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: `tokyo-rain-123`',
+      ),
+      'state?': type("'STATE_UNSPECIFIED' | 'ACTIVE' | 'DELETE_REQUESTED'").describe(
+        'Output only. The project lifecycle state.',
+      ),
+      'updateTime?': type('string').describe(
+        'Output only. The most recent time this resource was modified.',
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3ProjectsSearch = os
+  .route({
+    method: 'GET',
+    path: '/v3/projects:search',
+    tags: ['projects'],
+    description:
+      'Search for projects that the caller has the `resourcemanager.projects.get` permission on, and also satisfy the specified query. This method returns projects in an unspecified order. This method is eventually consistent with project mutations; this means that a newly created project may not appear in the results or recent updates to an existing project may not be reflected in the results. To retrieve the latest state of a project, use the GetProject method.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'query?': type('string'),
+    }),
+  )
+  .output(SearchProjectsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3TagBindings = os
+  .route({
+    method: 'GET',
+    path: '/v3/tagBindings',
+    tags: ['tagBindings'],
+    description:
+      'Lists the TagBindings for the given Google Cloud resource, as specified with `parent`. NOTE: The `parent` field is expected to be a full resource name: https://cloud.google.com/apis/design/resource_names#full_resource_name',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+    }),
+  )
+  .output(ListTagBindingsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3TagBindings = os
+  .route({
+    method: 'POST',
+    path: '/v3/tagBindings',
+    tags: ['tagBindings'],
+    description: 'Creates a TagBinding between a TagValue and a Google Cloud resource.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'name?': type('string').describe(
+        'Output only. The name of the TagBinding. This is a String of the form: `tagBindings/{full-resource-name}/{tag-value-name}` (e.g. `tagBindings/%2F%2Fcloudresourcemanager.googleapis.com%2Fprojects%2F123/tagValues/456`).',
+      ),
+      'parent?': type('string').describe(
+        'The full resource name of the resource the TagValue is bound to. E.g. `//cloudresourcemanager.googleapis.com/projects/123`',
+      ),
+      'tagValue?': type('string').describe(
+        'The TagValue of the TagBinding. Must be of the form `tagValues/456`.',
+      ),
+      'tagValueNamespacedName?': type('string').describe(
+        'The namespaced name for the TagValue of the TagBinding. Must be in the format `{parent_id}/{tag_key_short_name}/{short_name}`. For methods that support TagValue namespaced name, only one of tag_value_namespaced_name or tag_value may be filled. Requests with both fields will be rejected.',
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3TagKeys = os
+  .route({
+    method: 'GET',
+    path: '/v3/tagKeys',
+    tags: ['tagKeys'],
+    description: 'Lists all TagKeys for a parent resource.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+    }),
+  )
+  .output(ListTagKeysResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3TagKeys = os
+  .route({
+    method: 'POST',
+    path: '/v3/tagKeys',
+    tags: ['tagKeys'],
+    description:
+      'Creates a new TagKey. If another request with the same parameters is sent while the original request is in process, the second request will receive an error. A maximum of 1000 TagKeys can exist under a parent at any given time.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'createTime?': type('string').describe('Output only. Creation time.'),
+      'description?': type('string').describe(
+        'Optional. User-assigned description of the TagKey. Must not exceed 256 characters. Read-write.',
+      ),
+      'etag?': type('string').describe(
+        'Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagKeyRequest for details.',
+      ),
+      'name?': type('string').describe(
+        'Immutable. The resource name for a TagKey. Must be in the format `tagKeys/{tag_key_id}`, where `tag_key_id` is the generated numeric id for the TagKey.',
+      ),
+      'namespacedName?': type('string').describe(
+        'Output only. Immutable. Namespaced name of the TagKey.',
+      ),
+      'parent?': type('string').describe(
+        "Immutable. The resource name of the TagKey's parent. A TagKey can be parented by an Organization or a Project. For a TagKey parented by an Organization, its parent must be in the form `organizations/{org_id}`. For a TagKey parented by a Project, its parent can be in the form `projects/{project_id}` or `projects/{project_number}`.",
+      ),
+      'purpose?': type("'PURPOSE_UNSPECIFIED' | 'GCE_FIREWALL' | 'DATA_GOVERNANCE'").describe(
+        'Optional. A purpose denotes that this Tag is intended for use in policies of a specific policy engine, and will involve that policy engine in management operations involving this Tag. A purpose does not grant a policy engine exclusive rights to the Tag, and it may be referenced by other policy engines. A purpose cannot be changed once set.',
+      ),
+      'purposeData?': type({ '[string]': 'string' }).describe(
+        'Optional. Purpose data corresponds to the policy system that the tag is intended for. See documentation for `Purpose` for formatting of this field. Purpose data cannot be changed once set.',
+      ),
+      'shortName?': type('string').describe(
+        'Required. Immutable. The user friendly name for a TagKey. The short name should be unique for TagKeys within the same tag namespace. The short name must be 1-63 characters, beginning and ending with an alphanumeric character ([a-z0-9A-Z]) with dashes (-), underscores (_), dots (.), and alphanumerics between.',
+      ),
+      'updateTime?': type('string').describe('Output only. Update time.'),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3TagKeysNamespaced = os
+  .route({
+    method: 'GET',
+    path: '/v3/tagKeys/namespaced',
+    tags: ['tagKeys'],
+    description:
+      'Retrieves a TagKey by its namespaced name. This method will return `PERMISSION_DENIED` if the key does not exist or the user does not have permission to view it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'name?': type('string'),
+    }),
+  )
+  .output(TagKeySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3TagValues = os
+  .route({
+    method: 'GET',
+    path: '/v3/tagValues',
+    tags: ['tagValues'],
+    description: 'Lists all TagValues for a specific TagKey.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+      'parent?': type('string'),
+    }),
+  )
+  .output(ListTagValuesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3TagValues = os
+  .route({
+    method: 'POST',
+    path: '/v3/tagValues',
+    tags: ['tagValues'],
+    description:
+      'Creates a TagValue as a child of the specified TagKey. If a another request with the same parameters is sent while the original request is in process the second request will receive an error. A maximum of 1000 TagValues can exist under a TagKey at any given time.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'createTime?': type('string').describe('Output only. Creation time.'),
+      'description?': type('string').describe(
+        'Optional. User-assigned description of the TagValue. Must not exceed 256 characters. Read-write.',
+      ),
+      'etag?': type('string').describe(
+        'Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagValueRequest for details.',
+      ),
+      'name?': type('string').describe(
+        'Immutable. Resource name for TagValue in the format `tagValues/456`.',
+      ),
+      'namespacedName?': type('string').describe(
+        'Output only. The namespaced name of the TagValue. Can be in the form `{organization_id}/{tag_key_short_name}/{tag_value_short_name}` or `{project_id}/{tag_key_short_name}/{tag_value_short_name}` or `{project_number}/{tag_key_short_name}/{tag_value_short_name}`.',
+      ),
+      'parent?': type('string').describe(
+        "Immutable. The resource name of the new TagValue's parent TagKey. Must be of the form `tagKeys/{tag_key_id}`.",
+      ),
+      'shortName?': type('string').describe(
+        'Required. Immutable. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey. The short name must be 63 characters or less, beginning and ending with an alphanumeric character ([a-z0-9A-Z]) with dashes (-), underscores (_), dots (.), and alphanumerics between.',
+      ),
+      'updateTime?': type('string').describe('Output only. Update time.'),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3TagValuesNamespaced = os
+  .route({
+    method: 'GET',
+    path: '/v3/tagValues/namespaced',
+    tags: ['tagValues'],
+    description:
+      'Retrieves a TagValue by its namespaced name. This method will return `PERMISSION_DENIED` if the value does not exist or the user does not have permission to view it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'name?': type('string'),
+    }),
+  )
+  .output(TagValueSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3Name = os
+  .route({
+    method: 'GET',
+    path: '/v3/{name}',
+    tags: ['tagValues'],
+    description:
+      'Retrieves a TagValue. This method will return `PERMISSION_DENIED` if the value does not exist or the user does not have permission to view it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(TagValueSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV3Name = os
+  .route({
+    method: 'DELETE',
+    path: '/v3/{name}',
+    tags: ['tagValues'],
+    description: 'Deletes a TagHold.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV3Name = os
+  .route({
+    method: 'PATCH',
+    path: '/v3/{name}',
+    tags: ['tagValues'],
+    description: 'Updates the attributes of the TagValue resource.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'updateMask?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'createTime?': type('string').describe('Output only. Creation time.'),
+      'description?': type('string').describe(
+        'Optional. User-assigned description of the TagValue. Must not exceed 256 characters. Read-write.',
+      ),
+      'etag?': type('string').describe(
+        'Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagValueRequest for details.',
+      ),
+      'namespacedName?': type('string').describe(
+        'Output only. The namespaced name of the TagValue. Can be in the form `{organization_id}/{tag_key_short_name}/{tag_value_short_name}` or `{project_id}/{tag_key_short_name}/{tag_value_short_name}` or `{project_number}/{tag_key_short_name}/{tag_value_short_name}`.',
+      ),
+      'parent?': type('string').describe(
+        "Immutable. The resource name of the new TagValue's parent TagKey. Must be of the form `tagKeys/{tag_key_id}`.",
+      ),
+      'shortName?': type('string').describe(
+        'Required. Immutable. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey. The short name must be 63 characters or less, beginning and ending with an alphanumeric character ([a-z0-9A-Z]) with dashes (-), underscores (_), dots (.), and alphanumerics between.',
+      ),
+      'updateTime?': type('string').describe('Output only. Update time.'),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3NameMove = os
+  .route({
+    method: 'POST',
+    path: '/v3/{name}:move',
+    tags: ['projects'],
+    description:
+      "Move a project to another place in your resource hierarchy, under a new resource parent. Returns an operation which can be used to track the process of the project move workflow. Upon success, the `Operation.response` field will be populated with the moved project. The caller must have `resourcemanager.projects.move` permission on the project, on the project's current and proposed new parent. If project has no current parent, or it currently does not have an associated organization resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the project. ",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'destinationParent?': type('string').describe(
+        'Required. The new parent to move the Project under.',
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3NameUndelete = os
+  .route({
+    method: 'POST',
+    path: '/v3/{name}:undelete',
+    tags: ['projects'],
+    description:
+      'Restores the project identified by the specified `name` (for example, `projects/415104041262`). You can only use this method for a project that has a lifecycle state of DELETE_REQUESTED. After deletion starts, the project cannot be restored. The caller must have `resourcemanager.projects.undelete` permission for this project.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV3ParentTagHolds = os
+  .route({
+    method: 'GET',
+    path: '/v3/{parent}/tagHolds',
+    tags: ['tagValues'],
+    description: 'Lists TagHolds under a TagValue.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      parent: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'filter?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+    }),
+  )
+  .output(ListTagHoldsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3ParentTagHolds = os
+  .route({
+    method: 'POST',
+    path: '/v3/{parent}/tagHolds',
+    tags: ['tagValues'],
+    description:
+      'Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists under the same TagValue.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      parent: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'validateOnly?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'createTime?': type('string').describe('Output only. The time this TagHold was created.'),
+      'helpLink?': type('string').describe(
+        'Optional. A URL where an end user can learn more about removing this hold. E.g. `https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing`',
+      ),
+      'holder?': type('string').describe(
+        'Required. The name of the resource where the TagValue is being used. Must be less than 200 characters. E.g. `//compute.googleapis.com/compute/projects/myproject/regions/us-east-1/instanceGroupManagers/instance-group`',
+      ),
+      'name?': type('string').describe(
+        'Output only. The resource name of a TagHold. This is a String of the form: `tagValues/{tag-value-id}/tagHolds/{tag-hold-id}` (e.g. `tagValues/123/tagHolds/456`). This resource name is generated by the server.',
+      ),
+      'origin?': type('string').describe(
+        'Optional. An optional string representing the origin of this request. This field should include human-understandable information to distinguish origins from each other. Must be less than 200 characters. E.g. `migs-35678234`',
+      ),
+    }),
+  )
+  .output(OperationSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3ResourceGetIamPolicy = os
+  .route({
+    method: 'POST',
+    path: '/v3/{resource}:getIamPolicy',
+    tags: ['tagValues'],
+    description:
+      "Gets the access control policy for a TagValue. The returned policy may be empty if no such policy or resource exists. The `resource` field should be the TagValue's resource name. For example: `tagValues/1234`. The caller must have the `cloudresourcemanager.googleapis.com/tagValues.getIamPolicy` permission on the identified TagValue to get the access control policy.",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      resource: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'options?': GetPolicyOptionsSchema,
+    }),
+  )
+  .output(PolicySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3ResourceSetIamPolicy = os
+  .route({
+    method: 'POST',
+    path: '/v3/{resource}:setIamPolicy',
+    tags: ['tagValues'],
+    description:
+      "Sets the access control policy on a TagValue, replacing any existing policy. The `resource` field should be the TagValue's resource name. For example: `tagValues/1234`. The caller must have `resourcemanager.tagValues.setIamPolicy` permission on the identified tagValue.",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      resource: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'policy?': PolicySchema,
+      'updateMask?': type('string').describe(
+        'OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"`',
+      ),
+    }),
+  )
+  .output(PolicySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV3ResourceTestIamPermissions = os
+  .route({
+    method: 'POST',
+    path: '/v3/{resource}:testIamPermissions',
+    tags: ['tagValues'],
+    description:
+      "Returns permissions that a caller has on the specified TagValue. The `resource` field should be the TagValue's resource name. For example: `tagValues/1234`. There are no permissions required for making this API call.",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      resource: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'permissions?': type('string[]').describe(
+        'The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see [IAM Overview](https://cloud.google.com/iam/docs/overview#permissions).',
+      ),
+    }),
+  )
+  .output(TestIamPermissionsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

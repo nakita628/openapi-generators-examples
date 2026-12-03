@@ -1,0 +1,327 @@
+import { type } from 'arktype'
+
+export const AcademicCertificateSchemaSchema = type({
+  CertificateData: type({
+    Examination: type({
+      month: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      year: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+    Performance: type({
+      Subjects: type(
+        type({
+          code: type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          gp: 'string',
+          gpMax: 'string',
+          grade: type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+          marksMax: 'number.integer',
+          marksMaxPractical: 'number.integer',
+          marksMaxTheory: 'number.integer',
+          marksPractical: 'number.integer',
+          marksTheory: 'number.integer',
+          marksTotal: 'number.integer',
+          name: type('string').narrow(
+            (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+          ),
+        }),
+      ).array(),
+      cgpa: 'string',
+      cgpaMax: 'string',
+      grade: 'string',
+      marksMax: 'string',
+      marksTotal: 'string',
+      percentage: 'string',
+      result: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      resultDate: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      updateDate: 'string',
+    }),
+    School: type({
+      code: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+  }),
+  IssuedBy: type({
+    Organization: type({
+      Address: type({
+        country: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        district: 'string',
+        house: 'string',
+        landmark: 'string',
+        line1: 'string',
+        line2: 'string',
+        locality: 'string',
+        pin: 'string',
+        state: 'string',
+        type: 'string',
+        vtc: 'string',
+      }),
+      code: 'string',
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      tin: 'string',
+      type: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      uid: 'string',
+    }),
+  }),
+  IssuedTo: type({
+    Person: type({
+      Address: type({
+        country: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        district: 'string',
+        house: 'string',
+        landmark: 'string',
+        line1: 'string',
+        line2: 'string',
+        locality: 'string',
+        pin: 'string',
+        state: 'string',
+        type: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        vtc: 'string',
+      }),
+      Photo: type({ format: 'string' }),
+      category: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      disabilityStatus: 'string',
+      dob: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      email: 'string',
+      gender: 'string',
+      maritalStatus: 'string',
+      motherName: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      phone: 'string',
+      religion: 'string',
+      swd: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      swdIndicator: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      title: 'string',
+      uid: 'string',
+    }),
+  }),
+  issueDate: 'string',
+  issuedAt: 'string',
+  language: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  name: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  number: 'number.integer',
+  status: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  type: 'string',
+  validFromDate: 'string',
+})
+
+export type AcademicCertificateSchemaSchema = typeof AcademicCertificateSchemaSchema.infer
+
+export const CasteCertificateSchemaSchema = type({
+  CertificateData: type({
+    category: "'SC' | 'ST' | 'OBC' | 'GC'",
+    description: 'string',
+    name: type('string').narrow(
+      (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+    ),
+    subCategory: 'string',
+  }),
+  IssuedBy: type({
+    Organization: type({
+      Address: type({
+        country: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        district: 'string',
+        house: 'string',
+        landmark: 'string',
+        line1: 'string',
+        line2: 'string',
+        locality: 'string',
+        pin: 'string',
+        state: 'string',
+        type: 'string',
+        vtc: 'string',
+      }),
+      code: 'string',
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      tin: 'string',
+      type: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      uid: 'string',
+    }),
+  }),
+  IssuedTo: type({
+    Person: type({
+      Address: type({
+        country: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        district: 'string',
+        house: 'string',
+        landmark: 'string',
+        line1: 'string',
+        line2: 'string',
+        locality: 'string',
+        pin: 'string',
+        state: 'string',
+        type: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        vtc: 'string',
+      }),
+      Photo: type({ format: 'string' }),
+      dob: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      email: 'string',
+      gender: 'string',
+      maritalStatus: 'string',
+      name: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      phone: 'string',
+      religion: 'string',
+      swd: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      swdIndicator: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      title: 'string',
+      uid: 'string',
+      motherName: 'unknown',
+      disabilityStatus: 'unknown',
+      category: 'unknown',
+    }),
+  }),
+  'expiryDate?': 'string',
+  issueDate: 'string',
+  issuedAt: 'string',
+  language: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  name: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  number: 'number.integer',
+  status: type('string').narrow(
+    (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+  ),
+  type: 'string',
+  validFromDate: 'string',
+})
+
+export type CasteCertificateSchemaSchema = typeof CasteCertificateSchemaSchema.infer
+
+export const ConsentArtifactSchemaSchema = type({
+  consent: type({
+    consentId: type('string.uuid')
+      .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+      .describe('A unique consent id in UUID format.'),
+    data: type({
+      id: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+    dataConsumer: type({
+      id: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+    dataProvider: type({
+      id: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+    permission: type({
+      access: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      dateRange: type({
+        from: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        )
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('Date time format in UTC, includes miliseconds YYYY-MM-DDThh:mm:ss.vZ'),
+        to: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        )
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .describe('Date time format in UTC, includes miliseconds YYYY-MM-DDThh:mm:ss.vZ'),
+      }),
+      frequency: type({
+        repeats: 'number',
+        unit: type('string').narrow(
+          (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+        ),
+        value: 'number',
+      }),
+    }),
+    purpose: type({
+      description: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+    timestamp: type(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    )
+      .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+      .describe('Date time format in UTC, includes miliseconds YYYY-MM-DDThh:mm:ss.vZ'),
+    user: type({
+      email: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      idNumber: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      idType: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+      mobile: type('string').narrow(
+        (data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'),
+      ),
+    }),
+  }),
+  signature: type({ signature: 'string' }),
+})
+
+export type ConsentArtifactSchemaSchema = typeof ConsentArtifactSchemaSchema.infer

@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  ArnsSchema,
+  ClientRequestTokenSchema,
+  CreatedAtSchema,
+  DescribeWorldGenerationJobResponseSchema,
+  FailureSummarySchema,
+  FinishedWorldsSummarySchema,
+  FloorplanCountSchema,
+  GenericStringSchema,
+  IntegerSchema,
+  InteriorCountPerFloorplanSchema,
+  InternalServerExceptionSchema,
+  InvalidParameterExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  TagMapSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  WorldCountSchema,
+  WorldFailureSchema,
+  WorldFailuresSchema,
+  WorldGenerationJobErrorCodeSchema,
+  WorldGenerationJobStatusSchema,
+} from '../../components/schemas'
+import { DescribeworldgenerationjobModel } from './model'
+
+export const describeworldgenerationjob = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    Arns: ArnsSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    CreatedAt: CreatedAtSchema,
+    DescribeWorldGenerationJobResponse: DescribeWorldGenerationJobResponseSchema,
+    FailureSummary: FailureSummarySchema,
+    FinishedWorldsSummary: FinishedWorldsSummarySchema,
+    FloorplanCount: FloorplanCountSchema,
+    GenericString: GenericStringSchema,
+    Integer: IntegerSchema,
+    InteriorCountPerFloorplan: InteriorCountPerFloorplanSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    WorldCount: WorldCountSchema,
+    WorldFailure: WorldFailureSchema,
+    WorldFailures: WorldFailuresSchema,
+    WorldGenerationJobErrorCode: WorldGenerationJobErrorCodeSchema,
+    WorldGenerationJobStatus: WorldGenerationJobStatusSchema,
+  })
+  .post('/describeWorldGenerationJob', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: DescribeworldgenerationjobModel.DescribeWorldGenerationJobHeaders,
+    body: DescribeworldgenerationjobModel.DescribeWorldGenerationJobBody,
+    response: {
+      200: 'DescribeWorldGenerationJobResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidParameterException',
+      482: 'InternalServerException',
+      483: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Describes a world generation job.',
+      operationId: 'DescribeWorldGenerationJob',
+    },
+  })

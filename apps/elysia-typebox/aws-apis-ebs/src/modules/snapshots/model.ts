@@ -1,0 +1,115 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { TagSchema } from '../../components/schemas'
+
+export const SnapshotsModel = {
+  ListChangedBlocksParams: t.Object({
+    secondSnapshotId: t.String({ pattern: '^snap-[0-9a-f]+$', minLength: 1, maxLength: 64 }),
+  }),
+  ListChangedBlocksQuery: t.Object({
+    firstSnapshotId: t.Optional(
+      t.String({ pattern: '^snap-[0-9a-f]+$', minLength: 1, maxLength: 64 }),
+    ),
+    pageToken: t.Optional(t.String({ pattern: '^[A-Za-z0-9+/=]+$', maxLength: 256 })),
+    maxResults: t.Optional(t.Integer({ minimum: 100, maximum: 10000 })),
+    startingBlockIndex: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+    MaxResults: t.Optional(t.String()),
+    NextToken: t.Optional(t.String()),
+  }),
+  ListChangedBlocksHeaders: t.Object({
+    'x-amz-content-sha256': t.Optional(t.String()),
+    'x-amz-date': t.Optional(t.String()),
+    'x-amz-algorithm': t.Optional(t.String()),
+    'x-amz-credential': t.Optional(t.String()),
+    'x-amz-security-token': t.Optional(t.String()),
+    'x-amz-signature': t.Optional(t.String()),
+    'x-amz-signedheaders': t.Optional(t.String()),
+  }),
+  ListSnapshotBlocksParams: t.Object({
+    secondSnapshotId: t.String({ pattern: '^snap-[0-9a-f]+$', minLength: 1, maxLength: 64 }),
+  }),
+  ListSnapshotBlocksQuery: t.Object({
+    pageToken: t.Optional(t.String({ pattern: '^[A-Za-z0-9+/=]+$', maxLength: 256 })),
+    maxResults: t.Optional(t.Integer({ minimum: 100, maximum: 10000 })),
+    startingBlockIndex: t.Optional(t.Integer({ minimum: 0, maximum: 9007199254740991 })),
+    MaxResults: t.Optional(t.String()),
+    NextToken: t.Optional(t.String()),
+  }),
+  ListSnapshotBlocksHeaders: t.Object({
+    'x-amz-content-sha256': t.Optional(t.String()),
+    'x-amz-date': t.Optional(t.String()),
+    'x-amz-algorithm': t.Optional(t.String()),
+    'x-amz-credential': t.Optional(t.String()),
+    'x-amz-security-token': t.Optional(t.String()),
+    'x-amz-signature': t.Optional(t.String()),
+    'x-amz-signedheaders': t.Optional(t.String()),
+  }),
+  StartSnapshotHeaders: t.Object({
+    'x-amz-content-sha256': t.Optional(t.String()),
+    'x-amz-date': t.Optional(t.String()),
+    'x-amz-algorithm': t.Optional(t.String()),
+    'x-amz-credential': t.Optional(t.String()),
+    'x-amz-security-token': t.Optional(t.String()),
+    'x-amz-signature': t.Optional(t.String()),
+    'x-amz-signedheaders': t.Optional(t.String()),
+  }),
+  StartSnapshotBody: t.Object({
+    VolumeSize: t.Integer({
+      minimum: 1,
+      maximum: 9007199254740991,
+      description:
+        'The size of the volume, in GiB. The maximum size is <code>65536</code> GiB (64 TiB).',
+    }),
+    ParentSnapshotId: t.Optional(
+      t.String({
+        pattern: '^snap-[0-9a-f]+$',
+        minLength: 1,
+        maxLength: 64,
+        description:
+          '<p>The ID of the parent snapshot. If there is no parent snapshot, or if you are creating the first snapshot for an on-premises volume, omit this parameter.</p> <p>You can\'t specify <b>ParentSnapshotId</b> and <b>Encrypted</b> in the same request. If you specify both parameters, the request fails with <code>ValidationException</code>.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>If you specify an encrypted parent snapshot, you must have permission to use the KMS key that was used to encrypt the parent snapshot. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+      }),
+    ),
+    Tags: t.Optional(t.Array(TagSchema, { description: 'The tags to apply to the snapshot.' })),
+    Description: t.Optional(
+      t.String({
+        pattern: '^[\\S\\s]+$',
+        maxLength: 255,
+        description: 'A description for the snapshot.',
+      }),
+    ),
+    ClientToken: t.Optional(
+      t.String({
+        pattern: '^[\\S]+$',
+        maxLength: 255,
+        description:
+          '<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you do not specify a client token, one is automatically generated by the Amazon Web Services SDK.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-direct-api-idempotency.html"> Idempotency for StartSnapshot API</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>',
+      }),
+    ),
+    Encrypted: t.Optional(
+      t.Boolean({
+        description:
+          '<p>Indicates whether to encrypt the snapshot.</p> <p>You can\'t specify <b>Encrypted</b> and <b> ParentSnapshotId</b> in the same request. If you specify both parameters, the request fails with <code>ValidationException</code>.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>To create an encrypted snapshot, you must have permission to use the KMS key. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+      }),
+    ),
+    KmsKeyArn: t.Optional(
+      t.String({
+        pattern: 'arn:aws[a-z\\-]*:kms:.*:[0-9]{12}:key/.*',
+        minLength: 1,
+        maxLength: 2048,
+        description:
+          '<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to be used to encrypt the snapshot.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>To create an encrypted snapshot, you must have permission to use the KMS key. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+      }),
+    ),
+    Timeout: t.Optional(
+      t.Integer({
+        minimum: 10,
+        maximum: 4320,
+        description:
+          '<p>The amount of time (in minutes) after which the snapshot is automatically cancelled if:</p> <ul> <li> <p>No blocks are written to the snapshot.</p> </li> <li> <p>The snapshot is not completed after writing the last block of data.</p> </li> </ul> <p>If no value is specified, the timeout defaults to <code>60</code> minutes.</p>',
+      }),
+    ),
+  }),
+} as const
+
+export type SnapshotsModel = {
+  [k in keyof typeof SnapshotsModel]: UnwrapSchema<(typeof SnapshotsModel)[k]>
+}

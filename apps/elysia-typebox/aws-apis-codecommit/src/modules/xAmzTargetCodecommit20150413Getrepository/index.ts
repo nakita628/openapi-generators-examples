@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccountIdSchema,
+  ArnSchema,
+  BranchNameSchema,
+  CloneUrlHttpSchema,
+  CloneUrlSshSchema,
+  CreationDateSchema,
+  EncryptionIntegrityChecksFailedExceptionSchema,
+  EncryptionKeyAccessDeniedExceptionSchema,
+  EncryptionKeyDisabledExceptionSchema,
+  EncryptionKeyNotFoundExceptionSchema,
+  EncryptionKeyUnavailableExceptionSchema,
+  GetRepositoryInputSchema,
+  GetRepositoryOutputSchema,
+  InvalidRepositoryNameExceptionSchema,
+  LastModifiedDateSchema,
+  RepositoryDescriptionSchema,
+  RepositoryDoesNotExistExceptionSchema,
+  RepositoryIdSchema,
+  RepositoryMetadataSchema,
+  RepositoryNameSchema,
+  RepositoryNameRequiredExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodecommit20150413GetrepositoryModel } from './model'
+
+export const xAmzTargetCodecommit20150413Getrepository = new Elysia()
+  .model({
+    AccountId: AccountIdSchema,
+    Arn: ArnSchema,
+    BranchName: BranchNameSchema,
+    CloneUrlHttp: CloneUrlHttpSchema,
+    CloneUrlSsh: CloneUrlSshSchema,
+    CreationDate: CreationDateSchema,
+    EncryptionIntegrityChecksFailedException: EncryptionIntegrityChecksFailedExceptionSchema,
+    EncryptionKeyAccessDeniedException: EncryptionKeyAccessDeniedExceptionSchema,
+    EncryptionKeyDisabledException: EncryptionKeyDisabledExceptionSchema,
+    EncryptionKeyNotFoundException: EncryptionKeyNotFoundExceptionSchema,
+    EncryptionKeyUnavailableException: EncryptionKeyUnavailableExceptionSchema,
+    GetRepositoryInput: GetRepositoryInputSchema,
+    GetRepositoryOutput: GetRepositoryOutputSchema,
+    InvalidRepositoryNameException: InvalidRepositoryNameExceptionSchema,
+    LastModifiedDate: LastModifiedDateSchema,
+    RepositoryDescription: RepositoryDescriptionSchema,
+    RepositoryDoesNotExistException: RepositoryDoesNotExistExceptionSchema,
+    RepositoryId: RepositoryIdSchema,
+    RepositoryMetadata: RepositoryMetadataSchema,
+    RepositoryName: RepositoryNameSchema,
+    RepositoryNameRequiredException: RepositoryNameRequiredExceptionSchema,
+  })
+  .post('/#X-Amz-Target=CodeCommit_20150413.GetRepository', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodecommit20150413GetrepositoryModel.GetRepositoryHeaders,
+    body: 'GetRepositoryInput',
+    response: {
+      200: 'GetRepositoryOutput',
+      480: 'RepositoryNameRequiredException',
+      481: 'RepositoryDoesNotExistException',
+      482: 'InvalidRepositoryNameException',
+      483: 'EncryptionIntegrityChecksFailedException',
+      484: 'EncryptionKeyAccessDeniedException',
+      485: 'EncryptionKeyDisabledException',
+      486: 'EncryptionKeyNotFoundException',
+      487: 'EncryptionKeyUnavailableException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Returns information about a repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>',
+      operationId: 'GetRepository',
+    },
+  })

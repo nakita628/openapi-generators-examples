@@ -1,0 +1,3887 @@
+import { Effect, Schema } from 'effect'
+
+export const ActiveSchema = Schema.NullOr(Schema.Boolean).annotate({ jsonSchemaExamples: [true] })
+
+export type ActiveSchema = Schema.Schema.Type<typeof ActiveSchema>
+
+export const RowVersionSchema = Schema.NullOr(Schema.String).annotate({
+  description:
+    'A binary value used to detect updates to a object and prevent data conflicts. It is incremented each time an update is made to the object.',
+  jsonSchemaExamples: ['1-12345'],
+})
+
+export type RowVersionSchema = Schema.Schema.Type<typeof RowVersionSchema>
+
+export const AddressSchema = Schema.StructWithRest(
+  Schema.Struct({
+    city: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Name of city.',
+        jsonSchemaExamples: ['San Francisco'],
+      }),
+    ),
+    contact_name: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['Elon Musk'] }),
+    ),
+    country: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'country code according to ISO 3166-1 alpha-2.',
+        jsonSchemaExamples: ['US'],
+      }),
+    ),
+    county: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Address field that holds a sublocality, such as a county',
+        jsonSchemaExamples: ['Santa Clara'],
+      }),
+    ),
+    email: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['elon@musk.com'] }),
+    ),
+    fax: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['122-111-1111'] }),
+    ),
+    id: Schema.optionalKey(Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['123'] })),
+    latitude: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['40.759211'] }),
+    ),
+    line1: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Line 1 of the address e.g. number, street, suite, apt #, etc.',
+        jsonSchemaExamples: ['Main street'],
+      }),
+    ),
+    line2: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Line 2 of the address',
+        jsonSchemaExamples: ['apt #'],
+      }),
+    ),
+    line3: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Line 3 of the address',
+        jsonSchemaExamples: ['Suite #'],
+      }),
+    ),
+    line4: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Line 4 of the address',
+        jsonSchemaExamples: ['delivery instructions'],
+      }),
+    ),
+    longitude: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['-73.984638'] }),
+    ),
+    name: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['HQ US'] }),
+    ),
+    phone_number: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['111-111-1111'] }),
+    ),
+    postal_code: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Zip code or equivalent.',
+        jsonSchemaExamples: ['94104'],
+      }),
+    ),
+    row_version: Schema.optionalKey(RowVersionSchema),
+    salutation: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['Mr'] }),
+    ),
+    state: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Name of state',
+        jsonSchemaExamples: ['CA'],
+      }),
+    ),
+    street_number: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'Street number',
+        jsonSchemaExamples: ['25'],
+      }),
+    ),
+    string: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        jsonSchemaExamples: ['25 Spring Street, Blackburn, VIC 3130'],
+      }),
+    ),
+    type: Schema.optionalKey(
+      Schema.Literals([
+        'primary',
+        'secondary',
+        'home',
+        'office',
+        'shipping',
+        'billing',
+        'other',
+      ]).annotate({ jsonSchemaExamples: ['primary'] }),
+    ),
+    website: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['https://elonmusk.com'] }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'city',
+        'contact_name',
+        'country',
+        'county',
+        'email',
+        'fax',
+        'id',
+        'latitude',
+        'line1',
+        'line2',
+        'line3',
+        'line4',
+        'longitude',
+        'name',
+        'phone_number',
+        'postal_code',
+        'row_version',
+        'salutation',
+        'state',
+        'street_number',
+        'string',
+        'type',
+        'website',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type AddressSchema = Schema.Schema.Type<typeof AddressSchema>
+
+export const AvailableSchema = Schema.NullOr(Schema.Boolean).annotate({
+  jsonSchemaExamples: [true],
+})
+
+export type AvailableSchema = Schema.Schema.Type<typeof AvailableSchema>
+
+export const BadRequestResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({ jsonSchemaExamples: ['Missing property foobar'] }),
+      Schema.Struct({}).annotate({ jsonSchemaExamples: [{ missing: [{ foobar: 'required' }] }] }),
+    ]).annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Bad Request'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Invalid Params'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#requestvalidationerror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [400] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['RequestValidationError'],
+    }),
+  ),
+})
+
+export type BadRequestResponseSchema = Schema.Schema.Type<typeof BadRequestResponseSchema>
+
+export const UnifiedIdSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description: 'The unique identifier of the resource',
+    jsonSchemaExamples: ['12345'],
+    readOnly: true,
+  }),
+})
+
+export type UnifiedIdSchema = Schema.Schema.Type<typeof UnifiedIdSchema>
+
+export const CreateItemResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Items'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateItemResponseSchema = Schema.Schema.Type<typeof CreateItemResponseSchema>
+
+export const CreateLocationResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Locations'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateLocationResponseSchema = Schema.Schema.Type<typeof CreateLocationResponseSchema>
+
+export const CreateMerchantResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Merchants'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateMerchantResponseSchema = Schema.Schema.Type<typeof CreateMerchantResponseSchema>
+
+export const CreateModifierGroupResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['ModifierGroups'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateModifierGroupResponseSchema = Schema.Schema.Type<
+  typeof CreateModifierGroupResponseSchema
+>
+
+export const CreateModifierResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Modifiers'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateModifierResponseSchema = Schema.Schema.Type<typeof CreateModifierResponseSchema>
+
+export const CreateOrderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['orders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateOrderResponseSchema = Schema.Schema.Type<typeof CreateOrderResponseSchema>
+
+export const CreateOrderTypeResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['OrderTypes'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateOrderTypeResponseSchema = Schema.Schema.Type<typeof CreateOrderTypeResponseSchema>
+
+export const CreatePosPaymentResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['PosPayments'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreatePosPaymentResponseSchema = Schema.Schema.Type<
+  typeof CreatePosPaymentResponseSchema
+>
+
+export const CreateTenderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['add'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Tenders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type CreateTenderResponseSchema = Schema.Schema.Type<typeof CreateTenderResponseSchema>
+
+export const CreatedAtSchema = Schema.String.check(
+  Schema.isPattern(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+).annotate({
+  description: 'The date and time when the object was created.',
+  jsonSchemaExamples: ['2020-09-30T07:43:32.000Z'],
+  readOnly: true,
+})
+
+export type CreatedAtSchema = Schema.Schema.Type<typeof CreatedAtSchema>
+
+export const CreatedBySchema = Schema.NullOr(Schema.String).annotate({
+  description: 'The user who created the object.',
+  jsonSchemaExamples: ['12345'],
+  readOnly: true,
+})
+
+export type CreatedBySchema = Schema.Schema.Type<typeof CreatedBySchema>
+
+export const CurrencySchema = Schema.NullOr(
+  Schema.Literals([
+    'UNKNOWN_CURRENCY',
+    'AED',
+    'AFN',
+    'ALL',
+    'AMD',
+    'ANG',
+    'AOA',
+    'ARS',
+    'AUD',
+    'AWG',
+    'AZN',
+    'BAM',
+    'BBD',
+    'BDT',
+    'BGN',
+    'BHD',
+    'BIF',
+    'BMD',
+    'BND',
+    'BOB',
+    'BOV',
+    'BRL',
+    'BSD',
+    'BTN',
+    'BWP',
+    'BYR',
+    'BZD',
+    'CAD',
+    'CDF',
+    'CHE',
+    'CHF',
+    'CHW',
+    'CLF',
+    'CLP',
+    'CNY',
+    'COP',
+    'COU',
+    'CRC',
+    'CUC',
+    'CUP',
+    'CVE',
+    'CZK',
+    'DJF',
+    'DKK',
+    'DOP',
+    'DZD',
+    'EGP',
+    'ERN',
+    'ETB',
+    'EUR',
+    'FJD',
+    'FKP',
+    'GBP',
+    'GEL',
+    'GHS',
+    'GIP',
+    'GMD',
+    'GNF',
+    'GTQ',
+    'GYD',
+    'HKD',
+    'HNL',
+    'HRK',
+    'HTG',
+    'HUF',
+    'IDR',
+    'ILS',
+    'INR',
+    'IQD',
+    'IRR',
+    'ISK',
+    'JMD',
+    'JOD',
+    'JPY',
+    'KES',
+    'KGS',
+    'KHR',
+    'KMF',
+    'KPW',
+    'KRW',
+    'KWD',
+    'KYD',
+    'KZT',
+    'LAK',
+    'LBP',
+    'LKR',
+    'LRD',
+    'LSL',
+    'LTL',
+    'LVL',
+    'LYD',
+    'MAD',
+    'MDL',
+    'MGA',
+    'MKD',
+    'MMK',
+    'MNT',
+    'MOP',
+    'MRO',
+    'MUR',
+    'MVR',
+    'MWK',
+    'MXN',
+    'MXV',
+    'MYR',
+    'MZN',
+    'NAD',
+    'NGN',
+    'NIO',
+    'NOK',
+    'NPR',
+    'NZD',
+    'OMR',
+    'PAB',
+    'PEN',
+    'PGK',
+    'PHP',
+    'PKR',
+    'PLN',
+    'PYG',
+    'QAR',
+    'RON',
+    'RSD',
+    'RUB',
+    'RWF',
+    'SAR',
+    'SBD',
+    'SCR',
+    'SDG',
+    'SEK',
+    'SGD',
+    'SHP',
+    'SLL',
+    'SOS',
+    'SRD',
+    'SSP',
+    'STD',
+    'SVC',
+    'SYP',
+    'SZL',
+    'THB',
+    'TJS',
+    'TMT',
+    'TND',
+    'TOP',
+    'TRC',
+    'TRY',
+    'TTD',
+    'TWD',
+    'TZS',
+    'UAH',
+    'UGX',
+    'USD',
+    'USN',
+    'USS',
+    'UYI',
+    'UYU',
+    'UZS',
+    'VEF',
+    'VND',
+    'VUV',
+    'WST',
+    'XAF',
+    'XAG',
+    'XAU',
+    'XBA',
+    'XBB',
+    'XBC',
+    'XBD',
+    'XCD',
+    'XDR',
+    'XOF',
+    'XPD',
+    'XPF',
+    'XPT',
+    'XTS',
+    'XXX',
+    'YER',
+    'ZAR',
+    'ZMK',
+    'ZMW',
+    'BTC',
+    'ETH',
+  ]),
+).annotate({
+  description:
+    'Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).',
+  jsonSchemaExamples: ['USD'],
+})
+
+export type CurrencySchema = Schema.Schema.Type<typeof CurrencySchema>
+
+export const CustomFieldSchema = Schema.StructWithRest(
+  Schema.Struct({
+    description: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'More information about the custom field',
+        jsonSchemaExamples: ['Employee Level'],
+      }),
+    ),
+    id: Schema.String.annotate({ jsonSchemaExamples: ['2389328923893298'] }),
+    name: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Name of the custom field.',
+        jsonSchemaExamples: ['employee_level'],
+      }),
+    ),
+    value: Schema.optionalKey(
+      Schema.Union([
+        Schema.NullOr(Schema.String).annotate({
+          jsonSchemaExamples: ['Uses Salesforce and Marketo'],
+        }),
+        Schema.NullOr(Schema.Number).annotate({ jsonSchemaExamples: [10] }),
+        Schema.NullOr(Schema.Boolean).annotate({ jsonSchemaExamples: [true] }),
+        Schema.Array(Schema.String),
+      ]),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['description', 'id', 'name', 'value'].includes(key)),
+  ),
+)
+
+export type CustomFieldSchema = Schema.Schema.Type<typeof CustomFieldSchema>
+
+export const DeleteItemResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Items'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteItemResponseSchema = Schema.Schema.Type<typeof DeleteItemResponseSchema>
+
+export const DeleteLocationResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Locations'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteLocationResponseSchema = Schema.Schema.Type<typeof DeleteLocationResponseSchema>
+
+export const DeleteMerchantResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Merchants'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteMerchantResponseSchema = Schema.Schema.Type<typeof DeleteMerchantResponseSchema>
+
+export const DeleteModifierGroupResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['ModifierGroups'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteModifierGroupResponseSchema = Schema.Schema.Type<
+  typeof DeleteModifierGroupResponseSchema
+>
+
+export const DeleteModifierResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Modifiers'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteModifierResponseSchema = Schema.Schema.Type<typeof DeleteModifierResponseSchema>
+
+export const DeleteOrderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['orders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteOrderResponseSchema = Schema.Schema.Type<typeof DeleteOrderResponseSchema>
+
+export const DeleteOrderTypeResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['OrderTypes'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteOrderTypeResponseSchema = Schema.Schema.Type<typeof DeleteOrderTypeResponseSchema>
+
+export const DeletePosPaymentResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['PosPayments'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeletePosPaymentResponseSchema = Schema.Schema.Type<
+  typeof DeletePosPaymentResponseSchema
+>
+
+export const DeleteTenderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['delete'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Tenders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type DeleteTenderResponseSchema = Schema.Schema.Type<typeof DeleteTenderResponseSchema>
+
+export const DeletedSchema = Schema.NullOr(Schema.Boolean).annotate({ jsonSchemaExamples: [true] })
+
+export type DeletedSchema = Schema.Schema.Type<typeof DeletedSchema>
+
+export const EmailSchema = Schema.StructWithRest(
+  Schema.Struct({
+    email: Schema.String.check(
+      Schema.isPattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+    ).annotate({ jsonSchemaExamples: ['elon@musk.com'] }),
+    id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['123'] })),
+    type: Schema.optionalKey(
+      Schema.Literals(['primary', 'secondary', 'work', 'personal', 'billing', 'other']).annotate({
+        jsonSchemaExamples: ['primary'],
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['email', 'id', 'type'].includes(key)),
+  ),
+)
+
+export type EmailSchema = Schema.Schema.Type<typeof EmailSchema>
+
+export const IdSchema = Schema.String.annotate({
+  description: 'A unique identifier for an object.',
+  jsonSchemaExamples: ['12345'],
+  readOnly: true,
+})
+
+export type IdSchema = Schema.Schema.Type<typeof IdSchema>
+
+export const HiddenSchema = Schema.NullOr(Schema.Boolean).annotate({ jsonSchemaExamples: [true] })
+
+export type HiddenSchema = Schema.Schema.Type<typeof HiddenSchema>
+
+export const IdempotencyKeySchema = Schema.String.check(
+  Schema.makeFilter((input) => [...input].length <= 45, {
+    expected: 'a string of at most 45 characters',
+  }),
+).annotate({
+  description:
+    'A value you specify that uniquely identifies this request among requests you have sent.',
+  jsonSchemaExamples: ['random_string'],
+})
+
+export type IdempotencyKeySchema = Schema.Schema.Type<typeof IdempotencyKeySchema>
+
+export const UpdatedAtSchema = Schema.NullOr(
+  Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+).annotate({
+  description: 'The date and time when the object was last updated.',
+  jsonSchemaExamples: ['2020-09-30T07:43:32.000Z'],
+  readOnly: true,
+})
+
+export type UpdatedAtSchema = Schema.Schema.Type<typeof UpdatedAtSchema>
+
+export const UpdatedBySchema = Schema.NullOr(Schema.String).annotate({
+  description: 'The user who last updated the object.',
+  jsonSchemaExamples: ['12345'],
+  readOnly: true,
+})
+
+export type UpdatedBySchema = Schema.Schema.Type<typeof UpdatedBySchema>
+
+export const SequenceSchema = Schema.NullOr(Schema.Number).annotate({ jsonSchemaExamples: [1] })
+
+export type SequenceSchema = Schema.Schema.Type<typeof SequenceSchema>
+
+export const ItemSchema = Schema.StructWithRest(
+  Schema.Struct({
+    abbreviation: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Ch'] })),
+    absent_at_location_ids: Schema.optionalKey(
+      Schema.Array(Schema.String).annotate({
+        description:
+          'A list of locations where the object is not present, even if present_at_all_locations is true. This can include locations that are deactivated.',
+        jsonSchemaExamples: [['12345', '67890']],
+      }),
+    ),
+    available: Schema.optionalKey(AvailableSchema),
+    available_for_pickup: Schema.optionalKey(
+      Schema.Boolean.annotate({ jsonSchemaExamples: [false] }),
+    ),
+    available_online: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+    categories: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          id: Schema.optionalKey(IdSchema),
+          image_ids: Schema.optionalKey(Schema.Array(IdSchema)),
+          name: Schema.optionalKey(Schema.String),
+        }),
+      ).annotate({
+        jsonSchemaExamples: [[{ id: '12345', image_ids: ['12345', '67890'], name: 'Food' }]],
+      }),
+    ),
+    code: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Product code, e.g. UPC or EAN',
+        jsonSchemaExamples: ['11910345'],
+      }),
+    ),
+    cost: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [2] })),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    deleted: Schema.optionalKey(DeletedSchema),
+    description: Schema.optionalKey(
+      Schema.String.annotate({ jsonSchemaExamples: ['Hot Chocolate'] }),
+    ),
+    hidden: Schema.optionalKey(HiddenSchema),
+    id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['#cocoa'] })),
+    idempotency_key: Schema.optionalKey(IdempotencyKeySchema),
+    modifier_groups: Schema.optionalKey(
+      Schema.Array(Schema.Struct({ id: Schema.optionalKey(IdSchema) })).annotate({
+        jsonSchemaExamples: [[{ id: '12345' }]],
+      }),
+    ),
+    name: Schema.String.annotate({ jsonSchemaExamples: ['Cocoa'] }),
+    options: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          attribute_id: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+          ),
+          id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+          name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Option 1'] })),
+        }),
+      ).annotate({ description: "List of options pertaining to this item's attribute variation" }),
+    ),
+    present_at_all_locations: Schema.optionalKey(
+      Schema.Boolean.annotate({ jsonSchemaExamples: [false] }),
+    ),
+    price_amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [10] })),
+    price_currency: Schema.optionalKey(CurrencySchema),
+    pricing_type: Schema.optionalKey(
+      Schema.Literals(['fixed', 'variable', 'per_unit', 'other']).annotate({
+        jsonSchemaExamples: ['fixed'],
+      }),
+    ),
+    product_type: Schema.optionalKey(
+      Schema.Literals(['regular', 'other']).annotate({ jsonSchemaExamples: ['regular'] }),
+    ),
+    sku: Schema.optionalKey(
+      Schema.String.annotate({ description: 'SKU of the item', jsonSchemaExamples: ['11910345'] }),
+    ),
+    tax_ids: Schema.optionalKey(
+      Schema.Array(Schema.String).annotate({
+        description: 'A list of Tax IDs for the product.',
+        jsonSchemaExamples: [['12345', '67890']],
+      }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+    variations: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          created_at: Schema.optionalKey(CreatedAtSchema),
+          id: Schema.optionalKey(IdSchema),
+          item_id: Schema.optionalKey(IdSchema),
+          name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Variation'] })),
+          present_at_all_locations: Schema.optionalKey(
+            Schema.Boolean.annotate({ jsonSchemaExamples: [false] }),
+          ),
+          price_amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [10] })),
+          price_currency: Schema.optionalKey(CurrencySchema),
+          pricing_type: Schema.optionalKey(
+            Schema.Literals(['fixed', 'variable', 'other']).annotate({
+              jsonSchemaExamples: ['fixed'],
+            }),
+          ),
+          sequence: Schema.optionalKey(SequenceSchema),
+          sku: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['11910345'] })),
+          stockable: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+          updated_at: Schema.optionalKey(UpdatedAtSchema),
+          version: Schema.optionalKey(UpdatedBySchema),
+        }),
+      ).annotate({
+        jsonSchemaExamples: [
+          [
+            {
+              id: '12345',
+              image_ids: ['12345', '67890'],
+              item_id: '12345',
+              name: 'Food',
+              price_amount: 10,
+              price_currency: 'USD',
+              pricing_type: 'fixed',
+              sequence: 0,
+              sku: '11910345',
+            },
+          ],
+        ],
+      }),
+    ),
+    version: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'abbreviation',
+        'absent_at_location_ids',
+        'available',
+        'available_for_pickup',
+        'available_online',
+        'categories',
+        'code',
+        'cost',
+        'created_at',
+        'created_by',
+        'deleted',
+        'description',
+        'hidden',
+        'id',
+        'idempotency_key',
+        'modifier_groups',
+        'name',
+        'options',
+        'present_at_all_locations',
+        'price_amount',
+        'price_currency',
+        'pricing_type',
+        'product_type',
+        'sku',
+        'tax_ids',
+        'updated_at',
+        'updated_by',
+        'variations',
+        'version',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ItemSchema = Schema.Schema.Type<typeof ItemSchema>
+
+export const GetItemResponseSchema = Schema.Struct({
+  data: ItemSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Items'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetItemResponseSchema = Schema.Schema.Type<typeof GetItemResponseSchema>
+
+export const LinksSchema = Schema.Struct({
+  current: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to navigate to the current page through the API',
+      jsonSchemaExamples: ['https://unify.apideck.com/crm/companies'],
+    }),
+  ),
+  next: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Link to navigate to the previous page through the API',
+      jsonSchemaExamples: [
+        'https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjM',
+      ],
+    }),
+  ),
+  previous: Schema.optionalKey(
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Link to navigate to the previous page through the API',
+      jsonSchemaExamples: [
+        'https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjE%3D',
+      ],
+    }),
+  ),
+}).annotate({ description: 'Links to navigate to previous or next pages through the API' })
+
+export type LinksSchema = Schema.Schema.Type<typeof LinksSchema>
+
+export const MetaSchema = Schema.Struct({
+  cursors: Schema.optionalKey(
+    Schema.Struct({
+      current: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description: 'Cursor to navigate to the current page of results through the API',
+          jsonSchemaExamples: ['em9oby1jcm06OnBhZ2U6OjI='],
+        }),
+      ),
+      next: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description: 'Cursor to navigate to the next page of results through the API',
+          jsonSchemaExamples: ['em9oby1jcm06OnBhZ2U6OjM='],
+        }),
+      ),
+      previous: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description: 'Cursor to navigate to the previous page of results through the API',
+          jsonSchemaExamples: ['em9oby1jcm06OnBhZ2U6OjE='],
+        }),
+      ),
+    }).annotate({ description: 'Cursors to navigate to previous or next pages through the API' }),
+  ),
+  items_on_page: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of items returned in the data property of the response',
+      jsonSchemaExamples: [50],
+    }),
+  ),
+}).annotate({ description: 'Response metadata' })
+
+export type MetaSchema = Schema.Schema.Type<typeof MetaSchema>
+
+export const GetItemsResponseSchema = Schema.Struct({
+  data: Schema.Array(ItemSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Items'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetItemsResponseSchema = Schema.Schema.Type<typeof GetItemsResponseSchema>
+
+export const LocationSchema = Schema.StructWithRest(
+  Schema.Struct({
+    address: Schema.optionalKey(AddressSchema),
+    business_name: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'The business name of the location',
+        jsonSchemaExamples: ['Dunkin Donuts LLC'],
+      }),
+    ),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    currency: Schema.optionalKey(CurrencySchema),
+    id: Schema.optionalKey(IdSchema),
+    merchant_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    name: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'The name of the location',
+        jsonSchemaExamples: ['Dunkin Donuts'],
+      }),
+    ),
+    status: Schema.optionalKey(
+      Schema.NullOr(Schema.Literals(['active', 'inactive', 'other'])).annotate({
+        description: 'Status of this location.',
+        jsonSchemaExamples: ['active'],
+      }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'address',
+        'business_name',
+        'created_at',
+        'created_by',
+        'currency',
+        'id',
+        'merchant_id',
+        'name',
+        'status',
+        'updated_at',
+        'updated_by',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type LocationSchema = Schema.Schema.Type<typeof LocationSchema>
+
+export const GetLocationResponseSchema = Schema.Struct({
+  data: LocationSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Locations'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetLocationResponseSchema = Schema.Schema.Type<typeof GetLocationResponseSchema>
+
+export const GetLocationsResponseSchema = Schema.Struct({
+  data: Schema.Array(LocationSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Locations'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetLocationsResponseSchema = Schema.Schema.Type<typeof GetLocationsResponseSchema>
+
+export const ServiceChargeSchema = Schema.Struct({
+  active: Schema.optionalKey(ActiveSchema),
+  amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [27500] })),
+  currency: Schema.optionalKey(CurrencySchema),
+  id: Schema.optionalKey(IdSchema),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Service charge name',
+      jsonSchemaExamples: ['Charge for delivery'],
+    }),
+  ),
+  percentage: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        'Service charge percentage. Use this field to calculate the amount of the service charge. Pass a percentage and amount at the same time.',
+      jsonSchemaExamples: [12.5],
+    }),
+  ),
+  type: Schema.optionalKey(
+    Schema.Literals(['auto_gratuity', 'custom']).annotate({
+      description: 'The type of the service charge.',
+    }),
+  ),
+})
+
+export type ServiceChargeSchema = Schema.Schema.Type<typeof ServiceChargeSchema>
+
+export const MerchantSchema = Schema.StructWithRest(
+  Schema.Struct({
+    address: Schema.optionalKey(AddressSchema),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    currency: Schema.optionalKey(CurrencySchema),
+    id: Schema.optionalKey(IdSchema),
+    language: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'language code according to ISO 639-1. For the United States - EN',
+        jsonSchemaExamples: ['EN'],
+      }),
+    ),
+    main_location_id: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'The main location ID of the merchant',
+        jsonSchemaExamples: ['12345'],
+      }),
+    ),
+    name: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description: 'The name of the merchant',
+        jsonSchemaExamples: ['Dunkin Donuts'],
+      }),
+    ),
+    owner_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    service_charges: Schema.optionalKey(Schema.Array(ServiceChargeSchema)),
+    status: Schema.optionalKey(
+      Schema.NullOr(Schema.Literals(['active', 'inactive', 'other'])).annotate({
+        description: 'Status of this merchant.',
+        jsonSchemaExamples: ['active'],
+      }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'address',
+        'created_at',
+        'created_by',
+        'currency',
+        'id',
+        'language',
+        'main_location_id',
+        'name',
+        'owner_id',
+        'service_charges',
+        'status',
+        'updated_at',
+        'updated_by',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type MerchantSchema = Schema.Schema.Type<typeof MerchantSchema>
+
+export const GetMerchantResponseSchema = Schema.Struct({
+  data: MerchantSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Merchants'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetMerchantResponseSchema = Schema.Schema.Type<typeof GetMerchantResponseSchema>
+
+export const GetMerchantsResponseSchema = Schema.Struct({
+  data: Schema.Array(MerchantSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Merchants'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetMerchantsResponseSchema = Schema.Schema.Type<typeof GetMerchantsResponseSchema>
+
+export const ModifierGroupSchema = Schema.StructWithRest(
+  Schema.Struct({
+    alternate_name: Schema.optionalKey(
+      Schema.String.annotate({ jsonSchemaExamples: ['Modifier New'] }),
+    ),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    deleted: Schema.optionalKey(DeletedSchema),
+    id: Schema.optionalKey(IdSchema),
+    maximum_allowed: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    ),
+    minimum_required: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [1] }),
+    ),
+    modifiers: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          alternate_name: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['Modifier New'] }),
+          ),
+          available: Schema.optionalKey(AvailableSchema),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+          name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Modifier'] })),
+          price_amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [10] })),
+        }),
+      ),
+    ),
+    name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Modifier'] })),
+    present_at_all_locations: Schema.optionalKey(
+      Schema.Boolean.annotate({ jsonSchemaExamples: [false] }),
+    ),
+    row_version: Schema.optionalKey(RowVersionSchema),
+    selection_type: Schema.optionalKey(
+      Schema.Literals(['single', 'multiple']).annotate({ jsonSchemaExamples: ['single'] }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'alternate_name',
+        'created_at',
+        'created_by',
+        'deleted',
+        'id',
+        'maximum_allowed',
+        'minimum_required',
+        'modifiers',
+        'name',
+        'present_at_all_locations',
+        'row_version',
+        'selection_type',
+        'updated_at',
+        'updated_by',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ModifierGroupSchema = Schema.Schema.Type<typeof ModifierGroupSchema>
+
+export const GetModifierGroupResponseSchema = Schema.Struct({
+  data: ModifierGroupSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['ModifierGroups'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetModifierGroupResponseSchema = Schema.Schema.Type<
+  typeof GetModifierGroupResponseSchema
+>
+
+export const GetModifierGroupsResponseSchema = Schema.Struct({
+  data: Schema.Array(ModifierGroupSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['ModifierGroups'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetModifierGroupsResponseSchema = Schema.Schema.Type<
+  typeof GetModifierGroupsResponseSchema
+>
+
+export const ModifierSchema = Schema.StructWithRest(
+  Schema.Struct({
+    alternate_name: Schema.optionalKey(
+      Schema.String.annotate({ jsonSchemaExamples: ['Modifier New'] }),
+    ),
+    available: Schema.optionalKey(AvailableSchema),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    currency: Schema.optionalKey(CurrencySchema),
+    id: Schema.optionalKey(IdSchema),
+    idempotency_key: Schema.optionalKey(IdempotencyKeySchema),
+    modifier_group_id: Schema.String.annotate({ jsonSchemaExamples: ['123'] }),
+    name: Schema.String.annotate({ jsonSchemaExamples: ['Modifier'] }),
+    price_amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [10] })),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'alternate_name',
+        'available',
+        'created_at',
+        'created_by',
+        'currency',
+        'id',
+        'idempotency_key',
+        'modifier_group_id',
+        'name',
+        'price_amount',
+        'updated_at',
+        'updated_by',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ModifierSchema = Schema.Schema.Type<typeof ModifierSchema>
+
+export const GetModifierResponseSchema = Schema.Struct({
+  data: ModifierSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Modifiers'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetModifierResponseSchema = Schema.Schema.Type<typeof GetModifierResponseSchema>
+
+export const GetModifiersResponseSchema = Schema.Struct({
+  data: Schema.Array(ModifierSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Modifiers'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetModifiersResponseSchema = Schema.Schema.Type<typeof GetModifiersResponseSchema>
+
+export const PhoneNumberSchema = Schema.StructWithRest(
+  Schema.Struct({
+    area_code: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['323'] }),
+    ),
+    country_code: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['1'] }),
+    ),
+    extension: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['105'] }),
+    ),
+    id: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['12345'] }),
+    ),
+    number: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+    ).annotate({ jsonSchemaExamples: ['111-111-1111'] }),
+    type: Schema.optionalKey(
+      Schema.Literals([
+        'primary',
+        'secondary',
+        'home',
+        'work',
+        'office',
+        'mobile',
+        'assistant',
+        'fax',
+        'direct-dial-in',
+        'personal',
+        'other',
+      ]).annotate({ jsonSchemaExamples: ['primary'] }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['area_code', 'country_code', 'extension', 'id', 'number', 'type'].includes(key),
+    ),
+  ),
+)
+
+export type PhoneNumberSchema = Schema.Schema.Type<typeof PhoneNumberSchema>
+
+export const QuantitySchema = Schema.NullOr(Schema.Number).annotate({ jsonSchemaExamples: [1] })
+
+export type QuantitySchema = Schema.Schema.Type<typeof QuantitySchema>
+
+export const UnitPriceSchema = Schema.NullOr(Schema.Number).annotate({
+  jsonSchemaExamples: [27500.5],
+})
+
+export type UnitPriceSchema = Schema.Schema.Type<typeof UnitPriceSchema>
+
+export const ServiceChargesSchema = Schema.Array(ServiceChargeSchema).annotate({
+  description: 'Optional service charges or gratuity tip applied to the order.',
+})
+
+export type ServiceChargesSchema = Schema.Schema.Type<typeof ServiceChargesSchema>
+
+export const PercentageSchema = Schema.Number.annotate({ jsonSchemaExamples: [15] })
+
+export type PercentageSchema = Schema.Schema.Type<typeof PercentageSchema>
+
+export const VersionSchema = Schema.NullOr(Schema.String).annotate({
+  jsonSchemaExamples: ['230320320320'],
+})
+
+export type VersionSchema = Schema.Schema.Type<typeof VersionSchema>
+
+export const PaymentCardSchema = Schema.NullOr(
+  Schema.StructWithRest(
+    Schema.Struct({
+      billing_address: Schema.optionalKey(AddressSchema),
+      bin: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description:
+            'The first six digits of the card number, known as the Bank Identification Number (BIN).',
+          jsonSchemaExamples: ['41111'],
+        }),
+      ),
+      card_brand: Schema.optionalKey(
+        Schema.NullOr(
+          Schema.Literals([
+            'visa',
+            'mastercard',
+            'amex',
+            'discover',
+            'discover-diners',
+            'jcb',
+            'china-unionpay',
+            'square-gift-card',
+            'square-capital-card',
+            'interac',
+            'eftpos',
+            'felica',
+            'ebt',
+            'other',
+          ]),
+        ).annotate({
+          description:
+            'The first six digits of the card number, known as the Bank Identification Number (BIN).',
+        }),
+      ),
+      card_type: Schema.optionalKey(
+        Schema.NullOr(Schema.Literals(['credit', 'debit', 'prepaid', 'other'])).annotate({
+          jsonSchemaExamples: ['credit'],
+        }),
+      ),
+      cardholder_name: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['John Doe'] }),
+      ),
+      customer_id: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['12345'] }),
+      ),
+      enabled: Schema.optionalKey(
+        Schema.NullOr(Schema.Boolean).annotate({
+          description: 'Indicates whether or not a card can be used for payments.',
+          jsonSchemaExamples: [true],
+        }),
+      ),
+      exp_month: Schema.optionalKey(
+        Schema.NullOr(
+          Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1),
+            Schema.isLessThanOrEqualTo(12),
+          ),
+        ).annotate({
+          description:
+            'The expiration month of the associated card as an integer between 1 and 12.',
+          jsonSchemaExamples: [1],
+        }),
+      ),
+      exp_year: Schema.optionalKey(
+        Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+          description: "The four-digit year of the card's expiration date.",
+          jsonSchemaExamples: [2022],
+        }),
+      ),
+      fingerprint: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          jsonSchemaExamples: [
+            ' Intended as a POS-assigned identifier, based on the card number, to identify the card across multiple locations within a single application.',
+          ],
+        }),
+      ),
+      id: Schema.optionalKey(IdSchema),
+      last_4: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          jsonSchemaExamples: ['The last 4 digits of the card number.'],
+        }),
+      ),
+      merchant_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+      prepaid_type: Schema.optionalKey(
+        Schema.NullOr(Schema.Literals(['non-prepaid', 'prepaid', 'unknown'])).annotate({
+          jsonSchemaExamples: ['prepaid'],
+        }),
+      ),
+      reference_id: Schema.optionalKey(
+        Schema.NullOr(Schema.String).annotate({
+          description:
+            'An optional user-defined reference ID that associates this record with another entity in an external system. For example, a customer ID from an external customer management system.',
+          jsonSchemaExamples: ['card-001'],
+        }),
+      ),
+      version: Schema.optionalKey(VersionSchema),
+    }),
+    [Schema.Record(Schema.String, Schema.Unknown)],
+  ).check(
+    Schema.makeFilter((input) =>
+      Object.keys(input).every((key) =>
+        [
+          'billing_address',
+          'bin',
+          'card_brand',
+          'card_type',
+          'cardholder_name',
+          'customer_id',
+          'enabled',
+          'exp_month',
+          'exp_year',
+          'fingerprint',
+          'id',
+          'last_4',
+          'merchant_id',
+          'prepaid_type',
+          'reference_id',
+          'version',
+        ].includes(key),
+      ),
+    ),
+  ),
+).annotate({ description: "A card's non-confidential details." })
+
+export type PaymentCardSchema = Schema.Schema.Type<typeof PaymentCardSchema>
+
+export const OrderSchema = Schema.StructWithRest(
+  Schema.Struct({
+    closed_date: Schema.optionalKey(
+      Schema.NullOr(
+        Schema.String.check(
+          Schema.isPattern(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ),
+      ).annotate({ jsonSchemaExamples: ['2022-08-13'] }),
+    ),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    currency: Schema.optionalKey(CurrencySchema),
+    customer_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    customers: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          emails: Schema.optionalKey(Schema.Array(EmailSchema)),
+          first_name: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['Elon'] }),
+          ),
+          id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+          last_name: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['Musk'] }),
+          ),
+          middle_name: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['D.'] }),
+          ),
+          phone_numbers: Schema.optionalKey(Schema.Array(PhoneNumberSchema)),
+        }),
+      ),
+    ),
+    discounts: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+          ),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(IdSchema),
+          name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['10% off'] })),
+          product_id: Schema.optionalKey(IdSchema),
+          scope: Schema.optionalKey(
+            Schema.Literals(['order', 'line_item']).annotate({ jsonSchemaExamples: ['order'] }),
+          ),
+          type: Schema.optionalKey(
+            Schema.Literals(['percentage', 'flat_fee']).annotate({
+              jsonSchemaExamples: ['percentage'],
+            }),
+          ),
+        }),
+      ),
+    ),
+    employee_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    fulfillments: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+          pickup_details: Schema.optionalKey(
+            Schema.Struct({
+              accepted_at: Schema.optionalKey(
+                Schema.NullOr(
+                  Schema.String.check(
+                    Schema.isPattern(
+                      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                    ),
+                  ),
+                ).annotate({ jsonSchemaExamples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+              ),
+              auto_complete_duration: Schema.optionalKey(
+                Schema.NullOr(Schema.String).annotate({
+                  description:
+                    "The duration of time after which an open and accepted pickup fulfillment is automatically moved to the COMPLETED state. The duration must be in RFC 3339 format (for example, 'P1W3D').",
+                  jsonSchemaExamples: ['P1W3D'],
+                }),
+              ),
+              cancel_reason: Schema.optionalKey(
+                Schema.NullOr(Schema.String).annotate({
+                  description: 'A description of why the pickup was canceled.',
+                  jsonSchemaExamples: ['Not hungry'],
+                }),
+              ),
+              canceled_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment was canceled. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              curbside_pickup_details: Schema.optionalKey(
+                Schema.Struct({
+                  buyer_arrived_at: Schema.optionalKey(
+                    Schema.String.check(
+                      Schema.isPattern(
+                        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                      ),
+                    ).annotate({
+                      description:
+                        'Indicating when the buyer arrived and is waiting for pickup. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                      jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                    }),
+                  ),
+                  curbside_details: Schema.optionalKey(
+                    Schema.String.check(
+                      Schema.makeFilter((input) => [...input].length <= 250, {
+                        expected: 'a string of at most 250 characters',
+                      }),
+                    ).annotate({
+                      description:
+                        'Specific details for curbside pickup, such as parking number and vehicle model.',
+                    }),
+                  ),
+                }).annotate({ description: 'Specific details for curbside pickup.' }),
+              ),
+              expired_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment expired. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              expires_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when this fulfillment expires if it is not accepted. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z"). The expiration time can only be set up to 7 days in the future.\nIf `expires_at` is not set, this pickup fulfillment is automatically accepted when \nplaced.',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              is_curbside_pickup: Schema.optionalKey(
+                Schema.Boolean.annotate({
+                  description:
+                    'If set to `true`, indicates that this pickup order is for curbside pickup, not in-store pickup.',
+                }),
+              ),
+              note: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    'A note meant to provide additional instructions about the pickup\nfulfillment displayed in the Square Point of Sale application and set by the API.',
+                  jsonSchemaExamples: ['Pickup in the back.'],
+                }),
+              ),
+              picked_up_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment was picked up by the recipient. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              pickup_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'The timestamp that represents the start of the pickup window. Must be in RFC 3339 timestamp format, e.g., \n"2016-09-04T23:59:33.123Z".\n\nFor fulfillments with the schedule type `ASAP`, this is automatically set\nto the current time plus the expected duration to prepare the fulfillment.',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              pickup_window_duration: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    'The window of time in which the order should be picked up after the `pickup_at` timestamp.\nMust be in RFC 3339 duration format, e.g., "P1W3D". Can be used as an\ninformational guideline for merchants.',
+                  jsonSchemaExamples: ['P1W3D'],
+                }),
+              ),
+              placed_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment was placed. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              prep_time_duration: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    'The duration of time it takes to prepare this fulfillment.\nThe duration must be in RFC 3339 format (for example, "P1W3D").',
+                  jsonSchemaExamples: ['P1W3D'],
+                }),
+              ),
+              ready_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment is marked as ready for pickup. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              recipient: Schema.optionalKey(
+                Schema.Struct({
+                  address: Schema.optionalKey(AddressSchema),
+                  customer_id: Schema.optionalKey(
+                    Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+                  ),
+                  display_name: Schema.optionalKey(
+                    Schema.String.annotate({ jsonSchemaExamples: ['Elon Musk'] }),
+                  ),
+                  email: Schema.optionalKey(EmailSchema),
+                  phone_number: Schema.optionalKey(PhoneNumberSchema),
+                }),
+              ),
+              rejected_at: Schema.optionalKey(
+                Schema.String.check(
+                  Schema.isPattern(
+                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+                  ),
+                ).annotate({
+                  description:
+                    'Indicating when the fulfillment was rejected. The timestamp must be in RFC 3339 format\n(for example, "2016-09-04T23:59:33.123Z").',
+                  jsonSchemaExamples: ['2016-09-04T23:59:33.123Z'],
+                }),
+              ),
+              schedule_type: Schema.optionalKey(
+                Schema.Literal('scheduled').annotate({
+                  description: 'The schedule type of the pickup fulfillment.',
+                }),
+              ),
+            }),
+          ),
+          shipment_details: Schema.optionalKey(Schema.Struct({})),
+          status: Schema.optionalKey(
+            Schema.Literals([
+              'proposed',
+              'reserved',
+              'prepared',
+              'completed',
+              'cancelled',
+              'failed',
+              'other',
+            ]).annotate({ description: 'The state of the fulfillment.' }),
+          ),
+          type: Schema.optionalKey(
+            Schema.Literals(['pickup', 'shipment']).annotate({ jsonSchemaExamples: ['shipment'] }),
+          ),
+        }),
+      ),
+    ),
+    id: Schema.optionalKey(IdSchema),
+    idempotency_key: Schema.optionalKey(IdempotencyKeySchema),
+    line_items: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          applied_discounts: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({
+                amount: Schema.optionalKey(
+                  Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+                ),
+                currency: Schema.optionalKey(CurrencySchema),
+                discount_id: Schema.optionalKey(
+                  Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+                ),
+                id: Schema.optionalKey(IdSchema),
+              }),
+            ),
+          ),
+          applied_taxes: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({
+                amount: Schema.optionalKey(
+                  Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+                ),
+                currency: Schema.optionalKey(CurrencySchema),
+                id: Schema.optionalKey(IdSchema),
+                tax_id: Schema.optionalKey(
+                  Schema.String.annotate({ jsonSchemaExamples: ['sales-tax'] }),
+                ),
+              }),
+            ),
+          ),
+          id: Schema.optionalKey(IdSchema),
+          item: Schema.optionalKey(Schema.Struct({ id: Schema.optionalKey(IdSchema) })),
+          modifiers: Schema.optionalKey(
+            Schema.Array(
+              Schema.Struct({
+                alternate_name: Schema.optionalKey(
+                  Schema.String.annotate({ jsonSchemaExamples: ['Modifier New'] }),
+                ),
+                amount: Schema.optionalKey(
+                  Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+                ),
+                currency: Schema.optionalKey(CurrencySchema),
+                id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+                modifier_group_id: Schema.optionalKey(
+                  Schema.String.annotate({ jsonSchemaExamples: ['123'] }),
+                ),
+                name: Schema.optionalKey(
+                  Schema.String.annotate({
+                    jsonSchemaExamples: ['New York Strip Steak - no cheese'],
+                  }),
+                ),
+              }),
+            ).annotate({
+              description:
+                'Customizable options – toppings, add-ons, or special requests – create item modifiers. Modifiers that are applied to items will display on your customers’ digital receipts',
+            }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['New York Strip Steak'] }),
+          ),
+          quantity: Schema.optionalKey(QuantitySchema),
+          total_amount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [27500],
+            }),
+          ),
+          total_discount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [3000],
+            }),
+          ),
+          total_tax: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [2000],
+            }),
+          ),
+          unit_price: Schema.optionalKey(UnitPriceSchema),
+        }),
+      ),
+    ),
+    location_id: Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    merchant_id: Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    note: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'A note with information about this order, may be printed on the order receipt and displayed in apps',
+      }),
+    ),
+    order_date: Schema.optionalKey(
+      Schema.NullOr(
+        Schema.String.check(
+          Schema.isPattern(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ),
+      ).annotate({ jsonSchemaExamples: ['2022-08-12'] }),
+    ),
+    order_number: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['1F'] })),
+    order_type_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    payment_status: Schema.optionalKey(
+      Schema.Literals([
+        'open',
+        'paid',
+        'refunded',
+        'credited',
+        'partially_paid',
+        'partially_refunded',
+        'unknown',
+      ]).annotate({ description: 'Is this order paid or not?', jsonSchemaExamples: ['open'] }),
+    ),
+    payments: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+          ),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(IdSchema),
+        }),
+      ),
+    ),
+    reference_id: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({
+        description:
+          'An optional user-defined reference ID that associates this record with another entity in an external system. For example, a customer ID from an external customer management system.',
+        jsonSchemaExamples: ['my-order-001'],
+      }),
+    ),
+    refunded: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+    refunds: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+          ),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(IdSchema),
+          location_id: Schema.optionalKey(IdSchema),
+          reason: Schema.optionalKey(
+            Schema.String.annotate({
+              jsonSchemaExamples: ['The reason for the refund being issued.'],
+            }),
+          ),
+          status: Schema.optionalKey(
+            Schema.Literals(['pending', 'approved', 'rejected', 'failed']),
+          ),
+          tender_id: Schema.optionalKey(IdSchema),
+          transaction_id: Schema.optionalKey(IdSchema),
+        }),
+      ),
+    ),
+    seat: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['23F'] })),
+    service_charges: Schema.optionalKey(ServiceChargesSchema),
+    source: Schema.optionalKey(
+      Schema.NullOr(
+        Schema.Literals([
+          'in-store',
+          'online',
+          'opt',
+          'api',
+          'kiosk',
+          'caller-id',
+          'google',
+          'invoice',
+        ]),
+      ).annotate({
+        description: 'Source of order. Indicates the way that the order was placed.',
+        jsonSchemaExamples: ['api'],
+        readOnly: true,
+      }),
+    ),
+    status: Schema.optionalKey(
+      Schema.Literals([
+        'open',
+        'draft',
+        'delivered',
+        'delayed',
+        'voided',
+        'completed',
+        'hidden',
+      ]).annotate({
+        description:
+          "Order status. Clover specific: If no value is set, the status defaults to hidden, which indicates a hidden order. A hidden order is not displayed in user interfaces and can only be retrieved by its id. When creating an order via the REST API the value must be manually set to 'open'. More info [https://docs.clover.com/reference/orderupdateorder]()",
+        jsonSchemaExamples: ['open'],
+      }),
+    ),
+    table: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['1F'] })),
+    taxes: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [27500] }),
+          ),
+          auto_applied: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'Square-only: Determines whether the tax was automatically applied to the order based on the catalog configuration. For an example, see Automatically Apply Taxes to an Order. [https://developer.squareup.com/docs/orders-api/apply-taxes-and-discounts/auto-apply-taxes]()',
+              jsonSchemaExamples: [true],
+            }),
+          ),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(
+            Schema.String.annotate({ jsonSchemaExamples: ['state-sales-tax'] }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The tax's name.",
+              jsonSchemaExamples: ['State Sales Tax'],
+            }),
+          ),
+          percentage: Schema.optionalKey(PercentageSchema),
+          scope: Schema.optionalKey(Schema.Literals(['order', 'line_item'])),
+          type: Schema.optionalKey(Schema.Literals(['unknown', 'additive', 'inclusive'])),
+        }),
+      ),
+    ),
+    tenders: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [27500] })),
+          buyer_tendered_cash_amount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The amount (in cents) of cash tendered by the buyer. Only applicable when the tender type is cash.',
+              jsonSchemaExamples: [27500],
+            }),
+          ),
+          card: Schema.optionalKey(PaymentCardSchema),
+          card_entry_method: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Literals(['evm', 'swiped', 'keyed', 'on-file', 'contactless']),
+            ).annotate({
+              description:
+                'The entry method of the card. Only applicable when the tender type is card.',
+              jsonSchemaExamples: ['swiped'],
+            }),
+          ),
+          card_status: Schema.optionalKey(
+            Schema.NullOr(Schema.Literals(['authorized', 'captured', 'failed', 'voided'])).annotate(
+              {
+                description:
+                  'The status of the card. Only applicable when the tender type is card.',
+                jsonSchemaExamples: ['authorized'],
+              },
+            ),
+          ),
+          change_back_cash_amount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              description:
+                'The amount (in cents) of cash returned to the buyer. Only applicable when the tender type is cash.',
+              jsonSchemaExamples: [27500],
+            }),
+          ),
+          currency: Schema.optionalKey(CurrencySchema),
+          id: Schema.optionalKey(IdSchema),
+          location_id: Schema.optionalKey(IdSchema),
+          name: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['10% off'] })),
+          note: Schema.optionalKey(
+            Schema.String.annotate({
+              jsonSchemaExamples: [
+                'An optional note associated with the tender at the time of payment.',
+              ],
+            }),
+          ),
+          payment_id: Schema.optionalKey(IdSchema),
+          percentage: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [10] })),
+          total_amount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [27.5],
+            }),
+          ),
+          total_discount: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [3],
+            }),
+          ),
+          total_processing_fee: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [0],
+            }),
+          ),
+          total_refund: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [0],
+            }),
+          ),
+          total_service_charge: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [0],
+            }),
+          ),
+          total_tax: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [2.75],
+            }),
+          ),
+          total_tip: Schema.optionalKey(
+            Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+              jsonSchemaExamples: [7],
+            }),
+          ),
+          transaction_id: Schema.optionalKey(IdSchema),
+          type: Schema.optionalKey(
+            Schema.Literals(['cash', 'card', 'other']).annotate({ jsonSchemaExamples: ['cash'] }),
+          ),
+        }),
+      ),
+    ),
+    title: Schema.optionalKey(Schema.String),
+    total_amount: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [275] }),
+    ),
+    total_discount: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [300] }),
+    ),
+    total_refund: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [0] }),
+    ),
+    total_service_charge: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [0] }),
+    ),
+    total_tax: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [275] }),
+    ),
+    total_tip: Schema.optionalKey(
+      Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [700] }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+    version: Schema.optionalKey(VersionSchema),
+    voided: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+    voided_at: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isPattern(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).annotate({ jsonSchemaExamples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'closed_date',
+        'created_at',
+        'created_by',
+        'currency',
+        'customer_id',
+        'customers',
+        'discounts',
+        'employee_id',
+        'fulfillments',
+        'id',
+        'idempotency_key',
+        'line_items',
+        'location_id',
+        'merchant_id',
+        'note',
+        'order_date',
+        'order_number',
+        'order_type_id',
+        'payment_status',
+        'payments',
+        'reference_id',
+        'refunded',
+        'refunds',
+        'seat',
+        'service_charges',
+        'source',
+        'status',
+        'table',
+        'taxes',
+        'tenders',
+        'title',
+        'total_amount',
+        'total_discount',
+        'total_refund',
+        'total_service_charge',
+        'total_tax',
+        'total_tip',
+        'updated_at',
+        'updated_by',
+        'version',
+        'voided',
+        'voided_at',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type OrderSchema = Schema.Schema.Type<typeof OrderSchema>
+
+export const GetOrderResponseSchema = Schema.Struct({
+  data: OrderSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['orders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetOrderResponseSchema = Schema.Schema.Type<typeof GetOrderResponseSchema>
+
+export const OrderTypeSchema = Schema.StructWithRest(
+  Schema.Struct({
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    default: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
+    id: Schema.optionalKey(IdSchema),
+    name: Schema.optionalKey(
+      Schema.String.annotate({ jsonSchemaExamples: ['Default order type'] }),
+    ),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['created_at', 'created_by', 'default', 'id', 'name', 'updated_at', 'updated_by'].includes(
+        key,
+      ),
+    ),
+  ),
+)
+
+export type OrderTypeSchema = Schema.Schema.Type<typeof OrderTypeSchema>
+
+export const GetOrderTypeResponseSchema = Schema.Struct({
+  data: OrderTypeSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['OrderTypes'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetOrderTypeResponseSchema = Schema.Schema.Type<typeof GetOrderTypeResponseSchema>
+
+export const GetOrderTypesResponseSchema = Schema.Struct({
+  data: Schema.Array(OrderTypeSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['OrderTypes'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetOrderTypesResponseSchema = Schema.Schema.Type<typeof GetOrderTypesResponseSchema>
+
+export const GetOrdersResponseSchema = Schema.Struct({
+  data: Schema.Array(OrderSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['orders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetOrdersResponseSchema = Schema.Schema.Type<typeof GetOrdersResponseSchema>
+
+export const PosBankAccountSchema = Schema.Struct({
+  account_ownership_type: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 50, {
+        expected: 'a string of at most 50 characters',
+      }),
+    ).annotate({
+      description:
+        'The ownership type of the bank account performing the transfer.\nThe type can be `INDIVIDUAL`, `COMPANY`, or `UNKNOWN`.',
+    }),
+  ),
+  ach_details: Schema.optionalKey(
+    Schema.Struct({
+      account_number_suffix: Schema.optionalKey(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 4, {
+            expected: 'a string of at most 4 characters',
+          }),
+        ).annotate({ description: 'The last few digits of the bank account number.' }),
+      ),
+      account_type: Schema.optionalKey(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 50, {
+            expected: 'a string of at most 50 characters',
+          }),
+        ).annotate({
+          description:
+            'The type of the bank account performing the transfer. The account type can be `CHECKING`,\n`SAVINGS`, or `UNKNOWN`.',
+        }),
+      ),
+      routing_number: Schema.optionalKey(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 50, {
+            expected: 'a string of at most 50 characters',
+          }),
+        ).annotate({ description: 'The routing number for the bank account.' }),
+      ),
+    }).annotate({
+      description:
+        'ACH-specific details about `BANK_ACCOUNT` type payments with the `transfer_type` of `ACH`.',
+    }),
+  ),
+  bank_name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 100, {
+        expected: 'a string of at most 100 characters',
+      }),
+    ).annotate({ description: 'The name of the bank associated with the bank account.' }),
+  ),
+  country: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length === 2, {
+          expected: 'a string of 2 characters',
+        }),
+      ),
+    ).annotate({
+      description: 'Country code according to ISO 3166-1 alpha-2.',
+      jsonSchemaExamples: ['US'],
+    }),
+  ),
+  fingerprint: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 255, {
+        expected: 'a string of at most 255 characters',
+      }),
+    ).annotate({
+      description:
+        'Uniquely identifies the bank account for this seller and can be used\nto determine if payments are from the same bank account.',
+    }),
+  ),
+  statement_description: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 1000, {
+        expected: 'a string of at most 1000 characters',
+      }),
+    ).annotate({ description: 'The statement description as sent to the bank.' }),
+  ),
+  transfer_type: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 50, {
+        expected: 'a string of at most 50 characters',
+      }),
+    ).annotate({
+      description: 'The type of the bank transfer. The type can be `ACH` or `UNKNOWN`.',
+    }),
+  ),
+}).annotate({
+  description:
+    'Card details for this payment. This field is currently not available. Reach out to our team for more info.',
+})
+
+export type PosBankAccountSchema = Schema.Schema.Type<typeof PosBankAccountSchema>
+
+export const PosPaymentSchema = Schema.StructWithRest(
+  Schema.Struct({
+    amount: Schema.Number.annotate({ jsonSchemaExamples: [27.5] }),
+    app_fee: Schema.optionalKey(
+      Schema.Number.annotate({
+        description:
+          'The amount the developer is taking as a fee for facilitating the payment on behalf of the seller.',
+        jsonSchemaExamples: [3],
+      }),
+    ),
+    approved: Schema.optionalKey(
+      Schema.Number.annotate({
+        description: 'The initial amount of money approved for this payment.',
+        jsonSchemaExamples: [37.5],
+      }),
+    ),
+    bank_account: Schema.optionalKey(PosBankAccountSchema),
+    card_details: Schema.optionalKey(
+      Schema.Struct({ card: Schema.optionalKey(PaymentCardSchema) }),
+    ),
+    cash: Schema.optionalKey(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Unknown.annotate({ description: 'The amount of cash given by the customer.' }),
+        ),
+        charge_back_amount: Schema.optionalKey(
+          Schema.Unknown.annotate({
+            description:
+              'The amount of change due back to the buyer. For Square: this read-only field is calculated from the amount_money and buyer_supplied_money fields.',
+          }),
+        ),
+      }).annotate({ description: 'Cash details for this payment' }),
+    ),
+    change_back_cash_amount: Schema.optionalKey(
+      Schema.Number.annotate({ jsonSchemaExamples: [20] }),
+    ),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    currency: CurrencySchema,
+    customer_id: Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    device_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    employee_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    external_details: Schema.optionalKey(
+      Schema.Struct({
+        source: Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 255, {
+            expected: 'a string of at most 255 characters',
+          }),
+        ).annotate({
+          description:
+            'A description of the external payment source. For example, \n"Food Delivery Service".',
+        }),
+        source_fee_amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description:
+              'The fees paid to the source. The amount minus this field is the net amount seller receives.',
+            jsonSchemaExamples: [2.5],
+          }),
+        ),
+        source_id: Schema.optionalKey(
+          Schema.String.check(
+            Schema.makeFilter((input) => [...input].length <= 255, {
+              expected: 'a string of at most 255 characters',
+            }),
+          ).annotate({ description: 'An ID to associate the payment to its originating source.' }),
+        ),
+        type: Schema.Literals([
+          'check',
+          'bank_transfer',
+          'other_gift_card',
+          'crypto',
+          'square_cash',
+          'social',
+          'external',
+          'emoney',
+          'card',
+          'stored_balance',
+          'food_voucher',
+          'other',
+        ]).annotate({
+          description:
+            'The type of external payment the seller received. It can be one of the following:\n- CHECK - Paid using a physical check.\n- BANK_TRANSFER - Paid using external bank transfer.\n- OTHER\\_GIFT\\_CARD - Paid using a non-Square gift card.\n- CRYPTO - Paid using a crypto currency.\n- SQUARE_CASH - Paid using Square Cash App.\n- SOCIAL - Paid using peer-to-peer payment applications.\n- EXTERNAL - A third-party application gathered this payment outside of Square.\n- EMONEY - Paid using an E-money provider.\n- CARD - A credit or debit card that Square does not support.\n- STORED_BALANCE - Use for house accounts, store credit, and so forth.\n- FOOD_VOUCHER - Restaurant voucher provided by employers to employees to pay for meals\n- OTHER - A type not listed here.',
+        }),
+      }).annotate({ description: 'Details about an external payment.' }),
+    ),
+    external_payment_id: Schema.optionalKey(
+      Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    ),
+    id: Schema.optionalKey(IdSchema),
+    idempotency_key: Schema.optionalKey(IdempotencyKeySchema),
+    location_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    merchant_id: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['12345'] })),
+    order_id: Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    processing_fees: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          amount: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [1.05] })),
+          effective_at: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+              ),
+            ).annotate({ jsonSchemaExamples: ['2020-09-30T07:43:32.000Z'] }),
+          ),
+          processing_type: Schema.optionalKey(Schema.Literals(['initial', 'adjustment'])),
+        }),
+      ).annotate({
+        jsonSchemaExamples: [
+          [{ amount: 1.05, effective_at: '2020-09-30T07:43:32.000Z', processing_type: 'initial' }],
+        ],
+      }),
+    ),
+    refunded: Schema.optionalKey(
+      Schema.Number.annotate({
+        description: 'The initial amount of money approved for this payment.',
+        jsonSchemaExamples: [37.5],
+      }),
+    ),
+    service_charges: Schema.optionalKey(ServiceChargesSchema),
+    source: Schema.optionalKey(
+      Schema.Literals([
+        'card',
+        'bank_account',
+        'wallet',
+        'bnpl',
+        'cash',
+        'external',
+        'other',
+      ]).annotate({ description: 'Source of this payment.', jsonSchemaExamples: ['external'] }),
+    ),
+    source_id: Schema.String.annotate({
+      description:
+        'The ID for the source of funds for this payment. Square-only: This can be a payment token (card nonce) generated by the payment form or a card on file made linked to the customer. if recording a payment that the seller received outside of Square, specify either `CASH` or `EXTERNAL`.',
+      jsonSchemaExamples: ['12345'],
+    }),
+    status: Schema.optionalKey(
+      Schema.Literals(['approved', 'pending', 'completed', 'canceled', 'failed', 'other']).annotate(
+        { description: 'Status of this payment.', jsonSchemaExamples: ['approved'] },
+      ),
+    ),
+    tax: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [20] })),
+    tender_id: Schema.String.annotate({ jsonSchemaExamples: ['12345'] }),
+    tip: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [7] })),
+    total: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [37.5] })),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+    wallet: Schema.optionalKey(
+      Schema.Struct({
+        status: Schema.optionalKey(
+          Schema.Literals(['authorized', 'captured', 'voided', 'failed', 'other']).annotate({
+            description:
+              'The status of the wallet payment. The status can be AUTHORIZED, CAPTURED, VOIDED, or FAILED.',
+          }),
+        ),
+      }).annotate({
+        description:
+          'Wallet details for this payment. This field is currently not available. Reach out to our team for more info.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'amount',
+        'app_fee',
+        'approved',
+        'bank_account',
+        'card_details',
+        'cash',
+        'change_back_cash_amount',
+        'created_at',
+        'created_by',
+        'currency',
+        'customer_id',
+        'device_id',
+        'employee_id',
+        'external_details',
+        'external_payment_id',
+        'id',
+        'idempotency_key',
+        'location_id',
+        'merchant_id',
+        'order_id',
+        'processing_fees',
+        'refunded',
+        'service_charges',
+        'source',
+        'source_id',
+        'status',
+        'tax',
+        'tender_id',
+        'tip',
+        'total',
+        'updated_at',
+        'updated_by',
+        'wallet',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type PosPaymentSchema = Schema.Schema.Type<typeof PosPaymentSchema>
+
+export const GetPosPaymentResponseSchema = Schema.Struct({
+  data: PosPaymentSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['PosPayments'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetPosPaymentResponseSchema = Schema.Schema.Type<typeof GetPosPaymentResponseSchema>
+
+export const GetPosPaymentsResponseSchema = Schema.Struct({
+  data: Schema.Array(PosPaymentSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['PosPayments'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetPosPaymentsResponseSchema = Schema.Schema.Type<typeof GetPosPaymentsResponseSchema>
+
+export const TenderSchema = Schema.StructWithRest(
+  Schema.Struct({
+    active: Schema.optionalKey(ActiveSchema),
+    allows_tipping: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))).annotate({
+      description: 'Allow tipping on payment from tender',
+    }),
+    created_at: Schema.optionalKey(CreatedAtSchema),
+    created_by: Schema.optionalKey(CreatedBySchema),
+    editable: Schema.optionalKey(HiddenSchema),
+    hidden: Schema.optionalKey(HiddenSchema),
+    id: Schema.optionalKey(IdSchema),
+    key: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['com.clover.tender.cash'] }),
+    ),
+    label: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['Cash'] }),
+    ),
+    opens_cash_drawer: Schema.Boolean.pipe(
+      Schema.withDecodingDefault(Effect.succeed(true)),
+    ).annotate({ description: 'If this tender opens the cash drawer' }),
+    updated_at: Schema.optionalKey(UpdatedAtSchema),
+    updated_by: Schema.optionalKey(UpdatedBySchema),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'active',
+        'allows_tipping',
+        'created_at',
+        'created_by',
+        'editable',
+        'hidden',
+        'id',
+        'key',
+        'label',
+        'opens_cash_drawer',
+        'updated_at',
+        'updated_by',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type TenderSchema = Schema.Schema.Type<typeof TenderSchema>
+
+export const GetTenderResponseSchema = Schema.Struct({
+  data: TenderSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['one'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Tenders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetTenderResponseSchema = Schema.Schema.Type<typeof GetTenderResponseSchema>
+
+export const GetTendersResponseSchema = Schema.Struct({
+  data: Schema.Array(TenderSchema),
+  links: Schema.optionalKey(LinksSchema),
+  meta: Schema.optionalKey(MetaSchema),
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['all'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Tenders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type GetTendersResponseSchema = Schema.Schema.Type<typeof GetTendersResponseSchema>
+
+export const ModifierGroupFilterSchema = Schema.StructWithRest(
+  Schema.Struct({
+    modifier_group_id: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Id of the job to filter on',
+        jsonSchemaExamples: ['1234'],
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(
+    Schema.makeFilter((input) =>
+      Object.keys(input).every((key) => ['modifier_group_id'].includes(key)),
+    ),
+  )
+  .annotate({ jsonSchemaExamples: [{ modifier_group_id: '1234' }] })
+
+export type ModifierGroupFilterSchema = Schema.Schema.Type<typeof ModifierGroupFilterSchema>
+
+export const NotFoundResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({ jsonSchemaExamples: ["Could not find widget with id: '123'"] }),
+      Schema.Struct({}).annotate({
+        jsonSchemaExamples: [{ not_found: { entity: 'widget', id: '123' } }],
+      }),
+    ]).annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Not Found'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Unknown Widget'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#entitynotfounderror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [404] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['EntityNotFoundError'],
+    }),
+  ),
+})
+
+export type NotFoundResponseSchema = Schema.Schema.Type<typeof NotFoundResponseSchema>
+
+export const NotImplementedResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({
+        jsonSchemaExamples: [
+          "Failed to retrieve Widget tokenUrl from 'components.securitySchemes.OAuth2.flows'",
+        ],
+      }),
+      Schema.Struct({}),
+    ]).annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Not Implemented'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Unmapped Attribute'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#mappingerror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [501] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['MappingError'],
+    }),
+  ),
+})
+
+export type NotImplementedResponseSchema = Schema.Schema.Type<typeof NotImplementedResponseSchema>
+
+export const PaymentRequiredResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      jsonSchemaExamples: ['You have reached your limit of 2000'],
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Payment Required'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Request Limit Reached'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#requestlimiterror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [402] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['RequestLimitError'],
+    }),
+  ),
+})
+
+export type PaymentRequiredResponseSchema = Schema.Schema.Type<typeof PaymentRequiredResponseSchema>
+
+export const PosWebhookEventSchema = Schema.Struct({
+  ...Schema.Struct({
+    entity_id: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The service provider's ID of the entity that triggered this event",
+        jsonSchemaExamples: ['123456ASDF'],
+      }),
+    ),
+    entity_type: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The type entity that triggered this event',
+        jsonSchemaExamples: ['Company'],
+      }),
+    ),
+    entity_url: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The url to retrieve entity detail.',
+        jsonSchemaExamples: ['https://unify.apideck.com/crm/contacts/123456'],
+      }),
+    ),
+    event_id: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Unique reference to this request event',
+        jsonSchemaExamples: ['9755c355-56c3-4a2f-a2da-86ff4411fccb'],
+      }),
+    ),
+    execution_attempt: Schema.optionalKey(
+      Schema.Number.annotate({
+        description: 'The current count this request event has been attempted',
+        jsonSchemaExamples: [2],
+      }),
+    ),
+    occurred_at: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'ISO Datetime for when the original event occurred',
+        jsonSchemaExamples: ['2021-10-01T03:14:55.419Z'],
+      }),
+    ),
+    service_id: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Service provider identifier',
+        jsonSchemaExamples: ['close'],
+      }),
+    ),
+  }).fields,
+  ...Schema.Struct({
+    event_type: Schema.optionalKey(
+      Schema.Literals([
+        'pos.order.created',
+        'pos.order.updated',
+        'pos.order.deleted',
+        'pos.payment.created',
+        'pos.payment.updated',
+        'pos.payment.deleted',
+        'pos.merchant.created',
+        'pos.merchant.updated',
+        'pos.merchant.deleted',
+        'pos.location.created',
+        'pos.location.updated',
+        'pos.location.deleted',
+        'pos.item.created',
+        'pos.item.updated',
+        'pos.item.deleted',
+        'pos.modifier.created',
+        'pos.modifier.updated',
+        'pos.modifier.deleted',
+        'pos.modifier-group.created',
+        'pos.modifier-group.updated',
+        'pos.modifier-group.deleted',
+      ]).annotate({ jsonSchemaExamples: ['pos.order.created'] }),
+    ),
+  }).fields,
+})
+
+export type PosWebhookEventSchema = Schema.Schema.Type<typeof PosWebhookEventSchema>
+
+export const SocialLinkSchema = Schema.StructWithRest(
+  Schema.Struct({
+    id: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['12345'] }),
+    ),
+    type: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['twitter'] }),
+    ),
+    url: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+    ).annotate({ jsonSchemaExamples: ['https://www.twitter.com/apideck-io'] }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['id', 'type', 'url'].includes(key)),
+  ),
+)
+
+export type SocialLinkSchema = Schema.Schema.Type<typeof SocialLinkSchema>
+
+export const TagsSchema = Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['New']] })
+
+export type TagsSchema = Schema.Schema.Type<typeof TagsSchema>
+
+export const TooManyRequestsResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.Struct({
+      context: Schema.optionalKey(Schema.String),
+      error: Schema.optionalKey(Schema.Unknown),
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 6585)',
+      jsonSchemaExamples: ['Too Many Requests'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Connector Rate Limit Error'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#connectorratelimiterror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [429] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['ConnectorRateLimitError'],
+    }),
+  ),
+})
+
+export type TooManyRequestsResponseSchema = Schema.Schema.Type<typeof TooManyRequestsResponseSchema>
+
+export const UnauthorizedResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      jsonSchemaExamples: ['Failed to generate valid JWT Session. Verify applicationId is correct'],
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Unauthorized'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Unauthorized Request'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#unauthorizederror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [401] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['UnauthorizedError'],
+    }),
+  ),
+})
+
+export type UnauthorizedResponseSchema = Schema.Schema.Type<typeof UnauthorizedResponseSchema>
+
+export const UnexpectedErrorResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.Union([
+      Schema.String.annotate({ jsonSchemaExamples: ['Missing Header: x-apideck-consumer-id'] }),
+      Schema.Struct({}).annotate({
+        jsonSchemaExamples: [{ missing: [{ 'x-apideck-consumer-id': 'required' }] }],
+      }),
+    ]).annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Bad Request'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Invalid Params'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#unauthorizederror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [400] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['RequestHeadersValidationError'],
+    }),
+  ),
+})
+
+export type UnexpectedErrorResponseSchema = Schema.Schema.Type<typeof UnexpectedErrorResponseSchema>
+
+export const UnprocessableResponseSchema = Schema.Struct({
+  detail: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      jsonSchemaExamples: ['Unprocessable request, please verify your request headers and body.'],
+    }),
+  ),
+  error: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      jsonSchemaExamples: ['Unprocessable Entity'],
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable message providing more details about the error.',
+      jsonSchemaExamples: ['Invalid State'],
+    }),
+  ),
+  ref: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Link to documentation of error type',
+      jsonSchemaExamples: ['https://developers.apideck.com/errors#invalidstateerror'],
+    }),
+  ),
+  status_code: Schema.optionalKey(
+    Schema.Number.annotate({ description: 'HTTP status code', jsonSchemaExamples: [422] }),
+  ),
+  type_name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type of error returned',
+      jsonSchemaExamples: ['InvalidStateError'],
+    }),
+  ),
+})
+
+export type UnprocessableResponseSchema = Schema.Schema.Type<typeof UnprocessableResponseSchema>
+
+export const UpdateItemResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Items'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateItemResponseSchema = Schema.Schema.Type<typeof UpdateItemResponseSchema>
+
+export const UpdateLocationResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Locations'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateLocationResponseSchema = Schema.Schema.Type<typeof UpdateLocationResponseSchema>
+
+export const UpdateMerchantResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Merchants'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateMerchantResponseSchema = Schema.Schema.Type<typeof UpdateMerchantResponseSchema>
+
+export const UpdateModifierGroupResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['ModifierGroups'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateModifierGroupResponseSchema = Schema.Schema.Type<
+  typeof UpdateModifierGroupResponseSchema
+>
+
+export const UpdateModifierResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Modifiers'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateModifierResponseSchema = Schema.Schema.Type<typeof UpdateModifierResponseSchema>
+
+export const UpdateOrderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['orders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateOrderResponseSchema = Schema.Schema.Type<typeof UpdateOrderResponseSchema>
+
+export const UpdateOrderTypeResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['OrderTypes'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateOrderTypeResponseSchema = Schema.Schema.Type<typeof UpdateOrderTypeResponseSchema>
+
+export const UpdatePosPaymentResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['PosPayments'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['square'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdatePosPaymentResponseSchema = Schema.Schema.Type<
+  typeof UpdatePosPaymentResponseSchema
+>
+
+export const UpdateTenderResponseSchema = Schema.Struct({
+  data: UnifiedIdSchema,
+  operation: Schema.String.annotate({
+    description: 'Operation performed',
+    jsonSchemaExamples: ['update'],
+  }),
+  resource: Schema.String.annotate({
+    description: 'Unified API resource name',
+    jsonSchemaExamples: ['Tenders'],
+  }),
+  service: Schema.String.annotate({
+    description: 'Apideck ID of service provider',
+    jsonSchemaExamples: ['clover'],
+  }),
+  status: Schema.String.annotate({
+    description: 'HTTP Response Status',
+    jsonSchemaExamples: ['OK'],
+  }),
+  status_code: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP Response Status Code',
+    jsonSchemaExamples: [200],
+  }),
+})
+
+export type UpdateTenderResponseSchema = Schema.Schema.Type<typeof UpdateTenderResponseSchema>
+
+export const WebsiteSchema = Schema.StructWithRest(
+  Schema.Struct({
+    id: Schema.optionalKey(
+      Schema.NullOr(Schema.String).annotate({ jsonSchemaExamples: ['12345'] }),
+    ),
+    type: Schema.optionalKey(
+      Schema.Literals(['primary', 'secondary', 'work', 'personal', 'other']).annotate({
+        jsonSchemaExamples: ['primary'],
+      }),
+    ),
+    url: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+    ).annotate({ jsonSchemaExamples: ['http://example.com'] }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['id', 'type', 'url'].includes(key)),
+  ),
+)
+
+export type WebsiteSchema = Schema.Schema.Type<typeof WebsiteSchema>

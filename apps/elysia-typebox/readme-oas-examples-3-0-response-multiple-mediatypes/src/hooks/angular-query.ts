@@ -1,0 +1,295 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getMultipleTypesMultipleExamplesKey() {
+  return ['multiple-types-multiple-examples'] as const
+}
+
+export function getMultipleTypesSingleExampleKey() {
+  return ['multiple-types-single-example'] as const
+}
+
+export function getSingleTypeMultipleExamplesKey() {
+  return ['single-type-multiple-examples'] as const
+}
+
+export function getSingleTypeSingleExampleKey() {
+  return ['single-type-single-example'] as const
+}
+
+export function getPostMultipleTypesMultipleExamplesMutationKey() {
+  return ['multiple-types-multiple-examples', '/multiple-types-multiple-examples', 'POST'] as const
+}
+
+export function getPostMultipleTypesMultipleExamplesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['multiple-types-multiple-examples']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['multiple-types-multiple-examples']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['multiple-types-multiple-examples']['post']>[0]
+      options?: Parameters<(typeof client)['multiple-types-multiple-examples']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMultipleTypesMultipleExamplesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multiple-types-multiple-examples'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostMultipleTypesMultipleExamples<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['multiple-types-multiple-examples']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['multiple-types-multiple-examples']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client)['multiple-types-multiple-examples']['post']>[0]
+          options?: Parameters<(typeof client)['multiple-types-multiple-examples']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostMultipleTypesMultipleExamplesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostMultipleTypesSingleExampleMutationKey() {
+  return ['multiple-types-single-example', '/multiple-types-single-example', 'POST'] as const
+}
+
+export function getPostMultipleTypesSingleExampleMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['multiple-types-single-example']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['multiple-types-single-example']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['multiple-types-single-example']['post']>[0]
+      options?: Parameters<(typeof client)['multiple-types-single-example']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMultipleTypesSingleExampleMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multiple-types-single-example'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostMultipleTypesSingleExample<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['multiple-types-single-example']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['multiple-types-single-example']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client)['multiple-types-single-example']['post']>[0]
+          options?: Parameters<(typeof client)['multiple-types-single-example']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostMultipleTypesSingleExampleMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getSingleTypeMultipleExamplesQueryKey() {
+  return ['single-type-multiple-examples', '/single-type-multiple-examples'] as const
+}
+
+export function getSingleTypeMultipleExamplesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client)['single-type-multiple-examples']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getSingleTypeMultipleExamplesQueryKey>
+  >({
+    queryKey: getSingleTypeMultipleExamplesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['single-type-multiple-examples'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectSingleTypeMultipleExamples<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['single-type-multiple-examples']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getSingleTypeMultipleExamplesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['single-type-multiple-examples']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getSingleTypeMultipleExamplesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getSingleTypeSingleExampleQueryKey() {
+  return ['single-type-single-example', '/single-type-single-example'] as const
+}
+
+export function getSingleTypeSingleExampleQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client)['single-type-single-example']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getSingleTypeSingleExampleQueryKey>
+  >({
+    queryKey: getSingleTypeSingleExampleQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['single-type-single-example'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectSingleTypeSingleExample<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['single-type-single-example']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getSingleTypeSingleExampleQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['single-type-single-example']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getSingleTypeSingleExampleQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

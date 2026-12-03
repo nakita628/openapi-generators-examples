@@ -1,0 +1,137 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const CModel = {
+  getCategoryParams: t.Object({ id: t.Integer({ maximum: 9007199254740991 }) }),
+  getCategoryResponse200: t.Object(
+    {
+      category: t.Object(
+        {
+          id: t.Integer({ maximum: 9007199254740991 }),
+          name: t.String(),
+          color: t.String(),
+          text_color: t.String(),
+          style_type: t.String(),
+          emoji: t.Union([t.String(), t.Null()]),
+          icon: t.Union([t.String(), t.Null()]),
+          slug: t.String(),
+          locale: t.Optional(t.Union([t.String(), t.Null()])),
+          topic_count: t.Integer({ maximum: 9007199254740991 }),
+          post_count: t.Integer({ maximum: 9007199254740991 }),
+          position: t.Integer({ maximum: 9007199254740991 }),
+          description: t.Union([t.String(), t.Null()]),
+          description_text: t.Union([t.String(), t.Null()]),
+          description_excerpt: t.Union([t.String(), t.Null()]),
+          topic_url: t.Union([t.String(), t.Null()]),
+          read_restricted: t.Boolean(),
+          permission: t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          notification_level: t.Integer({ maximum: 9007199254740991 }),
+          can_edit: t.Boolean(),
+          topic_template: t.Union([t.String(), t.Null()]),
+          topic_title_placeholder: t.Union([t.String(), t.Null()]),
+          form_template_ids: t.Optional(t.Array(t.Unknown())),
+          has_children: t.Union([t.Boolean(), t.Null()]),
+          subcategory_count: t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          sort_order: t.Union([t.String(), t.Null()]),
+          sort_ascending: t.Union([t.String(), t.Null()]),
+          show_subcategory_list: t.Boolean(),
+          num_featured_topics: t.Integer({ maximum: 9007199254740991 }),
+          default_view: t.Union([t.String(), t.Null()]),
+          subcategory_list_style: t.String(),
+          default_top_period: t.String(),
+          default_list_filter: t.String(),
+          minimum_required_tags: t.Integer({ maximum: 9007199254740991 }),
+          navigate_to_first_post_after_read: t.Boolean(),
+          custom_fields: t.Object({}, { additionalProperties: false }),
+          allowed_tags: t.Optional(t.Array(t.Unknown())),
+          allowed_tag_groups: t.Optional(t.Array(t.Unknown())),
+          allow_global_tags: t.Optional(t.Boolean()),
+          required_tag_groups: t.Array(
+            t.Object(
+              { name: t.String(), min_count: t.Integer({ maximum: 9007199254740991 }) },
+              { additionalProperties: false },
+            ),
+          ),
+          category_setting: t.Optional(
+            t.Object(
+              {
+                auto_bump_cooldown_days: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+                num_auto_bump_daily: t.Optional(
+                  t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+                ),
+                require_reply_approval: t.Optional(t.Union([t.Boolean(), t.Null()])),
+                require_topic_approval: t.Optional(t.Union([t.Boolean(), t.Null()])),
+                nested_replies_default: t.Optional(t.Union([t.Boolean(), t.Null()])),
+                topic_posting_review_mode: t.Optional(t.String()),
+                reply_posting_review_mode: t.Optional(t.String()),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          category_localizations: t.Optional(t.Array(t.Unknown())),
+          read_only_banner: t.Union([t.String(), t.Null()]),
+          permission_groups: t.Optional(
+            t.Array(
+              t.Object(
+                { id: t.Integer({ maximum: 9007199254740991 }), name: t.String() },
+                { additionalProperties: false },
+              ),
+            ),
+          ),
+          available_groups: t.Array(t.Unknown()),
+          auto_close_hours: t.Union([t.String(), t.Null()]),
+          auto_close_based_on_last_post: t.Boolean(),
+          allow_unlimited_owner_edits_on_first_post: t.Boolean(),
+          default_slow_mode_seconds: t.Union([t.String(), t.Null()]),
+          group_permissions: t.Array(
+            t.Object(
+              {
+                permission_type: t.Integer({ maximum: 9007199254740991 }),
+                group_name: t.String(),
+                group_id: t.Integer({ maximum: 9007199254740991 }),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+          email_in: t.Union([t.String(), t.Null()]),
+          email_in_allow_strangers: t.Boolean(),
+          mailinglist_mirror: t.Boolean(),
+          all_topics_wiki: t.Boolean(),
+          can_delete: t.Boolean(),
+          allow_badges: t.Boolean(),
+          topic_featured_link_allowed: t.Boolean(),
+          search_priority: t.Integer({ maximum: 9007199254740991 }),
+          topic_posting_review_group_ids: t.Array(t.Integer({ maximum: 9007199254740991 })),
+          reply_posting_review_group_ids: t.Array(t.Integer({ maximum: 9007199254740991 })),
+          uploaded_logo: t.Union([t.String(), t.Null()]),
+          uploaded_logo_dark: t.Union([t.String(), t.Null()]),
+          uploaded_background: t.Union([t.String(), t.Null()]),
+          uploaded_background_dark: t.Union([t.String(), t.Null()]),
+          category_types: t.Optional(t.Object({})),
+          category_type_settings: t.Optional(t.Object({})),
+          available_category_types: t.Optional(
+            t.Array(
+              t.Object(
+                {
+                  id: t.String(),
+                  name: t.String(),
+                  title: t.String(),
+                  description: t.String(),
+                  icon: t.String(),
+                  svg_icon: t.Union([t.String(), t.Null()]),
+                  available: t.Boolean(),
+                  visible: t.Boolean(),
+                  configuration_schema: t.Object({}),
+                },
+                { additionalProperties: false },
+              ),
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    },
+    { additionalProperties: false },
+  ),
+} as const
+
+export type CModel = { [k in keyof typeof CModel]: UnwrapSchema<(typeof CModel)[k]> }

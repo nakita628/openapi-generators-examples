@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAwsec2instanceconnectserviceSendsshpublickey {}

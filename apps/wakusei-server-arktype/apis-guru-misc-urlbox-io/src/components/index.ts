@@ -1,0 +1,37 @@
+import { type } from 'arktype'
+
+export const ErrorResponseSchema = type({
+  error: type({
+    'code?': type('string').describe('A machine-readable error code'),
+    'message?': type('string').describe('A human-readable error message'),
+  }),
+})
+
+export type ErrorResponseSchema = typeof ErrorResponseSchema.infer
+
+export const RedirectResponseSchema = type({
+  location: type('string.url').describe('The URL to follow for the long running request'),
+  message: type('string').describe(
+    'A human-readable message indicating the need to follow the redirect',
+  ),
+})
+
+export type RedirectResponseSchema = typeof RedirectResponseSchema.infer
+
+export const RenderRequestSchema = type('unknown | unknown')
+
+export type RenderRequestSchema = typeof RenderRequestSchema.infer
+
+export const RenderResponseSchema = type({
+  'renderUrl?': type('string.url').describe('The URL where the rendered output is stored'),
+  'size?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('The size of the rendered output in bytes'),
+})
+
+export type RenderResponseSchema = typeof RenderResponseSchema.infer

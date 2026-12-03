@@ -1,0 +1,107 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  ServerExceptionSchema,
+  ClientExceptionSchema,
+  InvalidParameterExceptionSchema,
+  UpdateInProgressExceptionSchema,
+  ClusterNotFoundExceptionSchema,
+  UpdateContainerAgentResponseSchema,
+  UpdateContainerAgentRequestSchema,
+  NoUpdateAvailableExceptionSchema,
+  MissingVersionExceptionSchema,
+} from '../components'
+
+export const xAmzTargetAmazonEc2ContainerServiceV20141113UpdateContainerAgentHandler =
+  new Hono().post(
+    '/#X-Amz-Target=AmazonEC2ContainerServiceV20141113.UpdateContainerAgent',
+    describeRoute({
+      operationId: 'UpdateContainerAgent',
+      description:
+        '<p>Updates the Amazon ECS container agent on a specified container instance. Updating the Amazon ECS container agent doesn\'t interrupt running tasks or services on the container instance. The process for updating the agent differs depending on whether your container instance was launched with the Amazon ECS-optimized AMI or another operating system.</p> <note> <p>The <code>UpdateContainerAgent</code> API isn\'t supported for container instances using the Amazon ECS-optimized Amazon Linux 2 (arm64) AMI. To update the container agent, you can update the <code>ecs-init</code> package. This updates the agent. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/agent-update-ecs-ami.html">Updating the Amazon ECS container agent</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p> </note> <note> <p>Agent updates with the <code>UpdateContainerAgent</code> API operation do not apply to Windows container instances. We recommend that you launch new container instances to update the agent version in your Windows clusters.</p> </note> <p>The <code>UpdateContainerAgent</code> API requires an Amazon ECS-optimized AMI or Amazon Linux AMI with the <code>ecs-init</code> service installed and running. For help updating the Amazon ECS container agent on other operating systems, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-update.html#manually_update_agent">Manually updating the Amazon ECS container agent</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(UpdateContainerAgentResponseSchema)),
+            },
+          },
+        },
+        '480': {
+          description: 'ServerException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(ServerExceptionSchema)),
+            },
+          },
+        },
+        '481': {
+          description: 'ClientException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(ClientExceptionSchema)),
+            },
+          },
+        },
+        '482': {
+          description: 'InvalidParameterException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(InvalidParameterExceptionSchema)),
+            },
+          },
+        },
+        '483': {
+          description: 'ClusterNotFoundException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(ClusterNotFoundExceptionSchema)),
+            },
+          },
+        },
+        '484': {
+          description: 'UpdateInProgressException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(UpdateInProgressExceptionSchema)),
+            },
+          },
+        },
+        '485': {
+          description: 'NoUpdateAvailableException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(NoUpdateAvailableExceptionSchema)),
+            },
+          },
+        },
+        '486': {
+          description: 'MissingVersionException',
+          content: {
+            'application/json': {
+              schema: resolver(Schema.toStandardSchemaV1(MissingVersionExceptionSchema)),
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+          'x-amz-target': Schema.Literal('AmazonEC2ContainerServiceV20141113.UpdateContainerAgent'),
+        }),
+      ),
+    ),
+    validator('json', Schema.toStandardSchemaV1(UpdateContainerAgentRequestSchema)),
+    (c) => { throw new Error('Not implemented') },
+  )

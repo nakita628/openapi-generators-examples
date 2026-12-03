@@ -1,0 +1,67 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InternalErrorExceptionSchema,
+  LimitsExceededExceptionSchema,
+  InvalidParameterExceptionSchema,
+  OptimisticLockExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  AssociateHealthCheckResponseSchema,
+  AssociateHealthCheckRequestSchema,
+  InvalidResourceExceptionSchema,
+} from '../components'
+
+export const xAmzTargetAwsShield20160616AssociateHealthCheckHandler = new Hono().post(
+  '/#X-Amz-Target=AWSShield_20160616.AssociateHealthCheck',
+  describeRoute({
+    operationId: 'AssociateHealthCheck',
+    description:
+      '<p>Adds health-based detection to the Shield Advanced protection for a resource. Shield Advanced health-based detection uses the health of your Amazon Web Services resource to improve responsiveness and accuracy in attack detection and response. </p> <p>You define the health check in Route 53 and then associate it with your Shield Advanced protection. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html#ddos-advanced-health-check-option">Shield Advanced Health-Based Detection</a> in the <i>WAF Developer Guide</i>. </p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(AssociateHealthCheckResponseSchema) } },
+      },
+      '480': {
+        description: 'InternalErrorException',
+        content: { 'application/json': { schema: resolver(InternalErrorExceptionSchema) } },
+      },
+      '481': {
+        description: 'LimitsExceededException',
+        content: { 'application/json': { schema: resolver(LimitsExceededExceptionSchema) } },
+      },
+      '482': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '484': {
+        description: 'OptimisticLockException',
+        content: { 'application/json': { schema: resolver(OptimisticLockExceptionSchema) } },
+      },
+      '485': {
+        description: 'InvalidResourceException',
+        content: { 'application/json': { schema: resolver(InvalidResourceExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('AWSShield_20160616.AssociateHealthCheck'),
+    }),
+  ),
+  validator('json', AssociateHealthCheckRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

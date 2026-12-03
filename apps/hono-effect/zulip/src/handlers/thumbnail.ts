@@ -1,0 +1,27 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const thumbnailHandler = new Hono().get(
+  '/thumbnail/status/:realm_id_str/:filename',
+  sValidator(
+    'param',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        realm_id_str: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+          .pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          )
+          .check(Schema.isInt()),
+        filename: Schema.String,
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

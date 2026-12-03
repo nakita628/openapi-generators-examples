@@ -1,0 +1,241 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+import {
+  AccountSchema,
+  AccountListSchema,
+  AccountsUrlSchema,
+  OrganizationalUnitIdListSchema,
+  AccountFilterTypeSchema,
+  RegionSchema,
+  RegionConcurrencyTypeSchema,
+  RegionListSchema,
+} from '../components'
+
+export const actionDeleteStackInstancesHandler = new Hono()
+  .get(
+    '/#Action=DeleteStackInstances',
+    tbValidator(
+      'query',
+      Type.Object({
+        StackSetName: Type.String(),
+        Accounts: Type.Optional(Type.Array(AccountSchema)),
+        DeploymentTargets: Type.Optional(
+          Type.Object(
+            {
+              Accounts: Type.Optional(
+                Type.Intersect([
+                  AccountListSchema,
+                  Type.Any({
+                    description:
+                      'The names of one or more Amazon Web Services accounts for which you want to deploy stack set updates.',
+                  }),
+                ]),
+              ),
+              AccountsUrl: Type.Optional(
+                Type.Intersect([
+                  AccountsUrlSchema,
+                  Type.Any({
+                    description: 'Returns the value of the <code>AccountsUrl</code> property.',
+                  }),
+                ]),
+              ),
+              OrganizationalUnitIds: Type.Optional(
+                Type.Intersect([
+                  OrganizationalUnitIdListSchema,
+                  Type.Any({
+                    description:
+                      'The organization root ID or organizational unit (OU) IDs to which StackSets deploys.',
+                  }),
+                ]),
+              ),
+              AccountFilterType: Type.Optional(
+                Type.Intersect([
+                  AccountFilterTypeSchema,
+                  Type.Any({
+                    description:
+                      '<p>Limit deployment targets to individual accounts or include additional accounts with provided OUs.</p> <p>The following is a list of possible values for the <code>AccountFilterType</code> operation.</p> <ul> <li> <p> <code>INTERSECTION</code>: StackSets deploys to the accounts specified in <code>Accounts</code> parameter. </p> </li> <li> <p> <code>DIFFERENCE</code>: StackSets excludes the accounts specified in <code>Accounts</code> parameter. This enables user to avoid certain accounts within an OU such as suspended accounts.</p> </li> <li> <p> <code>UNION</code>: StackSets includes additional accounts deployment targets. </p> <p>This is the default value if <code>AccountFilterType</code> is not provided. This enables user to update an entire OU and individual accounts from a different OU in one request, which used to be two separate requests.</p> </li> <li> <p> <code>NONE</code>: Deploys to all the accounts in specified organizational units (OU).</p> </li> </ul>',
+                  }),
+                ]),
+              ),
+            },
+            {
+              description:
+                "<p>[Service-managed permissions] The Organizations accounts to which StackSets deploys. StackSets doesn't deploy stack instances to the organization management account, even if the organization management account is in your organization or in an OU in your organization.</p> <p>For update operations, you can specify either <code>Accounts</code> or <code>OrganizationalUnitIds</code>. For create and delete operations, specify <code>OrganizationalUnitIds</code>.</p>",
+            },
+          ),
+        ),
+        Regions: Type.Array(RegionSchema),
+        OperationPreferences: Type.Optional(
+          Type.Object(
+            {
+              RegionConcurrencyType: Type.Optional(
+                Type.Intersect([
+                  RegionConcurrencyTypeSchema,
+                  Type.Any({
+                    description:
+                      'The concurrency type of deploying StackSets operations in Regions, could be in parallel or one Region at a time.',
+                  }),
+                ]),
+              ),
+              RegionOrder: Type.Optional(
+                Type.Intersect([
+                  RegionListSchema,
+                  Type.Any({
+                    description:
+                      'The order of the Regions where you want to perform the stack operation.',
+                  }),
+                ]),
+              ),
+              FailureToleranceCount: Type.Optional(
+                Type.Intersect([
+                  Codec(
+                    Type.Refine(
+                      Type.Refine(
+                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        (value) => Number.isSafeInteger(Number(value)),
+                        () => 'must be a safe integer',
+                      ),
+                      (value) => Number(value) >= 0,
+                      () => 'must be >= 0',
+                    ),
+                  )
+                    .Decode((value) => Number(value))
+                    .Encode((value) => String(value)),
+                  Type.Any({
+                    description:
+                      "<p>The number of accounts, per Region, for which this operation can fail before CloudFormation stops the operation in that Region. If the operation is stopped in a Region, CloudFormation doesn't attempt the operation in any subsequent Regions.</p> <p>Conditional: You must specify either <code>FailureToleranceCount</code> or <code>FailureTolerancePercentage</code> (but not both).</p> <p>By default, <code>0</code> is specified.</p>",
+                  }),
+                ]),
+              ),
+              FailureTolerancePercentage: Type.Optional(
+                Type.Intersect([
+                  Codec(
+                    Type.Refine(
+                      Type.Refine(
+                        Type.Refine(
+                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          (value) => Number.isSafeInteger(Number(value)),
+                          () => 'must be a safe integer',
+                        ),
+                        (value) => Number(value) >= 0,
+                        () => 'must be >= 0',
+                      ),
+                      (value) => Number(value) <= 100,
+                      () => 'must be <= 100',
+                    ),
+                  )
+                    .Decode((value) => Number(value))
+                    .Encode((value) => String(value)),
+                  Type.Any({
+                    description:
+                      "<p>The percentage of accounts, per Region, for which this stack operation can fail before CloudFormation stops the operation in that Region. If the operation is stopped in a Region, CloudFormation doesn't attempt the operation in any subsequent Regions.</p> <p>When calculating the number of accounts based on the specified percentage, CloudFormation rounds <i>down</i> to the next whole number.</p> <p>Conditional: You must specify either <code>FailureToleranceCount</code> or <code>FailureTolerancePercentage</code>, but not both.</p> <p>By default, <code>0</code> is specified.</p>",
+                  }),
+                ]),
+              ),
+              MaxConcurrentCount: Type.Optional(
+                Type.Intersect([
+                  Codec(
+                    Type.Refine(
+                      Type.Refine(
+                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        (value) => Number.isSafeInteger(Number(value)),
+                        () => 'must be a safe integer',
+                      ),
+                      (value) => Number(value) >= 1,
+                      () => 'must be >= 1',
+                    ),
+                  )
+                    .Decode((value) => Number(value))
+                    .Encode((value) => String(value)),
+                  Type.Any({
+                    description:
+                      '<p>The maximum number of accounts in which to perform this operation at one time. This is dependent on the value of <code>FailureToleranceCount</code>.<code>MaxConcurrentCount</code> is at most one more than the <code>FailureToleranceCount</code>.</p> <p>Note that this setting lets you specify the <i>maximum</i> for operations. For large deployments, under certain circumstances the actual number of accounts acted upon concurrently may be lower due to service throttling.</p> <p>Conditional: You must specify either <code>MaxConcurrentCount</code> or <code>MaxConcurrentPercentage</code>, but not both.</p> <p>By default, <code>1</code> is specified.</p>',
+                  }),
+                ]),
+              ),
+              MaxConcurrentPercentage: Type.Optional(
+                Type.Intersect([
+                  Codec(
+                    Type.Refine(
+                      Type.Refine(
+                        Type.Refine(
+                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          (value) => Number.isSafeInteger(Number(value)),
+                          () => 'must be a safe integer',
+                        ),
+                        (value) => Number(value) >= 1,
+                        () => 'must be >= 1',
+                      ),
+                      (value) => Number(value) <= 100,
+                      () => 'must be <= 100',
+                    ),
+                  )
+                    .Decode((value) => Number(value))
+                    .Encode((value) => String(value)),
+                  Type.Any({
+                    description:
+                      '<p>The maximum percentage of accounts in which to perform this operation at one time.</p> <p>When calculating the number of accounts based on the specified percentage, CloudFormation rounds down to the next whole number. This is true except in cases where rounding down would result is zero. In this case, CloudFormation sets the number as one instead.</p> <p>Note that this setting lets you specify the <i>maximum</i> for operations. For large deployments, under certain circumstances the actual number of accounts acted upon concurrently may be lower due to service throttling.</p> <p>Conditional: You must specify either <code>MaxConcurrentCount</code> or <code>MaxConcurrentPercentage</code>, but not both.</p> <p>By default, <code>1</code> is specified.</p>',
+                  }),
+                ]),
+              ),
+            },
+            {
+              description:
+                '<p>The user-specified preferences for how CloudFormation performs a stack set operation.</p> <p>For more information about maximum concurrent accounts and failure tolerance, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-ops-options">Stack set operation options</a>.</p>',
+            },
+          ),
+        ),
+        RetainStacks: Codec(
+          Type.String({
+            pattern:
+              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+          }),
+        )
+          .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+          .Encode((value) => (value ? 'true' : 'false')),
+        OperationId: Type.Optional(
+          Type.String({ pattern: '[a-zA-Z0-9][-a-zA-Z0-9]*', minLength: 1, maxLength: 128 }),
+        ),
+        CallAs: Type.Optional(Type.Union([Type.Literal('SELF'), Type.Literal('DELEGATED_ADMIN')])),
+        Action: Type.Literal('DeleteStackInstances'),
+        Version: Type.Literal('2010-05-15'),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'x-amz-content-sha256': Type.Optional(Type.String()),
+        'x-amz-date': Type.Optional(Type.String()),
+        'x-amz-algorithm': Type.Optional(Type.String()),
+        'x-amz-credential': Type.Optional(Type.String()),
+        'x-amz-security-token': Type.Optional(Type.String()),
+        'x-amz-signature': Type.Optional(Type.String()),
+        'x-amz-signedheaders': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DeleteStackInstances',
+    tbValidator(
+      'query',
+      Type.Object({
+        Action: Type.Literal('DeleteStackInstances'),
+        Version: Type.Literal('2010-05-15'),
+      }),
+    ),
+    tbValidator(
+      'header',
+      Type.Object({
+        'x-amz-content-sha256': Type.Optional(Type.String()),
+        'x-amz-date': Type.Optional(Type.String()),
+        'x-amz-algorithm': Type.Optional(Type.String()),
+        'x-amz-credential': Type.Optional(Type.String()),
+        'x-amz-security-token': Type.Optional(Type.String()),
+        'x-amz-signature': Type.Optional(Type.String()),
+        'x-amz-signedheaders': Type.Optional(Type.String()),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

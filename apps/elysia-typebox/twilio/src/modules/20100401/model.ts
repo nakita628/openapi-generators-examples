@@ -102,47 +102,6 @@ export const _20100401Model = {
     },
     { title: 'CreateAccountRequest' },
   ),
-  FetchAccountParams: t.Object({
-    Sid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateAccountParams: t.Object({
-    Sid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateAccountBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({ description: 'Update the human-readable description of this Account' }),
-      ),
-      Status: t.Optional(
-        t.UnionEnum(['active', 'suspended', 'closed'], {
-          description:
-            'The status of this account. Usually `active`, but can be `suspended` or `closed`.',
-          default: undefined,
-        }),
-      ),
-    },
-    { title: 'UpdateAccountRequest' },
-  ),
-  UpdateAccountResponse409: t.Object({
-    code: t.Optional(
-      t.Integer({
-        format: 'int32',
-        minimum: -2147483648,
-        maximum: 2147483647,
-        description: 'Twilio-specific error code',
-      }),
-    ),
-    message: t.Optional(t.String({ description: 'Error message' })),
-    more_info: t.Optional(t.String({ description: 'Link to Error Code References' })),
-    status: t.Optional(
-      t.Integer({
-        format: 'int32',
-        minimum: -2147483648,
-        maximum: 2147483647,
-        description: 'HTTP response status code',
-      }),
-    ),
-  }),
   ListAddressParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -204,53 +163,6 @@ export const _20100401Model = {
     },
     { title: 'CreateAddressRequest' },
   ),
-  FetchAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateAddressBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the new address. It can be up to 64 characters long for Regulatory Compliance addresses and 32 characters long for Emergency addresses.',
-        }),
-      ),
-      CustomerName: t.Optional(
-        t.String({ description: 'The name to associate with the address.' }),
-      ),
-      Street: t.Optional(
-        t.String({ description: 'The number and street address of the address.' }),
-      ),
-      City: t.Optional(t.String({ description: 'The city of the address.' })),
-      Region: t.Optional(t.String({ description: 'The state or region of the address.' })),
-      PostalCode: t.Optional(t.String({ description: 'The postal code of the address.' })),
-      EmergencyEnabled: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether to enable emergency calling on the address. Can be: `true` or `false`.',
-        }),
-      ),
-      AutoCorrectAddress: t.Optional(
-        t.BooleanString({
-          description:
-            "Whether we should automatically correct the address. Can be: `true` or `false` and the default is `true`. If empty or `true`, we will correct the address you provide if necessary. If `false`, we won't alter the address you provide.",
-        }),
-      ),
-      StreetSecondary: t.Optional(
-        t.String({ description: 'The additional number and street address of the address.' }),
-      ),
-    },
-    { title: 'UpdateAddressRequest' },
-  ),
-  DeleteAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListApplicationParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -389,134 +301,6 @@ export const _20100401Model = {
     },
     { title: 'CreateApplicationRequest' },
   ),
-  FetchApplicationParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateApplicationParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateApplicationBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-      ApiVersion: t.Optional(
-        t.String({
-          description:
-            "The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. The default value is your account's default API version.",
-        }),
-      ),
-      VoiceUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call when the phone number assigned to this application receives a call.',
-        }),
-      ),
-      VoiceMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.',
-        }),
-      ),
-      VoiceFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      StatusCallback: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call using the `status_callback_method` to send status information to your application.',
-        }),
-      ),
-      StatusCallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceCallerIdLookup: t.Optional(
-        t.BooleanString({
-          description:
-            "Whether we should look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true` or `false`.",
-        }),
-      ),
-      SmsUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call when the phone number receives an incoming SMS message.',
-        }),
-      ),
-      SmsMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description: 'The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      SmsFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call when an error occurs while retrieving or executing the TwiML from `sms_url`.',
-        }),
-      ),
-      SmsFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      SmsStatusCallback: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'Same as message_status_callback: The URL we should call using a POST method to send status information about SMS messages sent by the application. Deprecated, included for backwards compatibility.',
-        }),
-      ),
-      MessageStatusCallback: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call using a POST method to send message status information to your application.',
-        }),
-      ),
-      PublicApplicationConnectEnabled: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be: `true` or `false`.',
-        }),
-      ),
-    },
-    { title: 'UpdateApplicationRequest' },
-  ),
-  DeleteApplicationParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  FetchAuthorizedConnectAppParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConnectAppSid: t.String({ pattern: '^CN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListAuthorizedConnectAppParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -554,10 +338,6 @@ export const _20100401Model = {
     },
     { title: 'ListAvailablePhoneNumberCountryResponse' },
   ),
-  FetchAvailablePhoneNumberCountryParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CountryCode: t.String(),
-  }),
   ListAvailablePhoneNumberLocalParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CountryCode: t.String(),
@@ -1164,79 +944,6 @@ export const _20100401Model = {
     },
     { title: 'CreateCallRequest' },
   ),
-  FetchCallParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateCallParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateCallBody: t.Object(
-    {
-      Url: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The absolute URL that returns the TwiML instructions for the call. We will call this URL using the `method` when the call connects. For more information, see the [Url Parameter](https://www.twilio.com/docs/voice/make-calls#specify-a-url-parameter) section in [Making Calls](https://www.twilio.com/docs/voice/make-calls).',
-        }),
-      ),
-      Method: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.',
-          default: undefined,
-        }),
-      ),
-      Status: t.Optional(t.UnionEnum(['canceled', 'completed'], { default: undefined })),
-      FallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we call using the `fallback_method` if an error occurs when requesting or executing the TwiML at `url`. If an `application_sid` parameter is present, this parameter is ignored.',
-        }),
-      ),
-      FallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.',
-          default: undefined,
-        }),
-      ),
-      StatusCallback: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call using the `status_callback_method` to send status information to your application. If no `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted).',
-        }),
-      ),
-      StatusCallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.',
-          default: undefined,
-        }),
-      ),
-      Twiml: t.Optional(
-        t.String({
-          description:
-            'TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url parameters are mutually exclusive',
-        }),
-      ),
-      TimeLimit: t.Optional(
-        t.Integer({
-          maximum: 9007199254740991,
-          description:
-            'The maximum duration of the call in seconds. Constraints depend on account and configuration.',
-        }),
-      ),
-    },
-    { title: 'UpdateCallRequest' },
-  ),
-  DeleteCallParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListCallEventParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -1260,11 +967,6 @@ export const _20100401Model = {
     },
     { title: 'ListCallEventResponse' },
   ),
-  FetchCallNotificationParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^NO[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListCallNotificationParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -1371,88 +1073,6 @@ export const _20100401Model = {
     },
     { title: 'CreateCallRecordingRequest' },
   ),
-  FetchCallRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateCallRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateCallRecordingBody: t.Object(
-    {
-      Status: t.UnionEnum(
-        ['in-progress', 'paused', 'stopped', 'processing', 'completed', 'absent'],
-        {
-          description:
-            'The status of the recording. Can be: `processing`, `completed` and `absent`. For more detailed statuses on in-progress recordings, check out how to [Update a Recording Resource](https://www.twilio.com/docs/voice/api/recording#update-a-recording-resource).',
-          default: undefined,
-        },
-      ),
-      PauseBehavior: t.Optional(
-        t.String({
-          description:
-            'Whether to record during a pause. Can be: `skip` or `silence` and the default is `silence`. `skip` does not record during the pause period, while `silence` will replace the actual audio of the call with silence during the pause period. This parameter only applies when setting `status` is set to `paused`.',
-        }),
-      ),
-    },
-    { title: 'UpdateCallRecordingRequest' },
-  ),
-  UpdateCallRecordingResponse408: t.Object({
-    code: t.Optional(
-      t.Integer({
-        format: 'int32',
-        minimum: -2147483648,
-        maximum: 2147483647,
-        description: 'Twilio-specific error code',
-      }),
-    ),
-    message: t.Optional(t.String({ description: 'Error message' })),
-    more_info: t.Optional(t.String({ description: 'Link to Error Code References' })),
-    status: t.Optional(
-      t.Integer({
-        format: 'int32',
-        minimum: -2147483648,
-        maximum: 2147483647,
-        description: 'HTTP response status code',
-      }),
-    ),
-  }),
-  DeleteCallRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  FetchConferenceParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateConferenceParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateConferenceBody: t.Object(
-    {
-      Status: t.Optional(t.Literal('completed')),
-      AnnounceUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call to announce something into the conference. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.',
-        }),
-      ),
-      AnnounceMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method used to call `announce_url`. Can be: `GET` or `POST` and the default is `POST`',
-          default: undefined,
-        }),
-      ),
-    },
-    { title: 'UpdateConferenceRequest' },
-  ),
   ListConferenceParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -1515,106 +1135,6 @@ export const _20100401Model = {
     },
     { title: 'ListConferenceRecordingResponse' },
   ),
-  FetchConferenceRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateConferenceRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateConferenceRecordingBody: t.Object(
-    {
-      Status: t.UnionEnum(
-        ['in-progress', 'paused', 'stopped', 'processing', 'completed', 'absent'],
-        {
-          description:
-            'The status of the recording. Can be: `processing`, `completed` and `absent`. For more detailed statuses on in-progress recordings, check out how to [Update a Recording Resource](https://www.twilio.com/docs/voice/api/recording#update-a-recording-resource).',
-          default: undefined,
-        },
-      ),
-      PauseBehavior: t.Optional(
-        t.String({
-          description:
-            'Whether to record during a pause. Can be: `skip` or `silence` and the default is `silence`. `skip` does not record during the pause period, while `silence` will replace the actual audio of the call with silence during the pause period. This parameter only applies when setting `status` is set to `paused`.',
-        }),
-      ),
-    },
-    { title: 'UpdateConferenceRecordingRequest' },
-  ),
-  DeleteConferenceRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  FetchConnectAppParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateConnectAppParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateConnectAppBody: t.Object(
-    {
-      AuthorizeRedirectUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL to redirect the user to after we authenticate the user and obtain authorization to access the Connect App.',
-        }),
-      ),
-      CompanyName: t.Optional(
-        t.String({ description: 'The company name to set for the Connect App.' }),
-      ),
-      DeauthorizeCallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description: 'The HTTP method to use when calling `deauthorize_callback_url`.',
-          default: undefined,
-        }),
-      ),
-      DeauthorizeCallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL to call using the `deauthorize_callback_method` to de-authorize the Connect App.',
-        }),
-      ),
-      Description: t.Optional(t.String({ description: 'A description of the Connect App.' })),
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-      HomepageUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'A public URL where users can obtain more information about this Connect App.',
-        }),
-      ),
-      Permissions: t.Optional(
-        t.ArrayQuery(
-          t.UnionEnum(['get-all', 'post-all'], {
-            description: 'The set of permissions that your ConnectApp requests.',
-            default: undefined,
-          }),
-          {
-            description:
-              'A comma-separated list of the permissions you will request from the users of this ConnectApp.  Can include: `get-all` and `post-all`.',
-          },
-        ),
-      ),
-    },
-    { title: 'UpdateConnectAppRequest' },
-  ),
-  DeleteConnectAppParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListConnectAppParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -1662,191 +1182,6 @@ export const _20100401Model = {
     },
     { title: 'ListDependentPhoneNumberResponse' },
   ),
-  FetchIncomingPhoneNumberParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateIncomingPhoneNumberParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateIncomingPhoneNumberBody: t.Object(
-    {
-      AccountSid: t.Optional(
-        t.String({
-          pattern: '^AC[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the IncomingPhoneNumber resource to update.  For more information, see [Exchanging Numbers Between Subaccounts](https://www.twilio.com/docs/iam/api/subaccounts#exchanging-numbers).',
-        }),
-      ),
-      ApiVersion: t.Optional(
-        t.String({
-          description:
-            'The API version to use for incoming calls made to the phone number. The default is `2010-04-01`.',
-        }),
-      ),
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you created to describe this phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number.',
-        }),
-      ),
-      SmsApplicationSid: t.Optional(
-        t.String({
-          pattern: '^AP[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the application that should handle SMS messages sent to the number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application.',
-        }),
-      ),
-      SmsFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      SmsFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.',
-        }),
-      ),
-      SmsMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      SmsUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call when the phone number receives an incoming SMS message.',
-        }),
-      ),
-      StatusCallback: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call using the `status_callback_method` to send status information to your application.',
-        }),
-      ),
-      StatusCallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceApplicationSid: t.Optional(
-        t.String({
-          pattern: '^AP[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the application we should use to handle phone calls to the phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.',
-        }),
-      ),
-      VoiceCallerIdLookup: t.Optional(
-        t.BooleanString({
-          description:
-            "Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.",
-        }),
-      ),
-      VoiceFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.',
-        }),
-      ),
-      VoiceMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call to answer a call to the phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.',
-        }),
-      ),
-      EmergencyStatus: t.Optional(
-        t.UnionEnum(['Active', 'Inactive'], {
-          description:
-            'The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls by dialing valid emergency numbers for the country.',
-          default: undefined,
-        }),
-      ),
-      EmergencyAddressSid: t.Optional(
-        t.String({
-          pattern: '^AD[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the emergency address configuration to use for emergency calling from this phone number.',
-        }),
-      ),
-      TrunkSid: t.Optional(
-        t.String({
-          pattern: '^TK[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the Trunk we should use to handle phone calls to the phone number. If a `trunk_sid` is present, we ignore all of the voice urls and voice applications and use only those set on the Trunk. Setting a `trunk_sid` will automatically delete your `voice_application_sid` and vice versa.',
-        }),
-      ),
-      VoiceReceiveMode: t.Optional(t.UnionEnum(['voice', 'fax'], { default: undefined })),
-      IdentitySid: t.Optional(
-        t.String({
-          pattern: '^RI[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the Identity resource that we should associate with the phone number. Some regions require an identity to meet local regulations.',
-        }),
-      ),
-      AddressSid: t.Optional(
-        t.String({
-          pattern: '^AD[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the Address resource we should associate with the phone number. Some regions require addresses to meet local regulations.',
-        }),
-      ),
-      BundleSid: t.Optional(
-        t.String({
-          pattern: '^BU[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the Bundle resource that you associate with the phone number. Some regions require a Bundle to meet local Regulations.',
-        }),
-      ),
-    },
-    { title: 'UpdateIncomingPhoneNumberRequest' },
-  ),
-  DeleteIncomingPhoneNumberParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListIncomingPhoneNumberParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -2052,16 +1387,6 @@ export const _20100401Model = {
     },
     { title: 'CreateIncomingPhoneNumberRequest' },
   ),
-  FetchIncomingPhoneNumberAssignedAddOnParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ResourceSid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteIncomingPhoneNumberAssignedAddOnParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ResourceSid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListIncomingPhoneNumberAssignedAddOnParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     ResourceSid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -2102,12 +1427,6 @@ export const _20100401Model = {
     },
     { title: 'CreateIncomingPhoneNumberAssignedAddOnRequest' },
   ),
-  FetchIncomingPhoneNumberAssignedAddOnExtensionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ResourceSid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    AssignedAddOnSid: t.String({ pattern: '^XE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListIncomingPhoneNumberAssignedAddOnExtensionParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     ResourceSid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -2733,29 +2052,6 @@ export const _20100401Model = {
     },
     { title: 'CreateIncomingPhoneNumberTollFreeRequest' },
   ),
-  FetchKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateKeyBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-    },
-    { title: 'UpdateKeyRequest' },
-  ),
-  DeleteKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListKeyParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -2792,16 +2088,6 @@ export const _20100401Model = {
     },
     { title: 'CreateNewKeyRequest' },
   ),
-  FetchMediaParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    MessageSid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^ME[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteMediaParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    MessageSid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^ME[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListMediaParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     MessageSid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -2827,29 +2113,6 @@ export const _20100401Model = {
       media_list: t.Optional(t.Array(ApiV2010AccountMessageMediaSchema)),
     },
     { title: 'ListMediaResponse' },
-  ),
-  FetchMemberParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    QueueSid: t.String({ pattern: '^QU[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String(),
-  }),
-  UpdateMemberParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    QueueSid: t.String({ pattern: '^QU[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String(),
-  }),
-  UpdateMemberBody: t.Object(
-    {
-      Url: t.String({ format: 'uri', description: 'The absolute URL of the Queue resource.' }),
-      Method: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as encoded form data and `GET` sends the data as query parameters.',
-          default: undefined,
-        }),
-      ),
-    },
-    { title: 'UpdateMemberRequest' },
   ),
   ListMemberParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -3066,30 +2329,6 @@ export const _20100401Model = {
     },
     { title: 'CreateMessageRequest' },
   ),
-  FetchMessageParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateMessageParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateMessageBody: t.Object(
-    {
-      Body: t.Optional(
-        t.String({
-          description:
-            "The new `body` of the Message resource. To redact the text content of a Message, this parameter's value must be an empty string",
-        }),
-      ),
-      Status: t.Optional(t.Literal('canceled')),
-    },
-    { title: 'UpdateMessageRequest' },
-  ),
-  DeleteMessageParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   CreateMessageFeedbackParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     MessageSid: t.String({ pattern: '^(SM|MM)[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -3142,10 +2381,6 @@ export const _20100401Model = {
     },
     { title: 'CreateNewSigningKeyRequest' },
   ),
-  FetchNotificationParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^NO[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListNotificationParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -3172,29 +2407,6 @@ export const _20100401Model = {
     },
     { title: 'ListNotificationResponse' },
   ),
-  FetchOutgoingCallerIdParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateOutgoingCallerIdParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateOutgoingCallerIdBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-    },
-    { title: 'UpdateOutgoingCallerIdRequest' },
-  ),
-  DeleteOutgoingCallerIdParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PN[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListOutgoingCallerIdParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -3261,107 +2473,6 @@ export const _20100401Model = {
     },
     { title: 'CreateValidationRequestRequest' },
   ),
-  FetchParticipantParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String(),
-  }),
-  UpdateParticipantParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String(),
-  }),
-  UpdateParticipantBody: t.Object(
-    {
-      Muted: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether the participant should be muted. Can be `true` or `false`. `true` will mute the participant, and `false` will un-mute them. Anything value other than `true` or `false` is interpreted as `false`.',
-        }),
-      ),
-      Hold: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether the participant should be on hold. Can be: `true` or `false`. `true` puts the participant on hold, and `false` lets them rejoin the conference.',
-        }),
-      ),
-      HoldUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we call using the `hold_method` for music that plays when the participant is on hold. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.',
-        }),
-      ),
-      HoldMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is `GET`.',
-          default: undefined,
-        }),
-      ),
-      AnnounceUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we call using the `announce_method` for an announcement to the participant. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.',
-        }),
-      ),
-      AnnounceMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`.',
-          default: undefined,
-        }),
-      ),
-      WaitUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            "The URL that Twilio calls using the `wait_method` before the conference has started. The URL may return an MP3 file, a WAV file, or a TwiML document. The default value is the URL of our standard hold music. If you do not want anything to play while waiting for the conference to start, specify an empty string by setting `wait_url` to `''`. For more details on the allowable verbs within the `waitUrl`, see the `waitUrl` attribute in the [<Conference> TwiML instruction](https://www.twilio.com/docs/voice/twiml/conference#attributes-waiturl).",
-        }),
-      ),
-      WaitMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.',
-          default: undefined,
-        }),
-      ),
-      BeepOnExit: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether to play a notification beep to the conference when the participant exits. Can be: `true` or `false`.',
-        }),
-      ),
-      EndConferenceOnExit: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether to end the conference when the participant leaves. Can be: `true` or `false` and defaults to `false`.',
-        }),
-      ),
-      Coaching: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether the participant is coaching another call. Can be: `true` or `false`. If not present, defaults to `false` unless `call_sid_to_coach` is defined. If `true`, `call_sid_to_coach` must be defined.',
-        }),
-      ),
-      CallSidToCoach: t.Optional(
-        t.String({
-          pattern: '^CA[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the participant who is being `coached`. The participant being coached is the only participant who can hear the participant who is `coaching`.',
-        }),
-      ),
-    },
-    { title: 'UpdateParticipantRequest' },
-  ),
-  DeleteParticipantParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String(),
-  }),
   ListParticipantParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     ConferenceSid: t.String({ pattern: '^CF[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -3887,83 +2998,6 @@ export const _20100401Model = {
     },
     { title: 'CreatePaymentsRequest' },
   ),
-  UpdatePaymentsParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^PK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdatePaymentsBody: t.Object(
-    {
-      IdempotencyKey: t.String({
-        description:
-          'A unique token that will be used to ensure that multiple API calls with the same information do not result in multiple transactions. This should be a unique string value per API call and can be a randomly generated.',
-      }),
-      StatusCallback: t.String({
-        format: 'uri',
-        description:
-          'Provide an absolute or relative URL to receive status updates regarding your Pay session. Read more about the [Update](https://www.twilio.com/docs/voice/api/payment-resource#statuscallback-update) and [Complete/Cancel](https://www.twilio.com/docs/voice/api/payment-resource#statuscallback-cancelcomplete) POST requests.',
-      }),
-      Capture: t.Optional(
-        t.UnionEnum(
-          [
-            'payment-card-number',
-            'expiration-date',
-            'security-code',
-            'postal-code',
-            'bank-routing-number',
-            'bank-account-number',
-            'payment-card-number-matcher',
-            'expiration-date-matcher',
-            'security-code-matcher',
-            'postal-code-matcher',
-          ],
-          {
-            description:
-              'The piece of payment information that you wish the caller to enter. Must be one of `payment-card-number`, `expiration-date`, `security-code`, `postal-code`, `bank-routing-number`, `bank-account-number`, or their `-matcher` variants for input confirmation when `RequireMatchingInputs` is enabled.',
-            default: undefined,
-          },
-        ),
-      ),
-      Status: t.Optional(
-        t.UnionEnum(['complete', 'cancel'], {
-          description:
-            'Indicates whether the current payment session should be cancelled or completed. When `cancel` the payment session is cancelled. When `complete`, Twilio sends the payment information to the selected Pay Connector for processing.',
-          default: undefined,
-        }),
-      ),
-    },
-    { title: 'UpdatePaymentsRequest' },
-  ),
-  FetchQueueParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^QU[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateQueueParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^QU[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateQueueBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you created to describe this resource. It can be up to 64 characters long.',
-        }),
-      ),
-      MaxSize: t.Optional(
-        t.Integer({
-          maximum: 9007199254740991,
-          description:
-            'The maximum number of calls allowed to be in the queue. The default is 1000. The maximum is 5000.',
-        }),
-      ),
-    },
-    { title: 'UpdateQueueRequest' },
-  ),
-  DeleteQueueParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^QU[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListQueueParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -4106,24 +3140,6 @@ export const _20100401Model = {
     },
     { title: 'CreateRealtimeTranscriptionRequest' },
   ),
-  UpdateRealtimeTranscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateRealtimeTranscriptionBody: t.Object(
-    { Status: t.Literal('stopped') },
-    { title: 'UpdateRealtimeTranscriptionRequest' },
-  ),
-  FetchRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  FetchRecordingQuery: t.Object({ IncludeSoftDeleted: t.Optional(t.Boolean()) }),
-  DeleteRecordingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListRecordingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -4154,16 +3170,6 @@ export const _20100401Model = {
     },
     { title: 'ListRecordingResponse' },
   ),
-  FetchRecordingAddOnResultParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteRecordingAddOnResultParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListRecordingAddOnResultParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4187,18 +3193,6 @@ export const _20100401Model = {
     },
     { title: 'ListRecordingAddOnResultResponse' },
   ),
-  FetchRecordingAddOnResultPayloadParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    AddOnResultSid: t.String({ pattern: '^XR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XH[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteRecordingAddOnResultPayloadParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    AddOnResultSid: t.String({ pattern: '^XR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^XH[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListRecordingAddOnResultPayloadParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4231,16 +3225,6 @@ export const _20100401Model = {
     AddOnResultSid: t.String({ pattern: '^XR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     PayloadSid: t.String({ pattern: '^XH[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
-  FetchRecordingTranscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^TR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteRecordingTranscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^TR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListRecordingTranscriptionParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     RecordingSid: t.String({ pattern: '^RE[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4263,59 +3247,6 @@ export const _20100401Model = {
       transcriptions: t.Optional(t.Array(ApiV2010AccountRecordingRecordingTranscriptionSchema)),
     },
     { title: 'ListRecordingTranscriptionResponse' },
-  ),
-  FetchShortCodeParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateShortCodeParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateShortCodeBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you created to describe this resource. It can be up to 64 characters long. By default, the `FriendlyName` is the short code.',
-        }),
-      ),
-      ApiVersion: t.Optional(
-        t.String({
-          description:
-            'The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`.',
-        }),
-      ),
-      SmsUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL we should call when receiving an incoming SMS message to this short code.',
-        }),
-      ),
-      SmsMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      SmsFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call if an error occurs while retrieving or executing the TwiML from `sms_url`.',
-        }),
-      ),
-      SmsFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-    },
-    { title: 'UpdateShortCodeRequest' },
   ),
   ListShortCodeParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4341,22 +3272,6 @@ export const _20100401Model = {
     },
     { title: 'ListShortCodeResponse' },
   ),
-  FetchSigningKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSigningKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSigningKeyBody: t.Object(
-    { FriendlyName: t.Optional(t.String({ description: '' })) },
-    { title: 'UpdateSigningKeyRequest' },
-  ),
-  DeleteSigningKeyParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SK[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipAuthCallsCredentialListMappingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4399,16 +3314,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipAuthCallsCredentialListMappingRequest' },
   ),
-  FetchSipAuthCallsCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteSipAuthCallsCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipAuthCallsIpAccessControlListMappingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4451,16 +3356,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipAuthCallsIpAccessControlListMappingRequest' },
   ),
-  FetchSipAuthCallsIpAccessControlListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteSipAuthCallsIpAccessControlListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipAuthRegistrationsCredentialListMappingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4503,16 +3398,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipAuthRegistrationsCredentialListMappingRequest' },
   ),
-  FetchSipAuthRegistrationsCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteSipAuthRegistrationsCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipCredentialParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CredentialListSid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4553,32 +3438,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipCredentialRequest' },
   ),
-  FetchSipCredentialParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CredentialListSid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipCredentialParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CredentialListSid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipCredentialBody: t.Object(
-    {
-      Password: t.Optional(
-        t.String({
-          description:
-            'The password that the username will use when authenticating SIP requests. The password must be a minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg `IWasAtSignal2018`)',
-        }),
-      ),
-    },
-    { title: 'UpdateSipCredentialRequest' },
-  ),
-  DeleteSipCredentialParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CredentialListSid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipCredentialListParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -4613,27 +3472,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipCredentialListRequest' },
   ),
-  FetchSipCredentialListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipCredentialListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipCredentialListBody: t.Object(
-    {
-      FriendlyName: t.String({
-        description:
-          'A human readable descriptive text for a CredentialList, up to 64 characters long.',
-      }),
-    },
-    { title: 'UpdateSipCredentialListRequest' },
-  ),
-  DeleteSipCredentialListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipCredentialListMappingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -4675,16 +3513,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipCredentialListMappingRequest' },
   ),
-  FetchSipCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteSipCredentialListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^CL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipDomainParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -4802,111 +3630,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipDomainRequest' },
   ),
-  FetchSipDomainParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipDomainParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipDomainBody: t.Object(
-    {
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you created to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-      VoiceFallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceFallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call when an error occurs while retrieving or executing the TwiML requested by `voice_url`.',
-        }),
-      ),
-      VoiceMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description: 'The HTTP method we should use to call `voice_url`',
-          default: undefined,
-        }),
-      ),
-      VoiceStatusCallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.',
-          default: undefined,
-        }),
-      ),
-      VoiceStatusCallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description:
-            'The URL that we should call to pass status parameters (such as call ended) to your application.',
-        }),
-      ),
-      VoiceUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description: 'The URL we should call when the domain receives a call.',
-        }),
-      ),
-      SipRegistration: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false` does not.',
-        }),
-      ),
-      DomainName: t.Optional(
-        t.String({
-          description:
-            'The unique address you reserve on Twilio to which you route your SIP traffic. Domain names can contain letters, digits, and "-" and must end with `sip.twilio.com`.',
-        }),
-      ),
-      EmergencyCallingEnabled: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether emergency calling is enabled for the domain. If enabled, allows emergency calls on the domain from phone numbers with validated addresses.',
-        }),
-      ),
-      Secure: t.Optional(
-        t.BooleanString({
-          description:
-            'Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced and SRTP will be negotiated on all incoming calls to this sip domain.',
-        }),
-      ),
-      ByocTrunkSid: t.Optional(
-        t.String({
-          pattern: '^BY[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'The SID of the BYOC Trunk(Bring Your Own Carrier) resource that the Sip Domain will be associated with.',
-        }),
-      ),
-      EmergencyCallerSid: t.Optional(
-        t.String({
-          pattern: '^PN[0-9a-fA-F]{32}$',
-          minLength: 34,
-          maxLength: 34,
-          description:
-            'Whether an emergency caller sid is configured for the domain. If present, this phone number will be used as the callback for the emergency call.',
-        }),
-      ),
-    },
-    { title: 'UpdateSipDomainRequest' },
-  ),
-  DeleteSipDomainParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipIpAccessControlListParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -4941,36 +3664,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipIpAccessControlListRequest' },
   ),
-  FetchSipIpAccessControlListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipIpAccessControlListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipIpAccessControlListBody: t.Object(
-    {
-      FriendlyName: t.String({
-        description: 'A human readable descriptive text, up to 255 characters long.',
-      }),
-    },
-    { title: 'UpdateSipIpAccessControlListRequest' },
-  ),
-  DeleteSipIpAccessControlListParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  FetchSipIpAccessControlListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteSipIpAccessControlListMappingParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^AL[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListSipIpAccessControlListMappingParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     DomainSid: t.String({ pattern: '^SD[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -5066,57 +3759,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSipIpAddressRequest' },
   ),
-  FetchSipIpAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    IpAccessControlListSid: t.String({
-      pattern: '^AL[0-9a-fA-F]{32}$',
-      minLength: 34,
-      maxLength: 34,
-    }),
-    Sid: t.String({ pattern: '^IP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipIpAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    IpAccessControlListSid: t.String({
-      pattern: '^AL[0-9a-fA-F]{32}$',
-      minLength: 34,
-      maxLength: 34,
-    }),
-    Sid: t.String({ pattern: '^IP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateSipIpAddressBody: t.Object(
-    {
-      IpAddress: t.Optional(
-        t.String({
-          description:
-            'An IP address in dotted decimal notation from which you want to accept traffic. Any SIP requests from this IP address will be allowed by Twilio. IPv4 only supported today.',
-        }),
-      ),
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A human readable descriptive text for this resource, up to 255 characters long.',
-        }),
-      ),
-      CidrPrefixLength: t.Optional(
-        t.Integer({
-          maximum: 9007199254740991,
-          description:
-            'An integer representing the length of the CIDR prefix to use with this IP address when accepting traffic. By default the entire IP address is used.',
-        }),
-      ),
-    },
-    { title: 'UpdateSipIpAddressRequest' },
-  ),
-  DeleteSipIpAddressParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    IpAccessControlListSid: t.String({
-      pattern: '^AL[0-9a-fA-F]{32}$',
-      minLength: 34,
-      maxLength: 34,
-    }),
-    Sid: t.String({ pattern: '^IP[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   CreateSiprecParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -5350,12 +3992,6 @@ export const _20100401Model = {
     },
     { title: 'CreateSiprecRequest' },
   ),
-  UpdateSiprecParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateSiprecBody: t.Object({ Status: t.Literal('stopped') }, { title: 'UpdateSiprecRequest' }),
   CreateStreamParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
     CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
@@ -5593,12 +4229,6 @@ export const _20100401Model = {
     },
     { title: 'CreateStreamRequest' },
   ),
-  UpdateStreamParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String(),
-  }),
-  UpdateStreamBody: t.Object({ Status: t.Literal('stopped') }, { title: 'UpdateStreamRequest' }),
   CreateTokenParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -5614,14 +4244,6 @@ export const _20100401Model = {
     },
     { title: 'CreateTokenRequest' },
   ),
-  FetchTranscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^TR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  DeleteTranscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^TR[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListTranscriptionParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -5878,42 +4500,6 @@ export const _20100401Model = {
     },
     { title: 'ListUsageRecordYesterdayResponse' },
   ),
-  FetchUsageTriggerParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^UT[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateUsageTriggerParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^UT[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
-  UpdateUsageTriggerBody: t.Object(
-    {
-      CallbackMethod: t.Optional(
-        t.UnionEnum(['GET', 'POST'], {
-          description:
-            'The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.',
-          default: undefined,
-        }),
-      ),
-      CallbackUrl: t.Optional(
-        t.String({
-          format: 'uri',
-          description: 'The URL we should call using `callback_method` when the trigger fires.',
-        }),
-      ),
-      FriendlyName: t.Optional(
-        t.String({
-          description:
-            'A descriptive string that you create to describe the resource. It can be up to 64 characters long.',
-        }),
-      ),
-    },
-    { title: 'UpdateUsageTriggerRequest' },
-  ),
-  DeleteUsageTriggerParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^UT[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
   ListUsageTriggerParams: t.Object({
     AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
   }),
@@ -6043,11 +4629,6 @@ export const _20100401Model = {
     },
     { title: 'CreateUserDefinedMessageSubscriptionRequest' },
   ),
-  DeleteUserDefinedMessageSubscriptionParams: t.Object({
-    AccountSid: t.String({ pattern: '^AC[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    CallSid: t.String({ pattern: '^CA[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-    Sid: t.String({ pattern: '^ZY[0-9a-fA-F]{32}$', minLength: 34, maxLength: 34 }),
-  }),
 } as const
 
 export type _20100401Model = {

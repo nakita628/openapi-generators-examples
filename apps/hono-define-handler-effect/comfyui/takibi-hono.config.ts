@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// ComfyUI API 1.0.0, official OpenAPI spec:
+// https://github.com/Comfy-Org/ComfyUI/blob/89f6f3d5e3c60deb13d82573bd1aeb85908f12e7/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/Comfy-Org/ComfyUI/master/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

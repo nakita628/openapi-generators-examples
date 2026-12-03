@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetComprehendmedical20181030Describeentitiesdetectionv2job } from './modules/xAmzTargetComprehendmedical20181030Describeentitiesdetectionv2job'
+import { xAmzTargetComprehendmedical20181030Describeicd10cminferencejob } from './modules/xAmzTargetComprehendmedical20181030Describeicd10cminferencejob'
+import { xAmzTargetComprehendmedical20181030Describephidetectionjob } from './modules/xAmzTargetComprehendmedical20181030Describephidetectionjob'
+import { xAmzTargetComprehendmedical20181030Describerxnorminferencejob } from './modules/xAmzTargetComprehendmedical20181030Describerxnorminferencejob'
+import { xAmzTargetComprehendmedical20181030Describesnomedctinferencejob } from './modules/xAmzTargetComprehendmedical20181030Describesnomedctinferencejob'
+import { xAmzTargetComprehendmedical20181030Detectentities } from './modules/xAmzTargetComprehendmedical20181030Detectentities'
+import { xAmzTargetComprehendmedical20181030Detectentitiesv2 } from './modules/xAmzTargetComprehendmedical20181030Detectentitiesv2'
+import { xAmzTargetComprehendmedical20181030Detectphi } from './modules/xAmzTargetComprehendmedical20181030Detectphi'
+import { xAmzTargetComprehendmedical20181030Infericd10cm } from './modules/xAmzTargetComprehendmedical20181030Infericd10cm'
+import { xAmzTargetComprehendmedical20181030Inferrxnorm } from './modules/xAmzTargetComprehendmedical20181030Inferrxnorm'
+import { xAmzTargetComprehendmedical20181030Infersnomedct } from './modules/xAmzTargetComprehendmedical20181030Infersnomedct'
+import { xAmzTargetComprehendmedical20181030Listentitiesdetectionv2jobs } from './modules/xAmzTargetComprehendmedical20181030Listentitiesdetectionv2jobs'
+import { xAmzTargetComprehendmedical20181030Listicd10cminferencejobs } from './modules/xAmzTargetComprehendmedical20181030Listicd10cminferencejobs'
+import { xAmzTargetComprehendmedical20181030Listphidetectionjobs } from './modules/xAmzTargetComprehendmedical20181030Listphidetectionjobs'
+import { xAmzTargetComprehendmedical20181030Listrxnorminferencejobs } from './modules/xAmzTargetComprehendmedical20181030Listrxnorminferencejobs'
+import { xAmzTargetComprehendmedical20181030Listsnomedctinferencejobs } from './modules/xAmzTargetComprehendmedical20181030Listsnomedctinferencejobs'
+import { xAmzTargetComprehendmedical20181030Startentitiesdetectionv2job } from './modules/xAmzTargetComprehendmedical20181030Startentitiesdetectionv2job'
+import { xAmzTargetComprehendmedical20181030Starticd10cminferencejob } from './modules/xAmzTargetComprehendmedical20181030Starticd10cminferencejob'
+import { xAmzTargetComprehendmedical20181030Startphidetectionjob } from './modules/xAmzTargetComprehendmedical20181030Startphidetectionjob'
+import { xAmzTargetComprehendmedical20181030Startrxnorminferencejob } from './modules/xAmzTargetComprehendmedical20181030Startrxnorminferencejob'
+import { xAmzTargetComprehendmedical20181030Startsnomedctinferencejob } from './modules/xAmzTargetComprehendmedical20181030Startsnomedctinferencejob'
+import { xAmzTargetComprehendmedical20181030Stopentitiesdetectionv2job } from './modules/xAmzTargetComprehendmedical20181030Stopentitiesdetectionv2job'
+import { xAmzTargetComprehendmedical20181030Stopicd10cminferencejob } from './modules/xAmzTargetComprehendmedical20181030Stopicd10cminferencejob'
+import { xAmzTargetComprehendmedical20181030Stopphidetectionjob } from './modules/xAmzTargetComprehendmedical20181030Stopphidetectionjob'
+import { xAmzTargetComprehendmedical20181030Stoprxnorminferencejob } from './modules/xAmzTargetComprehendmedical20181030Stoprxnorminferencejob'
+import { xAmzTargetComprehendmedical20181030Stopsnomedctinferencejob } from './modules/xAmzTargetComprehendmedical20181030Stopsnomedctinferencejob'
+
+export const app = new Elysia()
+  .use(xAmzTargetComprehendmedical20181030Describeentitiesdetectionv2job)
+  .use(xAmzTargetComprehendmedical20181030Describeicd10cminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Describephidetectionjob)
+  .use(xAmzTargetComprehendmedical20181030Describerxnorminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Describesnomedctinferencejob)
+  .use(xAmzTargetComprehendmedical20181030Detectentities)
+  .use(xAmzTargetComprehendmedical20181030Detectentitiesv2)
+  .use(xAmzTargetComprehendmedical20181030Detectphi)
+  .use(xAmzTargetComprehendmedical20181030Infericd10cm)
+  .use(xAmzTargetComprehendmedical20181030Inferrxnorm)
+  .use(xAmzTargetComprehendmedical20181030Infersnomedct)
+  .use(xAmzTargetComprehendmedical20181030Listentitiesdetectionv2jobs)
+  .use(xAmzTargetComprehendmedical20181030Listicd10cminferencejobs)
+  .use(xAmzTargetComprehendmedical20181030Listphidetectionjobs)
+  .use(xAmzTargetComprehendmedical20181030Listrxnorminferencejobs)
+  .use(xAmzTargetComprehendmedical20181030Listsnomedctinferencejobs)
+  .use(xAmzTargetComprehendmedical20181030Startentitiesdetectionv2job)
+  .use(xAmzTargetComprehendmedical20181030Starticd10cminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Startphidetectionjob)
+  .use(xAmzTargetComprehendmedical20181030Startrxnorminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Startsnomedctinferencejob)
+  .use(xAmzTargetComprehendmedical20181030Stopentitiesdetectionv2job)
+  .use(xAmzTargetComprehendmedical20181030Stopicd10cminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Stopphidetectionjob)
+  .use(xAmzTargetComprehendmedical20181030Stoprxnorminferencejob)
+  .use(xAmzTargetComprehendmedical20181030Stopsnomedctinferencejob)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

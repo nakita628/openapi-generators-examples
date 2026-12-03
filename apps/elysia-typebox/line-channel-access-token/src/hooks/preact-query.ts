@@ -11,13 +11,7 @@ import type {
   UseMutationOptions,
   QueryClient,
 } from '@tanstack/preact-query'
-import type { Static } from 'elysia'
-import type {
-  ChannelAccessTokenKeyIdsResponseSchema,
-  IssueChannelAccessTokenResponseSchema,
-  VerifyChannelAccessTokenResponseSchema,
-} from '../components/schemas'
-import { client, clientOrigin } from '../lib'
+import { client } from '../lib'
 
 export function getOauth2Key() {
   return ['oauth2'] as const
@@ -85,66 +79,72 @@ export function usePostOauth2V3Token<
   )
 }
 
-export function getOauth2V21TokensKidQueryKey(options?: {
-  headers?: Record<string, string>
-  query?: Record<string, unknown>
-}) {
-  const { headers: _a, ...keyArgs } = options ?? {}
+export function getOauth2V21TokensKidQueryKey(
+  options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return ['oauth2', '/oauth2/v2.1/tokens/kid', keyArgs] as const
 }
 
 export function getOauth2V21TokensKidQueryOptions<
-  TData = Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
-  TError = unknown,
->(options?: { headers?: Record<string, string>; query?: Record<string, unknown> }) {
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>['error'],
+    null
+  >,
+>(options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0]) {
   return queryOptions<
-    Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+      { error: null }
+    >['data'],
     TError,
     TData,
     ReturnType<typeof getOauth2V21TokensKidQueryKey>
   >({
     queryKey: getOauth2V21TokensKidQueryKey(options),
     queryFn: async ({ signal }) => {
-      const search = new URLSearchParams()
-      for (const [k, v] of Object.entries(options?.query ?? {})) {
-        if (v === undefined) continue
-        if (Array.isArray(v)) {
-          for (const x of v) {
-            search.append(k, String(x))
-          }
-        } else {
-          search.set(k, String(v))
-        }
-      }
-      const res = await fetch(
-        `${clientOrigin}/oauth2/v2.1/tokens/kid${search.size ? `?${search}` : ''}`,
-        { headers: options?.headers, signal },
-      )
-      if (!res.ok) throw await res.json()
-      return JSON.parse(await res.text())
+      const { data, error } = await client.oauth2['v2.1'].tokens.kid.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
     },
   })
 }
 
 export function useOauth2V21TokensKid<
-  TData = Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
-  TError = unknown,
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>['error'],
+    null
+  >,
 >(
-  options?: {
+  options: {
     query?: Omit<
       UseQueryOptions<
-        Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+          { error: null }
+        >['data'],
         TError,
         TData,
         ReturnType<typeof getOauth2V21TokensKidQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+    options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
+  const { query: queryOptions, options: clientOptions } = options
   return useQuery(
     { ...getOauth2V21TokensKidQueryOptions<TData, TError>(clientOptions), ...queryOptions },
     queryClient,
@@ -152,24 +152,33 @@ export function useOauth2V21TokensKid<
 }
 
 export function useSuspenseOauth2V21TokensKid<
-  TData = Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
-  TError = unknown,
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>['error'],
+    null
+  >,
 >(
-  options?: {
+  options: {
     query?: Omit<
       UseSuspenseQueryOptions<
-        Static<typeof ChannelAccessTokenKeyIdsResponseSchema>,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>>,
+          { error: null }
+        >['data'],
         TError,
         TData,
         ReturnType<typeof getOauth2V21TokensKidQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+    options: Parameters<(typeof client.oauth2)['v2.1']['tokens']['kid']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
+  const { query: queryOptions, options: clientOptions } = options
   return useSuspenseQuery(
     { ...getOauth2V21TokensKidQueryOptions<TData, TError>(clientOptions), ...queryOptions },
     queryClient,
@@ -181,35 +190,52 @@ export function getPostOauth2V21TokenMutationKey() {
 }
 
 export function getPostOauth2V21TokenMutationOptions<
-  TError = unknown,
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>['error'],
+    null
+  >,
   TOnMutateResult = unknown,
 >() {
   return mutationOptions<
-    Static<typeof IssueChannelAccessTokenResponseSchema>,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>,
+      { error: null }
+    >['data'],
     TError,
-    { body?: unknown; options?: { headers?: Record<string, string> } },
+    {
+      body: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[0]
+      options?: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[1]
+    },
     TOnMutateResult
   >({
     mutationKey: getPostOauth2V21TokenMutationKey(),
     mutationFn: async ({ body, options }) => {
-      const res = await fetch(`${clientOrigin}/oauth2/v2.1/token`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...options?.headers },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      })
-      if (!res.ok) throw await res.json()
-      return JSON.parse(await res.text())
+      const { data, error } = await client.oauth2['v2.1'].token.post(body, options)
+      if (error) throw error
+      return data
     },
   })
 }
 
-export function usePostOauth2V21Token<TError = unknown, TOnMutateResult = unknown>(
+export function usePostOauth2V21Token<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
   options?: {
     mutation?: Omit<
       UseMutationOptions<
-        Static<typeof IssueChannelAccessTokenResponseSchema>,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['token']['post']>>,
+          { error: null }
+        >['data'],
         TError,
-        { body?: unknown; options?: { headers?: Record<string, string> } },
+        {
+          body: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[0]
+          options?: Parameters<(typeof client.oauth2)['v2.1']['token']['post']>[1]
+        },
         TOnMutateResult
       >,
       'mutationFn'
@@ -229,66 +255,72 @@ export function usePostOauth2V21Token<TError = unknown, TOnMutateResult = unknow
   )
 }
 
-export function getOauth2V21VerifyQueryKey(options?: {
-  headers?: Record<string, string>
-  query?: Record<string, unknown>
-}) {
-  const { headers: _a, ...keyArgs } = options ?? {}
+export function getOauth2V21VerifyQueryKey(
+  options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return ['oauth2', '/oauth2/v2.1/verify', keyArgs] as const
 }
 
 export function getOauth2V21VerifyQueryOptions<
-  TData = Static<typeof VerifyChannelAccessTokenResponseSchema>,
-  TError = unknown,
->(options?: { headers?: Record<string, string>; query?: Record<string, unknown> }) {
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>['error'],
+    null
+  >,
+>(options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0]) {
   return queryOptions<
-    Static<typeof VerifyChannelAccessTokenResponseSchema>,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+      { error: null }
+    >['data'],
     TError,
     TData,
     ReturnType<typeof getOauth2V21VerifyQueryKey>
   >({
     queryKey: getOauth2V21VerifyQueryKey(options),
     queryFn: async ({ signal }) => {
-      const search = new URLSearchParams()
-      for (const [k, v] of Object.entries(options?.query ?? {})) {
-        if (v === undefined) continue
-        if (Array.isArray(v)) {
-          for (const x of v) {
-            search.append(k, String(x))
-          }
-        } else {
-          search.set(k, String(v))
-        }
-      }
-      const res = await fetch(
-        `${clientOrigin}/oauth2/v2.1/verify${search.size ? `?${search}` : ''}`,
-        { headers: options?.headers, signal },
-      )
-      if (!res.ok) throw await res.json()
-      return JSON.parse(await res.text())
+      const { data, error } = await client.oauth2['v2.1'].verify.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
     },
   })
 }
 
 export function useOauth2V21Verify<
-  TData = Static<typeof VerifyChannelAccessTokenResponseSchema>,
-  TError = unknown,
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>['error'],
+    null
+  >,
 >(
-  options?: {
+  options: {
     query?: Omit<
       UseQueryOptions<
-        Static<typeof VerifyChannelAccessTokenResponseSchema>,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+          { error: null }
+        >['data'],
         TError,
         TData,
         ReturnType<typeof getOauth2V21VerifyQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+    options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
+  const { query: queryOptions, options: clientOptions } = options
   return useQuery(
     { ...getOauth2V21VerifyQueryOptions<TData, TError>(clientOptions), ...queryOptions },
     queryClient,
@@ -296,24 +328,33 @@ export function useOauth2V21Verify<
 }
 
 export function useSuspenseOauth2V21Verify<
-  TData = Static<typeof VerifyChannelAccessTokenResponseSchema>,
-  TError = unknown,
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>['error'],
+    null
+  >,
 >(
-  options?: {
+  options: {
     query?: Omit<
       UseSuspenseQueryOptions<
-        Static<typeof VerifyChannelAccessTokenResponseSchema>,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['verify']['get']>>,
+          { error: null }
+        >['data'],
         TError,
         TData,
         ReturnType<typeof getOauth2V21VerifyQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
-    options?: { headers?: Record<string, string>; query?: Record<string, unknown> }
+    options: Parameters<(typeof client.oauth2)['v2.1']['verify']['get']>[0]
   },
   queryClient?: QueryClient,
 ) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
+  const { query: queryOptions, options: clientOptions } = options
   return useSuspenseQuery(
     { ...getOauth2V21VerifyQueryOptions<TData, TError>(clientOptions), ...queryOptions },
     queryClient,
@@ -325,35 +366,52 @@ export function getPostOauth2V21RevokeMutationKey() {
 }
 
 export function getPostOauth2V21RevokeMutationOptions<
-  TError = unknown,
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>['error'],
+    null
+  >,
   TOnMutateResult = unknown,
 >() {
   return mutationOptions<
-    void,
+    Extract<
+      Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>,
+      { error: null }
+    >['data'],
     TError,
-    { body?: unknown; options?: { headers?: Record<string, string> } },
+    {
+      body: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[0]
+      options?: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[1]
+    },
     TOnMutateResult
   >({
     mutationKey: getPostOauth2V21RevokeMutationKey(),
     mutationFn: async ({ body, options }) => {
-      const res = await fetch(`${clientOrigin}/oauth2/v2.1/revoke`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...options?.headers },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      })
-      if (!res.ok) throw await res.json()
-      return JSON.parse(await res.text())
+      const { data, error } = await client.oauth2['v2.1'].revoke.post(body, options)
+      if (error) throw error
+      return data
     },
   })
 }
 
-export function usePostOauth2V21Revoke<TError = unknown, TOnMutateResult = unknown>(
+export function usePostOauth2V21Revoke<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
   options?: {
     mutation?: Omit<
       UseMutationOptions<
-        void,
+        Extract<
+          Awaited<ReturnType<(typeof client.oauth2)['v2.1']['revoke']['post']>>,
+          { error: null }
+        >['data'],
         TError,
-        { body?: unknown; options?: { headers?: Record<string, string> } },
+        {
+          body: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[0]
+          options?: Parameters<(typeof client.oauth2)['v2.1']['revoke']['post']>[1]
+        },
         TOnMutateResult
       >,
       'mutationFn'

@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  ImageSchema,
+  ImageAlreadyExistsExceptionSchema,
+  ImageDigestSchema,
+  ImageDigestDoesNotMatchExceptionSchema,
+  ImageIdentifierSchema,
+  ImageManifestSchema,
+  ImageTagSchema,
+  ImageTagAlreadyExistsExceptionSchema,
+  InvalidParameterExceptionSchema,
+  KmsExceptionSchema,
+  LayersNotFoundExceptionSchema,
+  LimitExceededExceptionSchema,
+  MediaTypeSchema,
+  PutImageRequestSchema,
+  PutImageResponseSchema,
+  ReferencedImagesNotFoundExceptionSchema,
+  RegistryIdSchema,
+  RepositoryNameSchema,
+  RepositoryNotFoundExceptionSchema,
+  ServerExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonec2containerregistryV20150921PutimageModel } from './model'
+
+export const xAmzTargetAmazonec2containerregistryV20150921Putimage = new Elysia()
+  .model({
+    Image: ImageSchema,
+    ImageAlreadyExistsException: ImageAlreadyExistsExceptionSchema,
+    ImageDigest: ImageDigestSchema,
+    ImageDigestDoesNotMatchException: ImageDigestDoesNotMatchExceptionSchema,
+    ImageIdentifier: ImageIdentifierSchema,
+    ImageManifest: ImageManifestSchema,
+    ImageTag: ImageTagSchema,
+    ImageTagAlreadyExistsException: ImageTagAlreadyExistsExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    KmsException: KmsExceptionSchema,
+    LayersNotFoundException: LayersNotFoundExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    MediaType: MediaTypeSchema,
+    PutImageRequest: PutImageRequestSchema,
+    PutImageResponse: PutImageResponseSchema,
+    ReferencedImagesNotFoundException: ReferencedImagesNotFoundExceptionSchema,
+    RegistryId: RegistryIdSchema,
+    RepositoryName: RepositoryNameSchema,
+    RepositoryNotFoundException: RepositoryNotFoundExceptionSchema,
+    ServerException: ServerExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AmazonEC2ContainerRegistry_V20150921.PutImage', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAmazonec2containerregistryV20150921PutimageModel.PutImageHeaders,
+    body: 'PutImageRequest',
+    response: {
+      200: 'PutImageResponse',
+      480: 'ServerException',
+      481: 'InvalidParameterException',
+      482: 'RepositoryNotFoundException',
+      483: 'ImageAlreadyExistsException',
+      484: 'LayersNotFoundException',
+      485: 'ReferencedImagesNotFoundException',
+      486: 'LimitExceededException',
+      487: 'ImageTagAlreadyExistsException',
+      488: 'ImageDigestDoesNotMatchException',
+      489: 'KmsException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates or updates the image manifest and tags associated with an image.</p> <p>When an image is pushed and all new image layers have been uploaded, the PutImage API is called once to create or update the image manifest and the tags associated with the image.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>',
+      operationId: 'PutImage',
+    },
+  })

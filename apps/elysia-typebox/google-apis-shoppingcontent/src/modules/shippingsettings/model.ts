@@ -1,0 +1,67 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const ShippingsettingsModel = {
+  contentShippingsettingsCustombatchQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    dryRun: t.Optional(t.Boolean()),
+  }),
+  contentShippingsettingsListParams: t.Object({ merchantId: t.String() }),
+  contentShippingsettingsListQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    maxResults: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    pageToken: t.Optional(t.String()),
+  }),
+  contentShippingsettingsGetParams: t.Object({ merchantId: t.String(), accountId: t.String() }),
+  contentShippingsettingsGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentShippingsettingsUpdateParams: t.Object({ merchantId: t.String(), accountId: t.String() }),
+  contentShippingsettingsUpdateQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    dryRun: t.Optional(t.Boolean()),
+  }),
+} as const
+
+export type ShippingsettingsModel = {
+  [k in keyof typeof ShippingsettingsModel]: UnwrapSchema<(typeof ShippingsettingsModel)[k]>
+}

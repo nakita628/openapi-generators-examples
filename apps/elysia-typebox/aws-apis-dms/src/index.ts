@@ -1,0 +1,146 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAmazondmsv20160101Addtagstoresource } from './modules/xAmzTargetAmazondmsv20160101Addtagstoresource'
+import { xAmzTargetAmazondmsv20160101Applypendingmaintenanceaction } from './modules/xAmzTargetAmazondmsv20160101Applypendingmaintenanceaction'
+import { xAmzTargetAmazondmsv20160101Batchstartrecommendations } from './modules/xAmzTargetAmazondmsv20160101Batchstartrecommendations'
+import { xAmzTargetAmazondmsv20160101Cancelreplicationtaskassessmentrun } from './modules/xAmzTargetAmazondmsv20160101Cancelreplicationtaskassessmentrun'
+import { xAmzTargetAmazondmsv20160101Createendpoint } from './modules/xAmzTargetAmazondmsv20160101Createendpoint'
+import { xAmzTargetAmazondmsv20160101Createeventsubscription } from './modules/xAmzTargetAmazondmsv20160101Createeventsubscription'
+import { xAmzTargetAmazondmsv20160101Createfleetadvisorcollector } from './modules/xAmzTargetAmazondmsv20160101Createfleetadvisorcollector'
+import { xAmzTargetAmazondmsv20160101Createreplicationinstance } from './modules/xAmzTargetAmazondmsv20160101Createreplicationinstance'
+import { xAmzTargetAmazondmsv20160101Createreplicationsubnetgroup } from './modules/xAmzTargetAmazondmsv20160101Createreplicationsubnetgroup'
+import { xAmzTargetAmazondmsv20160101Createreplicationtask } from './modules/xAmzTargetAmazondmsv20160101Createreplicationtask'
+import { xAmzTargetAmazondmsv20160101Deletecertificate } from './modules/xAmzTargetAmazondmsv20160101Deletecertificate'
+import { xAmzTargetAmazondmsv20160101Deleteconnection } from './modules/xAmzTargetAmazondmsv20160101Deleteconnection'
+import { xAmzTargetAmazondmsv20160101Deleteendpoint } from './modules/xAmzTargetAmazondmsv20160101Deleteendpoint'
+import { xAmzTargetAmazondmsv20160101Deleteeventsubscription } from './modules/xAmzTargetAmazondmsv20160101Deleteeventsubscription'
+import { xAmzTargetAmazondmsv20160101Deletefleetadvisorcollector } from './modules/xAmzTargetAmazondmsv20160101Deletefleetadvisorcollector'
+import { xAmzTargetAmazondmsv20160101Deletefleetadvisordatabases } from './modules/xAmzTargetAmazondmsv20160101Deletefleetadvisordatabases'
+import { xAmzTargetAmazondmsv20160101Deletereplicationinstance } from './modules/xAmzTargetAmazondmsv20160101Deletereplicationinstance'
+import { xAmzTargetAmazondmsv20160101Deletereplicationsubnetgroup } from './modules/xAmzTargetAmazondmsv20160101Deletereplicationsubnetgroup'
+import { xAmzTargetAmazondmsv20160101Deletereplicationtask } from './modules/xAmzTargetAmazondmsv20160101Deletereplicationtask'
+import { xAmzTargetAmazondmsv20160101Deletereplicationtaskassessmentrun } from './modules/xAmzTargetAmazondmsv20160101Deletereplicationtaskassessmentrun'
+import { xAmzTargetAmazondmsv20160101Describeaccountattributes } from './modules/xAmzTargetAmazondmsv20160101Describeaccountattributes'
+import { xAmzTargetAmazondmsv20160101Describeapplicableindividualassessments } from './modules/xAmzTargetAmazondmsv20160101Describeapplicableindividualassessments'
+import { xAmzTargetAmazondmsv20160101Describecertificates } from './modules/xAmzTargetAmazondmsv20160101Describecertificates'
+import { xAmzTargetAmazondmsv20160101Describeconnections } from './modules/xAmzTargetAmazondmsv20160101Describeconnections'
+import { xAmzTargetAmazondmsv20160101Describeendpointsettings } from './modules/xAmzTargetAmazondmsv20160101Describeendpointsettings'
+import { xAmzTargetAmazondmsv20160101Describeendpointtypes } from './modules/xAmzTargetAmazondmsv20160101Describeendpointtypes'
+import { xAmzTargetAmazondmsv20160101Describeendpoints } from './modules/xAmzTargetAmazondmsv20160101Describeendpoints'
+import { xAmzTargetAmazondmsv20160101Describeeventcategories } from './modules/xAmzTargetAmazondmsv20160101Describeeventcategories'
+import { xAmzTargetAmazondmsv20160101Describeeventsubscriptions } from './modules/xAmzTargetAmazondmsv20160101Describeeventsubscriptions'
+import { xAmzTargetAmazondmsv20160101Describeevents } from './modules/xAmzTargetAmazondmsv20160101Describeevents'
+import { xAmzTargetAmazondmsv20160101Describefleetadvisorcollectors } from './modules/xAmzTargetAmazondmsv20160101Describefleetadvisorcollectors'
+import { xAmzTargetAmazondmsv20160101Describefleetadvisordatabases } from './modules/xAmzTargetAmazondmsv20160101Describefleetadvisordatabases'
+import { xAmzTargetAmazondmsv20160101Describefleetadvisorlsaanalysis } from './modules/xAmzTargetAmazondmsv20160101Describefleetadvisorlsaanalysis'
+import { xAmzTargetAmazondmsv20160101Describefleetadvisorschemaobjectsummary } from './modules/xAmzTargetAmazondmsv20160101Describefleetadvisorschemaobjectsummary'
+import { xAmzTargetAmazondmsv20160101Describefleetadvisorschemas } from './modules/xAmzTargetAmazondmsv20160101Describefleetadvisorschemas'
+import { xAmzTargetAmazondmsv20160101Describeorderablereplicationinstances } from './modules/xAmzTargetAmazondmsv20160101Describeorderablereplicationinstances'
+import { xAmzTargetAmazondmsv20160101Describependingmaintenanceactions } from './modules/xAmzTargetAmazondmsv20160101Describependingmaintenanceactions'
+import { xAmzTargetAmazondmsv20160101Describerecommendationlimitations } from './modules/xAmzTargetAmazondmsv20160101Describerecommendationlimitations'
+import { xAmzTargetAmazondmsv20160101Describerecommendations } from './modules/xAmzTargetAmazondmsv20160101Describerecommendations'
+import { xAmzTargetAmazondmsv20160101Describerefreshschemasstatus } from './modules/xAmzTargetAmazondmsv20160101Describerefreshschemasstatus'
+import { xAmzTargetAmazondmsv20160101Describereplicationinstancetasklogs } from './modules/xAmzTargetAmazondmsv20160101Describereplicationinstancetasklogs'
+import { xAmzTargetAmazondmsv20160101Describereplicationinstances } from './modules/xAmzTargetAmazondmsv20160101Describereplicationinstances'
+import { xAmzTargetAmazondmsv20160101Describereplicationsubnetgroups } from './modules/xAmzTargetAmazondmsv20160101Describereplicationsubnetgroups'
+import { xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentresults } from './modules/xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentresults'
+import { xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentruns } from './modules/xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentruns'
+import { xAmzTargetAmazondmsv20160101Describereplicationtaskindividualassessments } from './modules/xAmzTargetAmazondmsv20160101Describereplicationtaskindividualassessments'
+import { xAmzTargetAmazondmsv20160101Describereplicationtasks } from './modules/xAmzTargetAmazondmsv20160101Describereplicationtasks'
+import { xAmzTargetAmazondmsv20160101Describeschemas } from './modules/xAmzTargetAmazondmsv20160101Describeschemas'
+import { xAmzTargetAmazondmsv20160101Describetablestatistics } from './modules/xAmzTargetAmazondmsv20160101Describetablestatistics'
+import { xAmzTargetAmazondmsv20160101Importcertificate } from './modules/xAmzTargetAmazondmsv20160101Importcertificate'
+import { xAmzTargetAmazondmsv20160101Listtagsforresource } from './modules/xAmzTargetAmazondmsv20160101Listtagsforresource'
+import { xAmzTargetAmazondmsv20160101Modifyendpoint } from './modules/xAmzTargetAmazondmsv20160101Modifyendpoint'
+import { xAmzTargetAmazondmsv20160101Modifyeventsubscription } from './modules/xAmzTargetAmazondmsv20160101Modifyeventsubscription'
+import { xAmzTargetAmazondmsv20160101Modifyreplicationinstance } from './modules/xAmzTargetAmazondmsv20160101Modifyreplicationinstance'
+import { xAmzTargetAmazondmsv20160101Modifyreplicationsubnetgroup } from './modules/xAmzTargetAmazondmsv20160101Modifyreplicationsubnetgroup'
+import { xAmzTargetAmazondmsv20160101Modifyreplicationtask } from './modules/xAmzTargetAmazondmsv20160101Modifyreplicationtask'
+import { xAmzTargetAmazondmsv20160101Movereplicationtask } from './modules/xAmzTargetAmazondmsv20160101Movereplicationtask'
+import { xAmzTargetAmazondmsv20160101Rebootreplicationinstance } from './modules/xAmzTargetAmazondmsv20160101Rebootreplicationinstance'
+import { xAmzTargetAmazondmsv20160101Refreshschemas } from './modules/xAmzTargetAmazondmsv20160101Refreshschemas'
+import { xAmzTargetAmazondmsv20160101Reloadtables } from './modules/xAmzTargetAmazondmsv20160101Reloadtables'
+import { xAmzTargetAmazondmsv20160101Removetagsfromresource } from './modules/xAmzTargetAmazondmsv20160101Removetagsfromresource'
+import { xAmzTargetAmazondmsv20160101Runfleetadvisorlsaanalysis } from './modules/xAmzTargetAmazondmsv20160101Runfleetadvisorlsaanalysis'
+import { xAmzTargetAmazondmsv20160101Startrecommendations } from './modules/xAmzTargetAmazondmsv20160101Startrecommendations'
+import { xAmzTargetAmazondmsv20160101Startreplicationtask } from './modules/xAmzTargetAmazondmsv20160101Startreplicationtask'
+import { xAmzTargetAmazondmsv20160101Startreplicationtaskassessment } from './modules/xAmzTargetAmazondmsv20160101Startreplicationtaskassessment'
+import { xAmzTargetAmazondmsv20160101Startreplicationtaskassessmentrun } from './modules/xAmzTargetAmazondmsv20160101Startreplicationtaskassessmentrun'
+import { xAmzTargetAmazondmsv20160101Stopreplicationtask } from './modules/xAmzTargetAmazondmsv20160101Stopreplicationtask'
+import { xAmzTargetAmazondmsv20160101Testconnection } from './modules/xAmzTargetAmazondmsv20160101Testconnection'
+import { xAmzTargetAmazondmsv20160101Updatesubscriptionstoeventbridge } from './modules/xAmzTargetAmazondmsv20160101Updatesubscriptionstoeventbridge'
+
+export const app = new Elysia()
+  .use(xAmzTargetAmazondmsv20160101Addtagstoresource)
+  .use(xAmzTargetAmazondmsv20160101Applypendingmaintenanceaction)
+  .use(xAmzTargetAmazondmsv20160101Batchstartrecommendations)
+  .use(xAmzTargetAmazondmsv20160101Cancelreplicationtaskassessmentrun)
+  .use(xAmzTargetAmazondmsv20160101Createendpoint)
+  .use(xAmzTargetAmazondmsv20160101Createeventsubscription)
+  .use(xAmzTargetAmazondmsv20160101Createfleetadvisorcollector)
+  .use(xAmzTargetAmazondmsv20160101Createreplicationinstance)
+  .use(xAmzTargetAmazondmsv20160101Createreplicationsubnetgroup)
+  .use(xAmzTargetAmazondmsv20160101Createreplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Deletecertificate)
+  .use(xAmzTargetAmazondmsv20160101Deleteconnection)
+  .use(xAmzTargetAmazondmsv20160101Deleteendpoint)
+  .use(xAmzTargetAmazondmsv20160101Deleteeventsubscription)
+  .use(xAmzTargetAmazondmsv20160101Deletefleetadvisorcollector)
+  .use(xAmzTargetAmazondmsv20160101Deletefleetadvisordatabases)
+  .use(xAmzTargetAmazondmsv20160101Deletereplicationinstance)
+  .use(xAmzTargetAmazondmsv20160101Deletereplicationsubnetgroup)
+  .use(xAmzTargetAmazondmsv20160101Deletereplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Deletereplicationtaskassessmentrun)
+  .use(xAmzTargetAmazondmsv20160101Describeaccountattributes)
+  .use(xAmzTargetAmazondmsv20160101Describeapplicableindividualassessments)
+  .use(xAmzTargetAmazondmsv20160101Describecertificates)
+  .use(xAmzTargetAmazondmsv20160101Describeconnections)
+  .use(xAmzTargetAmazondmsv20160101Describeendpointsettings)
+  .use(xAmzTargetAmazondmsv20160101Describeendpointtypes)
+  .use(xAmzTargetAmazondmsv20160101Describeendpoints)
+  .use(xAmzTargetAmazondmsv20160101Describeeventcategories)
+  .use(xAmzTargetAmazondmsv20160101Describeeventsubscriptions)
+  .use(xAmzTargetAmazondmsv20160101Describeevents)
+  .use(xAmzTargetAmazondmsv20160101Describefleetadvisorcollectors)
+  .use(xAmzTargetAmazondmsv20160101Describefleetadvisordatabases)
+  .use(xAmzTargetAmazondmsv20160101Describefleetadvisorlsaanalysis)
+  .use(xAmzTargetAmazondmsv20160101Describefleetadvisorschemaobjectsummary)
+  .use(xAmzTargetAmazondmsv20160101Describefleetadvisorschemas)
+  .use(xAmzTargetAmazondmsv20160101Describeorderablereplicationinstances)
+  .use(xAmzTargetAmazondmsv20160101Describependingmaintenanceactions)
+  .use(xAmzTargetAmazondmsv20160101Describerecommendationlimitations)
+  .use(xAmzTargetAmazondmsv20160101Describerecommendations)
+  .use(xAmzTargetAmazondmsv20160101Describerefreshschemasstatus)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationinstancetasklogs)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationinstances)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationsubnetgroups)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentresults)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationtaskassessmentruns)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationtaskindividualassessments)
+  .use(xAmzTargetAmazondmsv20160101Describereplicationtasks)
+  .use(xAmzTargetAmazondmsv20160101Describeschemas)
+  .use(xAmzTargetAmazondmsv20160101Describetablestatistics)
+  .use(xAmzTargetAmazondmsv20160101Importcertificate)
+  .use(xAmzTargetAmazondmsv20160101Listtagsforresource)
+  .use(xAmzTargetAmazondmsv20160101Modifyendpoint)
+  .use(xAmzTargetAmazondmsv20160101Modifyeventsubscription)
+  .use(xAmzTargetAmazondmsv20160101Modifyreplicationinstance)
+  .use(xAmzTargetAmazondmsv20160101Modifyreplicationsubnetgroup)
+  .use(xAmzTargetAmazondmsv20160101Modifyreplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Movereplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Rebootreplicationinstance)
+  .use(xAmzTargetAmazondmsv20160101Refreshschemas)
+  .use(xAmzTargetAmazondmsv20160101Reloadtables)
+  .use(xAmzTargetAmazondmsv20160101Removetagsfromresource)
+  .use(xAmzTargetAmazondmsv20160101Runfleetadvisorlsaanalysis)
+  .use(xAmzTargetAmazondmsv20160101Startrecommendations)
+  .use(xAmzTargetAmazondmsv20160101Startreplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Startreplicationtaskassessment)
+  .use(xAmzTargetAmazondmsv20160101Startreplicationtaskassessmentrun)
+  .use(xAmzTargetAmazondmsv20160101Stopreplicationtask)
+  .use(xAmzTargetAmazondmsv20160101Testconnection)
+  .use(xAmzTargetAmazondmsv20160101Updatesubscriptionstoeventbridge)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

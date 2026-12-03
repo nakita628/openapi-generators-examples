@@ -1,0 +1,464 @@
+import { oc } from '@orpc/contract'
+import * as v from 'valibot'
+import {
+  BatchInputSimplePublicObjectBatchInputForCreateSchema,
+  BatchInputSimplePublicObjectBatchInputSchema,
+  BatchInputSimplePublicObjectBatchInputUpsertSchema,
+  BatchInputSimplePublicObjectIdSchema,
+  BatchResponsePublicDefaultAssociationSchema,
+  BatchResponseSimplePublicObjectSchema,
+  BatchResponseSimplePublicUpsertObjectSchema,
+  CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema,
+  CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema,
+  CollectionResponseWithTotalSimplePublicObjectSchema,
+  LabelsBetweenObjectPairSchema,
+  PublicGdprDeleteInputSchema,
+  PublicMergeInputSchema,
+  PublicObjectSearchRequestSchema,
+  SimplePublicObjectIdSchema,
+  SimplePublicObjectInputForCreateSchema,
+  SimplePublicObjectSchema,
+  SimplePublicObjectWithAssociationsSchema,
+} from './components'
+
+export const contract = {
+  getCrmObjects202609Taxes: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/taxes',
+      tags: ['Basic'],
+      summary: 'List',
+      description:
+        'Read a page of CRM objects of a specified type. You can control the data returned by using the `properties` query parameter to specify which object properties to include. This endpoint supports pagination and allows you to retrieve associated IDs for specified object types.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        after: v.optional(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        archived: v.optional(
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+              'false',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        associations: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(-2147483648),
+                v.maxValue(2147483647),
+              ),
+              '10',
+            ),
+            v.metadata({ examples: [null], default: 10 }),
+          ),
+        ),
+        properties: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        propertiesWithHistory: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+      }),
+    )
+    .output(CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema),
+  postCrmObjects202609Taxes: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Create a CRM object with the specified properties and receive a copy of the object, including its ID. This endpoint is useful for adding new objects to your CRM system, allowing you to define the properties of the object upon creation.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(SimplePublicObjectInputForCreateSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609TaxesBatchArchive: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/batch/archive',
+      tags: ['Batch'],
+      summary: 'Archive batch objects',
+      description:
+        'Archive a batch of CRM objects identified by their IDs. This endpoint is useful for moving multiple objects to the recycling bin in a single request, streamlining the process of managing large datasets.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(BatchInputSimplePublicObjectIdSchema),
+  postCrmObjects202609TaxesBatchCreate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/batch/create',
+      tags: ['Batch'],
+      summary: 'Batch create objects',
+      description:
+        'Create a batch of CRM objects with the specified properties. This endpoint allows you to efficiently create multiple objects in a single request, returning a copy of each created object including their IDs. It is useful for bulk operations where multiple objects need to be created simultaneously.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputForCreateSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609TaxesBatchRead: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/batch/read',
+      tags: ['Batch'],
+      summary: 'Read batch objects',
+      description:
+        'Retrieve a batch of CRM objects by their internal IDs or unique property values. This endpoint is useful for fetching multiple objects in a single request, streamlining data retrieval processes. You can specify whether to include archived objects in the results.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        archived: v.optional(
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+              'false',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        idProperty: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        inputs: v.pipe(
+          v.array(SimplePublicObjectIdSchema),
+          v.description(
+            "An array of SimplePublicObjectId objects, each representing an object to be read. Each object must have an 'id' property.",
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+        properties: v.pipe(
+          v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+          v.description(
+            'An array of strings specifying the properties to be returned for each object. If a specified property is not present on an object, it will be ignored.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+        propertiesWithHistory: v.pipe(
+          v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+          v.description(
+            'An array of strings specifying the properties to be returned along with their history of previous values. If a specified property is not present on an object, it will be ignored.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      }),
+    )
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609TaxesBatchUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/batch/update',
+      tags: ['Batch'],
+      summary: 'Update batch objects',
+      description:
+        'Update a batch of CRM objects in your HubSpot account. This endpoint allows you to modify multiple objects at once by providing their details in the request body. It is useful for bulk updates where you need to change properties of several objects simultaneously.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609TaxesBatchUpsert: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/batch/upsert',
+      tags: ['Batch'],
+      summary: 'Batch upsert objects',
+      description:
+        'Create or update a batch of CRM objects by unique property values in your HubSpot account. This endpoint allows you to efficiently manage large sets of objects by either creating new entries or updating existing ones based on unique identifiers.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputUpsertSchema)
+    .output(BatchResponseSimplePublicUpsertObjectSchema),
+  postCrmObjects202609TaxesGdprDelete: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/gdpr-delete',
+      tags: ['Advanced'],
+      summary: 'GDPR Delete',
+      description:
+        "Permanently delete a contact and all associated content to comply with GDPR regulations. This endpoint allows you to delete a contact by specifying the 'idProperty' as 'email' to identify the contact by their email address. If the email address is not found, it will be added to a blocklist to prevent future use.",
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(PublicGdprDeleteInputSchema),
+  postCrmObjects202609TaxesMerge: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/merge',
+      tags: ['Advanced'],
+      summary: 'Merge objects',
+      description:
+        'Merge two CRM objects of the same type within your HubSpot account. This operation is useful for consolidating duplicate records into a single object, ensuring data consistency and reducing redundancy.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicMergeInputSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609TaxesSearch: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/taxes/search',
+      tags: ['Search'],
+      summary: 'Search objects',
+      description:
+        'Perform a search on CRM objects of a specified type. This endpoint allows you to filter and sort objects based on various criteria, and retrieve specific properties of the objects. It is useful for finding objects that match certain conditions or for retrieving a subset of data for analysis.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicObjectSearchRequestSchema)
+    .output(CollectionResponseWithTotalSimplePublicObjectSchema),
+  getCrmObjects202609TaxesTaxId: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/taxes/{taxId}',
+      tags: ['Basic'],
+      summary: 'Read',
+      description:
+        'Read an object identified by `objectId` in the specified `objectType`. By default, `objectId` refers to the internal object ID, but it can also refer to any unique property value as specified by the `idProperty` query parameter. You can control the response content using the `properties` query parameter.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        taxId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        archived: v.optional(
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+              'false',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        associations: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        idProperty: v.optional(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        properties: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        propertiesWithHistory: v.optional(
+          v.pipe(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+      }),
+    )
+    .output(SimplePublicObjectWithAssociationsSchema),
+  deleteCrmObjects202609TaxesTaxId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/taxes/{taxId}',
+      tags: ['Basic'],
+      summary: 'Archive',
+      description:
+        'Move an Object identified by `{objectId}` to the recycling bin. This operation allows you to archive a specific CRM object, making it no longer active but still retrievable from the recycling bin if needed.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      v.object({
+        taxId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+      }),
+    ),
+  patchCrmObjects202609TaxesTaxId: oc
+    .route({
+      method: 'PATCH',
+      path: '/crm/objects/2026-09/taxes/{taxId}',
+      tags: ['Basic'],
+      summary: 'Update',
+      description:
+        'Perform a partial update of an Object identified by `{objectId}`. `{objectId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param. Provided property values will be overwritten. Read-only and non-existent properties will be ignored. Properties values can be cleared by passing an empty string.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        taxId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        idProperty: v.optional(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        properties: v.pipe(
+          v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+          v.description(
+            'An object containing key-value pairs where keys are property names and values are the corresponding property values. Each value is a string.',
+          ),
+          v.metadata({ examples: [null] }),
+        ),
+      }),
+    )
+    .output(SimplePublicObjectSchema),
+  getCrmObjects202609TaxesTaxIdAssociationsToObjectType: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/taxes/{taxId}/associations/{toObjectType}',
+      tags: ['Basic'],
+      summary: 'List associations',
+      description:
+        'List all associations of an object by object type. This endpoint allows you to retrieve associations for a specified object, identified by its type and ID, to another object type. The maximum number of associations returned per call is limited to 500.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        taxId: v.pipe(v.pipe(v.string(), v.regex(/.+/)), v.metadata({ examples: [null] })),
+        toObjectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        after: v.optional(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        limit: v.optional(
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+                v.minValue(-2147483648),
+                v.maxValue(2147483647),
+              ),
+              '500',
+            ),
+            v.metadata({ examples: [null], default: 500 }),
+          ),
+        ),
+      }),
+    )
+    .output(CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema),
+  putCrmObjects202609FromObjectTypeFromObjectIdAssociationsDefaultToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}',
+      tags: ['Batch'],
+      summary: 'Create Association',
+      description:
+        'Create the default association type between two specified object types in the CRM. This endpoint allows you to establish a generic link between two objects, identified by their types and IDs, facilitating the management of relationships within your HubSpot account.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        fromObjectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        fromObjectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+      }),
+    )
+    .output(BatchResponsePublicDefaultAssociationSchema),
+  putCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Set association labels between two records in your HubSpot account. This endpoint allows you to define the relationship between two specified objects by setting association labels. It is useful for organizing and managing the connections between different CRM objects.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      v.object({
+        objectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        objectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+      }),
+    )
+    .output(LabelsBetweenObjectPairSchema),
+  deleteCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Delete',
+      description:
+        'Delete all associations between two specified records in the CRM. This operation is useful when you need to remove any existing links or relationships between two objects, identified by their types and IDs.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      v.object({
+        objectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        objectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectId: v.pipe(v.string(), v.metadata({ examples: [null] })),
+        toObjectType: v.pipe(v.string(), v.metadata({ examples: [null] })),
+      }),
+    ),
+}

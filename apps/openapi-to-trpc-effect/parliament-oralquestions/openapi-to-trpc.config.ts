@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// House of Commons Oral and Written Questions API v1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/parliament.uk/oralquestions/v1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/parliament.uk/oralquestions/v1/openapi.yaml', schema: 'effect' })

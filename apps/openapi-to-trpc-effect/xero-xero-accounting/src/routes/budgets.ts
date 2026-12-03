@@ -1,0 +1,60 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { BudgetsSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const BudgetsRouter = t.router({
+  getBudgets: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          IDs: Schema.optionalKey(Schema.String),
+          DateTo: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+          DateFrom: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(BudgetsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBudgetsBudgetID: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          BudgetID: Schema.String.check(Schema.isUUID()),
+          DateTo: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+          DateFrom: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(BudgetsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

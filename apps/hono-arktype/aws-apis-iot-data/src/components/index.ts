@@ -1,0 +1,294 @@
+import { type } from 'arktype'
+
+export const JsonDocumentSchema = type('string')
+
+export type JsonDocument = typeof JsonDocumentSchema.infer
+
+export const DeleteThingShadowResponseSchema = type({
+  payload: type(JsonDocumentSchema).and(
+    type('unknown').describe('The state information, in JSON format.'),
+  ),
+}).describe('The output from the DeleteThingShadow operation.')
+
+export type DeleteThingShadowResponse = typeof DeleteThingShadowResponseSchema.infer
+
+export const ResourceNotFoundExceptionSchema = type('unknown')
+
+export type ResourceNotFoundException = typeof ResourceNotFoundExceptionSchema.infer
+
+export const InvalidRequestExceptionSchema = type('unknown')
+
+export type InvalidRequestException = typeof InvalidRequestExceptionSchema.infer
+
+export const ThrottlingExceptionSchema = type('unknown')
+
+export type ThrottlingException = typeof ThrottlingExceptionSchema.infer
+
+export const UnauthorizedExceptionSchema = type('unknown')
+
+export type UnauthorizedException = typeof UnauthorizedExceptionSchema.infer
+
+export const ServiceUnavailableExceptionSchema = type('unknown')
+
+export type ServiceUnavailableException = typeof ServiceUnavailableExceptionSchema.infer
+
+export const InternalFailureExceptionSchema = type('unknown')
+
+export type InternalFailureException = typeof InternalFailureExceptionSchema.infer
+
+export const MethodNotAllowedExceptionSchema = type('unknown')
+
+export type MethodNotAllowedException = typeof MethodNotAllowedExceptionSchema.infer
+
+export const UnsupportedDocumentEncodingExceptionSchema = type('unknown')
+
+export type UnsupportedDocumentEncodingException =
+  typeof UnsupportedDocumentEncodingExceptionSchema.infer
+
+export const TopicSchema = type('string')
+
+export type Topic = typeof TopicSchema.infer
+
+export const PayloadSchema = type('string')
+
+export type Payload = typeof PayloadSchema.infer
+
+export const QosSchema = type('number.integer >= 0 & number.integer <= 1')
+
+export type Qos = typeof QosSchema.infer
+
+export const TimestampSchema = type('number.integer')
+
+export type Timestamp = typeof TimestampSchema.infer
+
+export const UserPropertiesBlobSchema = type('string')
+
+export type UserPropertiesBlob = typeof UserPropertiesBlobSchema.infer
+
+export const GetRetainedMessageResponseSchema = type({
+  'topic?': type(TopicSchema).and(
+    type('unknown').describe('The topic name to which the retained message was published.'),
+  ),
+  'payload?': type(PayloadSchema).and(
+    type('unknown').describe('The Base64-encoded message payload of the retained message body.'),
+  ),
+  'qos?': type(QosSchema).and(
+    type('unknown').describe(
+      'The quality of service (QoS) level used to publish the retained message.',
+    ),
+  ),
+  'lastModifiedTime?': type(TimestampSchema).and(
+    type('unknown').describe(
+      'The Epoch date and time, in milliseconds, when the retained message was stored by IoT.',
+    ),
+  ),
+  'userProperties?': type(UserPropertiesBlobSchema).and(
+    type('unknown').describe(
+      '<p>A base64-encoded JSON string that includes an array of JSON objects, or null if the retained message doesn\'t include any user properties.</p> <p>The following example <code>userProperties</code> parameter is a JSON string that represents two user properties. Note that it will be base64-encoded:</p> <p> <code>[{"deviceName": "alpha"}, {"deviceCnt": "45"}]</code> </p>',
+    ),
+  ),
+}).describe('The output from the GetRetainedMessage operation.')
+
+export type GetRetainedMessageResponse = typeof GetRetainedMessageResponseSchema.infer
+
+export const GetThingShadowResponseSchema = type({
+  'payload?': type(JsonDocumentSchema).and(
+    type('unknown').describe('The state information, in JSON format.'),
+  ),
+}).describe('The output from the GetThingShadow operation.')
+
+export type GetThingShadowResponse = typeof GetThingShadowResponseSchema.infer
+
+export const ShadowNameSchema = type('string')
+  .and(/[a-zA-Z0-9:_-]+/)
+  .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+  .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters'))
+
+export type ShadowName = typeof ShadowNameSchema.infer
+
+export const NamedShadowListSchema = type(ShadowNameSchema).array()
+
+export type NamedShadowList = typeof NamedShadowListSchema.infer
+
+export const NextTokenSchema = type('string')
+
+export type NextToken = typeof NextTokenSchema.infer
+
+export const ListNamedShadowsForThingResponseSchema = type({
+  'results?': type(NamedShadowListSchema).and(
+    type('unknown').describe('The list of shadows for the specified thing.'),
+  ),
+  'nextToken?': type(NextTokenSchema).and(
+    type('unknown').describe(
+      'The token to use to get the next set of results, or <b>null</b> if there are no additional results.',
+    ),
+  ),
+  'timestamp?': type(TimestampSchema).and(
+    type('unknown').describe('The Epoch date and time the response was generated by IoT.'),
+  ),
+})
+
+export type ListNamedShadowsForThingResponse = typeof ListNamedShadowsForThingResponseSchema.infer
+
+export const PayloadSizeSchema = type('number.integer')
+
+export type PayloadSize = typeof PayloadSizeSchema.infer
+
+export const RetainedMessageSummarySchema = type({
+  'topic?': type(TopicSchema).and(
+    type('unknown').describe('The topic name to which the retained message was published.'),
+  ),
+  'payloadSize?': type(PayloadSizeSchema).and(
+    type('unknown').describe("The size of the retained message's payload in bytes."),
+  ),
+  'qos?': type(QosSchema).and(
+    type('unknown').describe(
+      'The quality of service (QoS) level used to publish the retained message.',
+    ),
+  ),
+  'lastModifiedTime?': type(TimestampSchema).and(
+    type('unknown').describe(
+      'The Epoch date and time, in milliseconds, when the retained message was stored by IoT.',
+    ),
+  ),
+}).describe('Information about a single retained message.')
+
+export type RetainedMessageSummary = typeof RetainedMessageSummarySchema.infer
+
+export const RetainedMessageListSchema = type(RetainedMessageSummarySchema).array()
+
+export type RetainedMessageList = typeof RetainedMessageListSchema.infer
+
+export const ListRetainedMessagesResponseSchema = type({
+  'retainedTopics?': type(RetainedMessageListSchema).and(
+    type('unknown').describe(
+      "A summary list the account's retained messages. The information returned doesn't include the message payloads of the retained messages.",
+    ),
+  ),
+  'nextToken?': type(NextTokenSchema).and(
+    type('unknown').describe(
+      'The token for the next set of results, or null if there are no additional results.',
+    ),
+  ),
+})
+
+export type ListRetainedMessagesResponse = typeof ListRetainedMessagesResponseSchema.infer
+
+export const UpdateThingShadowResponseSchema = type({
+  'payload?': type(JsonDocumentSchema).and(
+    type('unknown').describe('The state information, in JSON format.'),
+  ),
+}).describe('The output from the UpdateThingShadow operation.')
+
+export type UpdateThingShadowResponse = typeof UpdateThingShadowResponseSchema.infer
+
+export const ConflictExceptionSchema = type('unknown')
+
+export type ConflictException = typeof ConflictExceptionSchema.infer
+
+export const RequestEntityTooLargeExceptionSchema = type('unknown')
+
+export type RequestEntityTooLargeException = typeof RequestEntityTooLargeExceptionSchema.infer
+
+export const ContentTypeSchema = type('string')
+
+export type ContentType = typeof ContentTypeSchema.infer
+
+export const CorrelationDataSchema = type('string')
+
+export type CorrelationData = typeof CorrelationDataSchema.infer
+
+export const ThingNameSchema = type('string')
+  .and(/[a-zA-Z0-9:_-]+/)
+  .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+  .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'))
+
+export type ThingName = typeof ThingNameSchema.infer
+
+export const DeleteThingShadowRequestSchema = type({}).describe(
+  'The input for the DeleteThingShadow operation.',
+)
+
+export type DeleteThingShadowRequest = typeof DeleteThingShadowRequestSchema.infer
+
+export const GetRetainedMessageRequestSchema = type({}).describe(
+  'The input for the GetRetainedMessage operation.',
+)
+
+export type GetRetainedMessageRequest = typeof GetRetainedMessageRequestSchema.infer
+
+export const GetThingShadowRequestSchema = type({}).describe(
+  'The input for the GetThingShadow operation.',
+)
+
+export type GetThingShadowRequest = typeof GetThingShadowRequestSchema.infer
+
+export const PageSizeSchema = type('number.integer >= 1 & number.integer <= 100')
+
+export type PageSize = typeof PageSizeSchema.infer
+
+export const ListNamedShadowsForThingRequestSchema = type({})
+
+export type ListNamedShadowsForThingRequest = typeof ListNamedShadowsForThingRequestSchema.infer
+
+export const MaxResultsSchema = type('number.integer >= 1 & number.integer <= 200')
+
+export type MaxResults = typeof MaxResultsSchema.infer
+
+export const ListRetainedMessagesRequestSchema = type({})
+
+export type ListRetainedMessagesRequest = typeof ListRetainedMessagesRequestSchema.infer
+
+export const MessageExpirySchema = type('number.integer')
+
+export type MessageExpiry = typeof MessageExpirySchema.infer
+
+export const PayloadFormatIndicatorSchema = type("'UNSPECIFIED_BYTES' | 'UTF8_DATA'")
+
+export type PayloadFormatIndicator = typeof PayloadFormatIndicatorSchema.infer
+
+export const RetainSchema = type('boolean')
+
+export type Retain = typeof RetainSchema.infer
+
+export const UserPropertiesSchema = type('string')
+
+export type UserProperties = typeof UserPropertiesSchema.infer
+
+export const ResponseTopicSchema = type('string')
+
+export type ResponseTopic = typeof ResponseTopicSchema.infer
+
+export const PublishRequestSchema = type({
+  'payload?': type(PayloadSchema).and(
+    type('unknown').describe(
+      '<p>The message body. MQTT accepts text, binary, and empty (null) message payloads.</p> <p>Publishing an empty (null) payload with <b>retain</b> = <code>true</code> deletes the retained message identified by <b>topic</b> from Amazon Web Services IoT Core.</p>',
+    ),
+  ),
+}).describe('The input for the Publish operation.')
+
+export type PublishRequest = typeof PublishRequestSchema.infer
+
+export const UpdateThingShadowRequestSchema = type({
+  payload: type(JsonDocumentSchema).and(
+    type('unknown').describe('The state information, in JSON format.'),
+  ),
+}).describe('The input for the UpdateThingShadow operation.')
+
+export type UpdateThingShadowRequest = typeof UpdateThingShadowRequestSchema.infer
+
+export const XAmzContentSha256ParamsSchema = type('string')
+export const XAmzDateParamsSchema = type('string')
+export const XAmzAlgorithmParamsSchema = type('string')
+export const XAmzCredentialParamsSchema = type('string')
+export const XAmzSecurityTokenParamsSchema = type('string')
+export const XAmzSignatureParamsSchema = type('string')
+export const XAmzSignedHeadersParamsSchema = type('string')
+
+export const HmacSecurityScheme = {
+  type: 'apiKey',
+  name: 'Authorization',
+  in: 'header',
+  description: 'Amazon Signature authorization v4',
+  'x-amazon-apigateway-authtype': 'awsSigv4',
+}

@@ -1,0 +1,151 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ConflictExceptionSchema,
+  CreateFindingsFilterResponseSchema,
+  CriterionSchema,
+  CriterionAdditionalPropertiesSchema,
+  DeleteFindingsFilterResponseSchema,
+  FindingCriteriaSchema,
+  FindingsFilterActionSchema,
+  FindingsFilterListItemSchema,
+  GetFindingsFilterResponseSchema,
+  InternalServerExceptionSchema,
+  ListFindingsFiltersResponseSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  TagMapSchema,
+  ThrottlingExceptionSchema,
+  UpdateFindingsFilterResponseSchema,
+  ValidationExceptionSchema,
+  IntegerSchema,
+  ListOfFindingsFilterListItemSchema,
+  ListOfStringSchema,
+  LongSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { FindingsfiltersModel } from './model'
+
+export const findingsfilters = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateFindingsFilterResponse: CreateFindingsFilterResponseSchema,
+    Criterion: CriterionSchema,
+    CriterionAdditionalProperties: CriterionAdditionalPropertiesSchema,
+    DeleteFindingsFilterResponse: DeleteFindingsFilterResponseSchema,
+    FindingCriteria: FindingCriteriaSchema,
+    FindingsFilterAction: FindingsFilterActionSchema,
+    FindingsFilterListItem: FindingsFilterListItemSchema,
+    GetFindingsFilterResponse: GetFindingsFilterResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListFindingsFiltersResponse: ListFindingsFiltersResponseSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    TagMap: TagMapSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateFindingsFilterResponse: UpdateFindingsFilterResponseSchema,
+    ValidationException: ValidationExceptionSchema,
+    Integer: IntegerSchema,
+    ListOfFindingsFilterListItem: ListOfFindingsFilterListItemSchema,
+    ListOfString: ListOfStringSchema,
+    Long: LongSchema,
+    String: StringSchema,
+  })
+  .get('/findingsfilters', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: FindingsfiltersModel.ListFindingsFiltersQuery,
+    headers: FindingsfiltersModel.ListFindingsFiltersHeaders,
+    response: {
+      200: 'ListFindingsFiltersResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves a subset of information about all the findings filters for an account.',
+      operationId: 'ListFindingsFilters',
+    },
+  })
+  .post('/findingsfilters', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: FindingsfiltersModel.CreateFindingsFilterHeaders,
+    body: FindingsfiltersModel.CreateFindingsFilterBody,
+    response: {
+      200: 'CreateFindingsFilterResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates and defines the criteria and other settings for a findings filter.',
+      operationId: 'CreateFindingsFilter',
+    },
+  })
+  .get('/findingsfilters/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: FindingsfiltersModel.GetFindingsFilterParams,
+    headers: FindingsfiltersModel.GetFindingsFilterHeaders,
+    response: {
+      200: 'GetFindingsFilterResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves the criteria and other settings for a findings filter.',
+      operationId: 'GetFindingsFilter',
+    },
+  })
+  .delete('/findingsfilters/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: FindingsfiltersModel.DeleteFindingsFilterParams,
+    headers: FindingsfiltersModel.DeleteFindingsFilterHeaders,
+    response: {
+      200: 'DeleteFindingsFilterResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Deletes a findings filter.',
+      operationId: 'DeleteFindingsFilter',
+    },
+  })
+  .patch('/findingsfilters/:id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: FindingsfiltersModel.UpdateFindingsFilterParams,
+    headers: FindingsfiltersModel.UpdateFindingsFilterHeaders,
+    body: FindingsfiltersModel.UpdateFindingsFilterBody,
+    response: {
+      200: 'UpdateFindingsFilterResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the criteria and other settings for a findings filter.',
+      operationId: 'UpdateFindingsFilter',
+    },
+  })

@@ -1,0 +1,96 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { RigErrorSchema, RigInstanceSchema, RigSchema } from '../components'
+
+export const getClustersClusterIDRigs = os
+  .route({
+    method: 'GET',
+    path: '/clusters/{clusterID}/rigs',
+    tags: ['admin'],
+    summary: 'List rigs of a cluster',
+    description:
+      'List the orchestrator node pools ("rigs") of a cluster with a snapshot of their scaling groups. Forwarded to the cluster\'s edge service; a cluster with no rig management configured returns an empty list, and the local cluster answers 501.\n',
+    successDescription: 'Successfully returned the rigs of the cluster',
+  })
+  .input(z.object({ clusterID: z.uuid() }))
+  .output(z.array(RigSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putClustersClusterIDRigsRigIDCapacity = os
+  .route({
+    method: 'PUT',
+    path: '/clusters/{clusterID}/rigs/{rigID}/capacity',
+    tags: ['admin'],
+    summary: 'Set the capacity of a rig',
+    description:
+      "Set the desired instance count on the rig's scaling group. The value is passed to the cloud provider unchanged; violations of the group's bounds or conflicting concurrent operations surface as errors.\n",
+    successStatus: 202,
+    successDescription: 'Capacity change accepted',
+  })
+  .input(
+    z.object({
+      clusterID: z.uuid(),
+      rigID: z.string(),
+      desired: z
+        .int32()
+        .min(0)
+        .meta({ description: 'Absolute desired number of instances in the rig' }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteClustersClusterIDRigsInstancesInstanceID = os
+  .route({
+    method: 'DELETE',
+    path: '/clusters/{clusterID}/rigs/instances/{instanceID}',
+    tags: ['admin'],
+    summary: 'Terminate an instance of a rig',
+    description:
+      "Terminate an instance in whichever rig's scaling group it belongs to. The caller chooses whether the rig shrinks or the instance is replaced.\n",
+    successStatus: 202,
+    successDescription: 'Instance termination accepted',
+  })
+  .input(
+    z.object({ clusterID: z.uuid(), instanceID: z.string(), decrementDesired: z.stringbool() }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getClustersClusterIDRigsRigIDInstances = os
+  .route({
+    method: 'GET',
+    path: '/clusters/{clusterID}/rigs/{rigID}/instances',
+    tags: ['admin'],
+    summary: 'List the instances attached to a rig',
+    description:
+      "List the instances attached to the rig's scaling group with their creation time and transition state, sorted by instance ID.\n",
+    successDescription: 'Successfully returned the instances of the rig',
+  })
+  .input(z.object({ clusterID: z.uuid(), rigID: z.string() }))
+  .output(z.array(RigInstanceSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getClustersClusterIDRigsRigIDErrors = os
+  .route({
+    method: 'GET',
+    path: '/clusters/{clusterID}/rigs/{rigID}/errors',
+    tags: ['admin'],
+    summary: 'List recent scaling errors of a rig',
+    description:
+      "List recent scaling errors on the rig's scaling group (e.g. failed instance creations due to resource exhaustion), newest first.\n",
+    successDescription: 'Successfully returned the scaling errors of the rig',
+  })
+  .input(
+    z.object({
+      clusterID: z.uuid(),
+      rigID: z.string(),
+      limit: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32().min(1).max(50),
+        )
+        .default(20)
+        .exactOptional(),
+    }),
+  )
+  .output(z.array(RigErrorSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

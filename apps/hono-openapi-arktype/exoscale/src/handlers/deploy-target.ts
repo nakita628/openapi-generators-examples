@@ -1,0 +1,43 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { DeployTargetSchema } from '../components'
+
+export const deployTargetHandler = new Hono()
+  .get(
+    '/deploy-target',
+    describeRoute({
+      tags: ['deploy-target'],
+      responses: {
+        '200': {
+          description: '200',
+          content: {
+            'application/json': {
+              schema: resolver(type({ 'deploy-targets?': type(DeployTargetSchema).array() })),
+            },
+          },
+        },
+      },
+      description: '',
+      summary: 'List Deploy Targets',
+      operationId: 'list-deploy-targets',
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/deploy-target/:id',
+    describeRoute({
+      tags: ['deploy-target'],
+      responses: {
+        '200': {
+          description: '200',
+          content: { 'application/json': { schema: resolver(DeployTargetSchema) } },
+        },
+      },
+      description: '',
+      summary: 'Retrieve Deploy Target details',
+      operationId: 'get-deploy-target',
+    }),
+    validator('param', type({ id: 'string.uuid' })),
+    (c) => { throw new Error('Not implemented') },
+  )

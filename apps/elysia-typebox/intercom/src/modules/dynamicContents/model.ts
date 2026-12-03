@@ -1,0 +1,200 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const DynamicContentsModel = {
+  listDynamicContentsQuery: t.Object({
+    page: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+    per_page: t.Optional(t.Integer({ maximum: 50, example: 20 })),
+  }),
+  listDynamicContentsHeaders: t.Object({
+    'intercom-version': t.Optional(
+      t.UnionEnum(
+        [
+          '1.0',
+          '1.1',
+          '1.2',
+          '1.3',
+          '1.4',
+          '2.0',
+          '2.1',
+          '2.2',
+          '2.3',
+          '2.4',
+          '2.5',
+          '2.6',
+          '2.7',
+          '2.8',
+          '2.9',
+          '2.10',
+          '2.11',
+          '2.12',
+          '2.13',
+          '2.14',
+          '2.15',
+          '2.16',
+          '2.17',
+        ],
+        {
+          example: '2.17',
+          description:
+            'Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.',
+          default: undefined,
+        },
+      ),
+    ),
+  }),
+  createDynamicContentHeaders: t.Object({
+    'intercom-version': t.Optional(
+      t.UnionEnum(
+        [
+          '1.0',
+          '1.1',
+          '1.2',
+          '1.3',
+          '1.4',
+          '2.0',
+          '2.1',
+          '2.2',
+          '2.3',
+          '2.4',
+          '2.5',
+          '2.6',
+          '2.7',
+          '2.8',
+          '2.9',
+          '2.10',
+          '2.11',
+          '2.12',
+          '2.13',
+          '2.14',
+          '2.15',
+          '2.16',
+          '2.17',
+        ],
+        {
+          example: '2.17',
+          description:
+            'Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.',
+          default: undefined,
+        },
+      ),
+    ),
+  }),
+  getDynamicContentParams: t.Object({ id: t.String({ example: '123' }) }),
+  getDynamicContentHeaders: t.Object({
+    'intercom-version': t.Optional(
+      t.UnionEnum(
+        [
+          '1.0',
+          '1.1',
+          '1.2',
+          '1.3',
+          '1.4',
+          '2.0',
+          '2.1',
+          '2.2',
+          '2.3',
+          '2.4',
+          '2.5',
+          '2.6',
+          '2.7',
+          '2.8',
+          '2.9',
+          '2.10',
+          '2.11',
+          '2.12',
+          '2.13',
+          '2.14',
+          '2.15',
+          '2.16',
+          '2.17',
+        ],
+        {
+          example: '2.17',
+          description:
+            'Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.',
+          default: undefined,
+        },
+      ),
+    ),
+  }),
+  updateDynamicContentParams: t.Object({ id: t.String({ example: '123' }) }),
+  updateDynamicContentHeaders: t.Object({
+    'intercom-version': t.Optional(
+      t.UnionEnum(
+        [
+          '1.0',
+          '1.1',
+          '1.2',
+          '1.3',
+          '1.4',
+          '2.0',
+          '2.1',
+          '2.2',
+          '2.3',
+          '2.4',
+          '2.5',
+          '2.6',
+          '2.7',
+          '2.8',
+          '2.9',
+          '2.10',
+          '2.11',
+          '2.12',
+          '2.13',
+          '2.14',
+          '2.15',
+          '2.16',
+          '2.17',
+        ],
+        {
+          example: '2.17',
+          description:
+            'Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.',
+          default: undefined,
+        },
+      ),
+    ),
+  }),
+  deleteDynamicContentParams: t.Object({ id: t.String({ example: '123' }) }),
+  deleteDynamicContentHeaders: t.Object({
+    'intercom-version': t.Optional(
+      t.UnionEnum(
+        [
+          '1.0',
+          '1.1',
+          '1.2',
+          '1.3',
+          '1.4',
+          '2.0',
+          '2.1',
+          '2.2',
+          '2.3',
+          '2.4',
+          '2.5',
+          '2.6',
+          '2.7',
+          '2.8',
+          '2.9',
+          '2.10',
+          '2.11',
+          '2.12',
+          '2.13',
+          '2.14',
+          '2.15',
+          '2.16',
+          '2.17',
+        ],
+        {
+          example: '2.17',
+          description:
+            'Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.',
+          default: undefined,
+        },
+      ),
+    ),
+  }),
+} as const
+
+export type DynamicContentsModel = {
+  [k in keyof typeof DynamicContentsModel]: UnwrapSchema<(typeof DynamicContentsModel)[k]>
+}

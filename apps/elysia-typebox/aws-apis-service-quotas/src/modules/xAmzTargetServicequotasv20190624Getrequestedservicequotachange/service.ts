@@ -1,0 +1,1 @@
+export abstract class XAmzTargetServicequotasv20190624Getrequestedservicequotachange {}

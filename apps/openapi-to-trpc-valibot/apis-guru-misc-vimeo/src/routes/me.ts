@@ -1,0 +1,1771 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import {
+  Activity31Schema,
+  AlbumSchema,
+  CategorySchema,
+  ChannelSchema,
+  GroupSchema,
+  OnDemandPageSchema,
+  PictureSchema,
+  PortfolioSchema,
+  PresetsSchema,
+  ProjectSchema,
+  UserSchema,
+  VideoSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const meRouter = t.router({
+  getMe: t.procedure.output(UserSchema).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  patchMe: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          bio: v.pipe(
+            v.string(),
+            v.description("The user's bio."),
+            v.metadata({
+              examples: ['This is where you will find videos and news updates from the staff'],
+            }),
+          ),
+          content_filter: v.pipe(
+            v.array(v.string()),
+            v.description(
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint. You must provide a comma-separated list if you are using a query string or an array if you are using JSON.',
+            ),
+          ),
+          link: v.pipe(
+            v.string(),
+            v.description("The user's custom Vimeo URL slug."),
+            v.metadata({ examples: ['staff'] }),
+          ),
+          location: v.pipe(
+            v.string(),
+            v.description("The user's location."),
+            v.metadata({ examples: ['New York City'] }),
+          ),
+          name: v.pipe(
+            v.string(),
+            v.description("The user's display name."),
+            v.metadata({ examples: ['Vimeo Staff'] }),
+          ),
+          password: v.pipe(
+            v.string(),
+            v.description(
+              'The default password for all future videos that this user uploads. To use this field, the `videos.privacy.view` field must be `password`.',
+            ),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+          videos: v.partial(
+            v.object({
+              privacy: v.partial(
+                v.object({
+                  add: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether a user can add the video to an album, channel, or group. This value becomes the default add setting for all future videos uploaded by the user.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  comments: v.pipe(
+                    v.picklist(['anybody', 'contacts', 'nobody']),
+                    v.description(
+                      'Who can comment on the video. This value becomes the default comment setting for all future videos that this user uploads.',
+                    ),
+                  ),
+                  download: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether a user can download the video. This value becomes the default download setting for all future videos that this user uploads.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  embed: v.pipe(
+                    v.picklist(['private', 'public', 'whitelist']),
+                    v.description(
+                      'The privacy for embed videos. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for adding and removing domains.',
+                    ),
+                  ),
+                  view: v.pipe(
+                    v.picklist([
+                      'anybody',
+                      'contacts',
+                      'disable',
+                      'nobody',
+                      'password',
+                      'unlisted',
+                      'users',
+                    ]),
+                    v.description(
+                      'Who can view the video. This value becomes the default view setting for all future videos that this user uploads.',
+                    ),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbums: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'duration', 'videos']),
+        }),
+      ),
+    )
+    .output(v.array(AlbumSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeAlbums: t.procedure
+    .input(
+      v.object({
+        brand_color: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The hexadecimal code for the color of the player buttons.'),
+            v.metadata({ examples: ['ff66ee'] }),
+          ),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The description of the album.'),
+            v.metadata({ examples: ['Vimeo holiday videos!'] }),
+          ),
+        ),
+        hide_nav: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether to hide Vimeo navigation when displaying the album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        layout: v.optional(
+          v.pipe(
+            v.picklist(['grid', 'player']),
+            v.description('The type of layout for presenting the album.'),
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the album.'),
+          v.metadata({ examples: ['Vimeo Holiday Videos!'] }),
+        ),
+        password: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The album's password. Required only if **privacy** is `password`."),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+        ),
+        privacy: v.optional(
+          v.pipe(
+            v.picklist(['anybody', 'embed_only', 'password']),
+            v.description('The privacy level of the album.'),
+          ),
+        ),
+        review_mode: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether album videos should use the review mode URL.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        sort: v.optional(
+          v.pipe(
+            v.picklist([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]),
+            v.description("The default sort order of the album's videos."),
+          ),
+        ),
+        theme: v.optional(
+          v.pipe(v.picklist(['dark', 'standard']), v.description('The color theme of the album.')),
+        ),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumId: t.procedure
+    .input(v.object({ album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })) }))
+    .output(AlbumSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeAlbumsAlbumId: t.procedure
+    .input(v.object({ album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMeAlbumsAlbumId: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })),
+        brand_color: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The hexadecimal code for the color of the player buttons.'),
+            v.metadata({ examples: ['ff66ee'] }),
+          ),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The description of the album.'),
+            v.metadata({ examples: ['Vimeo holiday videos!'] }),
+          ),
+        ),
+        domain: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description('The custom domain a user has selected for their album.'),
+            v.metadata({ examples: ['mycustomdomain.com'] }),
+          ),
+        ),
+        hide_nav: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether to hide Vimeo navigation when displaying the album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        layout: v.optional(
+          v.pipe(
+            v.picklist(['grid', 'player']),
+            v.description('The type of layout for presenting the album.'),
+          ),
+        ),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The name of the album.'),
+            v.metadata({ examples: ['Vimeo Holiday Videos!'] }),
+          ),
+        ),
+        password: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The album's password. Required only if **privacy** is `password`."),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+        ),
+        privacy: v.optional(
+          v.pipe(
+            v.picklist(['anybody', 'embed_only', 'password']),
+            v.description('The privacy level of the album.'),
+          ),
+        ),
+        review_mode: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether album videos should use the review mode URL.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        sort: v.optional(
+          v.pipe(
+            v.picklist([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]),
+            v.description("The default sort order of the album's videos."),
+          ),
+        ),
+        theme: v.optional(
+          v.pipe(v.picklist(['dark', 'standard']), v.description('The color theme of the album.')),
+        ),
+        url: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description('The custom Vimeo URL a user has selected for their album.'),
+            v.metadata({ examples: ['my-custom-url'] }),
+          ),
+        ),
+        use_custom_domain: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user has opted in to use a custom domain for their album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumIdVideos: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })),
+        containing_uri: v.optional(
+          v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+        ),
+        direction: v.optional(
+          v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+        ),
+        filter: v.optional(v.literal('embeddable')),
+        filter_embeddable: v.optional(v.pipe(v.boolean(), v.metadata({ examples: ['true'] }))),
+        page: v.optional(v.pipe(v.number(), v.metadata({ examples: [1] }))),
+        password: v.optional(v.pipe(v.string(), v.metadata({ examples: ['hunter1'] }))),
+        per_page: v.optional(v.pipe(v.number(), v.metadata({ examples: [10] }))),
+        query: v.optional(v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] }))),
+        sort: v.optional(
+          v.picklist([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'likes',
+            'manual',
+            'modified_time',
+            'plays',
+          ]),
+        ),
+        weak_search: v.optional(v.pipe(v.boolean(), v.metadata({ examples: ['false'] }))),
+      }),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeAlbumsAlbumIdVideos: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })),
+        videos: v.pipe(
+          v.string(),
+          v.description('A comma-separated list of video URIs.'),
+          v.metadata({ examples: ['/videos/258684937,/videos/273576296'] }),
+        ),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [3706071] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [196367152] })),
+        password: v.optional(v.pipe(v.string(), v.metadata({ examples: ['hunter1'] }))),
+      }),
+    )
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [196367152] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [196367152] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeAlbumsAlbumIdVideosVideoIdSetAlbumThumbnail: t.procedure
+    .input(
+      v.object({
+        album_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [196367152] })),
+        time_code: v.optional(
+          v.pipe(
+            v.number(),
+            v.description('The video frame time in seconds to use as the album thumbnail.'),
+            v.metadata({ examples: [300] }),
+          ),
+        ),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAppearances: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(v.boolean(), v.metadata({ examples: ['true'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCategories: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          sort: v.picklist(['alphabetical', 'date', 'name']),
+        }),
+      ),
+    )
+    .output(v.array(CategorySchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCategoriesCategory: t.procedure
+    .input(v.object({ category: v.pipe(v.string(), v.metadata({ examples: ['animation'] })) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeCategoriesCategory: t.procedure
+    .input(v.object({ category: v.pipe(v.number(), v.metadata({ examples: [0] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeCategoriesCategory: t.procedure
+    .input(v.object({ category: v.pipe(v.string(), v.metadata({ examples: ['animation'] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeChannels: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('moderated'),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'followers', 'videos']),
+        }),
+      ),
+    )
+    .output(v.array(ChannelSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeChannelsChannelId: t.procedure
+    .input(v.object({ channel_id: v.pipe(v.number(), v.metadata({ examples: [927] })) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeChannelsChannelId: t.procedure
+    .input(v.object({ channel_id: v.pipe(v.number(), v.metadata({ examples: [927] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeChannelsChannelId: t.procedure
+    .input(v.object({ channel_id: v.pipe(v.number(), v.metadata({ examples: [927] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCustomlogos: t.procedure.output(v.array(PictureSchema)).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postMeCustomlogos: t.procedure.output(PictureSchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getMeCustomlogosLogoId: t.procedure
+    .input(v.object({ logo_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .output(PictureSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFeed: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          offset: v.pipe(v.string(), v.metadata({ examples: ['280'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          type: v.picklist([
+            'appears',
+            'category_featured',
+            'channel',
+            'facebook_feed',
+            'following',
+            'group',
+            'likes',
+            'ondemand_publish',
+            'share',
+            'tagged_with',
+            'twitter_timeline',
+            'uploads',
+          ]),
+        }),
+      ),
+    )
+    .output(v.array(Activity31Schema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowers: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    )
+    .output(v.array(UserSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowing: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('online'),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    )
+    .output(v.array(UserSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeFollowing: t.procedure
+    .input(
+      v.object({
+        users: v.pipe(
+          v.array(v.string()),
+          v.description('An array of user URIs for the list of users to follow.'),
+        ),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowingFollowUserId: t.procedure
+    .input(v.object({ follow_user_id: v.pipe(v.number(), v.metadata({ examples: [3766357] })) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeFollowingFollowUserId: t.procedure
+    .input(v.object({ follow_user_id: v.pipe(v.number(), v.metadata({ examples: [3766357] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeFollowingFollowUserId: t.procedure
+    .input(v.object({ follow_user_id: v.pipe(v.number(), v.metadata({ examples: [3766357] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeGroups: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('moderated'),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'members', 'videos']),
+        }),
+      ),
+    )
+    .output(v.array(GroupSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeGroupsGroupId: t.procedure
+    .input(v.object({ group_id: v.pipe(v.number(), v.metadata({ examples: [1108] })) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeGroupsGroupId: t.procedure
+    .input(v.object({ group_id: v.pipe(v.number(), v.metadata({ examples: [1108] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeGroupsGroupId: t.procedure
+    .input(v.object({ group_id: v.pipe(v.number(), v.metadata({ examples: [1108] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeLikes: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(v.boolean(), v.metadata({ examples: ['true'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeLikesVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeLikesVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeLikesVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPages: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist(['film', 'series']),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          sort: v.picklist([
+            'added',
+            'alphabetical',
+            'date',
+            'modified_time',
+            'name',
+            'publish.time',
+            'rating',
+          ]),
+        }),
+      ),
+    )
+    .output(v.array(OnDemandPageSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeOndemandPages: t.procedure
+    .input(
+      v.object({
+        accepted_currencies: v.optional(
+          v.pipe(
+            v.picklist([
+              'AUD',
+              'CAD',
+              'CHF',
+              'DKK',
+              'EUR',
+              'GBP',
+              'JPY',
+              'KRW',
+              'NOK',
+              'PLN',
+              'SEK',
+              'USD',
+            ]),
+            v.description(
+              'An array of accepted currencies.\n\nOption descriptions:\n * `AUD` - Australian Dollar\n * `CAD` - Canadian Dollar\n * `CHF` - Swiss Franc\n * `DKK` - Danish Krone\n * `EUR` - Euro\n * `GBP` - British Pound\n * `JPY` - Japanese Yen\n * `KRW` - South Korean Won\n * `NOK` - Norwegian Krone\n * `PLN` - Polish Zloty\n * `SEK` - Swedish Krona\n * `USD` - US Dollar\n',
+            ),
+          ),
+        ),
+        buy: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether the Buy action is active. *Required if `rent.active` is false.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              download: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether people who buy the video can download it. To use this field, `type` must be `film`.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              price: v.partial(
+                v.object({
+                  AUD: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in AUD.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  CAD: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in CAD.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  CHF: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in CHF.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  DKK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in DKK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  EUR: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in EUR.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  GBP: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in GBP.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  JPY: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in JPY.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  KRW: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in KRW.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  NOK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in NOK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  PLN: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in PLN.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  SEK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in SEK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  USD: v.pipe(
+                    v.number(),
+                    v.description(
+                      'The purchase price of this video in USD when `type` is `film`, or the purchase price of the entire collection in USD when `type` is `series`.',
+                    ),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        content_rating: v.pipe(
+          v.picklist(['drugs', 'language', 'nudity', 'safe', 'unrated', 'violence']),
+          v.description(
+            'One or more ratings, either as a comma-separated list or as a JSON array depending on the request format.',
+          ),
+        ),
+        description: v.pipe(
+          v.string(),
+          v.description('The description of the On Demand page.'),
+          v.metadata({
+            examples: [
+              'DARBY FOREVER follows the fantasies of Darby, a shopgirl at "Bobbins & Notions".',
+            ],
+          }),
+        ),
+        domain_link: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The custom domain of the On Demand page.'),
+            v.metadata({ examples: ['https://example.com'] }),
+          ),
+        ),
+        episodes: v.optional(
+          v.partial(
+            v.object({
+              buy: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description('Whether episodes can be bought.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  download: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether people who buy the episode can download it. To use this field, `type` must be `series`.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The purchase price per episode. *Required if `episodes.buy.active` is true.',
+                        ),
+                        v.metadata({ examples: [1.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+              rent: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description('Whether episodes can be rented'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  period: v.pipe(
+                    v.picklist([
+                      '1 week',
+                      '1 year',
+                      '24 hour',
+                      '3 month',
+                      '30 day',
+                      '48 hour',
+                      '6 month',
+                      '72 hour',
+                    ]),
+                    v.description('The period in which this episode can be rented for.'),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The default price to rent an episode. This field is applicable only when `type` is `series`. *Required if `episodes.rent.active` is true.',
+                        ),
+                        v.metadata({ examples: [0.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        link: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The custom string to use in this On Demand page's Vimeo URL."),
+            v.metadata({ examples: ['darbyforever'] }),
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the On Demand page.'),
+          v.metadata({ examples: ['Darby Forever'] }),
+        ),
+        rent: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether the video can be rented. *Required if `buy.active` is false.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              period: v.pipe(
+                v.picklist([
+                  '1 week',
+                  '1 year',
+                  '24 hour',
+                  '3 month',
+                  '30 day',
+                  '48 hour',
+                  '6 month',
+                  '72 hour',
+                ]),
+                v.description('The period in which this can be rented for.'),
+              ),
+              price: v.partial(
+                v.object({
+                  AUD: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in AUD.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  CAD: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in CAD.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  CHF: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in CHF.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  DKK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in DKK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  EUR: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in EUR.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  GBP: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in GBP.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  JPY: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in JPY.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  KRW: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in KRW.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  NOK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in NOK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  PLN: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in PLN.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  SEK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in SEK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  USD: v.pipe(
+                    v.number(),
+                    v.description(
+                      'The rental price of this video in USD when `type` is `film`, or the rental price of the entire collection in USD when `type` is `series`.',
+                    ),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        subscription: v.optional(
+          v.partial(
+            v.object({
+              monthly: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether monthly subscription is active. *Required if `rent.active` and `buy.active` are false.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The monthly subscription price in USD. *Required if `subscription.active` is true.',
+                        ),
+                        v.metadata({ examples: [9.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        type: v.pipe(v.picklist(['film', 'series']), v.description('The type of On Demand page.')),
+      }),
+    )
+    .output(OnDemandPageSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPurchases: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist([
+            'all',
+            'expiring_soon',
+            'film',
+            'important',
+            'purchased',
+            'rented',
+            'series',
+            'subscription',
+            'unwatched',
+            'watched',
+          ]),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          sort: v.picklist([
+            'added',
+            'alphabetical',
+            'date',
+            'name',
+            'purchase_time',
+            'rating',
+            'release_date',
+          ]),
+        }),
+      ),
+    )
+    .output(v.array(OnDemandPageSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPurchasesOndemandId: t.procedure
+    .input(v.object({ ondemand_id: v.pipe(v.number(), v.metadata({ examples: [61326] })) }))
+    .output(OnDemandPageSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePictures: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+        }),
+      ),
+    )
+    .output(v.array(PictureSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMePictures: t.procedure.output(PictureSchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getMePicturesPortraitsetId: t.procedure
+    .input(v.object({ portraitset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .output(PictureSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMePicturesPortraitsetId: t.procedure
+    .input(v.object({ portraitset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMePicturesPortraitsetId: t.procedure
+    .input(
+      v.object({
+        portraitset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        active: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description("Whether the picture is the user's active portrait."),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+      }),
+    )
+    .output(PictureSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfolios: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    )
+    .output(v.array(PortfolioSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioId: t.procedure
+    .input(v.object({ portfolio_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .output(PortfolioSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioIdVideos: t.procedure
+    .input(
+      v.object({
+        portfolio_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        containing_uri: v.optional(
+          v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+        ),
+        filter: v.optional(v.literal('embeddable')),
+        filter_embeddable: v.optional(v.pipe(v.boolean(), v.metadata({ examples: ['true'] }))),
+        page: v.optional(v.pipe(v.number(), v.metadata({ examples: [1] }))),
+        per_page: v.optional(v.pipe(v.number(), v.metadata({ examples: [10] }))),
+        sort: v.optional(
+          v.picklist(['alphabetical', 'comments', 'date', 'default', 'likes', 'manual', 'plays']),
+        ),
+      }),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        portfolio_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })),
+      }),
+    )
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        portfolio_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        portfolio_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresets: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+        }),
+      ),
+    )
+    .output(v.array(PresetsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresetsPresetId: t.procedure
+    .input(v.object({ preset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .output(PresetsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMePresetsPresetId: t.procedure
+    .input(
+      v.object({
+        preset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        outro: v.optional(v.pipe(v.literal('nothing'), v.description('Disable the outro.'))),
+      }),
+    )
+    .output(PresetsSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresetsPresetIdVideos: t.procedure
+    .input(
+      v.object({
+        preset_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        page: v.optional(v.pipe(v.number(), v.metadata({ examples: [1] }))),
+        per_page: v.optional(v.pipe(v.number(), v.metadata({ examples: [10] }))),
+      }),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjects: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          sort: v.picklist(['date', 'default', 'modified_time', 'name']),
+        }),
+      ),
+    )
+    .output(v.array(ProjectSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeProjects: t.procedure
+    .input(
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the project.'),
+          v.metadata({ examples: ['Rough cuts'] }),
+        ),
+      }),
+    )
+    .output(ProjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjectsProjectId: t.procedure
+    .input(v.object({ project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })) }))
+    .output(ProjectSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectId: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        should_delete_clips: v.optional(v.pipe(v.boolean(), v.metadata({ examples: ['true'] }))),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMeProjectsProjectId: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the project.'),
+          v.metadata({ examples: ['Rough cuts'] }),
+        ),
+      }),
+    )
+    .output(ProjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjectsProjectIdVideos: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        direction: v.optional(
+          v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+        ),
+        page: v.optional(v.pipe(v.number(), v.metadata({ examples: [1] }))),
+        per_page: v.optional(v.pipe(v.number(), v.metadata({ examples: [10] }))),
+        sort: v.optional(
+          v.picklist([
+            'alphabetical',
+            'date',
+            'default',
+            'duration',
+            'last_user_action_event_date',
+          ]),
+        ),
+      }),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeProjectsProjectIdVideos: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        uris: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937,/videos/273576296'] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectIdVideos: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        should_delete_clips: v.optional(v.pipe(v.boolean(), v.metadata({ examples: ['false'] }))),
+        uris: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937,/videos/273576296'] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeProjectsProjectIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectIdVideosVideoId: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.number(), v.metadata({ examples: [12345] })),
+        video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeVideos: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          containing_uri: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist(['app_only', 'embeddable', 'featured', 'playable']),
+          filter_embeddable: v.pipe(v.boolean(), v.metadata({ examples: ['true'] })),
+          filter_playable: v.pipe(v.boolean(), v.metadata({ examples: ['true'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'last_user_action_event_date',
+            'likes',
+            'modified_time',
+            'plays',
+          ]),
+        }),
+      ),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeVideos: t.procedure
+    .input(
+      v.object({
+        content_rating: v.optional(
+          v.pipe(
+            v.array(v.string()),
+            v.description(
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint.',
+            ),
+          ),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The description of the video.'),
+            v.metadata({ examples: ['A celebration of 10 years of Staff Picks.'] }),
+          ),
+        ),
+        embed: v.optional(
+          v.partial(
+            v.object({
+              buttons: v.partial(
+                v.object({
+                  embed: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Embed button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  fullscreen: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Fullscreen button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  hd: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the HD button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  like: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Like button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  scaling: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Show or hide the Scaling button (shown only in Fullscreen mode).',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  share: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Share button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  watchlater: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Watch Later button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                }),
+              ),
+              color: v.pipe(
+                v.string(),
+                v.description('The main color of the embed player.'),
+                v.metadata({ examples: ['#1ab7ea'] }),
+              ),
+              logos: v.partial(
+                v.object({
+                  custom: v.partial(
+                    v.object({
+                      active: v.pipe(
+                        v.boolean(),
+                        v.description('Show or hide your custom logo.'),
+                        v.metadata({ examples: ['true'] }),
+                      ),
+                      link: v.pipe(
+                        v.string(),
+                        v.description('The URL that loads when the user clicks your custom logo.'),
+                        v.metadata({ examples: ['https://example.com'] }),
+                      ),
+                      sticky: v.pipe(
+                        v.boolean(),
+                        v.description(
+                          'Whether always to show the custom logo or to hide it after time with the rest of the UI.',
+                        ),
+                        v.metadata({ examples: ['true'] }),
+                      ),
+                    }),
+                  ),
+                  vimeo: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Vimeo logo.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                }),
+              ),
+              playbar: v.pipe(
+                v.boolean(),
+                v.description('Show or hide the playbar.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+              title: v.partial(
+                v.object({
+                  name: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the video title, or enable the user to determine whether the video title appears.',
+                    ),
+                  ),
+                  owner: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the owner information, or enable the user to determine whether the owner information appears.',
+                    ),
+                  ),
+                  portrait: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the owner portrait, or enable the user to determine whether the owner portrait appears.',
+                    ),
+                  ),
+                }),
+              ),
+              volume: v.pipe(
+                v.boolean(),
+                v.description('Show or hide the volume selector.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+            }),
+          ),
+        ),
+        license: v.optional(
+          v.pipe(
+            v.picklist(['by', 'by-nc', 'by-nc-nd', 'by-nc-sa', 'by-nd', 'by-sa', 'cc0']),
+            v.description('The Creative Commons license.'),
+          ),
+        ),
+        locale: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              "The video's default language. For a full list of valid languages, use the [/languages?filter=texttracks](https://developer.vimeo.com/api/endpoints/videos#GET/languages) endpoint.",
+            ),
+            v.metadata({ examples: ['en_US'] }),
+          ),
+        ),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The title of the video.'),
+            v.metadata({ examples: ['Celebrating 10 Years of Staff Picks'] }),
+          ),
+        ),
+        password: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The password. When you set `privacy.view` to `password`, you must provide the password as an additional parameter.',
+            ),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+        ),
+        privacy: v.optional(
+          v.partial(
+            v.object({
+              add: v.pipe(
+                v.boolean(),
+                v.description('Whether a user can add the video to an album, channel, or group.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+              comments: v.pipe(
+                v.picklist(['anybody', 'contacts', 'nobody']),
+                v.description('The privacy level required to comment on the video.'),
+              ),
+              download: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether a user can download the video. Not available to users with a Basic membership',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              embed: v.pipe(
+                v.picklist(['private', 'public', 'whitelist']),
+                v.description(
+                  "The video's embed settings. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for details on adding and removing domains.",
+                ),
+              ),
+              view: v.pipe(
+                v.picklist([
+                  'anybody',
+                  'contacts',
+                  'disable',
+                  'nobody',
+                  'password',
+                  'unlisted',
+                  'users',
+                ]),
+                v.description(
+                  "The video's privacy setting. When privacy is `users`, `application/json` is the only valid content type. Basic users can't set privacy to `unlisted`.",
+                ),
+              ),
+            }),
+          ),
+        ),
+        ratings: v.optional(
+          v.partial(
+            v.object({
+              mpaa: v.partial(
+                v.object({
+                  reason: v.pipe(
+                    v.picklist(['at', 'bn', 'n', 'sl', 'ss', 'v']),
+                    v.description(
+                      "The reason for the video's MPAA rating.\n\nOption descriptions:\n * `at` - Adult themes\n * `bn` - Brief nudity\n * `n` - Nudity\n * `sl` - Strong language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    ),
+                  ),
+                }),
+              ),
+              tv: v.partial(
+                v.object({
+                  reason: v.pipe(
+                    v.picklist(['d', 'fv', 'l', 'ss', 'v']),
+                    v.description(
+                      "The reason for the video's TV rating.\n\nOption descriptions:\n * `d` - Suggestive dialogue\n * `fv` - Fantasy violence\n * `l` - Language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    ),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        review_page: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description('Enable or disable video review.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+            }),
+          ),
+        ),
+        spatial: v.optional(
+          v.partial(
+            v.object({
+              director_timeline: v.pipe(
+                v.array(
+                  v.object({
+                    pitch: v.pipe(
+                      v.number(),
+                      v.description('The timeline pitch. This value must be between -90 and 90.'),
+                      v.metadata({ examples: [70] }),
+                    ),
+                    roll: v.optional(v.pipe(v.number(), v.description('The timeline roll.'))),
+                    time_code: v.pipe(
+                      v.number(),
+                      v.description('The 360 director timeline time code.'),
+                      v.metadata({ examples: [5] }),
+                    ),
+                    yaw: v.pipe(
+                      v.number(),
+                      v.description('The timeline yaw. This value must be between 0 and 360.'),
+                      v.metadata({ examples: [125] }),
+                    ),
+                  }),
+                ),
+                v.description('The 360 director timeline.'),
+              ),
+              field_of_view: v.pipe(
+                v.number(),
+                v.description('The 360 field of view: default 50, minimum 30, maximum 90.'),
+                v.metadata({ examples: [50] }),
+              ),
+              projection: v.pipe(
+                v.picklist(['cubical', 'cylindrical', 'dome', 'equirectangular', 'pyramid']),
+                v.description('The 360 spatial projection.'),
+              ),
+              stereo_format: v.pipe(
+                v.picklist(['left-right', 'mono', 'top-bottom']),
+                v.description('The 360 spatial stereo format.'),
+              ),
+            }),
+          ),
+        ),
+        upload: v.object({
+          approach: v.pipe(
+            v.picklist(['post', 'pull', 'streaming', 'tus']),
+            v.description('The upload approach.'),
+          ),
+          link: v.optional(
+            v.pipe(
+              v.string(),
+              v.description(
+                'The public URL at which the video is hosted. The URL must be valid for at least 24 hours. Use this parameter when `approach` is `pull`.',
+              ),
+              v.metadata({ examples: ['https://example.com/video.mp4'] }),
+            ),
+          ),
+          redirect_url: v.optional(
+            v.pipe(
+              v.string(),
+              v.description(
+                "The app's redirect URL. Use this parameter when `approach` is `post`.",
+              ),
+              v.metadata({ examples: ['https://example.com'] }),
+            ),
+          ),
+          size: v.optional(
+            v.pipe(
+              v.string(),
+              v.description('The size in bytes of the video to upload.'),
+              v.metadata({ examples: ['13623861'] }),
+            ),
+          ),
+        }),
+      }),
+    )
+    .output(VideoSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeVideosVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchedVideos: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+        }),
+      ),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeWatchedVideos: t.procedure.mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  deleteMeWatchedVideosVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchlater: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(v.boolean(), v.metadata({ examples: ['true'] })),
+          page: v.pipe(v.number(), v.metadata({ examples: [1] })),
+          per_page: v.pipe(v.number(), v.metadata({ examples: [10] })),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    )
+    .output(v.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchlaterVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeWatchlaterVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeWatchlaterVideoId: t.procedure
+    .input(v.object({ video_id: v.pipe(v.number(), v.metadata({ examples: [258684937] })) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

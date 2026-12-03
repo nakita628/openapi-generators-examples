@@ -1,0 +1,72 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const PostActionsJsonModel = {
+  performPostActionHeaders: t.Object({ 'api-key': t.String(), 'api-username': t.String() }),
+  performPostActionBody: t.Object({
+    flag_topic: t.Optional(t.Boolean()),
+    id: t.Integer({ maximum: 9007199254740991 }),
+    post_action_type_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  performPostActionResponse200: t.Object({
+    actions_summary: t.Optional(
+      t.Array(
+        t.Object({
+          acted: t.Optional(t.Boolean()),
+          can_undo: t.Optional(t.Boolean()),
+          count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+          id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        }),
+      ),
+    ),
+    admin: t.Optional(t.Boolean()),
+    avatar_template: t.Optional(t.String()),
+    can_delete: t.Optional(t.Boolean()),
+    can_edit: t.Optional(t.Boolean()),
+    can_recover: t.Optional(t.Boolean()),
+    can_view_edit_history: t.Optional(t.Boolean()),
+    can_wiki: t.Optional(t.Boolean()),
+    cooked: t.Optional(t.String()),
+    created_at: t.Optional(t.String()),
+    deleted_at: t.Optional(t.Union([t.String(), t.Null()])),
+    display_username: t.Optional(t.String()),
+    edit_reason: t.Optional(t.Union([t.String(), t.Null()])),
+    flair_bg_color: t.Optional(t.Union([t.String(), t.Null()])),
+    flair_color: t.Optional(t.Union([t.String(), t.Null()])),
+    flair_name: t.Optional(t.Union([t.String(), t.Null()])),
+    flair_url: t.Optional(t.Union([t.String(), t.Null()])),
+    hidden: t.Optional(t.Boolean()),
+    id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    incoming_link_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    moderator: t.Optional(t.Boolean()),
+    name: t.Optional(t.String()),
+    notice: t.Optional(t.Object({})),
+    post_number: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    post_type: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    primary_group_name: t.Optional(t.Union([t.String(), t.Null()])),
+    quote_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    readers_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    reads: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    reply_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    reply_to_post_number: t.Optional(t.Union([t.String(), t.Null()])),
+    reviewable_id: t.Optional(t.Union([t.String(), t.Null()])),
+    reviewable_score_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    reviewable_score_pending_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    score: t.Optional(t.Number()),
+    staff: t.Optional(t.Boolean()),
+    topic_id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    topic_slug: t.Optional(t.String()),
+    trust_level: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    updated_at: t.Optional(t.String()),
+    user_deleted: t.Optional(t.Boolean()),
+    user_id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    user_title: t.Optional(t.Union([t.String(), t.Null()])),
+    username: t.Optional(t.String()),
+    version: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    wiki: t.Optional(t.Boolean()),
+    yours: t.Optional(t.Boolean()),
+  }),
+} as const
+
+export type PostActionsJsonModel = {
+  [k in keyof typeof PostActionsJsonModel]: UnwrapSchema<(typeof PostActionsJsonModel)[k]>
+}

@@ -1,0 +1,2323 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const aliasesHandler = new Hono()
+  .get(
+    '/aliases/v2',
+    describeRoute({
+      description:
+        "Gets all aliases of a project.\n\nIf `type` query parameter is provided, the response will contain\nonly aliases of the given type.\n\nIf `externalId` query parameter is specified, the\nresponse will contain only aliases that match the given\nexternal ID. The following wildcards can be used:\n'*' matches any number of any characters,\n'?' matches a single character.\n\nIf `after` query parameter is provided, the successful response will only\ncontain aliases that were created after the specified timestamp.\nParameters `after` and `pageToken` are mutually exclusive and cannot be provided at the same time.\n\nThe returned results are sorted in ascending order by the alias creation time.\n",
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.pipe(
+                  v.intersect([
+                    v.object({
+                      count: v.pipe(
+                        v.optional(
+                          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+                          100,
+                        ),
+                        v.description('The number of items in the response.'),
+                      ),
+                      pageToken: v.optional(
+                        v.pipe(
+                          v.string(),
+                          v.description(
+                            'A token that can be used to retrieve the next page of the response.',
+                          ),
+                        ),
+                      ),
+                    }),
+                    v.partial(
+                      v.object({
+                        data: v.array(
+                          v.object({
+                            aliases: v.pipe(
+                              v.object({}),
+                              v.description(
+                                'A map of key-value pairs where the key is the type of the alias\nand the value is an array of externalIds.\n',
+                              ),
+                            ),
+                            trackingId: v.string(),
+                          }),
+                        ),
+                      }),
+                    ),
+                  ]),
+                  v.metadata({
+                    examples: [
+                      {
+                        data: [
+                          {
+                            aliases: {
+                              cargoId: ['123-456'],
+                              engines: [
+                                'de7a0e9a-2e86-11e8-b20f-6c400892e894',
+                                'dfee3968-2e86-11e8-b4e0-6c400892e894',
+                              ],
+                            },
+                            trackingId: 'HERE-c47c0d1d-89fd-4961-b341-3eb109f58d19',
+                          },
+                          {
+                            aliases: { engines: ['5219bfc6-9779-4901-922a-e53a7c01037e'] },
+                            trackingId: 'HERE-6da0f871-b4eb-4800-90e6-4bae86a788d6',
+                          },
+                        ],
+                      },
+                    ],
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Successful\n\nThe aliases were successfully retrieved\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Gets all aliases',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'query',
+      v.object({
+        type: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50))),
+        externalId: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50))),
+        pageToken: v.optional(v.string()),
+        count: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(1),
+              v.maxValue(100),
+            ),
+            '100',
+          ),
+          v.metadata({ default: 100 }),
+        ),
+        after: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number', minimum: 0 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+            v.minValue(0),
+          ),
+        ),
+        projectId: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+            v.description(
+              'Project ID.\nAny HERE Tracking user must be a member of a Tracking project.\nThe project ID can be implicitly resolved if the user calling the API is a member of a single project.\nIf the user is a member of multiple projects, the `projectId` query parameter needs to be specified explicitly.\n',
+            ),
+          ),
+        ),
+      }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/aliases/v2/health',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.pipe(
+                  v.partial(
+                    v.object({ message: v.pipe(v.string(), v.description('Health status')) }),
+                  ),
+                  v.metadata({ examples: [{ message: 'healthy' }] }),
+                ),
+              ),
+            },
+          },
+          description: 'OK\n\nThe service is performing as expected\n',
+        },
+        '500': {
+          description: 'Service unavailable\n\nThe service is not performing as expected\n',
+        },
+      },
+      security: [],
+      summary: 'Gets service health',
+      tags: ['Aliases'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/aliases/v2/trackingId',
+    describeRoute({
+      description: 'Gets the `trackingId` associated with an alias.\n',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.pipe(
+                  v.strictObject({
+                    appId: v.optional(
+                      v.pipe(
+                        v.pipe(v.string(), v.minCodePoints(8)),
+                        v.description(
+                          'Virtual device application ID, only present when the device is virtual',
+                        ),
+                      ),
+                    ),
+                    externalId: v.optional(
+                      v.pipe(
+                        v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+                        v.description(
+                          'Virtual device external ID, only present when the device is virtual',
+                        ),
+                      ),
+                    ),
+                    trackingId: v.pipe(
+                      v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+                      v.description(
+                        'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+                      ),
+                    ),
+                  }),
+                  v.metadata({
+                    examples: [{ trackingId: 'HERE-6da0f871-b4eb-4800-90e6-4bae86a788d6' }],
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Successful\n\nThe `trackingId` was successfully retrieved.\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Gets the tracking ID associated with an alias',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'query',
+      v.object({
+        type: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        externalId: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        projectId: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+            v.description(
+              'Project ID.\nAny HERE Tracking user must be a member of a Tracking project.\nThe project ID can be implicitly resolved if the user calling the API is a member of a single project.\nIf the user is a member of multiple projects, the `projectId` query parameter needs to be specified explicitly.\n',
+            ),
+          ),
+        ),
+      }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/aliases/v2/version',
+    describeRoute({
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: {
+                description:
+                  'OK\nService returns its current version number\nschema:\n    type: object\n    properties:\n        "service-name":\n            type: string\n            description: Version of service\n    example:\n        servicename: "1.0.0"\n',
+              },
+            },
+          },
+          description: 'Success\n',
+        },
+        '500': {
+          description: 'Service unavailable\n\nThe service is not performing as expected\n',
+        },
+      },
+      security: [],
+      summary: 'Gets service version',
+      tags: ['Aliases'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/aliases/v2/:trackingId',
+    describeRoute({
+      description:
+        'Gets all aliases of a device identified by the `trackingId`.\n\nIf the request is supplied with a `type` query parameter, the response will contain\nonly aliases of the given type.\n',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.pipe(
+                  v.intersect([
+                    v.object({
+                      count: v.pipe(
+                        v.optional(
+                          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+                          100,
+                        ),
+                        v.description('The number of items in the response.'),
+                      ),
+                      pageToken: v.optional(
+                        v.pipe(
+                          v.string(),
+                          v.description(
+                            'A token that can be used to retrieve the next page of the response.',
+                          ),
+                        ),
+                      ),
+                    }),
+                    v.partial(
+                      v.object({
+                        data: v.pipe(
+                          v.object({}),
+                          v.description(
+                            'A map of key-value pairs where the key is the type of the alias\nand the value is an array of `externalId`s.\n',
+                          ),
+                        ),
+                      }),
+                    ),
+                  ]),
+                  v.metadata({
+                    examples: [
+                      {
+                        data: {
+                          cargoId: ['123-456'],
+                          engines: [
+                            'de7a0e9a-2e86-11e8-b20f-6c400892e894',
+                            'dfee3968-2e86-11e8-b4e0-6c400892e894',
+                          ],
+                        },
+                      },
+                    ],
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Successful\n\nThe aliases were successfully retrieved.\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Gets all aliases of a device',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        appId: v.optional(v.pipe(v.string(), v.minCodePoints(8))),
+        pageToken: v.optional(v.string()),
+        count: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(1),
+              v.maxValue(100),
+            ),
+            '100',
+          ),
+          v.metadata({ default: 100 }),
+        ),
+        type: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50))),
+      }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/aliases/v2/:trackingId',
+    describeRoute({
+      description:
+        'Deletes all aliases of a device identified by the `trackingId`.\n\nNote that one needs to supply an HTTP header `x-confirm` with the value `true` to force the deletion. \nIf the header is not provided, the request will fail.\n',
+      responses: {
+        '204': {
+          description: 'Successful (no content)\n\nAll aliases were successfully deleted.\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Deletes all aliases of a device',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator('query', v.partial(v.object({ appId: v.pipe(v.string(), v.minCodePoints(8)) }))),
+    validator(
+      'header',
+      v.object({
+        'x-request-id': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        ),
+        'x-confirm': v.literal('true'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/aliases/v2/:trackingId/batch',
+    describeRoute({
+      description:
+        'Creates a set of aliases for a device identified by the `trackingId`. \nAn alias must be unique within a project.\n',
+      responses: {
+        '201': { description: 'Successful (no content)' },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+        '409': {
+          content: {
+            'application/json': {
+              example: {
+                code: 409,
+                details: { hereErrorCode: 404306 },
+                error: 'Conflict',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource already exists.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Conflict\n\nThe specified resource already exists\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Creates multiple aliases for a device',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator('query', v.partial(v.object({ appId: v.pipe(v.string(), v.minCodePoints(8)) }))),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    validator(
+      'json',
+      v.object({
+        aliases: v.pipe(
+          v.object({}),
+          v.description(
+            'A map of key-value pairs where the key is the type of the\nalias and the value is an array of `externalId`s.\n',
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/aliases/v2/:trackingId/:type',
+    describeRoute({
+      description:
+        'Gets all aliases of a specified type for a device identified by the `trackingId`.',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.pipe(
+                  v.intersect([
+                    v.object({
+                      count: v.pipe(
+                        v.optional(
+                          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+                          100,
+                        ),
+                        v.description('The number of items in the response.'),
+                      ),
+                      pageToken: v.optional(
+                        v.pipe(
+                          v.string(),
+                          v.description(
+                            'A token that can be used to retrieve the next page of the response.',
+                          ),
+                        ),
+                      ),
+                    }),
+                    v.partial(
+                      v.object({
+                        data: v.pipe(
+                          v.object({}),
+                          v.description(
+                            'A map of key-value pairs where the key is the type of the alias\nand the value is an array of `externalId`s.\n',
+                          ),
+                        ),
+                      }),
+                    ),
+                  ]),
+                  v.metadata({ examples: [{ data: { cargoId: ['123-456'] } }] }),
+                ),
+              ),
+            },
+          },
+          description: 'Successful\n\nThe aliases were successfully retrieved.\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Gets all aliases of a specified type for a device',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        type: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        appId: v.optional(v.pipe(v.string(), v.minCodePoints(8))),
+        pageToken: v.optional(v.string()),
+        count: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(1),
+              v.maxValue(100),
+            ),
+            '100',
+          ),
+          v.metadata({ default: 100 }),
+        ),
+      }),
+    ),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/aliases/v2/:trackingId/:type',
+    describeRoute({
+      description:
+        'Deletes all aliases of a specified type for a device identified by the `trackingId`.\n\nNote that one needs to supply an HTTP header `x-confirm` with the value `true` to force the deletion. \nIf the header is not provided, the request will fail.\n',
+      responses: {
+        '204': {
+          description: 'Successful (no content)\n\nAll aliases were successfully deleted.\n',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Deletes all aliases of a specified type for a device',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        type: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator('query', v.partial(v.object({ appId: v.pipe(v.string(), v.minCodePoints(8)) }))),
+    validator(
+      'header',
+      v.object({
+        'x-request-id': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        ),
+        'x-confirm': v.literal('true'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/aliases/v2/:trackingId/:type/:externalId',
+    describeRoute({
+      description:
+        'Creates an alias for the `trackingId`. An alias must be unique within a project.\n',
+      responses: {
+        '201': { description: 'Successful (no content)' },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+        '409': {
+          content: {
+            'application/json': {
+              example: {
+                code: 409,
+                details: { hereErrorCode: 404306 },
+                error: 'Conflict',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource already exists.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Conflict\n\nThe specified resource already exists\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Creates an alias',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        type: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        externalId: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator('query', v.partial(v.object({ appId: v.pipe(v.string(), v.minCodePoints(8)) }))),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/aliases/v2/:trackingId/:type/:externalId',
+    describeRoute({
+      description: 'Deletes the specified alias.\n',
+      responses: {
+        '204': { description: 'Successful (no content)' },
+        '400': {
+          content: {
+            'application/json': {
+              example: {
+                code: 400,
+                details: { hereErrorCode: 400306 },
+                error: 'Bad request',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message:
+                  'The request object is in an incorrect format or has values that are invalid or out of range.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Bad request\n\nThe request object is in an incorrect format or has values that are invalid or out of range.\n\nIf available, further error details are provided in the response body.\n',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              example: {
+                code: 401,
+                details: { hereErrorCode: 401306 },
+                error: 'Unauthorized',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The provided credentials are not valid.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description:
+            'Unauthorized\n\nThe request did not provide correct authentication details\n',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              example: {
+                code: 403,
+                details: { hereErrorCode: 403306 },
+                error: 'Forbidden',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The account does not have the correct privileges.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Forbidden\n\nThe account does not have the correct privileges\n',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              example: {
+                code: 404,
+                details: { hereErrorCode: 404306 },
+                error: 'Not Found',
+                id: '5771b3d4-95ae-4959-ac63-fbaa3d5d06ee-lds2',
+                message: 'The specified resource was not found.',
+              },
+              schema: resolver(
+                v.object({
+                  code: v.pipe(
+                    v.pipe(v.number(), v.integer()),
+                    v.description('An HTTP status code'),
+                  ),
+                  details: v.optional(
+                    v.pipe(
+                      v.any(),
+                      v.description(
+                        'An optional object containing more information about the error',
+                      ),
+                    ),
+                  ),
+                  error: v.pipe(v.string(), v.description('An HTTP error description')),
+                  id: v.pipe(
+                    v.pipe(
+                      v.string(),
+                      v.regex(
+                        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                      ),
+                    ),
+                    v.description('An error ID that allows you to trace the error details'),
+                  ),
+                  message: v.optional(
+                    v.pipe(v.string(), v.description('Descriptive text that explains the error')),
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Not Found\n\nThe specified resource was not found\n',
+        },
+      },
+      security: [{ Bearer: [] }],
+      summary: 'Deletes an alias',
+      tags: ['Aliases'],
+    }),
+    validator(
+      'param',
+      v.object({
+        type: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        externalId: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+        trackingId: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50)),
+          v.description(
+            'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          ),
+        ),
+      }),
+    ),
+    validator('query', v.partial(v.object({ appId: v.pipe(v.string(), v.minCodePoints(8)) }))),
+    validator(
+      'header',
+      v.partial(
+        v.object({
+          'x-request-id': v.pipe(
+            v.string(),
+            v.regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

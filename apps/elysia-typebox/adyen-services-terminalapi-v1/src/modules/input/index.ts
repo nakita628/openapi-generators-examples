@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  AlignmentSchema,
+  CharacterHeightSchema,
+  CharacterStyleSchema,
+  CharacterWidthSchema,
+  DeviceSchema,
+  DisplayOutputSchema,
+  ErrorConditionSchema,
+  InfoQualifySchema,
+  InputSchema,
+  InputCommandSchema,
+  InputDataSchema,
+  InputRequestSchema,
+  InputResponseSchema,
+  InputResultSchema,
+  MenuEntrySchema,
+  MenuEntryTagSchema,
+  OutputBarcodeSchema,
+  OutputContentSchema,
+  OutputFormatSchema,
+  OutputResultSchema,
+  OutputTextSchema,
+  PredefinedContentSchema,
+  ResponseSchema,
+  ResultSchema,
+} from '../../components/schemas'
+import { InputModel } from './model'
+
+export const input = new Elysia()
+  .model({
+    Alignment: AlignmentSchema,
+    CharacterHeight: CharacterHeightSchema,
+    CharacterStyle: CharacterStyleSchema,
+    CharacterWidth: CharacterWidthSchema,
+    Device: DeviceSchema,
+    DisplayOutput: DisplayOutputSchema,
+    ErrorCondition: ErrorConditionSchema,
+    InfoQualify: InfoQualifySchema,
+    Input: InputSchema,
+    InputCommand: InputCommandSchema,
+    InputData: InputDataSchema,
+    InputRequest: InputRequestSchema,
+    InputResponse: InputResponseSchema,
+    InputResult: InputResultSchema,
+    MenuEntry: MenuEntrySchema,
+    MenuEntryTag: MenuEntryTagSchema,
+    OutputBarcode: OutputBarcodeSchema,
+    OutputContent: OutputContentSchema,
+    OutputFormat: OutputFormatSchema,
+    OutputResult: OutputResultSchema,
+    OutputText: OutputTextSchema,
+    PredefinedContent: PredefinedContentSchema,
+    Response: ResponseSchema,
+    Result: ResultSchema,
+  })
+  .post('/input', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'InputRequest',
+    response: { 200: 'InputResponse' },
+    detail: {
+      tags: [],
+      summary: 'Input Request',
+      description:
+        'Content of the `InputRequest` message. It conveys the data to display and how to process it. In addition to the display on the Input Device, it might contain an operation (the `DisplayOutput` element) per Display Device type.',
+      operationId: 'postInput',
+      security: [{ BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })

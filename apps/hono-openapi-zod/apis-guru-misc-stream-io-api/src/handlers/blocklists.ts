@@ -1,0 +1,205 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import {
+  APIErrorSchema,
+  CreateBlockListRequestSchema,
+  GetBlockListResponseSchema,
+  ListBlockListResponseSchema,
+  ResponseSchema,
+  UpdateBlockListRequestSchema,
+} from '../components'
+
+export const blocklistsHandler = new Hono()
+  .get(
+    '/blocklists',
+    describeRoute({
+      description: 'Returns all available block lists',
+      operationId: 'ListBlockLists',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ListBlockListResponseSchema) } },
+          description: 'Successful response',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Bad request',
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Too many requests',
+          headers: {
+            'X-RateLimit-Limit': {
+              description: 'The number of allowed requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'The number of remaining requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description: 'Timestamp when number of requests will be reset',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'List block lists',
+      tags: ['Settings', 'Moderation'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/blocklists',
+    describeRoute({
+      description:
+        'Creates a new application blocklist, once created the blocklist can be used by any channel type',
+      operationId: 'CreateBlockList',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(ResponseSchema) } },
+          description: 'Successful response',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Bad request',
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Too many requests',
+          headers: {
+            'X-RateLimit-Limit': {
+              description: 'The number of allowed requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'The number of remaining requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description: 'Timestamp when number of requests will be reset',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'Create block list',
+      tags: ['Settings', 'Moderation'],
+    }),
+    validator('json', CreateBlockListRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/blocklists/:name',
+    describeRoute({
+      description: 'Returns block list by given name',
+      operationId: 'GetBlockList',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(GetBlockListResponseSchema) } },
+          description: 'Successful response',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Bad request',
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Too many requests',
+          headers: {
+            'X-RateLimit-Limit': {
+              description: 'The number of allowed requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'The number of remaining requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description: 'Timestamp when number of requests will be reset',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'Get block list',
+      tags: ['Settings', 'Moderation'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/blocklists/:name',
+    describeRoute({
+      description: 'Updates contents of the block list',
+      operationId: 'UpdateBlockList',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(ResponseSchema) } },
+          description: 'Successful response',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Bad request',
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Too many requests',
+          headers: {
+            'X-RateLimit-Limit': {
+              description: 'The number of allowed requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'The number of remaining requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description: 'Timestamp when number of requests will be reset',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'Update block list',
+      tags: ['Settings', 'Moderation'],
+    }),
+    validator('json', UpdateBlockListRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/blocklists/:name',
+    describeRoute({
+      description: 'Deletes previously created application blocklist',
+      operationId: 'DeleteBlockList',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResponseSchema) } },
+          description: 'Successful response',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Bad request',
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(APIErrorSchema) } },
+          description: 'Too many requests',
+          headers: {
+            'X-RateLimit-Limit': {
+              description: 'The number of allowed requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'The number of remaining requests in the current period',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description: 'Timestamp when number of requests will be reset',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'Delete block list',
+      tags: ['Settings', 'Moderation'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

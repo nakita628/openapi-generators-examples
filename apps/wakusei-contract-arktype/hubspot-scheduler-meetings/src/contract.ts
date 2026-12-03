@@ -1,0 +1,114 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  CollectionResponseWithTotalExternalLinkMetadataSchema,
+  ExternalAssociationCreateRequestSchema,
+  ExternalBookingInfoSchema,
+  ExternalCalendarMeetingEventCreatePropertiesSchema,
+  ExternalCalenderMeetingEventResponseSchema,
+  ExternalEmailReminderScheduleSchema,
+  ExternalLinkAvailabilityAndBusyTimesSchema,
+  ExternalMeetingBookingResponseSchema,
+  ExternalMeetingBookingSchema,
+} from './components'
+
+export const contract = {
+  postScheduler202609MeetingsCalendar: oc
+    .route({
+      method: 'POST',
+      path: '/scheduler/2026-09/meetings/calendar',
+      tags: ['Advanced'],
+      summary: 'Create meeting',
+      description:
+        'Create a new calendar meeting event in your HubSpot account. This endpoint allows you to specify details such as the meeting title, start and end times, and associated users. The organizerUserId is required to identify the meeting organizer.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        organizerUserId: type('string'),
+        associations: type(ExternalAssociationCreateRequestSchema)
+          .array()
+          .describe(
+            'An array of associations related to the meeting event, each represented by an ExternalAssociationCreateRequest object.',
+          ),
+        emailReminderSchedule: ExternalEmailReminderScheduleSchema,
+        properties: ExternalCalendarMeetingEventCreatePropertiesSchema,
+        timezone: type('string').describe(
+          'A string representing the timezone in which the meeting event is scheduled.',
+        ),
+      }),
+    )
+    .output(ExternalCalenderMeetingEventResponseSchema),
+  getScheduler202609MeetingsMeetingLinks: oc
+    .route({
+      method: 'GET',
+      path: '/scheduler/2026-09/meetings/meeting-links',
+      tags: ['Basic'],
+      summary: 'List Meeting Links',
+      description:
+        'Retrieve a list of meeting links available in the HubSpot account. This endpoint allows filtering by various criteria such as meeting name, organizer user ID, and meeting type. It supports pagination to navigate through large sets of results.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        'after?': type('string'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'name?': type('string'),
+        'organizerUserId?': type('string'),
+        'type?': type("'GROUP_CALENDAR' | 'PERSONAL_LINK' | 'ROUND_ROBIN_CALENDAR'"),
+      }),
+    )
+    .output(CollectionResponseWithTotalExternalLinkMetadataSchema),
+  postScheduler202609MeetingsMeetingLinksBook: oc
+    .route({
+      method: 'POST',
+      path: '/scheduler/2026-09/meetings/meeting-links/book',
+      tags: ['Advanced'],
+      summary: 'Book Meeting',
+      description:
+        "Book a meeting using a specified meeting link. This endpoint allows you to create a meeting by providing necessary details such as duration, email, and start time. It is useful for scheduling meetings programmatically through HubSpot's API.",
+      successDescription: 'successful operation',
+    })
+    .input(ExternalMeetingBookingSchema)
+    .output(ExternalMeetingBookingResponseSchema),
+  getScheduler202609MeetingsMeetingLinksBookAvailabilityPageSlug: oc
+    .route({
+      method: 'GET',
+      path: '/scheduler/2026-09/meetings/meeting-links/book/availability-page/{slug}',
+      tags: ['Basic'],
+      summary: 'Retrieve availability',
+      description:
+        'Retrieve the availability and busy times for a specific meeting link. This endpoint is useful for checking available slots for booking meetings based on the provided slug. It requires specifying the timezone and optionally allows adjusting the month view with an offset.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      type({
+        slug: type('string'),
+        timezone: type('string'),
+        'monthOffset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    )
+    .output(ExternalLinkAvailabilityAndBusyTimesSchema),
+  getScheduler202609MeetingsMeetingLinksBookSlug: oc
+    .route({
+      method: 'GET',
+      path: '/scheduler/2026-09/meetings/meeting-links/book/{slug}',
+      tags: ['Basic'],
+      summary: 'Retrieve booking info',
+      description:
+        'Retrieve detailed booking information for a specific meeting link using its slug. This endpoint provides insights into the availability and settings associated with the meeting link. It is useful for understanding the booking context and ensuring that the correct timezone is applied.',
+      successDescription: 'successful operation',
+    })
+    .input(type({ slug: type('string'), timezone: type('string') }))
+    .output(ExternalBookingInfoSchema),
+}

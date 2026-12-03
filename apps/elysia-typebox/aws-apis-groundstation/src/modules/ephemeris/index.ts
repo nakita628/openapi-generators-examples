@@ -1,0 +1,121 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  DependencyExceptionSchema,
+  DescribeEphemerisResponseSchema,
+  EphemerisDescriptionSchema,
+  EphemerisIdResponseSchema,
+  EphemerisInvalidReasonSchema,
+  EphemerisPrioritySchema,
+  EphemerisStatusSchema,
+  EphemerisTypeDescriptionSchema,
+  InvalidParameterExceptionSchema,
+  OEMEphemerisSchema,
+  ResourceNotFoundExceptionSchema,
+  S3BucketNameSchema,
+  S3ObjectSchema,
+  S3ObjectKeySchema,
+  S3VersionIdSchema,
+  SafeNameSchema,
+  StringSchema,
+  TLEDataSchema,
+  TLEDataListSchema,
+  TLEEphemerisSchema,
+  TagsMapSchema,
+  TimeRangeSchema,
+  TimestampSchema,
+  TleLineOneSchema,
+  TleLineTwoSchema,
+  UnboundedStringSchema,
+  UuidSchema,
+} from '../../components/schemas'
+import { EphemerisModel } from './model'
+
+export const ephemeris = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    DependencyException: DependencyExceptionSchema,
+    DescribeEphemerisResponse: DescribeEphemerisResponseSchema,
+    EphemerisDescription: EphemerisDescriptionSchema,
+    EphemerisIdResponse: EphemerisIdResponseSchema,
+    EphemerisInvalidReason: EphemerisInvalidReasonSchema,
+    EphemerisPriority: EphemerisPrioritySchema,
+    EphemerisStatus: EphemerisStatusSchema,
+    EphemerisTypeDescription: EphemerisTypeDescriptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    OEMEphemeris: OEMEphemerisSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3BucketName: S3BucketNameSchema,
+    S3Object: S3ObjectSchema,
+    S3ObjectKey: S3ObjectKeySchema,
+    S3VersionId: S3VersionIdSchema,
+    SafeName: SafeNameSchema,
+    String: StringSchema,
+    TLEData: TLEDataSchema,
+    TLEDataList: TLEDataListSchema,
+    TLEEphemeris: TLEEphemerisSchema,
+    TagsMap: TagsMapSchema,
+    TimeRange: TimeRangeSchema,
+    Timestamp: TimestampSchema,
+    TleLineOne: TleLineOneSchema,
+    TleLineTwo: TleLineTwoSchema,
+    UnboundedString: UnboundedStringSchema,
+    Uuid: UuidSchema,
+  })
+  .post('/ephemeris', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: EphemerisModel.CreateEphemerisHeaders,
+    body: EphemerisModel.CreateEphemerisBody,
+    response: {
+      200: 'EphemerisIdResponse',
+      480: 'InvalidParameterException',
+      481: 'DependencyException',
+      482: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates an Ephemeris with the specified <code>EphemerisData</code>.',
+      operationId: 'CreateEphemeris',
+    },
+  })
+  .get('/ephemeris/:ephemerisId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: EphemerisModel.DescribeEphemerisParams,
+    headers: EphemerisModel.DescribeEphemerisHeaders,
+    response: {
+      200: 'DescribeEphemerisResponse',
+      480: 'InvalidParameterException',
+      481: 'DependencyException',
+      482: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: 'Describes an existing ephemeris.',
+      operationId: 'DescribeEphemeris',
+    },
+  })
+  .put('/ephemeris/:ephemerisId', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: EphemerisModel.UpdateEphemerisParams,
+    headers: EphemerisModel.UpdateEphemerisHeaders,
+    body: EphemerisModel.UpdateEphemerisBody,
+    response: {
+      200: 'EphemerisIdResponse',
+      480: 'InvalidParameterException',
+      481: 'DependencyException',
+      482: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates an existing ephemeris',
+      operationId: 'UpdateEphemeris',
+    },
+  })
+  .delete('/ephemeris/:ephemerisId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: EphemerisModel.DeleteEphemerisParams,
+    headers: EphemerisModel.DeleteEphemerisHeaders,
+    response: {
+      200: 'EphemerisIdResponse',
+      480: 'InvalidParameterException',
+      481: 'DependencyException',
+      482: 'ResourceNotFoundException',
+    },
+    detail: { tags: [], description: 'Deletes an ephemeris', operationId: 'DeleteEphemeris' },
+  })

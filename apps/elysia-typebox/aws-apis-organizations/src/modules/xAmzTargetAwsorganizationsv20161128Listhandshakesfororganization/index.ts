@@ -1,0 +1,86 @@
+import { Elysia } from 'elysia'
+import {
+  AWSOrganizationsNotInUseExceptionSchema,
+  AccessDeniedExceptionSchema,
+  ActionTypeSchema,
+  ConcurrentModificationExceptionSchema,
+  HandshakeSchema,
+  HandshakeArnSchema,
+  HandshakeFilterSchema,
+  HandshakeIdSchema,
+  HandshakePartiesSchema,
+  HandshakePartySchema,
+  HandshakePartyIdSchema,
+  HandshakePartyTypeSchema,
+  HandshakeResourceSchema,
+  HandshakeResourceTypeSchema,
+  HandshakeResourceValueSchema,
+  HandshakeResourcesSchema,
+  HandshakeStateSchema,
+  HandshakesSchema,
+  InvalidInputExceptionSchema,
+  ListHandshakesForOrganizationRequestSchema,
+  ListHandshakesForOrganizationResponseSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  ServiceExceptionSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsorganizationsv20161128ListhandshakesfororganizationModel } from './model'
+
+export const xAmzTargetAwsorganizationsv20161128Listhandshakesfororganization = new Elysia()
+  .model({
+    AWSOrganizationsNotInUseException: AWSOrganizationsNotInUseExceptionSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ActionType: ActionTypeSchema,
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    Handshake: HandshakeSchema,
+    HandshakeArn: HandshakeArnSchema,
+    HandshakeFilter: HandshakeFilterSchema,
+    HandshakeId: HandshakeIdSchema,
+    HandshakeParties: HandshakePartiesSchema,
+    HandshakeParty: HandshakePartySchema,
+    HandshakePartyId: HandshakePartyIdSchema,
+    HandshakePartyType: HandshakePartyTypeSchema,
+    HandshakeResource: HandshakeResourceSchema,
+    HandshakeResourceType: HandshakeResourceTypeSchema,
+    HandshakeResourceValue: HandshakeResourceValueSchema,
+    HandshakeResources: HandshakeResourcesSchema,
+    HandshakeState: HandshakeStateSchema,
+    Handshakes: HandshakesSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ListHandshakesForOrganizationRequest: ListHandshakesForOrganizationRequestSchema,
+    ListHandshakesForOrganizationResponse: ListHandshakesForOrganizationResponseSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    ServiceException: ServiceExceptionSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSOrganizationsV20161128.ListHandshakesForOrganization',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetAwsorganizationsv20161128ListhandshakesfororganizationModel.ListHandshakesForOrganizationQuery,
+      headers:
+        XAmzTargetAwsorganizationsv20161128ListhandshakesfororganizationModel.ListHandshakesForOrganizationHeaders,
+      body: 'ListHandshakesForOrganizationRequest',
+      response: {
+        200: 'ListHandshakesForOrganizationResponse',
+        480: 'AccessDeniedException',
+        481: 'AWSOrganizationsNotInUseException',
+        482: 'ConcurrentModificationException',
+        483: 'InvalidInputException',
+        484: 'ServiceException',
+        485: 'TooManyRequestsException',
+      },
+      detail: {
+        tags: [],
+        description:
+          "<p>Lists the handshakes that are associated with the organization that the requesting user is part of. The <code>ListHandshakesForOrganization</code> operation returns a list of handshake structures. Each structure contains details and status about a handshake.</p> <p>Handshakes that are <code>ACCEPTED</code>, <code>DECLINED</code>, <code>CANCELED</code>, or <code>EXPIRED</code> appear in the results of this API for only 30 days after changing to that state. After that, they're deleted and no longer accessible.</p> <note> <p>Always check the <code>NextToken</code> response parameter for a <code>null</code> value when calling a <code>List*</code> operation. These operations can occasionally return an empty set of results even when there are more results available. The <code>NextToken</code> response parameter value is <code>null</code> <i>only</i> when there are no more results to display.</p> </note> <p>This operation can be called only from the organization's management account or by a member account that is a delegated administrator for an Amazon Web Services service.</p>",
+        operationId: 'ListHandshakesForOrganization',
+      },
+    },
+  )

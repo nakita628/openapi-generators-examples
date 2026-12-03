@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  BlocksSchema,
+  DefsAppIdSchema,
+  DefsBotIdSchema,
+  DefsChannelSchema,
+  DefsChannelIdSchema,
+  DefsCommentIdSchema,
+  DefsDmIdSchema,
+  DefsFileIdSchema,
+  DefsGroupIdSchema,
+  DefsOkFalseSchema,
+  DefsOkTrueSchema,
+  DefsPinnedInfoSchema,
+  DefsTeamSchema,
+  DefsTsSchema,
+  DefsUserIdSchema,
+  DefsWorkspaceIdSchema,
+  ObjsBotProfileSchema,
+  ObjsCommentSchema,
+  ObjsFileSchema,
+  ObjsMessageSchema,
+  ObjsPagingSchema,
+  ObjsReactionSchema,
+  ObjsUserProfileShortSchema,
+} from '../../components/schemas'
+import { StarsListModel } from './model'
+
+export const starsList = new Elysia()
+  .model({
+    Blocks: BlocksSchema,
+    DefsAppId: DefsAppIdSchema,
+    DefsBotId: DefsBotIdSchema,
+    DefsChannel: DefsChannelSchema,
+    DefsChannelId: DefsChannelIdSchema,
+    DefsCommentId: DefsCommentIdSchema,
+    DefsDmId: DefsDmIdSchema,
+    DefsFileId: DefsFileIdSchema,
+    DefsGroupId: DefsGroupIdSchema,
+    DefsOkFalse: DefsOkFalseSchema,
+    DefsOkTrue: DefsOkTrueSchema,
+    DefsPinnedInfo: DefsPinnedInfoSchema,
+    DefsTeam: DefsTeamSchema,
+    DefsTs: DefsTsSchema,
+    DefsUserId: DefsUserIdSchema,
+    DefsWorkspaceId: DefsWorkspaceIdSchema,
+    ObjsBotProfile: ObjsBotProfileSchema,
+    ObjsComment: ObjsCommentSchema,
+    ObjsFile: ObjsFileSchema,
+    ObjsMessage: ObjsMessageSchema,
+    ObjsPaging: ObjsPagingSchema,
+    ObjsReaction: ObjsReactionSchema,
+    ObjsUserProfileShort: ObjsUserProfileShortSchema,
+  })
+  .get('/stars.list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: StarsListModel.stars_listQuery,
+    response: {
+      200: StarsListModel.stars_listResponse200,
+      default: StarsListModel.stars_listResponsedefault,
+    },
+    detail: {
+      tags: ['stars'],
+      description: 'Lists stars for a user.',
+      operationId: 'stars_list',
+      security: [{ slackAuth: ['stars:read'] }],
+    },
+  })

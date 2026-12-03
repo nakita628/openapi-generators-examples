@@ -1,0 +1,67 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  AccessDeniedExceptionSchema,
+  ServiceExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  IllegalArgumentExceptionSchema,
+  InvalidPaginationTokenExceptionSchema,
+  ListServicesResponseSchema,
+  ListServicesRequestSchema,
+} from '../components'
+
+export const xAmzTargetServiceQuotasV20190624ListServicesHandler = new Hono().post(
+  '/#X-Amz-Target=ServiceQuotasV20190624.ListServices',
+  describeRoute({
+    operationId: 'ListServices',
+    description: 'Lists the names and codes for the services integrated with Service Quotas.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListServicesResponseSchema) } },
+      },
+      '480': {
+        description: 'AccessDeniedException',
+        content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+      },
+      '481': {
+        description: 'IllegalArgumentException',
+        content: { 'application/json': { schema: resolver(IllegalArgumentExceptionSchema) } },
+      },
+      '482': {
+        description: 'InvalidPaginationTokenException',
+        content: {
+          'application/json': { schema: resolver(InvalidPaginationTokenExceptionSchema) },
+        },
+      },
+      '483': {
+        description: 'ServiceException',
+        content: { 'application/json': { schema: resolver(ServiceExceptionSchema) } },
+      },
+      '484': {
+        description: 'TooManyRequestsException',
+        content: { 'application/json': { schema: resolver(TooManyRequestsExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'query',
+    z.object({ MaxResults: z.string().exactOptional(), NextToken: z.string().exactOptional() }),
+  ),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('ServiceQuotasV20190624.ListServices'),
+    }),
+  ),
+  validator('json', ListServicesRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

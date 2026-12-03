@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// NGINX Controller Analytics REST API v1, official OpenAPI spec:
+// https://github.com/nginx/documentation/blob/da3e1310ead7b156c88a59e0ea8d29018d0e624d/static/nginx-controller/api/reference/ctlr-analytics-openapi.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/nginx/documentation/main/static/nginx-controller/api/reference/ctlr-analytics-openapi.json', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })

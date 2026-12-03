@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AwsAccountSchema,
+  BooleanObjectSchema,
+  DescribeWorkspaceImagesRequestSchema,
+  DescribeWorkspaceImagesResultSchema,
+  DescriptionSchema,
+  ImageTypeSchema,
+  LimitSchema,
+  OperatingSystemSchema,
+  OperatingSystemTypeSchema,
+  PaginationTokenSchema,
+  TimestampSchema,
+  UpdateDescriptionSchema,
+  UpdateResultSchema,
+  WorkspaceImageSchema,
+  WorkspaceImageDescriptionSchema,
+  WorkspaceImageErrorCodeSchema,
+  WorkspaceImageIdSchema,
+  WorkspaceImageIdListSchema,
+  WorkspaceImageListSchema,
+  WorkspaceImageNameSchema,
+  WorkspaceImageRequiredTenancySchema,
+  WorkspaceImageStateSchema,
+} from '../../components/schemas'
+import { XAmzTargetWorkspacesserviceDescribeworkspaceimagesModel } from './model'
+
+export const xAmzTargetWorkspacesserviceDescribeworkspaceimages = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AwsAccount: AwsAccountSchema,
+    BooleanObject: BooleanObjectSchema,
+    DescribeWorkspaceImagesRequest: DescribeWorkspaceImagesRequestSchema,
+    DescribeWorkspaceImagesResult: DescribeWorkspaceImagesResultSchema,
+    Description: DescriptionSchema,
+    ImageType: ImageTypeSchema,
+    Limit: LimitSchema,
+    OperatingSystem: OperatingSystemSchema,
+    OperatingSystemType: OperatingSystemTypeSchema,
+    PaginationToken: PaginationTokenSchema,
+    Timestamp: TimestampSchema,
+    UpdateDescription: UpdateDescriptionSchema,
+    UpdateResult: UpdateResultSchema,
+    WorkspaceImage: WorkspaceImageSchema,
+    WorkspaceImageDescription: WorkspaceImageDescriptionSchema,
+    WorkspaceImageErrorCode: WorkspaceImageErrorCodeSchema,
+    WorkspaceImageId: WorkspaceImageIdSchema,
+    WorkspaceImageIdList: WorkspaceImageIdListSchema,
+    WorkspaceImageList: WorkspaceImageListSchema,
+    WorkspaceImageName: WorkspaceImageNameSchema,
+    WorkspaceImageRequiredTenancy: WorkspaceImageRequiredTenancySchema,
+    WorkspaceImageState: WorkspaceImageStateSchema,
+  })
+  .post('/#X-Amz-Target=WorkspacesService.DescribeWorkspaceImages', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetWorkspacesserviceDescribeworkspaceimagesModel.DescribeWorkspaceImagesHeaders,
+    body: 'DescribeWorkspaceImagesRequest',
+    response: { 200: 'DescribeWorkspaceImagesResult', 480: 'AccessDeniedException' },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described. ',
+      operationId: 'DescribeWorkspaceImages',
+    },
+  })
